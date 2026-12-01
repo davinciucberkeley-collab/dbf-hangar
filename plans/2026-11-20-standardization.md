@@ -394,6 +394,8 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D125 | U16.3-3: replacing concept-a-test-refactor's hand-made linkages with add-linkage turns sourced joint ratings into placeholders, so the E-MEC-05/10 drop-load FAILs disappear as SKIPs instead of being fixed (W34-R3 27, [J6#2]) | carry the old joints' sourced ratings over: after add-linkage, `design set` each new joint's rated_load_n, rating_basis and connection from the joint it replaces, so the honest FAILs come back; core follow-up (ledger): add-linkage never overwrites an existing non-placeholder rating on re-run | Tristan | 11-26 | decided (default, conductor 2026-11-26) |
 | D126 | U16.4-2: on c172-rc the aileron follower + is trailing-edge DOWN, so --arm-offset-deg +22 gives up 15 / down 19.4, the reverse of the TCDS up 20 / down 15 | use --arm-offset-deg -22 on both ailerons (sign follows the surface direction, as the U16.4-3 brief allowed); if that fails T1/T6 or misses the split, swap the input direction instead; pick the one with 0 new FAIL and closest to 20/15, report both | Tristan | 11-26 | decided (default, conductor 2026-11-26) |
 | D127 | T176: seating internal parts in a hollow fuselage (advisor W34-A5: options seat op / fuselage tray / outer-volume contact / filled library meshes) | build `plane design seat` first (move a part along a direction until it touches the host, write the contact point as the joint location; `--move none` sets only the joint point); `cg_over_support: false` is a WARN in the op output only, no new T1 row or threshold; then a small library brief rebuilding rx/battery meshes as filled envelopes; a fuselage tray generator later; outer-volume contact rejected (lets floating parts pass) | Tristan | 12-01 | decided (default, conductor 2026-12-01) |
+| D128 | Dec 2 demo format | not a full presentation: Tristan talks through what was done and shows what can be shown live, mainly Plane Studio; the deck and the 8-min demo script are not required; the U14.1 dry-run findings stay as notes | Tristan | 12-01 | decided (Tristan P336) |
+| D129 | T181: unused designs in Studio (c0-a1, c0-a2, c0-a3, c0-lift-cruise; tiltwing-cakir not pursued) | archive, not delete (Tristan P338): archived designs are hidden from Studio's picker and `design list` by default and can be shown on request; nothing is deleted; mechanism chosen in the brief (flag vs folder); CI skips archived designs to save time (Tristan P339), they stay validatable on demand; tiltwing-cakir included | Tristan | 12-01 | decided (Tristan P338, P339) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -850,6 +852,9 @@ W4 wave rules (W3 lessons T41–T43):
 | W34-T13 | `tactician` | Sonnet | U14.1 step 4: dry-run the demo script on current main (timings, breakages) and draft a slide addendum for the U16/U19 work since 11-25 | `u14.1/dry-run-2026-12-01.md`, `u14.1/addendum.md` | facts measured, nothing invented |
 | W34-T14 | `tactician` | Sonnet | D127 follow-up: library receiver/battery meshes rebuilt as filled envelopes (data brief) | `briefs/D127-filled-envelopes.md` | builder-ready bar |
 | W34-B3 | `builder` / `builder-plus` | Haiku / Sonnet | c172-rc tail hinge_from opt-in; team-guide section for the new ops (add-linkage options, seat, rename-id, dry-run) | branches `std/c172-tail-hinge-from`, `std/team-guide-new-ops` | brief tests pass; CI green |
+| W34-A6 | `advisor` | Opus | T180: why design set got slower (profile, bisect, load) | diagnosis in chat, recorded in ledger T180 | read-only (row added after launch: process miss) |
+| W34-T15 | `tactician` | Sonnet | T181 / D129: archive unused designs so Studio hides them | `briefs/T181-archive-designs.md` | builder-ready bar |
+| W34-B4 | `builder-plus` | Sonnet | T181 / D129: archive designs per `briefs/T181-archive-designs.md` (class hard) | branch `std/t181-archive-designs` | brief tests pass; CI green; CI time reported |
 
 **Permissions for W4 (A and B):** read the whole repo; write `plans/2026-11-20-standardization/briefs/`, worktrees `C:/Users/trist/wt/<unit>`, `reviews/`; commands `git worktree|branch|commit|push` on `std/*`, `git push origin main` (conductor, after ACCEPT), `python -m pytest`, `plane *`, `npx playwright` (Studio fixes), `gh run list|view`. No PRs (D30). Same allow-list as W3 (`.claude/settings.local.json`); nothing new.
 
@@ -1108,7 +1113,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 - [x] **Step 1:** Slides deck (Claude Slides artifact; download .pptx/PDF if needed): problem (15 interfaces, rules forgotten, code edits per design) → PDL → ops/CLI/MCP/Studio → gates T0–T8 → harness → PlaneBench results → what's next.
 - [x] **Step 2:** Live demo script (8 min), each step one command or click: `plane design new` from a template → `plane design set` a wing mass → `plane design validate` → Studio Physics mode playing the flap mechanism → `plane design propose` → the PR → `plane update publish` → the one link. Recorded backup video. *(rewritten for the A400M prompt flow, merged 7dc0054; live change = concept-a-param span (A400M span change left 8 overlap FAILs); every number cited)*
 - [x] **Step 3:** Metrics slide filled from §2.1 with measured values (not targets).
-- [ ] **Step 4:** Dry run Mon 11-30 evening; fix only what the dry run breaks.
+- [ ] **Step 4:** Dry run Mon 11-30 evening; fix only what the dry run breaks. *(agent dry run 12-01 on a fresh clone, 83646e1: script stale: PR #8 closed and a400m-rc not on main; numbers changed (readable scorecards, 0 FAIL / 30 WARN on a400m-rc); design set 80 s and tier 1 92 s on concept-a-param, too slow live; suggested 18 s live change: add-linkage --dry-run on c172-rc; addendum slides drafted; Tristan to choose)*
 
 ### Unit U15.1: Control surfaces follow their wing (T130; demo-script Issue 6) [hard]
 
@@ -1184,7 +1189,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope:** the gaps the fifth rehearsal (reviews/2026-11-26-rehearsal5.md, PR #14) hit while building a C172 from blank with the U16.1 ops: a smaller servo part with frames (T173), tail hinge_from from the generator (T174), add-linkage usability (T175: follower on jam, documented signs, a target-split or dry-run sweep, safer default servo range), internal-part placement on a hollow shell (T176), blank start at PDL 1.3 plus clearer errors (T177). Core changes each with tests; thresholds unchanged.
 
 - [x] **Step 1: Briefs** (tactician W34-T11) for T174, T175, T177 (and T176 if small); sources for T173 (scout W34-S4) *(ffe39a4: -1 tail hinge_from (hard), -2 linkage usability: follower on jam, sign table, --dry-run (hard), -3 blank at 1.3 + migrate hint + propose warning (easy); T176 needs design; T173 sources df196ad, needs a servo pick + measurement)*
-- [ ] **Step 2: Build** (W34-B), review, merge *(T174, T175, T177 merged bf2237d; T173 needs a servo pick + measurement, T176 needs design)*
+- [ ] **Step 2: Build** (W34-B), review, merge *(T174, T175, T177 merged bf2237d; T173 needs a servo pick + measurement, T176 design seat merged e55531f)*
 
 ### Unit U17.1: Source every gate threshold (D88; T19, T82)
 

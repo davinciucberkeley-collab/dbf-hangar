@@ -2016,3 +2016,17 @@
   - bom.items[18].component_ids[4]
   - transport.disassembly[0].component_ids[72]
   - assembly.sequence[32].add[0]
+- date: '2026-12-01T22:21:36Z'
+  key: bom.items[b-mec-rods]
+  old: '{id: b-mec-rods, qty: 2, part_number: "pushrod, 1.5 mm carbon rod (generated
+    linkage)", component_ids: [mec-r-rod, mec-l-rod]}'
+  new: null
+  why: 'T170: duplicate of m02 (RMRC pushrod/horn set already lists these rods)'
+  kind: remove
+- date: '2026-12-01T22:21:42Z'
+  key: bom.items[b-mec-pins]
+  old: '{id: b-mec-pins, qty: 2, part_number: "link pin, 1.5 mm carbon rod (generated
+    linkage)", component_ids: [mec-r-pin, mec-l-pin]}'
+  new: null
+  why: 'T170: duplicate of m02 (RMRC pushrod/horn set already lists these pins)'
+  kind: remove
