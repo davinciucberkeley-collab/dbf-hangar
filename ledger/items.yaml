@@ -5658,12 +5658,12 @@ items:
     text: 'Rehearsal 5 gap: library mesh bounding boxes disagree with where T1 measures joint contact (receiver, battery); hollow fuselage forces every internal joint onto the shell; add a design place-like op for internal parts onto a wall or tray.'
     source: reviews/2026-11-26-rehearsal5.md
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: e55531f
     decided_in: ''
-    updated: '2026-11-26'
+    updated: '2026-12-01'
   - id: T177
     kind: task
     text: 'Rehearsal 5 gap: a blank design starts at PDL 1.2 but add-linkage, continuous joints and display need 1.3 with no hint in the error; design apply splits set and add; design propose does not warn that baseline update is needed.'
