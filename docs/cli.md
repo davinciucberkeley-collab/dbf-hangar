@@ -318,10 +318,10 @@ Writes files.
 
 ### `plane design propose`
 
-Commit a design change on a new branch, push it and open a PR against main. With draft=True the PR is opened as a draft. The PR title is the title as given; the commit subject is design(<id>): <title>. The design stays in the working tree. Runs a full validation first and warns (does not stop) when the design's baseline.json is stale.
+Commit a design change on a new branch, push it and open a PR against main. With draft=True the PR is opened as a draft. The PR title is the title as given; the commit subject is design(<id>): <title>. The design stays in the working tree. Runs a full validation first and warns (does not stop) when the design's baseline.json is stale; check_baseline=False skips that validation.
 
 ```
-plane design propose <path> <title> [--draft]
+plane design propose <path> <title> [--draft] [--check-baseline]
 ```
 
 Writes files.
@@ -329,6 +329,7 @@ Writes files.
 - `<path>`: str, required
 - `<title>`: str, required
 - `--draft`: bool, optional
+- `--check-baseline`: bool, optional
 
 ### `plane design rename-id`
 

@@ -377,9 +377,9 @@ def _stale_baseline_note(plane: Path) -> str | None:
     return f"warning: baseline is stale ({why}); run `plane baseline update designs/{did}` and commit baseline.json, or CI will fail on regressions"
 
 
-@op(name="design.propose", summary="Commit a design change on a new branch, push it and open a PR against main. With draft=True the PR is opened as a draft. The PR title is the title as given; the commit subject is design(<id>): <title>. The design stays in the working tree. Runs a full validation first and warns (does not stop) when the design's baseline.json is stale.",
+@op(name="design.propose", summary="Commit a design change on a new branch, push it and open a PR against main. With draft=True the PR is opened as a draft. The PR title is the title as given; the commit subject is design(<id>): <title>. The design stays in the working tree. Runs a full validation first and warns (does not stop) when the design's baseline.json is stale; check_baseline=False skips that validation.",
     mutates=True, render=lambda r: "\n".join(r.messages))
-def propose_op(path: str, title: str, *, draft: bool = False) -> OpResult:
+def propose_op(path: str, title: str, *, draft: bool = False, check_baseline: bool = True) -> OpResult:
     plane = _plane(path)
     ddir = str(plane.parent.resolve())
     did = str(yamlfast.safe_load(_text(plane))["id"])
@@ -391,7 +391,7 @@ def propose_op(path: str, title: str, *, draft: bool = False) -> OpResult:
     root = _run(["git", "-C", ddir, "rev-parse", "--show-toplevel"], ddir).strip()
     if _run(["git", "-C", root, "status", "--porcelain", "--", ddir], root).strip() == "":
         raise OpInputError(f"no uncommitted changes under {ddir}")
-    note = _stale_baseline_note(plane)
+    note = _stale_baseline_note(plane) if check_baseline else None
     start = _run(["git", "-C", root, "rev-parse", "--abbrev-ref", "HEAD"], root).strip()
     body = f"Design change proposed with `plane design propose`.\n\nDesign: {did}\nBranch: {branch}"
     _run(["git", "-C", root, "switch", "-c", branch], root)

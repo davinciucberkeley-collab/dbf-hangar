@@ -171,3 +171,17 @@ def test_stale_baseline_note_real(tmp_path):
         assert "plane baseline update" in note
         write_baseline(plane.parent, card)
         assert edit._stale_baseline_note(plane) is None
+
+
+def test_check_baseline_false_skips_the_note(tmp_path, monkeypatch):
+    d = _make_design(tmp_path)
+    calls: list[list[str]] = []
+    monkeypatch.setattr(edit, "_run", _fake_run_factory(calls, tmp_path))
+
+    def boom(p):
+        raise AssertionError("validation must not run")
+    monkeypatch.setattr(edit, "_stale_baseline_note", boom)
+    r = call("design.propose", path=str(d), title="T", check_baseline=False)
+    assert r.ok, r.messages
+    assert r.data["warnings"] == []
+    assert r.messages == ["https://github.com/o/r/pull/7"]
