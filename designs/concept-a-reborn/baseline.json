@@ -1,0 +1,769 @@
+{
+  "accepted": false,
+  "design_id": "concept-a-reborn",
+  "known": [
+    {
+      "check_id": "T1.articulation",
+      "example": "E-WNG-10: pivot is 22.9 mm from wng-001 and 0.0 mm from wng-006-r at 0\u00b0 (tolerance 2.0 mm)",
+      "key": "T1.articulation|E-WNG-10: pivot is # mm from wng-001 and # mm from wng-006-r at #\u00b0 (tolerance # mm)|{\"joint\":\"E-WNG-10\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.articulation",
+      "example": "E-WNG-11: pivot is 21.6 mm from wng-001 and 0.0 mm from wng-006-l at 0\u00b0 (tolerance 2.0 mm)",
+      "key": "T1.articulation|E-WNG-11: pivot is # mm from wng-001 and # mm from wng-006-l at #\u00b0 (tolerance # mm)|{\"joint\":\"E-WNG-11\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.attachment_contact",
+      "example": "E-HRN-21: parts are 14.4 mm apart (tolerance 2.0 mm)",
+      "key": "T1.attachment_contact|E-HRN-21: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-HRN-21\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.attachment_contact",
+      "example": "E-MEC-01: parts are 3.5 mm apart (tolerance 2.0 mm)",
+      "key": "T1.attachment_contact|E-MEC-01: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-MEC-01\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.attachment_contact",
+      "example": "E-MEC-07: parts are 3.5 mm apart (tolerance 2.0 mm)",
+      "key": "T1.attachment_contact|E-MEC-07: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-MEC-07\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.attachment_contact",
+      "example": "E-PWR-04: parts are 3.0 mm apart (tolerance 2.0 mm)",
+      "key": "T1.attachment_contact|E-PWR-04: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-PWR-04\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.attachment_contact",
+      "example": "E-WNG-10: parts are 6.8 mm apart (tolerance 2.0 mm)",
+      "key": "T1.attachment_contact|E-WNG-10: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-WNG-10\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.attachment_contact",
+      "example": "E-WNG-91: parts are 17.0 mm apart (tolerance 2.0 mm)",
+      "key": "T1.attachment_contact|E-WNG-91: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-WNG-91\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.attachment_contact",
+      "example": "pose down (-21\u00b0): E-WNG-10: parts are 6.5 mm apart (tolerance 2.0 mm)",
+      "key": "T1.attachment_contact|pose down (#\u00b0): E-WNG-10: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-WNG-10\",\"pose\":\"pose down (-21\u00b0)\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.attachment_contact",
+      "example": "range min of E-WNG-10 (-21\u00b0): E-WNG-10: parts are 6.5 mm apart (tolerance 2.0 mm)",
+      "key": "T1.attachment_contact|range min of E-WNG-10 (#\u00b0): E-WNG-10: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-WNG-10\",\"pose\":\"range min of E-WNG-10 (-21\u00b0)\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.attachment_location",
+      "example": "E-WNG-11: joint point is 21.6 mm from wng-001 and 0.0 mm from wng-006-l",
+      "key": "T1.attachment_location|E-WNG-11: joint point is # mm from wng-001 and # mm from wng-006-l|{\"joint\":\"E-WNG-11\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.kinematic_link",
+      "example": "pose down (-21\u00b0): 4 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, wng-009-l, wng-009-r, \u2026",
+      "key": "T1.kinematic_link|pose down (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, wng-009-l, wng-009-r, \u2026|{\"parts\":[\"mec-003-l\",\"mec-003-r\",\"mec-004-l\",\"mec-004-r\",\"wng-009-l\",\"wng-009-r\",\"wng-010-l\",\"wng-010-r\"],\"pose\":\"pose down (-21\u00b0)\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"wng-009-r & wng-010-r\",\"mec-003-l & mec-004-l\",\"mec-003-r & mec-004-r\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T1.kinematic_link",
+      "example": "pose up (21\u00b0): 8 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, mec-005-l, mec-005-r, \u2026",
+      "key": "T1.kinematic_link|pose up (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, mec-005-l, mec-005-r, \u2026|{\"parts\":[\"mec-003-l\",\"mec-003-r\",\"mec-004-l\",\"mec-004-r\",\"mec-005-l\",\"mec-005-r\",\"wng-006-l\",\"wng-006-r\",\"wng-009-l\",\"wng-009-r\",\"wng-010-l\",\"wng-010-r\"],\"pose\":\"pose up (21\u00b0)\",\"unchecked_pairs\":[\"mec-003-l & mec-004-l\",\"mec-003-r & mec-004-r\",\"wng-009-l & wng-010-l\",\"wng-009-r & wng-010-r\",\"mec-003-l & mec-005-l\",\"mec-003-r & mec-005-r\",\"mec-003-l & wng-006-l\",\"mec-003-r & wng-006-r\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T1.kinematic_link",
+      "example": "range max of E-WNG-10 (21\u00b0): 4 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-006-r, wng-009-r, wng-010-r",
+      "key": "T1.kinematic_link|range max of E-WNG-10 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-006-r, wng-009-r, wng-010-r|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"mec-005-r\",\"wng-006-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"range max of E-WNG-10 (21\u00b0)\",\"unchecked_pairs\":[\"mec-003-r & mec-004-r\",\"wng-009-r & wng-010-r\",\"mec-003-r & mec-005-r\",\"mec-003-r & wng-006-r\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T1.kinematic_link",
+      "example": "range max of E-WNG-11 (21\u00b0): 4 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-006-l, wng-009-l, wng-010-l",
+      "key": "T1.kinematic_link|range max of E-WNG-11 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-006-l, wng-009-l, wng-010-l|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"mec-005-l\",\"wng-006-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"range max of E-WNG-11 (21\u00b0)\",\"unchecked_pairs\":[\"mec-003-l & mec-004-l\",\"wng-009-l & wng-010-l\",\"mec-003-l & mec-005-l\",\"mec-003-l & wng-006-l\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T1.kinematic_link",
+      "example": "range min of E-WNG-10 (-21\u00b0): 2 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, wng-009-r, wng-010-r",
+      "key": "T1.kinematic_link|range min of E-WNG-10 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, wng-009-r, wng-010-r|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"range min of E-WNG-10 (-21\u00b0)\",\"unchecked_pairs\":[\"wng-009-r & wng-010-r\",\"mec-003-r & mec-004-r\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T1.kinematic_link",
+      "example": "range min of E-WNG-11 (-21\u00b0): 2 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, wng-009-l, wng-010-l",
+      "key": "T1.kinematic_link|range min of E-WNG-11 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, wng-009-l, wng-010-l|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"range min of E-WNG-11 (-21\u00b0)\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"mec-003-l & mec-004-l\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T1.kinematic_link",
+      "example": "sweep E-WNG-10 -6\u00b0: 3 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-009-r, wng-010-r",
+      "key": "T1.kinematic_link|sweep E-WNG-10 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-009-r, wng-010-r|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"mec-005-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"sweep E-WNG-10 -6\u00b0\",\"unchecked_pairs\":[\"wng-009-r & wng-010-r\",\"mec-003-r & mec-004-r\",\"mec-003-r & mec-005-r\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T1.kinematic_link",
+      "example": "sweep E-WNG-10 9\u00b0: 3 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-009-r, wng-010-r",
+      "key": "T1.kinematic_link|sweep E-WNG-10 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-009-r, wng-010-r|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"mec-005-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"sweep E-WNG-10 9\u00b0\",\"unchecked_pairs\":[\"wng-009-r & wng-010-r\",\"mec-003-r & mec-004-r\",\"mec-003-r & mec-005-r\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T1.kinematic_link",
+      "example": "sweep E-WNG-11 -6\u00b0: 3 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l",
+      "key": "T1.kinematic_link|sweep E-WNG-11 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"mec-005-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"sweep E-WNG-11 -6\u00b0\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"mec-003-l & mec-004-l\",\"mec-003-l & mec-005-l\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T1.kinematic_link",
+      "example": "sweep E-WNG-11 9\u00b0: 3 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l",
+      "key": "T1.kinematic_link|sweep E-WNG-11 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"mec-005-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"sweep E-WNG-11 9\u00b0\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"mec-003-l & mec-004-l\",\"mec-003-l & mec-005-l\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T1.point_mass_location",
+      "example": "distributed point masses together carry 115.6 g (6.9% of the 1675 g aircraft); the limit is 5%",
+      "key": "T1.point_mass_location|distributed point masses together carry # g (#% of the # g aircraft); the limit is #%|{\"parts\":[\"hrd-001\",\"hrn-001\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T1.point_mass_location",
+      "example": "hrn-001: 87.8 g is 5.2% of the 1675 g aircraft; a distributed point mass may carry at most 3%",
+      "key": "T1.point_mass_location|hrn-001: # g is #% of the # g aircraft; a distributed point mass may carry at most #%|{\"component\":\"hrn-001\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.fea_strength",
+      "example": "17 printed part(s) have no OpenCAE stress check yet (plane fea concept-a-reborn --all)",
+      "key": "T2.fea_strength|# printed part(s) have no OpenCAE stress check yet (plane fea concept-a-reborn --all)|{\"parts\":[\"avn-008\",\"cge-003-ll\",\"cge-003-lr\",\"cge-003-ul\",\"cge-003-ur\",\"cge-007-l\",\"cge-007-r\",\"cge-008\",\"wng-003-c\",\"wng-004-l\",\"wng-004-r\",\"wng-005-l\",\"wng-005-r\",\"wng-008-ll\",\"wng-008-lu\",\"wng-008-rl\",\"wng-008-ru\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-ASM-01: carries 1.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-ASM-01: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-ASM-01\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-01: 3.1 N at 4.5g exceeds rating 1.4 N",
+      "key": "T2.joint_load|E-AVN-01: # N at 4.5g exceeds rating # N|{\"joint\":\"E-AVN-01\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-02: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-02\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-03: carries 1.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-03: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-03\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-04: carries 0.1 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-04: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-04\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-05: carries 0.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-05: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-05\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-06: carries 0.6 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-06: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-06\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-08: carries 0.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-08: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-08\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-09: carries 0.1 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-09: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-09\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-10: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-10: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-10\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-11: carries 0.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-11: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-11\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-12: carries 0.1 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-12: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-12\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-13: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-13: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-13\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-14: carries 0.6 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-14: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-14\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-GER-02: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-GER-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-02\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-GER-04: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-GER-04: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-04\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-GER-06: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-GER-06: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-06\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-GER-08: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-GER-08: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-08\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-HRN-20: carries 3.9 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-HRN-20: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-20\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-HRN-21: carries 0.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-HRN-21: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-21\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-HRN-32: carries 0.1 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-HRN-32: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-32\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-HRN-33: carries 0.1 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-HRN-33: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-33\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-MEC-01: 1.0 N at 4.5g exceeds rating 0.7 N",
+      "key": "T2.joint_load|E-MEC-01: # N at 4.5g exceeds rating # N|{\"joint\":\"E-MEC-01\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-MEC-07: 1.0 N at 4.5g exceeds rating 0.7 N",
+      "key": "T2.joint_load|E-MEC-07: # N at 4.5g exceeds rating # N|{\"joint\":\"E-MEC-07\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-MEC-09: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-MEC-09: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-MEC-09\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-PRP-13: carries 0.9 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-PRP-13: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PRP-13\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-PWR-01: carries 0.4 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-PWR-01: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-01\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-PWR-02: carries 12.1 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-PWR-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-02\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-PWR-03: carries 0.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-PWR-03: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-03\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-PWR-04: carries 12.1 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-PWR-04: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-04\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-WNG-10: carries 0.8 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-WNG-10: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-10\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-WNG-11: carries 0.8 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-WNG-11: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-11\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-WNG-30L: carries 0.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-WNG-30L: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-30L\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-WNG-30R: carries 0.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-WNG-30R: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-30R\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-WNG-31L: carries 0.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-WNG-31L: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-31L\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-WNG-31R: carries 0.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-WNG-31R: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-31R\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-ASM-01: carries 3.3 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-ASM-01: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-ASM-01\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-01: peak 8.4 N in drop test exceeds rating 1.4 N",
+      "key": "T2.sim_drop_loads|E-AVN-01: peak # N in drop test exceeds rating # N|{\"joint\":\"E-AVN-01\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-02: carries 2.4 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-02\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-03: carries 2.4 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-03: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-03\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-04: carries 0.3 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-04: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-04\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-05: carries 0.5 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-05: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-05\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-06: carries 2.0 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-06: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-06\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-08: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-08: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-08\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-09: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-09: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-09\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-10: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-10: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-10\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-11: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-11: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-11\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-12: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-12: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-12\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-13: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-13: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-13\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-14: carries 1.7 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-14: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-14\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-FIN-05: peak 44.3 N in drop test exceeds rating 1.9 N",
+      "key": "T2.sim_drop_loads|E-FIN-05: peak # N in drop test exceeds rating # N|{\"joint\":\"E-FIN-05\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-FIN-15: peak 3.1 N in drop test exceeds rating 2.7 N",
+      "key": "T2.sim_drop_loads|E-FIN-15: peak # N in drop test exceeds rating # N|{\"joint\":\"E-FIN-15\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-FIN-20: peak 45.0 N in drop test exceeds rating 1.8 N",
+      "key": "T2.sim_drop_loads|E-FIN-20: peak # N in drop test exceeds rating # N|{\"joint\":\"E-FIN-20\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-FIN-30: peak 3.1 N in drop test exceeds rating 0.8 N",
+      "key": "T2.sim_drop_loads|E-FIN-30: peak # N in drop test exceeds rating # N|{\"joint\":\"E-FIN-30\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-GER-02: carries 9.9 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-GER-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-02\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-GER-04: carries 9.6 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-GER-04: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-04\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-GER-06: carries 9.9 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-GER-06: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-06\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-GER-08: carries 9.6 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-GER-08: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-08\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-HRN-20: carries 10.4 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-HRN-20: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-20\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-HRN-21: carries 0.5 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-HRN-21: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-21\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-HRN-32: carries 16.6 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-HRN-32: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-32\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-HRN-33: carries 16.4 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-HRN-33: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-33\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-MEC-01: peak 2.7 N in drop test exceeds rating 0.7 N",
+      "key": "T2.sim_drop_loads|E-MEC-01: peak # N in drop test exceeds rating # N|{\"joint\":\"E-MEC-01\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-MEC-07: peak 2.7 N in drop test exceeds rating 0.7 N",
+      "key": "T2.sim_drop_loads|E-MEC-07: peak # N in drop test exceeds rating # N|{\"joint\":\"E-MEC-07\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-MEC-09: carries 0.1 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-MEC-09: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-MEC-09\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-PRP-13: carries 2.7 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-PRP-13: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PRP-13\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-PWR-01: carries 5.0 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-PWR-01: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-01\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-PWR-02: carries 18.4 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-PWR-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-02\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-PWR-03: carries 0.3 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-PWR-03: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-03\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-PWR-04: carries 4.3 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-PWR-04: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-04\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-WNG-10: carries 2.1 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-WNG-10: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-10\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-WNG-11: carries 2.1 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-WNG-11: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-11\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-WNG-30L: carries 0.4 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-WNG-30L: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-30L\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-WNG-30R: carries 0.4 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-WNG-30R: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-30R\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-WNG-31L: carries 0.4 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-WNG-31L: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-31L\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-WNG-31R: carries 0.4 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-WNG-31R: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-31R\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-WNG-83L: peak 4.8 N in drop test exceeds rating 1.4 N",
+      "key": "T2.sim_drop_loads|E-WNG-83L: peak # N in drop test exceeds rating # N|{\"joint\":\"E-WNG-83L\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-WNG-83R: peak 4.8 N in drop test exceeds rating 0.6 N",
+      "key": "T2.sim_drop_loads|E-WNG-83R: peak # N in drop test exceeds rating # N|{\"joint\":\"E-WNG-83R\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-WNG-91: peak 3.6 N in drop test exceeds rating 2.7 N",
+      "key": "T2.sim_drop_loads|E-WNG-91: peak # N in drop test exceeds rating # N|{\"joint\":\"E-WNG-91\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T3.mass",
+      "example": "1675 g vs MTOW 1470 g",
+      "key": "T3.mass|# g vs MTOW # g|{\"band\":\"above\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T3.planform_matches_geometry",
+      "example": "wng-001: declared and measured lifting areas disagree by 67.5%; check the declared planform and the geometry (declared area 220500 mm^2 vs measured 71618 mm^2 (-67.5%); declared span 900 mm vs measured 900 mm (+0.0%); limit 1%); the aero numbers use the measured geometry; detached material ignored at 37 strips (largest 10.01 mm long)",
+      "key": "T3.planform_matches_geometry|wng-001: declared and measured lifting areas disagree by #%; check the declared planform and the geometry (declared area # mm^# vs measured # mm^# (#%); declared span # mm vs measured # mm (#%); limit #%); the aero numbers use the measured geometry; detached material ignored at # strips (largest # mm long)|{\"component\":\"wng-001\",\"span_axis\":\"y\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T3.stall",
+      "example": "wing loading 233.8 g/dm^2, stall 22.6 m/s (CLmax 0.75) > required 13.85 m/s",
+      "key": "T3.stall|wing loading # g/dm^#, stall # m/s (CLmax #) > required # m/s|{\"band\":\"above\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T3.static_margin",
+      "example": "116.0% MAC (NP x=148 mm, CG x=22 mm; target 5%-15%; fuselage effect not modelled) (mesh wing: chord measured at 41 stations)",
+      "key": "T3.static_margin|#% MAC (NP x=# mm, CG x=# mm; target #%#%; fuselage effect not modelled) (mesh wing: chord measured at # stations)|{\"band\":\"above\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-CRUISE-AVAIL",
+      "example": "margin -3.7%: 194.17926650590363 against >= 201.57756293265368",
+      "key": "T9.claim.CL-A-CRUISE-AVAIL|margin #%: # against >= #|{\"claim\":\"CL-A-CRUISE-AVAIL\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-CUTS-REQUIRED",
+      "example": "margin -964.5%: 442.8237623053517 against <= 41.6",
+      "key": "T9.claim.CL-A-CUTS-REQUIRED|margin #%: # against <= #|{\"claim\":\"CL-A-CUTS-REQUIRED\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-ELEVON-TORSION-COUPON",
+      "example": "no calculation: proposed, not verified",
+      "key": "T9.claim.CL-A-ELEVON-TORSION-COUPON|no calculation: proposed, not verified|{\"claim\":\"CL-A-ELEVON-TORSION-COUPON\",\"claim_status\":\"PROPOSED\",\"margin_abs\":false,\"read\":false,\"value\":\"-\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T9.claim.CL-A-ELEVON-TORSION-FOAM",
+      "example": "margin -507.8%: 521.5 against <= 85.8",
+      "key": "T9.claim.CL-A-ELEVON-TORSION-FOAM|margin #%: # against <= #|{\"claim\":\"CL-A-ELEVON-TORSION-FOAM\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-HORN-BEARING-STALL",
+      "example": "margin -103.1%: 40.62 against <= 20.0",
+      "key": "T9.claim.CL-A-HORN-BEARING-STALL|margin #%: # against <= #|{\"claim\":\"CL-A-HORN-BEARING-STALL\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-HORN-RIB-COUPON",
+      "example": "no calculation: proposed, not verified",
+      "key": "T9.claim.CL-A-HORN-RIB-COUPON|no calculation: proposed, not verified|{\"claim\":\"CL-A-HORN-RIB-COUPON\",\"claim_status\":\"PROPOSED\",\"margin_abs\":false,\"read\":false,\"value\":\"-\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T9.claim.CL-A-HORN-RIB-FOAM-HOLD",
+      "example": "margin -420.5%: 446.6 against <= 85.8",
+      "key": "T9.claim.CL-A-HORN-RIB-FOAM-HOLD|margin #%: # against <= #|{\"claim\":\"CL-A-HORN-RIB-FOAM-HOLD\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-HORN-RIB-FOAM-STALL",
+      "example": "margin -1012.0%: 954.1 against <= 85.8",
+      "key": "T9.claim.CL-A-HORN-RIB-FOAM-STALL|margin #%: # against <= #|{\"claim\":\"CL-A-HORN-RIB-FOAM-STALL\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-HORN-STALL-BENCH",
+      "example": "no calculation: proposed, not verified",
+      "key": "T9.claim.CL-A-HORN-STALL-BENCH|no calculation: proposed, not verified|{\"claim\":\"CL-A-HORN-STALL-BENCH\",\"claim_status\":\"PROPOSED\",\"margin_abs\":false,\"read\":false,\"value\":\"-\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T9.claim.CL-A-HORN-STALL-STEP",
+      "example": "no calculation: proposed, not verified",
+      "key": "T9.claim.CL-A-HORN-STALL-STEP|no calculation: proposed, not verified|{\"claim\":\"CL-A-HORN-STALL-STEP\",\"claim_status\":\"PROPOSED\",\"margin_abs\":false,\"read\":false,\"value\":\"-\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T9.claim.CL-A-LINKAGE-FREEPLAY",
+      "example": "margin -28.0%: 1.28 against <= 1.0",
+      "key": "T9.claim.CL-A-LINKAGE-FREEPLAY|margin #%: # against <= #|{\"claim\":\"CL-A-LINKAGE-FREEPLAY\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-MASS-GATE-ROOM",
+      "example": "margin -30.5%: 1.9183274319999999 against <= 1.47",
+      "key": "T9.claim.CL-A-MASS-GATE-ROOM|margin #%: # against <= #|{\"claim\":\"CL-A-MASS-GATE-ROOM\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-MASS-PRED",
+      "example": "margin -30.5%: 1.9183274319999999 against <= 1.47",
+      "key": "T9.claim.CL-A-MASS-PRED|margin #%: # against <= #|{\"claim\":\"CL-A-MASS-PRED\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-STALL-PRED",
+      "example": "calc function 'stall_pred' is not registered",
+      "key": "T9.claim.CL-A-STALL-PRED|calc function 'stall_pred' is not registered|{\"claim\":\"CL-A-STALL-PRED\",\"claim_status\":\"PROPOSED\",\"margin_abs\":false,\"read\":false}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T9.claim.CL-A-VIB-FC",
+      "example": "margin -524.0%: 187.2 against <= 30.0",
+      "key": "T9.claim.CL-A-VIB-FC|margin #%: # against <= #|{\"claim\":\"CL-A-VIB-FC\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-VIB-GM-SHIFT",
+      "example": "margin -47.5%: 1.05 against >= 2.0",
+      "key": "T9.claim.CL-A-VIB-GM-SHIFT|margin #%: # against >= #|{\"claim\":\"CL-A-VIB-GM-SHIFT\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-VIB-GM",
+      "example": "margin -43.5%: 1.13 against >= 2.0",
+      "key": "T9.claim.CL-A-VIB-GM|margin #%: # against >= #|{\"claim\":\"CL-A-VIB-GM\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T9.claim.CL-A-VIB-IN-BAND",
+      "example": "margin -3 abs: 3 against <= 0",
+      "key": "T9.claim.CL-A-VIB-IN-BAND|margin # abs: # against <= #|{\"claim\":\"CL-A-VIB-IN-BAND\",\"claim_status\":\"FAIL\",\"margin_abs\":true,\"read\":true}",
+      "status": "FAIL"
+    }
+  ],
+  "schema": 1,
+  "tiers_run": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}
