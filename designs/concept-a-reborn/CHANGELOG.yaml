@@ -17,3 +17,50 @@
   why: 'importer text predates v1 (D-227/228: SunnySky X2216 880KV) and the D-262
     audit fixes (XT90, FC current sensor, 8 V servo rail)'
   kind: modify
+- date: '2026-12-01T20:11:38Z'
+  key: description
+  old: 'Four canted motors (T-Motor MN2212 KV780, APC 9x4.5 props) on four carbon
+    arms off a printed hub, a 0.90 m x 0.245 m XPS-foam wing (Selig S5010) with two
+    elevons, two fin tubes that double as the four landing feet. Sits on the fin tips
+    nose-up for hover. Built from the team''s own CAD (redesign/qp/A/cad/model, stub
+    backend). Nothing built or flown.
+
+    '
+  new: Four canted motors (SunnySky X2216 880KV, APC 9x4.5MR props) on two continuous
+    carbon arm tubes through a machined 6061 hub, a 0.90 m x 0.245 m XPS-foam wing
+    (Selig S5010) with a glass skin and two elevons, two fin tubes that double as
+    the four landing feet. 4S 2800 mAh pack on an XT90, battery current through the
+    Kakute H743-Wing sensor, 8 V servo rail. Sits on the fin tips nose-up for hover.
+    Built from the team's own CAD (DBF-Combined redesign/qp/A/cad, D-264, 1.918 kg
+    EST). Nothing built or flown.
+  why: 'importer text predates v1 (D-227/228: SunnySky X2216 880KV) and the D-262
+    audit fixes (XT90, FC current sensor, 8 V servo rail)'
+  kind: modify
+- date: '2026-12-01T20:11:41Z'
+  key: components[prp-001-ll].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: D-262 rating 11.70 N; the imported 8.81 N was the MN2212-era / 0.90-cap figure
+    that made the hover pitch-control row read 1.37
+  kind: modify
+- date: '2026-12-01T20:11:44Z'
+  key: components[prp-001-lr].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: D-262 rating 11.70 N; the imported 8.81 N was the MN2212-era / 0.90-cap figure
+    that made the hover pitch-control row read 1.37
+  kind: modify
+- date: '2026-12-01T20:11:47Z'
+  key: components[prp-001-ul].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: D-262 rating 11.70 N; the imported 8.81 N was the MN2212-era / 0.90-cap figure
+    that made the hover pitch-control row read 1.37
+  kind: modify
+- date: '2026-12-01T20:11:51Z'
+  key: components[prp-001-ur].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: D-262 rating 11.70 N; the imported 8.81 N was the MN2212-era / 0.90-cap figure
+    that made the hover pitch-control row read 1.37
+  kind: modify

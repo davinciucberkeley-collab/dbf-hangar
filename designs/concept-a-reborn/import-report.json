@@ -959,13 +959,13 @@
    "volume_mm3": 3000.0
   },
   "WNG-001": {
-   "bodies": 1,
-   "cuts": 117,
+   "bodies": 5,
+   "cuts": 114,
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 2566,
-   "volume_mm3": 315616.6
+   "triangles": 11366,
+   "volume_mm3": 2556887.3
   },
   "WNG-002": {
    "bodies": 1,
@@ -1136,7 +1136,7 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
    "triangles": 2974,
-   "volume_mm3": 14616.1
+   "volume_mm3": 14615.7
   },
   "WNG-012": {
    "bodies": 1,
@@ -1144,8 +1144,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 12,
-   "volume_mm3": 312.0
+   "triangles": 204,
+   "volume_mm3": 1236.5
   },
   "WNG-013-L": {
    "bodies": 1,
@@ -1202,8 +1202,8 @@
    "edge": "E-AVN-01",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 1.4,
-   "source": "contact area 17 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 35.7,
+   "source": "contact area 416 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-AVN-02": {
    "child": "AVN-007",
@@ -1658,8 +1658,8 @@
    "edge": "E-FIN-05",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 1.9,
-   "source": "contact area 23 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 1068.2,
+   "source": "contact area 12421 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-FIN-06": {
    "child": "WNG-011",
@@ -1730,16 +1730,16 @@
    "edge": "E-FIN-14",
    "kind": "derived",
    "parent": "FIN-006-R",
-   "rated_load_n": 190.4,
-   "source": "contact area 2214 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 190.6,
+   "source": "contact area 2216 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-FIN-15": {
    "child": "FIN-006-R",
    "edge": "E-FIN-15",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 2.7,
-   "source": "contact area 31 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 32.5,
+   "source": "contact area 378 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-FIN-16": {
    "child": "FIN-001-L",
@@ -1778,8 +1778,8 @@
    "edge": "E-FIN-20",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 1.8,
-   "source": "contact area 21 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 1063.3,
+   "source": "contact area 12365 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-FIN-21": {
    "child": "WNG-011",
@@ -1826,8 +1826,8 @@
    "edge": "E-FIN-26",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 3.1,
-   "source": "contact area 36 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 43.6,
+   "source": "contact area 507 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-FIN-27": {
    "child": "FIN-001-L",
@@ -1850,16 +1850,16 @@
    "edge": "E-FIN-29",
    "kind": "derived",
    "parent": "FIN-006-L",
-   "rated_load_n": 190.2,
-   "source": "contact area 2212 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 190.5,
+   "source": "contact area 2215 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-FIN-30": {
    "child": "FIN-006-L",
    "edge": "E-FIN-30",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 0.8,
-   "source": "contact area 10 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 32.7,
+   "source": "contact area 380 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-GER-01": {
    "child": "GER-001-UR",
@@ -2042,8 +2042,8 @@
    "edge": "E-MEC-01",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 0.7,
-   "source": "contact area 8 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 180.5,
+   "source": "contact area 2099 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-MEC-02": {
    "child": "MEC-002-R",
@@ -2082,8 +2082,8 @@
    "edge": "E-MEC-07",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 0.7,
-   "source": "contact area 8 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 180.5,
+   "source": "contact area 2099 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-MEC-08": {
    "child": "MEC-002-L",
@@ -2482,16 +2482,16 @@
    "edge": "E-WNG-4L",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 0.3,
-   "source": "contact area 3 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 5.5,
+   "source": "contact area 64 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-WNG-4R": {
    "child": "WNG-009-R",
    "edge": "E-WNG-4R",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 0.6,
-   "source": "contact area 8 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 5.2,
+   "source": "contact area 60 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-WNG-5L": {
    "child": "WNG-010-L",
@@ -2530,32 +2530,32 @@
    "edge": "E-WNG-82L",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 1343.3,
-   "source": "contact area 15620 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 9858.1,
+   "source": "contact area 114630 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-WNG-82R": {
    "child": "WNG-014-R",
    "edge": "E-WNG-82R",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 1015.0,
-   "source": "contact area 11802 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 9857.1,
+   "source": "contact area 114617 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-WNG-83L": {
    "child": "WNG-013-L",
    "edge": "E-WNG-83L",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 1.4,
-   "source": "contact area 16 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 405.3,
+   "source": "contact area 4713 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-WNG-83R": {
    "child": "WNG-013-R",
    "edge": "E-WNG-83R",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 0.6,
-   "source": "contact area 7 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 401.6,
+   "source": "contact area 4670 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-WNG-84L": {
    "child": "WNG-011",
@@ -2578,24 +2578,24 @@
    "edge": "E-WNG-90",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 2492.9,
-   "source": "contact area 28987 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 3085.3,
+   "source": "contact area 35875 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-WNG-91": {
    "child": "WNG-012",
    "edge": "E-WNG-91",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 2.7,
-   "source": "contact area 31 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 358.6,
+   "source": "contact area 4170 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-WNG-92": {
    "child": "WNG-011",
    "edge": "E-WNG-92",
    "kind": "derived",
    "parent": "WNG-012",
-   "rated_load_n": 1276.2,
-   "source": "contact area 638 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 1280.1,
+   "source": "contact area 640 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   }
  },
  "wire_edges_not_emitted": [

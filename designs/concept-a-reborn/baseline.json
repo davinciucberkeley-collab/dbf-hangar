@@ -3,69 +3,9 @@
   "design_id": "concept-a-reborn",
   "known": [
     {
-      "check_id": "T1.articulation",
-      "example": "E-WNG-10: pivot is 22.9 mm from wng-001 and 0.0 mm from wng-006-r at 0\u00b0 (tolerance 2.0 mm)",
-      "key": "T1.articulation|E-WNG-10: pivot is # mm from wng-001 and # mm from wng-006-r at #\u00b0 (tolerance # mm)|{\"joint\":\"E-WNG-10\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T1.articulation",
-      "example": "E-WNG-11: pivot is 21.6 mm from wng-001 and 0.0 mm from wng-006-l at 0\u00b0 (tolerance 2.0 mm)",
-      "key": "T1.articulation|E-WNG-11: pivot is # mm from wng-001 and # mm from wng-006-l at #\u00b0 (tolerance # mm)|{\"joint\":\"E-WNG-11\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T1.attachment_contact",
-      "example": "E-HRN-21: parts are 14.4 mm apart (tolerance 2.0 mm)",
-      "key": "T1.attachment_contact|E-HRN-21: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-HRN-21\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T1.attachment_contact",
-      "example": "E-MEC-01: parts are 3.5 mm apart (tolerance 2.0 mm)",
-      "key": "T1.attachment_contact|E-MEC-01: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-MEC-01\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T1.attachment_contact",
-      "example": "E-MEC-07: parts are 3.5 mm apart (tolerance 2.0 mm)",
-      "key": "T1.attachment_contact|E-MEC-07: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-MEC-07\"}",
-      "status": "FAIL"
-    },
-    {
       "check_id": "T1.attachment_contact",
       "example": "E-PWR-04: parts are 3.0 mm apart (tolerance 2.0 mm)",
       "key": "T1.attachment_contact|E-PWR-04: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-PWR-04\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T1.attachment_contact",
-      "example": "E-WNG-10: parts are 6.8 mm apart (tolerance 2.0 mm)",
-      "key": "T1.attachment_contact|E-WNG-10: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-WNG-10\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T1.attachment_contact",
-      "example": "E-WNG-91: parts are 17.0 mm apart (tolerance 2.0 mm)",
-      "key": "T1.attachment_contact|E-WNG-91: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-WNG-91\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T1.attachment_contact",
-      "example": "pose down (-21\u00b0): E-WNG-10: parts are 6.5 mm apart (tolerance 2.0 mm)",
-      "key": "T1.attachment_contact|pose down (#\u00b0): E-WNG-10: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-WNG-10\",\"pose\":\"pose down (-21\u00b0)\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T1.attachment_contact",
-      "example": "range min of E-WNG-10 (-21\u00b0): E-WNG-10: parts are 6.5 mm apart (tolerance 2.0 mm)",
-      "key": "T1.attachment_contact|range min of E-WNG-10 (#\u00b0): E-WNG-10: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-WNG-10\",\"pose\":\"range min of E-WNG-10 (-21\u00b0)\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T1.attachment_location",
-      "example": "E-WNG-11: joint point is 21.6 mm from wng-001 and 0.0 mm from wng-006-l",
-      "key": "T1.attachment_location|E-WNG-11: joint point is # mm from wng-001 and # mm from wng-006-l|{\"joint\":\"E-WNG-11\"}",
       "status": "FAIL"
     },
     {
@@ -151,12 +91,6 @@
       "example": "E-ASM-01: carries 1.2 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-ASM-01: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-ASM-01\"}",
       "status": "SKIP"
-    },
-    {
-      "check_id": "T2.joint_load",
-      "example": "E-AVN-01: 3.1 N at 4.5g exceeds rating 1.4 N",
-      "key": "T2.joint_load|E-AVN-01: # N at 4.5g exceeds rating # N|{\"joint\":\"E-AVN-01\"}",
-      "status": "FAIL"
     },
     {
       "check_id": "T2.joint_load",
@@ -280,18 +214,6 @@
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-MEC-01: 1.0 N at 4.5g exceeds rating 0.7 N",
-      "key": "T2.joint_load|E-MEC-01: # N at 4.5g exceeds rating # N|{\"joint\":\"E-MEC-01\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T2.joint_load",
-      "example": "E-MEC-07: 1.0 N at 4.5g exceeds rating 0.7 N",
-      "key": "T2.joint_load|E-MEC-07: # N at 4.5g exceeds rating # N|{\"joint\":\"E-MEC-07\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T2.joint_load",
       "example": "E-MEC-09: carries 0.0 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-MEC-09: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-MEC-09\"}",
       "status": "SKIP"
@@ -370,12 +292,6 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-01: peak 8.4 N in drop test exceeds rating 1.4 N",
-      "key": "T2.sim_drop_loads|E-AVN-01: peak # N in drop test exceeds rating # N|{\"joint\":\"E-AVN-01\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T2.sim_drop_loads",
       "example": "E-AVN-02: carries 2.4 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-AVN-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-02\"}",
       "status": "SKIP"
@@ -448,30 +364,6 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-FIN-05: peak 44.3 N in drop test exceeds rating 1.9 N",
-      "key": "T2.sim_drop_loads|E-FIN-05: peak # N in drop test exceeds rating # N|{\"joint\":\"E-FIN-05\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T2.sim_drop_loads",
-      "example": "E-FIN-15: peak 3.1 N in drop test exceeds rating 2.7 N",
-      "key": "T2.sim_drop_loads|E-FIN-15: peak # N in drop test exceeds rating # N|{\"joint\":\"E-FIN-15\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T2.sim_drop_loads",
-      "example": "E-FIN-20: peak 45.0 N in drop test exceeds rating 1.8 N",
-      "key": "T2.sim_drop_loads|E-FIN-20: peak # N in drop test exceeds rating # N|{\"joint\":\"E-FIN-20\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T2.sim_drop_loads",
-      "example": "E-FIN-30: peak 3.1 N in drop test exceeds rating 0.8 N",
-      "key": "T2.sim_drop_loads|E-FIN-30: peak # N in drop test exceeds rating # N|{\"joint\":\"E-FIN-30\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T2.sim_drop_loads",
       "example": "E-GER-02: carries 9.9 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-GER-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-02\"}",
       "status": "SKIP"
@@ -517,18 +409,6 @@
       "example": "E-HRN-33: carries 16.4 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-HRN-33: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-33\"}",
       "status": "SKIP"
-    },
-    {
-      "check_id": "T2.sim_drop_loads",
-      "example": "E-MEC-01: peak 2.7 N in drop test exceeds rating 0.7 N",
-      "key": "T2.sim_drop_loads|E-MEC-01: peak # N in drop test exceeds rating # N|{\"joint\":\"E-MEC-01\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T2.sim_drop_loads",
-      "example": "E-MEC-07: peak 2.7 N in drop test exceeds rating 0.7 N",
-      "key": "T2.sim_drop_loads|E-MEC-07: peak # N in drop test exceeds rating # N|{\"joint\":\"E-MEC-07\"}",
-      "status": "FAIL"
     },
     {
       "check_id": "T2.sim_drop_loads",
@@ -603,44 +483,14 @@
       "status": "SKIP"
     },
     {
-      "check_id": "T2.sim_drop_loads",
-      "example": "E-WNG-83L: peak 4.8 N in drop test exceeds rating 1.4 N",
-      "key": "T2.sim_drop_loads|E-WNG-83L: peak # N in drop test exceeds rating # N|{\"joint\":\"E-WNG-83L\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T2.sim_drop_loads",
-      "example": "E-WNG-83R: peak 4.8 N in drop test exceeds rating 0.6 N",
-      "key": "T2.sim_drop_loads|E-WNG-83R: peak # N in drop test exceeds rating # N|{\"joint\":\"E-WNG-83R\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T2.sim_drop_loads",
-      "example": "E-WNG-91: peak 3.6 N in drop test exceeds rating 2.7 N",
-      "key": "T2.sim_drop_loads|E-WNG-91: peak # N in drop test exceeds rating # N|{\"joint\":\"E-WNG-91\"}",
-      "status": "FAIL"
-    },
-    {
       "check_id": "T3.mass",
       "example": "1675 g vs MTOW 1470 g",
       "key": "T3.mass|# g vs MTOW # g|{\"band\":\"above\"}",
       "status": "FAIL"
     },
     {
-      "check_id": "T3.planform_matches_geometry",
-      "example": "wng-001: declared and measured lifting areas disagree by 67.5%; check the declared planform and the geometry (declared area 220500 mm^2 vs measured 71618 mm^2 (-67.5%); declared span 900 mm vs measured 900 mm (+0.0%); limit 1%); the aero numbers use the measured geometry; detached material ignored at 37 strips (largest 10.01 mm long)",
-      "key": "T3.planform_matches_geometry|wng-001: declared and measured lifting areas disagree by #%; check the declared planform and the geometry (declared area # mm^# vs measured # mm^# (#%); declared span # mm vs measured # mm (#%); limit #%); the aero numbers use the measured geometry; detached material ignored at # strips (largest # mm long)|{\"component\":\"wng-001\",\"span_axis\":\"y\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T3.stall",
-      "example": "wing loading 233.8 g/dm^2, stall 22.6 m/s (CLmax 0.75) > required 13.85 m/s",
-      "key": "T3.stall|wing loading # g/dm^#, stall # m/s (CLmax #) > required # m/s|{\"band\":\"above\"}",
-      "status": "FAIL"
-    },
-    {
       "check_id": "T3.static_margin",
-      "example": "116.0% MAC (NP x=148 mm, CG x=22 mm; target 5%-15%; fuselage effect not modelled) (mesh wing: chord measured at 41 stations)",
+      "example": "16.4% MAC (NP x=59 mm, CG x=22 mm; target 5%-15%; fuselage effect not modelled) (mesh wing: chord measured at 41 stations)",
       "key": "T3.static_margin|#% MAC (NP x=# mm, CG x=# mm; target #%#%; fuselage effect not modelled) (mesh wing: chord measured at # stations)|{\"band\":\"above\"}",
       "status": "FAIL"
     },
@@ -723,6 +573,12 @@
       "status": "FAIL"
     },
     {
+      "check_id": "T9.claim.CL-A-PITCH-USE",
+      "example": "margin -18.3%: 0.71 against <= 0.6",
+      "key": "T9.claim.CL-A-PITCH-USE|margin #%: # against <= #|{\"claim\":\"CL-A-PITCH-USE\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
+      "status": "FAIL"
+    },
+    {
       "check_id": "T9.claim.CL-A-STALL-PRED",
       "example": "calc function 'stall_pred' is not registered",
       "key": "T9.claim.CL-A-STALL-PRED|calc function 'stall_pred' is not registered|{\"claim\":\"CL-A-STALL-PRED\",\"claim_status\":\"PROPOSED\",\"margin_abs\":false,\"read\":false}",
@@ -736,13 +592,13 @@
     },
     {
       "check_id": "T9.claim.CL-A-VIB-GM-SHIFT",
-      "example": "margin -47.5%: 1.05 against >= 2.0",
+      "example": "margin -49.0%: 1.02 against >= 2.0",
       "key": "T9.claim.CL-A-VIB-GM-SHIFT|margin #%: # against >= #|{\"claim\":\"CL-A-VIB-GM-SHIFT\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
       "status": "FAIL"
     },
     {
       "check_id": "T9.claim.CL-A-VIB-GM",
-      "example": "margin -43.5%: 1.13 against >= 2.0",
+      "example": "margin -45.0%: 1.1 against >= 2.0",
       "key": "T9.claim.CL-A-VIB-GM|margin #%: # against >= #|{\"claim\":\"CL-A-VIB-GM\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
       "status": "FAIL"
     },
