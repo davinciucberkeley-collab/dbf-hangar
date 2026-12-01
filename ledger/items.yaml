@@ -5614,12 +5614,12 @@ items:
     text: tests/test_four_bar.py::test_c172_t1_kinematic_link_rows pins the live c172-rc T1.kinematic_link SKIP set, so every c172 opt-in breaks CI (U16.4-2); move it to a frozen fixture copy like T158 or pin only no-FAIL.
     source: CI run 45922367487
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 4de4854
     decided_in: ''
-    updated: '2026-11-26'
+    updated: '2026-12-01'
   - id: T173
     kind: task
     text: 'Rehearsal 5 gap: only ES08MA and ES3054HV servos have frames; a 24 mm servo pokes ~4 mm out of a 1:10 wing; add a smaller servo part (e.g. 5 g class) with frames, and let design place work on a hollow tail wall. [Scout W34-S4 (df196ad): HS-55 is no smaller than the ES08MA (22.8x11.6x24); EMAX ES9051 is 19.8x8.9x23.1 mm, 4.3 g (single low-confidence source); no source gives spline/ear geometry. Next: pick a servo (ES9051 is the thinner candidate) and measure it, or use a vendor STEP.]'
