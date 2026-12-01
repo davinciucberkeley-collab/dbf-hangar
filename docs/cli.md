@@ -364,10 +364,10 @@ Writes files.
 
 ### `plane design seat`
 
-Seat an internal part on a wall of a hollow host: move it along --dir until it touches the host and write the contact point (0.5 mm into the host) as the joint location; --move none only sets the joint point from the closest contact pair. Reports the move, the contact support and a WARN when the part's centre of gravity lies outside its support. Idempotent; refuses when the part has no host surface in that direction.
+Seat an internal part on a wall of a hollow host: move it along --along until it touches the host and write the contact point (0.5 mm into the host) as the joint location; --move none only sets the joint point from the closest contact pair. Reports the move, the contact support and a WARN when the part's centre of gravity lies outside its support. Idempotent; refuses when the part has no host surface in that direction.
 
 ```
-plane design seat <path> <component> --host <str> [--dir <str>] [--move <choice>] [--joint <str>] --why <str>
+plane design seat <path> <component> --host <str> [--along <str>] [--move <choice>] [--joint <str>] --why <str>
 ```
 
 Writes files.
@@ -375,7 +375,7 @@ Writes files.
 - `<path>`: str, required
 - `<component>`: str, required
 - `--host`: str, required
-- `--dir`: str, optional
+- `--along`: str, optional
 - `--move`: choice, one of part, none, optional
 - `--joint`: str, optional
 - `--why`: str, required

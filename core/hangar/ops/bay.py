@@ -297,9 +297,9 @@ def _cg_warning(component: str, host: str, data: dict) -> str:
             f"{data['footprint_gap_mm']:.1f} mm); it may not rest on {host}")
 
 
-@op(name="design.seat", summary="Seat an internal part on a wall of a hollow host: move it along --dir until it touches the host and write the contact point (0.5 mm into the host) as the joint location; --move none only sets the joint point from the closest contact pair. Reports the move, the contact support and a WARN when the part's centre of gravity lies outside its support. Idempotent; refuses when the part has no host surface in that direction.",
+@op(name="design.seat", summary="Seat an internal part on a wall of a hollow host: move it along --along until it touches the host and write the contact point (0.5 mm into the host) as the joint location; --move none only sets the joint point from the closest contact pair. Reports the move, the contact support and a WARN when the part's centre of gravity lies outside its support. Idempotent; refuses when the part has no host surface in that direction.",
     mutates=True, render=lambda r: "\n".join(r.messages))
-def seat_op(path: str, component: str, *, host: str, dir: str = "0,0,-1", move: Literal["part", "none"] = "part",
+def seat_op(path: str, component: str, *, host: str, along: str = "0,0,-1", move: Literal["part", "none"] = "part",
             joint: str = None, why: str) -> OpResult:
     from ..checks import _overlap_volume, _min_distance
     from ..design import load_standards
@@ -314,9 +314,9 @@ def seat_op(path: str, component: str, *, host: str, dir: str = "0,0,-1", move: 
         comp, hostc = design.component(component), design.component(host)
     except KeyError as e:
         raise OpInputError(f"no component {e.args[0]!r}") from e
-    d = np.array(_vec(dir, 3, "--dir"), float)
+    d = np.array(_vec(along, 3, "--along"), float)
     if float(np.linalg.norm(d)) < 1e-12:
-        raise OpInputError("--dir must not be zero")
+        raise OpInputError("--along must not be zero")
     d = d / np.linalg.norm(d)
     cm = component_parts(comp, design.base_dir)
     hm = component_parts(hostc, design.base_dir)

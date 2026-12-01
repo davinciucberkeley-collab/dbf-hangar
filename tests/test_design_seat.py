@@ -64,7 +64,7 @@ def test_seat_plate_on_top(tmp_path):
 
 def test_seat_dir_sideways(tmp_path):
     f = scratch(tmp_path)
-    r = run(f, "block", dir="0,1,0")
+    r = run(f, "block", along="0,1,0")
     assert r.ok, r.messages
     assert r.data["moved_mm"] == pytest.approx(32.0, abs=1e-3)
     assert r.data["new_position"] == [10, 37, 10]
@@ -143,11 +143,11 @@ def test_seat_refusals(tmp_path):
     f = scratch(tmp_path)
     snap = (f / "plane.yaml").read_bytes()
     cases = [
-        (call("design.seat", path=str(f), component="plate", host="host", dir="0,0,1", why="x"), "no surface of host"),
+        (call("design.seat", path=str(f), component="plate", host="host", along="0,0,1", why="x"), "no surface of host"),
         (call("design.seat", path=str(f), component="tab", host="host", why="x"), "overlaps host"),
         (call("design.seat", path=str(f), component="block", host="host", move="none", joint="nope", why="x"), "--joint"),
         (call("design.seat", path=str(f), component="block", host="plate", move="none", why="x"), "--joint"),
-        (call("design.seat", path=str(f), component="block", host="host", dir="0,0,0", why="x"), "--dir"),
+        (call("design.seat", path=str(f), component="block", host="host", along="0,0,0", why="x"), "--along"),
         (call("design.seat", path=str(f), component="block", host="host", why=""), ""),
     ]
     for r, frag in cases:
