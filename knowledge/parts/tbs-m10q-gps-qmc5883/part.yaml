@@ -7,7 +7,7 @@ url: https://www.readymaderc.com/products/details/86501-tbs-m10q-gps-receiver-wi
 mass_g: 13.5
 dimensions_mm: [25.0, 25.0, 7.7]
 cad_status: representative-envelope
-cad_source: designs/concept-a/meshes/avn-004.stl (imported from DBF-Combined @ a93f14d; not vendor CAD)
+cad_source: "designs/concept-a/meshes/avn-004.stl (imported from DBF-Combined @ a93f14d; not vendor CAD); D127: mesh regenerated as a filled box from dimensions_mm (the imported shape was 64 % of its box)"
 verified: {by: DBF-Combined BOM-A.csv @ a93f14da, date: '2026-11-15', method: browser}
 geometry:
   generator: mesh_file
