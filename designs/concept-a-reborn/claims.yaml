@@ -90,7 +90,7 @@ nodes:
   value: 10.0
   unit: mm
   source: SRC-A-FIXES2
-  note: 'FIXES2 s7 / MASS-GATE s7: pack trim 10 mm aft in the tray slots'
+  note: 'FIXES2 s7 / MASS-GATE s7: pack trim 10 mm aft in the tray slots (D-265: a 28 mm extension was tried and reverted: the strap loop round the longer plate end crossed the wing LE, collide_a FAIL)'
   file: redesign/qp/A/params-A.json
 - id: P:mass.pack_trim_fwd_mm
   type: parameter
@@ -111,18 +111,18 @@ nodes:
 - id: P:req.cg_hi_mm
   type: parameter
   title: req.cg_hi_mm
-  value: 25.5
+  value: 31.35
   unit: mm
   source: SRC-A-REQ
-  note: 'A-P4 (AM-071: 25.5, 0.4 mm inside the hard aft limit; was 26.0)'
+  note: 'A-P4: 0.4 mm inside the hard aft limit (D-265; was 25.5 with NP 38.2)'
   file: redesign/qp/A/params-A.json
 - id: P:req.cg_hard_aft_mm
   type: parameter
   title: req.cg_hard_aft_mm
-  value: 25.9
+  value: 31.75
   unit: mm
   source: SRC-A-REQ
-  note: A-P4 hard aft limit = NP 38.2 - 0.05 x 245 mm chord (AM-071, audit M-5; was 28.5 with NP 40.7)
+  note: A-P4 hard aft limit = lower end of the cited NP band 44 mm - 0.05 x 245 mm chord (D-265; was 25.9 with NP 38.2)
   file: redesign/qp/A/params-A.json
 - id: P:req.sm_min_pct
   type: parameter
@@ -753,11 +753,10 @@ nodes:
 - id: P:sim.pitch_use_15_worst
   type: parameter
   title: sim.pitch_use_15_worst
-  value: 0.43
+  value: 0.71
   unit: '-'
   source: SRC-A-AR017
-  status: UNVERIFIED
-  note: 'AM-077 (2026-11-30): re-run on the D-262 aircraft (1.918 kg, flying CG 24.16 mm, NP 38.2 mm, Rm 0.106, Q_M_SPIN_MAX 0.94): Z5 0.41 / T074 0.43 (runs AM077_Z5, AM077_T074; mechanism/out/AM077_data/AM077_summary.md). Before: D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251)'
+  note: 'D-265 (AM-084): at the cited NP 47 mm with the pack at the existing aft stop (CG 24.16 mm, 1.918 kg): T074 0.71 / 0.70, Z5 0.70; cruise gust RQ4 touches the 20 deg stop 0.4 s (AM084_data/NP_BRACKET_RESULTS.md). Was 0.43 at NP 38.2 (AM-077). Open: T-109'
   file: redesign/qp/A/params-A.json
 - id: P:req.pitch_use_max
   type: parameter
@@ -787,66 +786,66 @@ nodes:
   type: parameter
   title: sim.flutter_nom_ms
   value:
-  - 41.0
-  - 44.0
-  - 49.0
+  - 39.5
+  - 42.0
+  - 47.0
   unit: m/s
   source: SRC-A-D195FL
-  note: 'flutter_d205.md case C: nominal 25 C, kd / nom / hi'
+  note: 'T077p8_data/flutter_p8.md case C (lead 10.0 g): nominal 25 C, kd / nom / hi'
   file: redesign/qp/A/params-A.json
 - id: P:sim.flutter_hot_ms
   type: parameter
   title: sim.flutter_hot_ms
   value:
-  - 37.5
-  - 40.0
-  - 44.0
+  - 35.5
+  - 38.0
+  - 41.5
   unit: m/s
   source: SRC-A-D195FL
   status: UNVERIFIED
-  note: 'flutter_d205.md case B (D-205 lead 12.8 g, elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi'
+  note: 'T077p8_data/flutter_p8.md case B (lead 10.0 g, T-077 p8; elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi (AM-084: was the D-205 12.8 g run)'
   file: redesign/qp/A/params-A.json
 - id: P:sim.flutter_cold_ms
   type: parameter
   title: sim.flutter_cold_ms
   value:
-  - 44.0
-  - 47.5
-  - 53.5
+  - 43.0
+  - 46.5
+  - 52.0
   unit: m/s
   source: SRC-A-D195FL
   status: UNVERIFIED
-  note: 'flutter_d205.md case D: cold 0 C (EST x2), kd / nom / hi'
+  note: 'T077p8_data/flutter_p8.md case D (lead 10.0 g): cold 0 C (EST x2), kd / nom / hi'
   file: redesign/qp/A/params-A.json
 - id: P:sim.flutter_half_kd_ms
   type: parameter
   title: sim.flutter_half_kd_ms
-  value: 31.5
+  value: 29.5
   unit: m/s
   source: SRC-A-D195FL
-  note: 'flutter_d205.md case E: half-filled / leaking damper (0.3 x c), kd corner, onset 31.5 at K 0.47 (PASS; 33.0 with the 15.6 g lead, D-195)'
+  note: 'T077p8_data/flutter_p8.md case E (lead 10.0 g): half-filled / leaking damper, kd corner, onset 29.5 at K 0.34 (PASS against 28.8; 31.5 with the 12.8 g lead, D-205)'
   file: redesign/qp/A/params-A.json
 - id: P:sim.wing_flutter_ms
   type: parameter
   title: sim.wing_flutter_ms
   value:
   - 46.2
-  - 49.5
+  - 49.6
   - 56.3
   unit: m/s
   source: SRC-A-D195FW
-  note: 'flutter_d205_wing.md: bending-torsion with the balance, fin on tip, kd / nom / hi (D-205 lead 12.8 g)'
+  note: 'AM084_data/flutter_am084_wing.md: bending-torsion with the balance, fin on tip, kd / nom / hi (lead 10.0 g, T-077 p8; AM-084 re-run)'
   file: redesign/qp/A/params-A.json
 - id: P:sim.wing_flutter_nofin_ms
   type: parameter
   title: sim.wing_flutter_nofin_ms
   value:
-  - 33.7
-  - 39.9
-  - 46.5
+  - 34.1
+  - 40.6
+  - 47.3
   unit: m/s
   source: SRC-A-D195FW
-  note: 'flutter_d205_wing.md: fins off (worst sensitivity), kd / nom / hi'
+  note: 'AM084_data/flutter_am084_wing.md: fins off (worst sensitivity), kd / nom / hi (lead 10.0 g)'
   file: redesign/qp/A/params-A.json
 - id: P:sim.divergence_ms
   type: parameter
@@ -1213,20 +1212,20 @@ nodes:
   type: parameter
   title: sim.gm_nominal
   value:
-  - 1.36
-  - 1.26
-  - 1.13
-  - 2.68
+  - 1.32
+  - 1.22
+  - 1.1
+  - 2.6
+  - 2.64
   - 2.72
-  - 2.81
-  - 2.44
-  - 2.48
-  - 2.48
+  - 2.19
+  - 2.41
+  - 2.41
   unit: '-'
   status: UNVERIFIED
   note: 'source SRC-A-T089
 
-    T-089 (D-237 proposed): sitl/fu_cage.py configure(''t089'') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2'
+    AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.36, 1.26, 1.13, 2.68, 2.72, 2.81, 2.44, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure(''t089'') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2'
   file: redesign/qp/A/params-A.json
 - id: P:req.gm_min
   type: parameter
@@ -1241,38 +1240,38 @@ nodes:
   title: sim.gm_shifted
   value:
   - 2.37
-  - 2.03
-  - 1.61
-  - 2.76
-  - 2.68
-  - 2.44
+  - 2.0
+  - 1.59
+  - 2.72
+  - 2.6
+  - 2.37
+  - 2.06
+  - 2.06
   - 2.13
-  - 2.19
-  - 2.33
   unit: '-'
   status: UNVERIFIED
   note: 'source SRC-A-T089
 
-    T-089 (D-237 proposed): sitl/fu_cage.py configure(''t089'') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %'
+    AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [2.37, 2.03, 1.61, 2.76, 2.68, 2.44, 2.13, 2.19, 2.33] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure(''t089'') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %'
   file: redesign/qp/A/params-A.json
 - id: P:sim.gm_shifted_up
   type: parameter
   title: sim.gm_shifted_up
   value:
-  - 1.13
-  - 1.08
+  - 1.1
   - 1.05
-  - 3.38
-  - 3.65
-  - 4.12
-  - 2.48
-  - 2.48
-  - 2.48
+  - 1.02
+  - 3.27
+  - 3.48
+  - 3.94
+  - 2.41
+  - 2.41
+  - 2.41
   unit: '-'
   status: UNVERIFIED
   note: 'source SRC-A-T089
 
-    T-089 (D-237 proposed): sitl/fu_cage.py configure(''t089'') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %'
+    AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.13, 1.08, 1.05, 3.38, 3.65, 4.12, 2.48, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure(''t089'') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %'
   file: redesign/qp/A/params-A.json
 - id: P:linkage.rib_foam_hold_kpa
   type: parameter
@@ -2393,17 +2392,17 @@ nodes:
   defined_in: claims.a0_base.json
 - id: SRC-A-D195FL
   type: source
-  title: Elevon flutter, lead 12.8 g (D-205; flutter_d205.md, else as flutter_d195.md)
+  title: Elevon flutter, lead 10.0 g (T-077 p8; flutter_p8.md, else as flutter_d205.md)
   kind: file
-  url: redesign/qp/A/structures/flutter_d205.md
+  url: redesign/qp/A/mechanism/out/T077p8_data/flutter_p8.md
   checked: '2026-11-15'
   where: elevon 6.7 g, lead 12.8 g at 20 mm (D-205), damper c 1.03e-3 hot / nominal / cold / half; p-method K sweep
   defined_in: claims.a0_base.json
 - id: SRC-A-D195FW
   type: source
-  title: Wing bending-torsion flutter, lead 12.8 g (D-205; flutter_d205_wing.md)
+  title: Wing bending-torsion flutter, lead 10.0 g (AM-084 re-run of flutter_d205_wing.py)
   kind: file
-  url: redesign/qp/A/structures/flutter_d205_wing.md
+  url: redesign/qp/A/mechanism/out/AM084_data/flutter_am084_wing.md
   checked: '2026-11-15'
   where: Ritz + strip Theodorsen, lumps 23.8 g per semispan (D-205)
   defined_in: claims.a0_base.json
@@ -2506,10 +2505,10 @@ nodes:
   defined_in: claims.a0_base.json
 - id: ASM-A-NP
   type: assumption
-  title: Neutral point 38.2 mm aft of LE
-  text: Static margin uses NP 38.2 mm
-  basis: 'AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it'
-  value: 38.2
+  title: Neutral point 47 mm aft of LE (D-265, cited band 44-51)
+  text: Static margin uses NP 47 mm
+  basis: 'D-265 (AM-084): VLM wing NP 56.8 mm (AeroSandbox, aero_am084.json) with the propeller normal force of Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm gives 46-51 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); 47 mm taken (arms, pods and hub ahead not modelled). Was 38.2 from the uncited a_p = 4 x 0.6 pi R^2 rule. Measured on the aircraft by the trim-elevon gradient (TP-11).'
+  value: 47.0
   unit: mm
   status: UNVERIFIED
   defined_in: claims.a0_base.json
@@ -3052,9 +3051,9 @@ nodes:
   assumes:
   - ASM-A-NP
   outputs:
-    sm_pct: 6.313643593439481
+    sm_pct: 9.905480328133356
   input_values:
-    np: 38.2
+    np: 47.0
     cg: 22.731573196073278
     c: 245.0
   imported_from:
@@ -3174,7 +3173,7 @@ nodes:
   how: Measure NP on the built aircraft (M5, M6); SM >= 5 % chord.
   assumes:
   - ASM-A-NP
-  value: 6.313643593439481
+  value: 9.905480328133356
   defined_in: claims.a1_flight.json
 - id: CALC-A-CG-LATERAL-READ
   type: calculation
@@ -4394,9 +4393,9 @@ nodes:
   inputs:
     v: P:sim.pitch_use_15_worst
   outputs:
-    v: 0.43
+    v: 0.71
   input_values:
-    v: 0.43
+    v: 0.71
   imported_from:
     script: redesign/qp/A/proofs/claims_a1_flight.py
   defined_in: claims.a1_flight.json
@@ -4415,7 +4414,7 @@ nodes:
   - wng-006-r
   - wng-006-l
   how: 'D-245: the standing line is 0.60 of 15 deg (SITL-FLIGHT.md l.25), worst C3 case 0.651 (0.554 / 0.571 / 0.651 / 0.605, AR-017) against 0.60, so FAIL, open pending the reserve derivation (D-251); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls (AR-010 item 5). Fix path is the ladder from rung 1 (controls: lower the entry pitch-rate demand), then a SITL rerun; a 20 deg basis is not used (no A-specific roll / gust reserve derivation; review round 10 98-4). First transition flight logs the elevon commands.'
-  value: 0.43
+  value: 0.71
   defined_in: claims.a1_flight.json
 - id: CALC-A-FLUTTER-LINE
   type: calculation
@@ -4456,12 +4455,12 @@ nodes:
   assumes:
   - ASM-A-RELIABLE
   outputs:
-    v_ms: 41.0
+    v_ms: 39.5
   input_values:
     x:
-    - 41.0
-    - 44.0
-    - 49.0
+    - 39.5
+    - 42.0
+    - 47.0
   imported_from:
     script: redesign/qp/A/proofs/claims_a2_struct.py
   defined_in: claims.a2_struct.json
@@ -4488,7 +4487,7 @@ nodes:
   how: 'E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).'
   assumes:
   - ASM-A-RELIABLE
-  value: 41.0
+  value: 39.5
   defined_in: claims.a2_struct.json
 - id: CALC-A-FLUTTER-ELEVON-HOT
   type: calculation
@@ -4501,12 +4500,12 @@ nodes:
   - ASM-A-DAMPER-T
   - ASM-A-RELIABLE
   outputs:
-    v_ms: 37.5
+    v_ms: 35.5
   input_values:
     x:
-    - 37.5
-    - 40.0
-    - 44.0
+    - 35.5
+    - 38.0
+    - 41.5
   imported_from:
     script: redesign/qp/A/proofs/claims_a2_struct.py
   defined_in: claims.a2_struct.json
@@ -4534,7 +4533,7 @@ nodes:
   assumes:
   - ASM-A-DAMPER-T
   - ASM-A-RELIABLE
-  value: 37.5
+  value: 35.5
   defined_in: claims.a2_struct.json
 - id: CALC-A-FLUTTER-ELEVON-COLD
   type: calculation
@@ -4547,12 +4546,12 @@ nodes:
   - ASM-A-DAMPER-T
   - ASM-A-RELIABLE
   outputs:
-    v_ms: 44.0
+    v_ms: 43.0
   input_values:
     x:
-    - 44.0
-    - 47.5
-    - 53.5
+    - 43.0
+    - 46.5
+    - 52.0
   imported_from:
     script: redesign/qp/A/proofs/claims_a2_struct.py
   defined_in: claims.a2_struct.json
@@ -4580,7 +4579,7 @@ nodes:
   assumes:
   - ASM-A-DAMPER-T
   - ASM-A-RELIABLE
-  value: 44.0
+  value: 43.0
   defined_in: claims.a2_struct.json
 - id: CALC-A-FLUTTER-HALF-READ
   type: calculation
@@ -4592,9 +4591,9 @@ nodes:
   assumes:
   - ASM-A-RELIABLE
   outputs:
-    v: 31.5
+    v: 29.5
   input_values:
-    v: 31.5
+    v: 29.5
   imported_from:
     script: redesign/qp/A/proofs/claims_a2_struct.py
   defined_in: claims.a2_struct.json
@@ -4617,7 +4616,7 @@ nodes:
   assumes:
   - ASM-A-RELIABLE
   note: 'Fault case, not a requirement. D-195: 33.0 m/s (kd; nom 35.0, hi 39.0), all above the 28.8 line; the lighter 6.7 g elevon removed the old 0.3 m/s shortfall. Recorded without a limit on purpose: the mitigation is the seal and the preflight check.'
-  value: 31.5
+  value: 29.5
   defined_in: claims.a2_struct.json
 - id: CALC-A-FLUTTER-WING
   type: calculation
@@ -4628,16 +4627,16 @@ nodes:
     base: P:sim.wing_flutter_ms
     nofin: P:sim.wing_flutter_nofin_ms
   outputs:
-    v_ms: 33.7
+    v_ms: 34.1
   input_values:
     base:
     - 46.2
-    - 49.5
+    - 49.6
     - 56.3
     nofin:
-    - 33.7
-    - 39.9
-    - 46.5
+    - 34.1
+    - 40.6
+    - 47.3
   imported_from:
     script: redesign/qp/A/proofs/claims_a2_struct.py
   defined_in: claims.a2_struct.json
@@ -4658,7 +4657,7 @@ nodes:
   - fin-001-r
   - fin-001-l
   how: Tap / ground-vibration test with the fin on one tip (12 Hz and 44 Hz modes); FLUTTER.md open item 3.
-  value: 33.7
+  value: 34.1
   defined_in: claims.a2_struct.json
 - id: CALC-A-DIVERGENCE-READ
   type: calculation
@@ -5698,18 +5697,18 @@ nodes:
   inputs:
     x: P:sim.gm_nominal
   outputs:
-    gm: 1.13
+    gm: 1.1
   input_values:
     x:
-    - 1.36
-    - 1.26
-    - 1.13
-    - 2.68
+    - 1.32
+    - 1.22
+    - 1.1
+    - 2.6
+    - 2.64
     - 2.72
-    - 2.81
-    - 2.44
-    - 2.48
-    - 2.48
+    - 2.19
+    - 2.41
+    - 2.41
   imported_from:
     script: redesign/qp/A/proofs/claims_a2_struct.py
   defined_in: claims.a2_struct.json
@@ -5730,7 +5729,7 @@ nodes:
   - cge-002-a
   how: 'T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage
     tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.'
-  value: 1.13
+  value: 1.1
   defined_in: claims.a2_struct.json
 - id: CALC-A-VIB-GM-SHIFT
   type: calculation
@@ -5741,28 +5740,28 @@ nodes:
     lo: P:sim.gm_shifted
     hi: P:sim.gm_shifted_up
   outputs:
-    gm: 1.05
+    gm: 1.02
   input_values:
     lo:
     - 2.37
-    - 2.03
-    - 1.61
-    - 2.76
-    - 2.68
-    - 2.44
+    - 2.0
+    - 1.59
+    - 2.72
+    - 2.6
+    - 2.37
+    - 2.06
+    - 2.06
     - 2.13
-    - 2.19
-    - 2.33
     hi:
-    - 1.13
-    - 1.08
+    - 1.1
     - 1.05
-    - 3.38
-    - 3.65
-    - 4.12
-    - 2.48
-    - 2.48
-    - 2.48
+    - 1.02
+    - 3.27
+    - 3.48
+    - 3.94
+    - 2.41
+    - 2.41
+    - 2.41
   imported_from:
     script: redesign/qp/A/proofs/claims_a2_struct.py
   defined_in: claims.a2_struct.json
@@ -6311,7 +6310,7 @@ nodes:
   - cge-002-a
   how: 'T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).'
   note: 'History: D-191 (CLAIMS-FIX s4, iteration-2 cage / MN2212, superseded by T-089 above): with the QP-3 gains (pitch P 0.15 / D 0.002 / FLTD 40) the minimum was 1.64 (1.56 at cant 17); pitch P 0.12 / D 0.0012 / FLTD 60 and yaw P 0.37 give 2.03 (roll, kd corner, modes -20 %; pitch 2.33).'
-  value: 1.05
+  value: 1.02
   defined_in: claims.a2_struct.json
 - id: CALC-A-SERVO
   type: calculation
