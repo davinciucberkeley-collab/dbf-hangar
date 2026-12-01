@@ -298,7 +298,7 @@ function proposeDialog(id) {
   ], primary('Open pull request', async (dlg) => {
     const title = titleInput.value.trim();
     if (!title) throw new Error('Give the change a title.');
-    const pr = await op('design.propose', { path: designPath(id), title });
+    const pr = await op('design.propose', { path: designPath(id), title, check_baseline: false });
     results[id] = { ...results[id], pr, focus: true };
     dlg.close(); toastLink('Pull request opened:', pr.pr_url);
     V.refresh();
