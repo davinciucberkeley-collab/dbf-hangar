@@ -231,6 +231,7 @@ A control surface only counts for tier 6 when a `mechanisms[]` entry joins its s
   (its part needs `frames`, see `knowledge/parts/README.md`) so the mount face sits on the host skin at X,Y with the shaft pointing out
   (`--shaft X,Y,Z` for another axis), and cuts a box bay (servo plus `bay_clearance_mm`) into the host; one logged edit, safe to repeat.
   The result lists the output shaft frame, the removed volume and `body_inside_fraction`. Frames are estimates until measured (D96).
+- Internal part in a hollow host: `plane design seat <design> <part> --host <host> [--along 0,0,-1] --joint <attachment> --why "..."` moves the part along `--along` until it touches the host and writes the joint point 0.5 mm into the host; `--move none` only sets the joint point from the closest contact pair; it warns when the centre of gravity is outside the support and refuses when there is no host surface in that direction.
 - Linkage in one step: `plane design add-linkage <design> --servo <servo> --hinge <hinge-attachment> --station <mm> --why "..."` writes arm, rod,
   horn, pin, their attachments and the `four_bar` mechanism (ratio from the gate), built clear of the servo (the arm sits above the servo's highest point), the
   horn rooted on the surface skin aft of the hinge and the pin beside the horn; safe to repeat after a wing or servo change. Options, the error for a servo too far from the horn,
