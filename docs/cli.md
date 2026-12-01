@@ -155,10 +155,10 @@ Writes files.
 
 ### `plane design add-linkage`
 
-Generate a servo linkage: arm, rod, horn and pin components built clear of the servo (arm plane above its highest point), the horn rooted on the surface skin aft of the hinge and the pin beside the horn, their four attachments and a four_bar mechanism '<prefix>-drive', from a library servo with part frames and a hinge attachment (read from the resolved design, so a derived hinge is followed). The arm length is solved from `--deflection` (default 15 deg per side at the input range) unless `--arm-length` is given; reports the achieved deflection. `--arm-offset-deg A` turns the arm toward the surface by A degrees at neutral for differential throw (default 0 = squared). Defaults are layout defaults for a 1:10 RC model, not thresholds. Idempotent: an identical re-run writes nothing; changed elements are replaced in place. One logged write; reports the ratio, arm pivot, tip, horn root, pin, rod length and the T0 FAIL, T1 FAIL (naming the new parts) and T6 rows.
+Generate a servo linkage: arm, rod, horn and pin components built clear of the servo (arm plane above its highest point), the horn rooted on the surface skin aft of the hinge and the pin beside the horn, their four attachments and a four_bar mechanism '<prefix>-drive', from a library servo with part frames and a hinge attachment (read from the resolved design, so a derived hinge is followed). The arm length is solved from `--deflection` (default 15 deg per side at the input range) unless `--arm-length` is given; reports the achieved deflection. `--arm-offset-deg A` turns the arm toward the surface by A degrees at neutral for differential throw (default 0 = squared). Defaults are layout defaults for a 1:10 RC model, not thresholds. Idempotent: an identical re-run writes nothing; changed elements are replaced in place. `--dry-run` computes the geometry, ratio and throws and writes nothing (no CHANGELOG entry, no T0/T1 rows). One logged write; reports the ratio, arm pivot, tip, horn root, pin, rod length and the T0 FAIL, T1 FAIL (naming the new parts) and T6 rows.
 
 ```
-plane design add-linkage <path> --servo <str> --hinge <str> --station <float> [--prefix <str>] [--arm-length <float>] [--deflection <float>] [--horn-height <float>] [--horn-offset <float>] [--arm-side <choice>] [--horn-toward <str>] [--input-range <float>] [--servo-range <float>] [--arm-offset-deg <float>] --why <str>
+plane design add-linkage <path> --servo <str> --hinge <str> --station <float> [--prefix <str>] [--arm-length <float>] [--deflection <float>] [--horn-height <float>] [--horn-offset <float>] [--arm-side <choice>] [--horn-toward <str>] [--input-range <float>] [--servo-range <float>] [--arm-offset-deg <float>] [--dry-run] --why <str>
 ```
 
 Writes files.
@@ -177,6 +177,7 @@ Writes files.
 - `--input-range`: float, optional
 - `--servo-range`: float, optional
 - `--arm-offset-deg`: float, optional
+- `--dry-run`: bool, optional
 - `--why`: str, required
 
 ### `plane design apply`
@@ -318,10 +319,10 @@ Writes files.
 
 ### `plane design propose`
 
-Commit a design change on a new branch, push it and open a PR against main. With draft=True the PR is opened as a draft. The PR title is the title as given; the commit subject is design(<id>): <title>. The design stays in the working tree.
+Commit a design change on a new branch, push it and open a PR against main. With draft=True the PR is opened as a draft. The PR title is the title as given; the commit subject is design(<id>): <title>. The design stays in the working tree. Runs a full validation first and warns (does not stop) when the design's baseline.json is stale; check_baseline=False skips that validation.
 
 ```
-plane design propose <path> <title> [--draft]
+plane design propose <path> <title> [--draft] [--check-baseline]
 ```
 
 Writes files.
@@ -329,6 +330,7 @@ Writes files.
 - `<path>`: str, required
 - `<title>`: str, required
 - `--draft`: bool, optional
+- `--check-baseline`: bool, optional
 
 ### `plane design rename-id`
 
