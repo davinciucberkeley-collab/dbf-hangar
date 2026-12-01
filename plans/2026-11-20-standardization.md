@@ -847,6 +847,9 @@ W4 wave rules (W3 lessons T41–T43):
 | W34-S4 | `scout` | Haiku | T173: a sub-9 g servo (e.g. 5 g class) datasheet dims, spline position, mass, torque, travel | `knowledge/sources/` entries | only sources opened |
 | W34-T12 | `tactician` | Sonnet | ledger T178 (imported wing area from core mesh only) and T172 (test_four_bar live c172 pin) briefs | `briefs/T178-*.md`, `briefs/T172-*.md` | builder-ready bar |
 | W34-A5 | `advisor` | Opus | ledger T176: how internal parts should be seated in a hollow fuselage (tray/wall model, joint contact vs mesh) | options + recommendation in chat | read-only |
+| W34-T13 | `tactician` | Sonnet | U14.1 step 4: dry-run the demo script on current main (timings, breakages) and draft a slide addendum for the U16/U19 work since 11-25 | `u14.1/dry-run-2026-12-01.md`, `u14.1/addendum.md` | facts measured, nothing invented |
+| W34-T14 | `tactician` | Sonnet | D127 follow-up: library receiver/battery meshes rebuilt as filled envelopes (data brief) | `briefs/D127-filled-envelopes.md` | builder-ready bar |
+| W34-B3 | `builder` / `builder-plus` | Haiku / Sonnet | c172-rc tail hinge_from opt-in; team-guide section for the new ops (add-linkage options, seat, rename-id, dry-run) | branches `std/c172-tail-hinge-from`, `std/team-guide-new-ops` | brief tests pass; CI green |
 
 **Permissions for W4 (A and B):** read the whole repo; write `plans/2026-11-20-standardization/briefs/`, worktrees `C:/Users/trist/wt/<unit>`, `reviews/`; commands `git worktree|branch|commit|push` on `std/*`, `git push origin main` (conductor, after ACCEPT), `python -m pytest`, `plane *`, `npx playwright` (Studio fixes), `gh run list|view`. No PRs (D30). Same allow-list as W3 (`.claude/settings.local.json`); nothing new.
 
