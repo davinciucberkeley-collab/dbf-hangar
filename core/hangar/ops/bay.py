@@ -211,3 +211,226 @@ def _data(pos_l, rot_l, skin_z, rot, out_pt, out_ax, position, cavity, removed, 
     return {"position": r4(pos_l), "rotation_deg": list(rot_l), "skin_z": round(float(skin_z), 4),
             "output_point": r4(rot @ out_pt + position), "output_axis": r4(rot @ out_ax), "cavity": cavity,
             "removed_mm3": round(float(removed), 4), "body_inside_fraction": round(float(fraction), 4), "changed": changed}
+
+
+
+# ---- design seat (T176 / D127) ----
+
+def _surface_pts(meshes) -> "np.ndarray":
+    """Surface sample plus vertices of every mesh (the sampling checks._min_distance uses)."""
+    out = []
+    for m in meshes:
+        s = trimesh.sample.sample_surface(m, 400, seed=1)[0] if len(m.faces) else m.vertices
+        out += [np.asarray(s), np.asarray(m.vertices)]
+    return np.vstack(out)
+
+
+def _ray_hits(points, meshes, d):
+    """(t, hit location, origin index) of every ray from `points` along `d` that meets a face looking back at it."""
+    ts, locs, idx = [], [], []
+    dirs = np.tile(d, (len(points), 1))
+    for m in meshes:
+        loc, ir, tri = m.ray.intersects_location(points, dirs, multiple_hits=True)
+        if not len(loc):
+            continue
+        t = (loc - points[ir]) @ d
+        keep = ((m.face_normals[tri] @ d) < -1e-9) & (t >= -1e-6)
+        ts.append(t[keep]); locs.append(loc[keep]); idx.append(ir[keep])
+    if not ts:
+        return np.zeros(0), np.zeros((0, 3)), np.zeros(0, dtype=int)
+    return np.concatenate(ts), np.vstack(locs), np.concatenate(idx)
+
+
+def _centre_pick(s) -> "np.ndarray":
+    """The member of `s` nearest its mean; ties by (rounded distance, x, y, z)."""
+    m = s.mean(axis=0)
+    return min(s, key=lambda p: (round(float(np.linalg.norm(p - m)), 3), *np.round(p, 3).tolist()))
+
+
+def _hull(pts: list) -> list:
+    """Monotone-chain convex hull of 2D points (counter-clockwise, no repeated end point)."""
+    pts = sorted(set(pts))
+    if len(pts) < 3:
+        return pts
+    cr = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    chains = []
+    for seq in (pts, pts[::-1]):
+        ch = []
+        for q in seq:
+            while len(ch) >= 2 and cr(ch[-2], ch[-1], q) <= 0:
+                ch.pop()
+            ch.append(q)
+        chains.append(ch[:-1])
+    return chains[0] + chains[1]
+
+
+def _cg_over_support(meshes, support, d) -> bool:
+    if len(support) < 3:
+        return False
+    c = sum(m.volume * m.center_mass for m in meshes) / sum(m.volume for m in meshes)
+    u = np.cross(d, [1.0, 0, 0] if abs(d[0]) < 0.9 else [0, 1.0, 0])
+    u /= np.linalg.norm(u)
+    v = np.cross(d, u)
+    to2 = lambda p: (round(float(p @ u), 9), round(float(p @ v), 9))
+    hull = _hull([to2(p) for p in support])
+    if len(hull) < 3:
+        return False
+    c2 = to2(c)
+    return all((b[0] - a[0]) * (c2[1] - a[1]) - (b[1] - a[1]) * (c2[0] - a[0]) >= -1e-9
+               for a, b in zip(hull, hull[1:] + hull[:1]))
+
+
+@op(name="design.seat", summary="Seat an internal part on a wall of a hollow host: move it along --dir until it touches the host and write the contact point (0.5 mm into the host) as the joint location; --move none only sets the joint point from the closest contact pair. Reports the move, the contact support and a WARN when the part's centre of gravity lies outside its support. Idempotent; refuses when the part has no host surface in that direction.",
+    mutates=True, render=lambda r: "\n".join(r.messages))
+def seat_op(path: str, component: str, *, host: str, dir: str = "0,0,-1", move: Literal["part", "none"] = "part",
+            joint: str = None, why: str) -> OpResult:
+    from ..checks import _overlap_volume, _min_distance
+    from ..design import load_standards
+    from ..geom.params import expression_errors
+    from ..geom.resolve import regeneration_report
+    plane = _plane(path)
+    text = _text(plane)
+    if not why.strip():
+        raise OpInputError("why must not be empty")
+    design = load_design(plane)
+    try:
+        comp, hostc = design.component(component), design.component(host)
+    except KeyError as e:
+        raise OpInputError(f"no component {e.args[0]!r}") from e
+    d = np.array(_vec(dir, 3, "--dir"), float)
+    if float(np.linalg.norm(d)) < 1e-12:
+        raise OpInputError("--dir must not be zero")
+    d = d / np.linalg.norm(d)
+    cm = component_parts(comp, design.base_dir)
+    hm = component_parts(hostc, design.base_dir)
+    tol = load_standards()["geometry"]["attach_tolerance_mm"]["value"]
+    before = yamlfast.safe_load(text)
+    atts = [a for a in before.get("attachments") or [] if isinstance(a, dict)]
+    if joint is not None:
+        if not any(a.get("id") == joint for a in atts):
+            raise OpInputError(f"no attachment {joint!r} (--joint)")
+        jid = joint
+    else:
+        found = [a.get("id") for a in atts if {a.get("parent"), a.get("child")} == {host, component}]
+        if len(found) > 1:
+            raise OpInputError("several attachments join them; give --joint")
+        if not found and move == "none":
+            raise OpInputError(f"no attachment between {component} and {host}; give --joint")
+        jid = found[0] if found else None
+
+    old_pos = [_clean(v) for v in (comp.get("position") or [0, 0, 0])]
+    new_pos, moved, cg = list(old_pos), 0.0, None
+    cm_after = cm
+    if move == "part":
+        v = _overlap_volume(cm, hm)
+        if v > 1.0:
+            raise OpInputError(f"{component} overlaps {host} by {v:.0f} mm3; seat with --move none or move it clear first")
+        cp, hp = _surface_pts(cm), _surface_pts(hm)
+        tf, lf, _ = _ray_hits(cp, hm, d)
+        tb, _, ib = _ray_hits(hp, cm, -d)
+        if not len(tf) and not len(tb):
+            raise OpInputError(f"no surface of {host} in direction {d.round(3).tolist()} from {component}")
+        t_f = float(tf.min()) if len(tf) else np.inf
+        t_b = float(tb.min()) if len(tb) else np.inf
+        t = min(t_f, t_b)
+        s = lf[tf <= t + 0.05] if t_f <= t_b else hp[ib[tb <= t + 0.05]]
+        if t >= 0.01:
+            moved = round(t, 4)
+            new_pos = [_clean(old_pos[i] + t * d[i]) for i in range(3)]
+            posed = copy.deepcopy(comp)
+            posed["position"] = new_pos
+            cm_after = component_parts(posed, design.base_dir)
+        jpt = [_clean(x) for x in _centre_pick(s) + 0.5 * d]
+    else:
+        cp, hp = _surface_pts(cm), _surface_pts(hm)
+        pool, depth = [], []
+        for pts, meshes in ((cp, hm), (hp, cm)):
+            sd = np.max([trimesh.proximity.signed_distance(m, pts) for m in meshes], axis=0)
+            k = sd > 1e-6
+            pool.append(pts[k]); depth.append(sd[k])
+        pool, depth = np.vstack(pool), np.concatenate(depth)
+        if len(pool):
+            jpt = [_clean(x) for x in _centre_pick(pool[depth <= depth.min() + 0.5])]
+        else:
+            best = None
+            for pts, meshes in ((cp, hm), (hp, cm)):
+                for m in meshes:
+                    cl, dist, _ = trimesh.proximity.closest_point(m, pts)
+                    i = int(np.argmin(dist))
+                    if best is None or dist[i] < best[0]:
+                        best = (float(dist[i]), pts[i], cl[i])
+            if best[0] > tol:
+                raise OpInputError(f"{component} is {best[0]:.1f} mm from {host}, more than the attach tolerance; use --move part")
+            jpt = [_clean(x) for x in (best[1] + best[2]) / 2]
+    if jid is None:
+        jpt = None
+
+    # what the result looks like
+    overlap_after = float(_overlap_volume(cm_after, hm))
+    gap_after = 0.0 if overlap_after > 0 else float(_min_distance(cm_after, hm))
+    ap = _surface_pts(cm_after)
+    ta, _, ia = _ray_hits(ap, hm, d)
+    sup = ap[np.unique(ia[ta <= tol])]
+    span = (sup.max(axis=0) - sup.min(axis=0)) if len(sup) else np.zeros(3)
+    if move == "part":
+        cg = bool(_cg_over_support(cm_after, sup, d))
+
+    # one atomic text edit: position and joint location
+    working, entries = text, []
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def put(key: str, new: list):
+        nonlocal working
+        data = yamlfast.safe_load(working)
+        if pdledit.exists(data, key):
+            old = pdledit.get_value(data, key)
+            if old == new:
+                return
+            working, old, _ = pdledit.replace_list(working, key, new)
+            kind = "modify"
+        else:
+            old = None
+            working = pdledit.add_value(working, key, new)
+            kind = "add"
+        entries.append({"date": stamp, "key": key, "old": old, "new": new, "why": why, "kind": kind})
+
+    old_jpt = None
+    if jid is not None:
+        old_jpt = next(a for a in atts if a.get("id") == jid).get("location")
+        old_jpt = [_clean(v) for v in old_jpt] if old_jpt is not None else None
+    if move == "part":
+        put(f"components[{component}].position", new_pos)
+    if jid is not None:
+        put(f"attachments[{jid}].location", jpt)
+    changed = bool(entries)
+    r4 = lambda v: [round(float(t), 4) + 0.0 for t in v]
+    data = {"component": component, "host": host, "joint": jid, "dir": r4(d), "move": move,
+            "old_position": r4(old_pos), "new_position": r4(new_pos), "moved_mm": round(moved, 4),
+            "old_joint_point": None if old_jpt is None else r4(old_jpt), "joint_point": None if jpt is None else r4(jpt),
+            "gap_after_mm": round(gap_after, 4), "overlap_after_mm3": round(overlap_after, 4),
+            "support": {"count": int(len(sup)), "span_mm": [round(float(v), 2) for v in span]},
+            "cg_over_support": cg, "changed": changed}
+    if move == "none":
+        first = f"{component}: joint {jid} at {data['joint_point']} (position unchanged)"
+    else:
+        first = f"{component}: moved {moved:g} mm along {data['dir']}, position {data['new_position']}"
+        if jid is not None:
+            first += f", joint {jid} at {data['joint_point']}"
+    if not changed:
+        first += "; unchanged"
+        msgs = [first]
+        if cg is False:
+            msgs.append(f"WARN cg_over_support: the centre of gravity of {component} lies outside its {len(sup)} support points; it may not rest on {host}")
+        return OpResult(True, data, msgs)
+    fresh = [e for e in expression_errors(yamlfast.safe_load(working)) if e not in set(expression_errors(before))]
+    if fresh:
+        raise OpInputError("; ".join(f"{o}: {p}: {m}" for o, p, m in fresh))
+    pdledit.check_schema(before, yamlfast.safe_load(working), entries[0]["key"])
+    regen = regeneration_report(text, working, plane)
+    log = _write_with_log(plane, text, working, entries)
+    msgs = [first]
+    if cg is False:
+        msgs.append(f"WARN cg_over_support: the centre of gravity of {component} lies outside its {len(sup)} support points; it may not rest on {host}")
+    if regen is not None and regen["failing"]:
+        msgs += [f"still failing (not caused by this edit): {cid}: {m}" for cid, m in sorted(regen["failing"].items())]
+    return OpResult(True, data, msgs, changed_files=[str(plane), str(log)])
