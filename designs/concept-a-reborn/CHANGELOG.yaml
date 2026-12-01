@@ -1,0 +1,19 @@
+- date: '2026-12-01T04:44:52Z'
+  key: description
+  old: 'Four canted motors (T-Motor MN2212 KV780, APC 9x4.5 props) on four carbon
+    arms off a printed hub, a 0.90 m x 0.245 m XPS-foam wing (Selig S5010) with two
+    elevons, two fin tubes that double as the four landing feet. Sits on the fin tips
+    nose-up for hover. Built from the team''s own CAD (redesign/qp/A/cad/model, stub
+    backend). Nothing built or flown.
+
+    '
+  new: Four canted motors (SunnySky X2216 880KV, APC 9x4.5MR props) on two continuous
+    carbon arm tubes through a machined 6061 hub, a 0.90 m x 0.245 m XPS-foam wing
+    (Selig S5010) with a glass skin and two elevons, two fin tubes that double as
+    the four landing feet. 4S 2800 mAh pack on an XT90, battery current through the
+    Kakute H743-Wing sensor, 8 V servo rail. Sits on the fin tips nose-up for hover.
+    Built from the team's own CAD (DBF-Combined redesign/qp/A/cad, D-264, 1.918 kg
+    EST). Nothing built or flown.
+  why: 'importer text predates v1 (D-227/228: SunnySky X2216 880KV) and the D-262
+    audit fixes (XT90, FC current sensor, 8 V servo rail)'
+  kind: modify
