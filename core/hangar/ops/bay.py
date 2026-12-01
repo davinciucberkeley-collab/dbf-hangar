@@ -264,20 +264,37 @@ def _hull(pts: list) -> list:
     return chains[0] + chains[1]
 
 
-def _cg_over_support(meshes, support, d) -> bool:
-    if len(support) < 3:
-        return False
+def _support_geometry(meshes, support, d) -> tuple:
+    """(cg inside the support hull, distance of the cg from it in mm, width of the support strip in mm)."""
     c = sum(m.volume * m.center_mass for m in meshes) / sum(m.volume for m in meshes)
     u = np.cross(d, [1.0, 0, 0] if abs(d[0]) < 0.9 else [0, 1.0, 0])
     u /= np.linalg.norm(u)
     v = np.cross(d, u)
     to2 = lambda p: (round(float(p @ u), 9), round(float(p @ v), 9))
-    hull = _hull([to2(p) for p in support])
-    if len(hull) < 3:
-        return False
+    if not len(support):
+        return False, None, 0.0
+    pts = [to2(p) for p in support]
+    strip = min(max(q[i] for q in pts) - min(q[i] for q in pts) for i in (0, 1))
+    hull = _hull(pts)
     c2 = to2(c)
-    return all((b[0] - a[0]) * (c2[1] - a[1]) - (b[1] - a[1]) * (c2[0] - a[0]) >= -1e-9
-               for a, b in zip(hull, hull[1:] + hull[:1]))
+    if len(hull) >= 3 and all((b[0] - a[0]) * (c2[1] - a[1]) - (b[1] - a[1]) * (c2[0] - a[0]) >= -1e-9
+                              for a, b in zip(hull, hull[1:] + hull[:1])):
+        return len(support) >= 3, 0.0, strip
+
+    def seg(q, a, b):
+        ab = np.subtract(b, a); n = float(ab @ ab)
+        t = 0.0 if n == 0 else min(1.0, max(0.0, float((np.subtract(q, a)) @ ab) / n))
+        return float(np.linalg.norm(np.subtract(q, np.add(a, t * ab))))
+    ring = hull if len(hull) > 1 else hull * 2
+    return False, min(seg(c2, a, b) for a, b in zip(ring, ring[1:] + ring[:1])), strip
+
+
+def _cg_warning(component: str, host: str, data: dict) -> str:
+    off = data["cg_offset_mm"]
+    return (f"WARN cg_over_support: the centre of gravity of {component} lies "
+            f"{'outside' if off is None else f'{off:.1f} mm outside'} its {data['support']['count']} support points "
+            f"(support strip {data['support']['strip_mm']:.1f} mm wide, largest gap to {host} under the part "
+            f"{data['footprint_gap_mm']:.1f} mm); it may not rest on {host}")
 
 
 @op(name="design.seat", summary="Seat an internal part on a wall of a hollow host: move it along --dir until it touches the host and write the contact point (0.5 mm into the host) as the joint location; --move none only sets the joint point from the closest contact pair. Reports the move, the contact support and a WARN when the part's centre of gravity lies outside its support. Idempotent; refuses when the part has no host surface in that direction.",
@@ -372,8 +389,15 @@ def seat_op(path: str, component: str, *, host: str, dir: str = "0,0,-1", move: 
     ta, _, ia = _ray_hits(ap, hm, d)
     sup = ap[np.unique(ia[ta <= tol])]
     span = (sup.max(axis=0) - sup.min(axis=0)) if len(sup) else np.zeros(3)
+    cg_off = None
+    _in, off, strip = _support_geometry(cm_after, sup, d)
     if move == "part":
-        cg = bool(_cg_over_support(cm_after, sup, d))
+        cg, cg_off = bool(_in), (None if off is None else round(float(off), 2))
+    per_point = np.full(len(ap), np.inf)
+    np.minimum.at(per_point, ia, ta)
+    seen = np.isfinite(per_point)
+    rise = (ap @ d).max() - ap @ d                 # how far each point sits above the part's lowest point
+    foot_gap = float(max(0.0, (per_point[seen] - rise[seen]).max())) if seen.any() else 0.0
 
     # one atomic text edit: position and joint location
     working, entries = text, []
@@ -408,7 +432,8 @@ def seat_op(path: str, component: str, *, host: str, dir: str = "0,0,-1", move: 
             "old_position": r4(old_pos), "new_position": r4(new_pos), "moved_mm": round(moved, 4),
             "old_joint_point": None if old_jpt is None else r4(old_jpt), "joint_point": None if jpt is None else r4(jpt),
             "gap_after_mm": round(gap_after, 4), "overlap_after_mm3": round(overlap_after, 4),
-            "support": {"count": int(len(sup)), "span_mm": [round(float(v), 2) for v in span]},
+            "support": {"count": int(len(sup)), "span_mm": [round(float(v), 2) for v in span], "strip_mm": round(float(strip), 2)},
+            "footprint_gap_mm": round(foot_gap, 2), "cg_offset_mm": cg_off,
             "cg_over_support": cg, "changed": changed}
     if move == "none":
         first = f"{component}: joint {jid} at {data['joint_point']} (position unchanged)"
@@ -420,7 +445,7 @@ def seat_op(path: str, component: str, *, host: str, dir: str = "0,0,-1", move: 
         first += "; unchanged"
         msgs = [first]
         if cg is False:
-            msgs.append(f"WARN cg_over_support: the centre of gravity of {component} lies outside its {len(sup)} support points; it may not rest on {host}")
+            msgs.append(_cg_warning(component, host, data))
         return OpResult(True, data, msgs)
     fresh = [e for e in expression_errors(yamlfast.safe_load(working)) if e not in set(expression_errors(before))]
     if fresh:
@@ -430,7 +455,7 @@ def seat_op(path: str, component: str, *, host: str, dir: str = "0,0,-1", move: 
     log = _write_with_log(plane, text, working, entries)
     msgs = [first]
     if cg is False:
-        msgs.append(f"WARN cg_over_support: the centre of gravity of {component} lies outside its {len(sup)} support points; it may not rest on {host}")
+        msgs.append(_cg_warning(component, host, data))
     if regen is not None and regen["failing"]:
         msgs += [f"still failing (not caused by this edit): {cid}: {m}" for cid, m in sorted(regen["failing"].items())]
     return OpResult(True, data, msgs, changed_files=[str(plane), str(log)])

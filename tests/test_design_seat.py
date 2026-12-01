@@ -160,3 +160,30 @@ def test_seat_refusals(tmp_path):
 def test_cli_and_docs():
     assert "plane design seat" in (ROOT / "docs" / "team-guide.md").read_text(encoding="utf-8")
     assert "### `plane design seat`" in (ROOT / "docs" / "cli.md").read_text(encoding="utf-8")
+
+
+def test_seat_refusals_several_joints_and_far_gap(tmp_path):
+    f = scratch(tmp_path)
+    p = f / "plane.yaml"
+    t = p.read_text(encoding="utf-8")
+    t = t.replace("attachments:\n", "attachments:\n  - {id: host-block-2, parent: host, child: block, method: tape, location: [10, 5, 10], embed_ok: true, rated_load_n: 5}\n")
+    p.write_text(t, encoding="utf-8")
+    snap = p.read_bytes()
+    r = call("design.seat", path=str(f), component="block", host="host", why="x")
+    assert r.ok is False and r.data["error"] == "input" and "several attachments" in " ".join(r.messages)
+    r = call("design.seat", path=str(f), component="block", host="host", move="none", why="x")
+    assert r.ok is False and r.data["error"] == "input" and "several attachments" in " ".join(r.messages)
+    # block floats 12 mm above the cavity floor: --move none refuses, the gap is above the attach tolerance
+    r = call("design.seat", path=str(f), component="block", host="host", move="none", joint="host-block", why="x")
+    assert r.ok is False and r.data["error"] == "input" and "attach tolerance" in " ".join(r.messages)
+    assert p.read_bytes() == snap and not (f / "CHANGELOG.yaml").exists()
+
+
+def test_cg_warning_is_actionable(tmp_path):
+    f = scratch(tmp_path)
+    p = f / "plane.yaml"
+    p.write_text(p.read_text(encoding="utf-8").replace("position: [-20, 0, 40]", "position: [110, 0, 40]"), encoding="utf-8")
+    d = run(f, "plate", joint="host-plate").data
+    assert 3.5 <= d["support"]["strip_mm"] <= 5.01
+    assert d["footprint_gap_mm"] == pytest.approx(0.0, abs=0.01)
+    assert 10.0 <= d["cg_offset_mm"] <= 11.0
