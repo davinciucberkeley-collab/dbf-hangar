@@ -6333,3 +6333,14 @@ items:
     evidence: DBF-Combined redesign/params/CHANGE-LOG.md @ unknown
     decided_in: ''
     updated: '2026-11-30'
+  - id: T179
+    kind: task
+    text: 'design seat follow-up: document strip/footprint_gap/cg_offset in the op help summary (regenerate docs/cli.md) and measure the strip width along the contact patch principal axes instead of fixed axes (review W34-R2 36b).'
+    source: reviews/2026-11-25-w34b.md 36b
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-01'
