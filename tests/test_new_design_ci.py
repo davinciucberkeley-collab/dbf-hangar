@@ -9,13 +9,13 @@ import sys
 from pathlib import Path
 
 from hangar.checks import tier0_schema
-from hangar.design import DESIGNS_DIR, REPO_ROOT, load_design
+from hangar.design import DESIGNS_DIR, REPO_ROOT, list_designs, load_design
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
 def test_every_design_loads_cleanly():
-    folders = sorted(p.parent for p in DESIGNS_DIR.glob("*/plane.yaml"))
+    folders = sorted(p.parent for p in list_designs())
     assert folders
     for f in folders:
         d = load_design(f)

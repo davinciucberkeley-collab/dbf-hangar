@@ -12,7 +12,7 @@ import yaml
 import hangar.gates.sourcing
 from hangar.baseline import compare, read_baseline, snapshot
 from hangar.checks import validate
-from hangar.design import DESIGNS_DIR, FAIL, PASS, REPO_ROOT, SKIP, WARN, Design, Scorecard, load_design, load_standards
+from hangar.design import DESIGNS_DIR, FAIL, PASS, REPO_ROOT, SKIP, WARN, Design, Scorecard, list_designs, load_design, load_standards
 from hangar.gates import GATES, load_gate_table, load_gate_thresholds, run_gates
 
 FIX = Path(__file__).parent / "fixtures"
@@ -360,11 +360,7 @@ def test_program_yaml_every_constraint_has_source_or_pending():
 
 
 def _active_designs():
-    out = []
-    for p in sorted(DESIGNS_DIR.glob("*/plane.yaml")):
-        if yaml.safe_load(p.read_text(encoding="utf-8")).get("status") != "retired":
-            out.append(p.parent)
-    return out
+    return [p.parent for p in list_designs()]
 
 
 @pytest.mark.slow

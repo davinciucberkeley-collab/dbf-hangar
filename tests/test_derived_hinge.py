@@ -1,7 +1,7 @@
 from pathlib import Path
 import copy, shutil, pytest
 from hangar import yamlfast
-from hangar.design import load_design
+from hangar.design import list_designs, load_design
 from hangar.checks import validate
 from hangar.geom.resolve import resolve_design_data
 
@@ -106,7 +106,7 @@ def test_schema_and_docs(tmp_path):
 
 
 def test_no_existing_design_uses_it():
-    for f in (ROOT / "designs").glob("*/plane.yaml"):
+    for f in list_designs():
         if f.parent.name == "c172-rc":  # c172-rc opted in (U16.1 S6 Part B, D112 showcase)
             continue
         assert "hinge_from" not in f.read_text(encoding="utf-8"), f
