@@ -12,6 +12,8 @@ from hangar.index import mechanism_sweeps, dumps
 FIX = Path(__file__).parent / "fixtures" / "four-bar"
 RECIPE = Path(__file__).parent / "fixtures" / "mechanism-recipe"
 ROOT = Path(__file__).parent.parent
+# frozen at 43f1ecc so c172-rc opt-ins don't move these pins; T172
+FROZEN_C172_LINKAGE = Path(__file__).parent / "fixtures" / "c172-rc-linkage-frozen"
 
 A = {"axis": [0, 1, 0], "pivot": [0, 0, 0]}
 B = {"axis": [0, 1, 0], "pivot": [40, 0, 0]}
@@ -214,7 +216,7 @@ def test_t1_posed_rod_clash_is_a_fail():
 def test_c172_t1_kinematic_link_rows():
     from hangar.checks import tier1_geometry
     from hangar.design import load_standards
-    rs = tier1_geometry(load_design(ROOT / "designs" / "c172-rc"), load_standards()).results
+    rs = tier1_geometry(load_design(FROZEN_C172_LINKAGE), load_standards()).results
     sk = [r for r in rs if r.check_id == "T1.kinematic_link"]
     assert len(sk) == 6
     assert {r.message.split(":")[0] for r in sk} == {
