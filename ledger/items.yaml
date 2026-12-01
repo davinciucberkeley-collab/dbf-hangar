@@ -5636,23 +5636,23 @@ items:
     text: 'Rehearsal 5 gap: tail_surfaces/fin lack hinge_from: generator, and elevator_fin_gap leaves the elevator centre empty so a hinge pivot there fails T1 (27 mm from elevator); derive tail hinge pivots/axes from the generator.'
     source: reviews/2026-11-26-rehearsal5.md
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: bf2237d
     decided_in: ''
-    updated: '2026-11-26'
+    updated: '2026-12-01'
   - id: T175
     kind: task
     text: 'Rehearsal 5 gap: add-linkage usability: follower_deg null on jam, undocumented sign rules for --station and --arm-offset-deg, default --servo-range 30 collides with fuselage/fin, 3-5 runs of ~45 s per surface to tune differential; add a target-split option or a dry-run sweep.'
     source: reviews/2026-11-26-rehearsal5.md
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: bf2237d
     decided_in: ''
-    updated: '2026-11-26'
+    updated: '2026-12-01'
   - id: T176
     kind: task
     text: 'Rehearsal 5 gap: library mesh bounding boxes disagree with where T1 measures joint contact (receiver, battery); hollow fuselage forces every internal joint onto the shell; add a design place-like op for internal parts onto a wall or tray.'
@@ -5669,12 +5669,12 @@ items:
     text: 'Rehearsal 5 gap: a blank design starts at PDL 1.2 but add-linkage, continuous joints and display need 1.3 with no hint in the error; design apply splits set and add; design propose does not warn that baseline update is needed.'
     source: reviews/2026-11-26-rehearsal5.md
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: bf2237d
     decided_in: ''
-    updated: '2026-11-26'
+    updated: '2026-12-01'
   - id: T178
     kind: task
     text: 'DBF imports: the T3 planform/stall/static-margin gates measure the wing area from the wng-001 core mesh only (no elevons, no skin plies), so concept-a-reborn reads 71,618 mm2 vs the declared 220,500 mm2 (PR #15 B7); measure the full wing (core + elevons) or honour the declared planform for imported mesh designs.'
