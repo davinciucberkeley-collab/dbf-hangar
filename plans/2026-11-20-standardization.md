@@ -1061,6 +1061,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 - [x] **Step 2: Build** (W31-B) *(B1-B5)*
 - [x] **Step 3: Review** (W31-R); merge *(all ACCEPT; last adb4fcb; end-to-end dry run before sending the guide)*
 - [x] **Step 4: Send the guide to Dillon** (Tristan) *(sent, Tristan P289, 2026-11-25)* *(guide ready: plans/2026-11-20-standardization/u4.40/dillon-import-guide.md)*
+- [ ] **Step 5: Review and merge Dillon's import PR** (reviewer W34-R3) *(PR #15 opened 11-30 by Dillon: concept-a-reborn from DBF-Combined be7a25b5 (D-264), designs-only + PROVENANCE + knowledge; CI green; step 8 ledger import-dbf left for Tristan)*
 
 ### Unit U13.6: Rehearsal 2 gaps (D78) 
 
