@@ -238,6 +238,22 @@ A control surface only counts for tier 6 when a `mechanisms[]` entry joins its s
   error and the rows it reports: `docs/mechanisms.md`, "Generate the linkage".
 - Wires: a `wiring.harnesses[]` entry with `from_port` / `to_port` (a port name from the library part's `ports`, see `knowledge/parts/README.md`) and/or `waypoints` (design-frame mm points, between the two ends) is drawn in Studio as a thin tube and T7 checks the whole curve against the envelopes of `from`, `route` and `to` (`exposed_ok` still works). Put the first waypoint a few mm out along the port direction, keep every waypoint inside a part listed in `route`, and set the ends on parts that do not move. Wires are visual only: no mass (it stays in the allowances), no STL, no bend-radius check. Set them with `plane design set`.
 
+## Building real mechanisms (U16)
+
+The U16 ops build linkages, bays, wires and hull detail in one logged edit each. Examples use real values from `designs/c172-rc`. Only `get` and `add-linkage --dry-run` were run for this page; the rest change `designs/`, so run them on a branch.
+
+- Read one value (read-only): `plane design get designs/c172-rc --key display` prints `{"clevises": true, "screw_heads": true}`.
+- Linkage: `plane design add-linkage` builds the arm, rod, horn, pin and the `four_bar` mechanism for a control surface, from a library servo and its hinge. Read-only check: `plane design add-linkage designs/c172-rc --servo servo-ail-r --hinge wing-aileron-r --station 0 --arm-offset-deg -8 --deflection 19.0 --input-range 45 --dry-run --why "check aileron throws"` reports ratio 0.42, rod 59.21 mm and deflection 12.19 deg. `--deflection` sets the travel per side (default 15), `--input-range` the servo input it is solved against, `--arm-offset-deg` makes the two throws differ, `--horn-toward` sets the horn direction. c172-rc uses -8 with `--deflection 19.0 --input-range 45` on both ailerons (D126).
+- Servo in a bay: `plane design place designs/c172-rc servo-ail-r --host wing-core --at 276,420 --face upper --why "aileron servo bay"` poses the servo on the wing skin and cuts its bay. The part needs `frames`.
+- Seat: coming, `design seat` (T176) is not on main yet, so no command here.
+- Rename an id: `plane design rename-id designs/c172-rc servo-ail-r servo-aileron-r --why "clearer id"` renames every use of the id in `plane.yaml` and logs it. Substrings such as file names are reported, not renamed.
+- Migrate, for designs below PDL 1.3: `plane design migrate <design-folder>/plane.yaml` is a dry run; add `--write` to apply the move to the latest PDL version.
+- Propose: `plane design propose designs/c172-rc "Aileron linkage from add-linkage" --draft --no-check-baseline` commits the change on a new branch, pushes it and opens a draft PR. `--no-check-baseline` skips the stale-`baseline.json` warning.
+- `hinge_from: generator`: on a hinge attachment it makes the location, pivot and axis follow the generator (wing, elevator, rudder, aileron). Set it with `plane design set designs/c172-rc "attachments[wing-aileron-r].hinge_from" --value generator --why "follow the wing planform"`.
+- Clevises and screw heads: `display.clevises` and `display.screw_heads` are visual only. Turn one on with `plane design set designs/c172-rc display.clevises --value true --why "show pushrod clevises"`; the other key works the same way.
+- Wire waypoints: a `wiring.harnesses[]` entry takes `waypoints`, design-frame mm points between its ends. Set one with `plane design set designs/c172-rc "wiring.harnesses[h-elev].waypoints" --value "[[234.07, 0, -51], [604.5, 9, 10.55]]" --why "route elevator wire"`.
+- Hollow fuselage: `fuselage_loft` param `wall` (mm, 0 = solid) makes a shell. Example: `plane design set designs/c172-rc "components[fuselage].geometry.params.wall" --value 3 --why "hollow fuselage, 3 mm skin"`. This changes mass and CG for `mass_model` hosts.
+
 ## 5. Task: gate work
 
 Needs: setup A
