@@ -2667,14 +2667,6 @@ bom:
     supplier: Amazon
     part_number: Silicone rubber cord 0.5 mm 1 m and 8 small silicone O-rings (hinge preload strips 4, damper seals 4, spares)
     unit_cost_usd: 6.0
-  - id: b-mec-rods
-    qty: 2
-    part_number: "pushrod, 1.5 mm carbon rod (generated linkage)"
-    component_ids: [mec-r-rod, mec-l-rod]
-  - id: b-mec-pins
-    qty: 2
-    part_number: "link pin, 1.5 mm carbon rod (generated linkage)"
-    component_ids: [mec-r-pin, mec-l-pin]
 wiring:
   harnesses:
   - id: e-hrn-01
