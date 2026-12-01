@@ -6355,3 +6355,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-01'
+  - id: T181
+    kind: task
+    text: 'Remove unused designs from Studio (Tristan P337): c0-a1, c0-a2, c0-a3, c0-lift-cruise; candidates also tiltwing-cakir (not pursued, P309). Decide hide-from-Studio (e.g. an archived flag or designs/_archive) vs delete; deleting designs is irreversible, so the exact list needs Tristan OK; check tests/fixtures and baselines that reference them.'
+    source: P337
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-01'
