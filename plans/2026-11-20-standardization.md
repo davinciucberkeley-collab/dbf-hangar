@@ -854,6 +854,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W34-B3 | `builder` / `builder-plus` | Haiku / Sonnet | c172-rc tail hinge_from opt-in; team-guide section for the new ops (add-linkage options, seat, rename-id, dry-run) | branches `std/c172-tail-hinge-from`, `std/team-guide-new-ops` | brief tests pass; CI green |
 | W34-A6 | `advisor` | Opus | T180: why design set got slower (profile, bisect, load) | diagnosis in chat, recorded in ledger T180 | read-only (row added after launch: process miss) |
 | W34-T15 | `tactician` | Sonnet | T181 / D129: archive unused designs so Studio hides them | `briefs/T181-archive-designs.md` | builder-ready bar |
+| W34-B4 | `builder-plus` | Sonnet | T181 / D129: archive designs per `briefs/T181-archive-designs.md` (class hard) | branch `std/t181-archive-designs` | brief tests pass; CI green; CI time reported |
 
 **Permissions for W4 (A and B):** read the whole repo; write `plans/2026-11-20-standardization/briefs/`, worktrees `C:/Users/trist/wt/<unit>`, `reviews/`; commands `git worktree|branch|commit|push` on `std/*`, `git push origin main` (conductor, after ACCEPT), `python -m pytest`, `plane *`, `npx playwright` (Studio fixes), `gh run list|view`. No PRs (D30). Same allow-list as W3 (`.claude/settings.local.json`); nothing new.
 
