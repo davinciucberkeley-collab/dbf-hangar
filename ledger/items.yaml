@@ -5675,3 +5675,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-11-26'
+  - id: T178
+    kind: task
+    text: 'DBF imports: the T3 planform/stall/static-margin gates measure the wing area from the wng-001 core mesh only (no elevons, no skin plies), so concept-a-reborn reads 71,618 mm2 vs the declared 220,500 mm2 (PR #15 B7); measure the full wing (core + elevons) or honour the declared planform for imported mesh designs.'
+    source: reviews/2026-11-25-w34c.md section 34
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-11-30'
