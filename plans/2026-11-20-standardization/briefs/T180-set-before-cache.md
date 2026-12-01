@@ -1,45 +1,51 @@
-# T180-set-before-cache: build each state's wing core once per `design set`
+# T180-set-before-cache: `design set` checks interference only for pairs that can have changed
 
 class: hard (builder-plus)
 ledger: T180 (perf; source `plans/2026-11-20-standardization/u14.1/dry-run-2026-12-01.md`, row "Step 5, set"). Environment: `plans/2026-11-20-standardization/briefs/U16.1-env.md`, SLUG = `t180-set-cache`, `<unit>` = `t180-set-cache`, branch `std/t180-set-cache`, worktree `C:/Users/trist/wt/t180-set-cache`. Core + tests only: nothing under `designs/` may change.
 
-## Problem (advisor 12-01, T180 note)
-`design set` (`core/hangar/ops/edit.py:133`, also :211, `ops/batch.py:109`, `ops/bay.py:198`) calls `regeneration_report(old_text, new_text, plane)` (`core/hangar/geom/resolve.py:160`). It resolves the old and new design (`resolve_design_data` -> `fill_swept_poses` at resolve.py:96 -> `swept_cut_poses` in `geom/sweeps.py:12`; then `fill_generated_mass`), then `generated_volumes`, `_aircraft` (`mass_properties`) and `_interference` (`checks.interference_rows`) rebuild geometry for both states again. With U16.2 swept pockets, `kernel.difference` at `geom/wing.py:231` costs 14 to 15 s per wing core (was 0.5 s) and runs twice per set. A content cache `_BASE_PARTS` (`core/hangar/geometry.py:143 _base_parts`, key `_base_key`, cleared wholesale at `_BASE_PARTS_MAX`) exists but evidently does not stop the repeat; finding why is step 1.
+(Amended 2026-12-01: the first version assumed the wing core is built twice. The builder's profile shows it is not: there is no repeat build.)
 
-## Goal
-Within one `regeneration_report` call, every distinct (component content) is built once per state: the wing core builds once for the old state and once for the new state, no more. Outputs unchanged.
+## Problem (profile)
+`design set` costs 63.7 s in `_interference` (`core/hangar/geom/resolve.py`, called from `regeneration_report`, resolve.py:160), which runs `checks.interference_rows` (`core/hangar/checks.py:761`) on the old and the new state. Inside: `signed_distance` 48.6 s over 362 calls (`checks._min_distance`, 80 gap calls), `_overlap_volume` booleans 13.4 s. Today `_interference` already restricts both runs to `only` = parts whose geometry/position/rotation signature changed plus the ends of changed joints (`moved`, `changed`), but a span change moves 52 parts, so nearly every pair is still recomputed, though most pairs moved together rigidly.
 
-## Step 1: measure first (no code change yet)
-Create `.logs/count_builds.py` (local, not committed) that monkeypatches `hangar.geom.wing`'s difference call site (`kernel.difference` as used in `wing.py`, wrap with a counter keyed by the component id/params hash) and calls `regeneration_report` on a scratch copy of `designs/concept-a-param` with `parameters.span_mm` 900 -> 940 (the demo dry-run set). Print builds per state. Run as a script file (`$PY .logs/count_builds.py`), never `python -` with stdin. Paste the counts in your report; they tell you which of these is the cause, and the fix targets that one:
- (i) `_BASE_PARTS` key differs between the resolve-time call and the later calls (e.g. `cut_poses` content or ordering, `_outline_component` stripping `cut_files`, or `_base_key` returns None for some param);
- (ii) `swept_cut_poses`/`_configurations` builds the wing inside `pose_transforms`/`Design` use;
- (iii) cache eviction (`_BASE_PARTS_MAX`) between old and new states;
- (iv) `_interference` or `mass_properties` calling `component_parts` on a dict that differs from the resolved one.
-Fix the cause with the smallest change: pass the already-built meshes (or a per-call dict keyed by `_base_key(c, base)`) through `regeneration_report` -> `_aircraft`/`_interference`/`generated_volumes`, or correct the key. A per-call memo must live and die inside `regeneration_report` (no module-level state that survives between ops; mesh files and params can change between calls).
+## Chosen change
+Add a pair-level filter. A pair (a, b) has the SAME result in the old and the new state when all of these are equal between the states: (1) mesh content of a and of b, (2) the relative pose inv(T_a) @ T_b (rounded to 1e-6, i.e. `np.allclose(..., atol=1e-6)`), (3) the component `type` of a and b (the "prop strike" wording), (4) the attachment record(s) between a and b (the whole dict: location, articulation, method, embed_ok), (5) both parts exist in both states. Such a pair contributes to neither `new` nor `cleared` (the report is the difference of the two row sets), so it is skipped in BOTH runs. This is equivalent to "reuse the before rows for unchanged pairs" and strictly cheaper; the reported rows must equal a full recompute.
 
-## Constraints
-- Byte-identical outputs: the op's returned rows/messages (`regenerated ...: mass a -> b g, CG ...`, `moved N part(s), M joint(s); interference: X new, Y cleared`), `plane.yaml` and `CHANGELOG.yaml` after a set are identical to today's. No numeric rounding change.
-- No change to `standards/`, schemas, `docs/` (no new op, no signature change visible to the CLI/MCP; internal helper signatures may take an optional keyword, default keeps old behaviour).
-- No change to pocket geometry or cutter-pose merging (separate decision).
-- Edit only `core/hangar/geom/resolve.py` (and `core/hangar/geometry.py` or `core/hangar/geom/sweeps.py` only if step 1 shows the cause lies there) plus the new test file.
+Content key (1): `hangar.geometry._base_key(component, base_dir)` (geometry.py ~line 125; the per-part content hash used by `_BASE_PARTS`). A part whose key is `None` in either state counts as changed (dirty). The mesh-file mtime/size inside the key covers an edited STL.
 
-## Tests first
-New file `tests/test_set_before_cache.py` (only new test file). Use a fixture copy of a small generated design with a swept pocket: `designs/concept-a-param` copied to `tmp_path` (it has the wing core with cut_files; check `grep -n cut_files designs/concept-a-param/plane.yaml`; if it has none, use `tests/fixtures/derived-hinge` or the fixture U16.2 tests use: `grep -ln swept tests/*.py`). Tests (names exact):
-1. `test_set_result_unchanged`: run the op `design.set` (`from hangar.ops.edit import ...`, as `tests/test_design_edit.py` calls it) for `parameters.span_mm` and compare the OpResult messages/data and the resulting plane.yaml text and CHANGELOG entry against a golden captured BEFORE the code change: record them from the unmodified code into `tests/fixtures/set_before_cache_golden.json` (committed; written once by a one-off script in `.logs/`), then assert equality.
-2. `test_wing_core_built_once_per_state`: wrap the wing-core build (the function containing the `kernel.difference` at wing.py:231, patched by name through `monkeypatch`) with a counter; run `regeneration_report(old_text, new_text, plane)`; assert the counter is exactly 2 for the span change (old + new) and exactly 1 for an edit that changes the wing in only one state's resolved content only if that is the case; if the number differs, use the number your step-1 analysis proves and write the reason in the test docstring.
-3. `test_repeat_set_not_stale`: two consecutive reports on texts that differ in span (940 then 960) give the volumes/mass of each respective span (no stale cache): compare with a fresh process-level `generated_volumes` on the new text.
-Run them before the fix: tests 1 passes, 2 fails (paste the failing counts). Mark all `@pytest.mark.slow` only if the repo's marker rules require it (`-m ""` runs everything in CI).
+Option (b), reusing the design's last `validate` output as the before rows: NOT safe, excluded. A validate file is a persistent artifact that may be older than the plane.yaml being edited (hand edits, a different checkout, other thresholds), it covers all tiers and articulation poses rather than the neutral-pose subset `interference_rows` returns, and the rule says no cache across calls.
+
+## Files allowed (nothing else)
+1. `core/hangar/checks.py`: `interference_rows(design, std, only=None, skip_pair=None)` and `_contact_and_clash_checks(..., skip_pair=None)`: new optional keyword `skip_pair: Callable[[str, str], bool] | None`. In the attachment loop (after the existing `only` test at checks.py:521) `continue` when `skip_pair and skip_pair(p, c)`; in the broad-phase loop (after the `only` test at ~line 626) `continue` likewise. Default None changes nothing; no other caller changes (`tier1_geometry` must stay byte-identical in output).
+2. `core/hangar/geom/resolve.py`: new `_pair_dirty(old: dict, new: dict, base_dir, content_key=None) -> Callable[[str, str], bool]` (returns True when the pair must be recomputed; `content_key` defaults to `hangar.geometry._base_key`, injectable for tests; transforms via `hangar.geometry._transform`), used in `_interference`: `skip = lambda a, b: not dirty(a, b)`, passed to both `interference_rows` calls. Keep `moved` and `changed` and the `only` set exactly as they are (they decide the reported `moved`/`joints`).
+3. `tests/test_set_interference_pairs.py` (new).
+No `designs/`, `standards/`, `docs/`, schema, ops signatures. No module-level or persistent cache; the dirty-pair function lives for one `_interference` call.
+
+## Tests first (write, run, paste results, then code)
+1. `test_pair_dirty_three_boxes` (pure, no geometry build): old/new dicts with components `a`, `b`, `c` (position and `geometry` only, `type: structure`), `content_key=lambda c, base: json.dumps(c["geometry"], sort_keys=True)`. Hand-checkable table, each case a separate assert set:
+   - nothing changes: dirty(a,b), dirty(a,c), dirty(b,c) all False.
+   - c moves +10 mm in x: dirty(a,c) True, dirty(b,c) True, dirty(a,b) False.
+   - a and b both move +10 mm in x, c fixed: dirty(a,b) False (relative pose unchanged), dirty(a,c) True, dirty(b,c) True.
+   - a and b both move, a also rotates 5 deg: dirty(a,b) True.
+   - b's geometry params change (e.g. size): dirty(a,b) True, dirty(b,c) True, dirty(a,c) False.
+   - a type change on c only: dirty(a,c) and dirty(b,c) True, dirty(a,b) False.
+   - an attachment a-b whose `location` changes: dirty(a,b) True, others False.
+   - c absent from new: dirty(a,c) and dirty(b,c) True.
+   - `content_key` returning None for b in the new state: dirty(a,b), dirty(b,c) True.
+2. `test_filtered_rows_equal_full_recompute[concept-a-param]` and `[c172-rc]`: for each design, copy it to `tmp_path`, apply a real edit with the op (`design.set` as `tests/test_design_edit.py` does) on a parameter that moves parts: concept-a-param `parameters.span_mm` 900 -> 940; c172-rc a parameter that moves the tail or wing (pick one from `grep -n "parameters:" -A12 designs/c172-rc/plane.yaml`; if c172-rc has none, use `design.set` on a component `position` of one tail part by +5 mm). Run `_interference` twice on the same resolved old/new pair: once with the filter, once with `skip_pair=None` (full recompute, today's path), and assert `inter` dicts are equal, including `moved`, `joints`, `new` and `cleared` (messages included). Also assert the filtered run called `_min_distance` strictly fewer times (wrap with a counter via `monkeypatch`) and, for the span change, that every pair involving `wng-001`, `wng-002`, `fin-001-l`, `fin-001-r` (their content changes) is still computed.
+3. Hand-check expectation for the span change (state it in the test docstring after you measure): recomputed pairs = all pairs with at least one of the 4 regenerated parts, plus pairs whose relative pose changed; skipped pairs = pairs of two parts that moved by the same translation or did not move. The number of recomputed pairs must be at most the count with at least one of the 52 moved parts and at least the count with one of the 4 regenerated parts; paste the three numbers.
+4. `test_default_unchanged`: `interference_rows(design, std)` with no `skip_pair` returns the same rows as before for `designs/example-tailsitter-wing` (compare to a call with `skip_pair=lambda a, b: False`).
 
 ## Timing (report, not a test)
-Quiet machine first: check CPU < 20 % (`powershell -NoProfile -Command "(Get-CimInstance Win32_Processor).LoadPercentage"`, repeat once 30 s apart by running another command in between, not a wait loop); if above 20 %, run the timing anyway and say so. Scratch copy under `C:/Users/trist/AppData/Local/Temp/claude/56ffcdcd7ae967f7/44b963d0-55e7-40b4-ab48-7fb9b502ef73/scratchpad/t180/concept-a-param` (copy `designs/concept-a-param` whole; point `PLANE_DESIGNS_DIR`-style option if the CLI has one, else run `plane design set <path>` with the explicit path as in the dry run). Command: `$PY -m hangar.cli design set <scratch>/ parameters.span_mm --value 940 --why "t180 timing"`; time it on main (before) and on your branch (after), each on a fresh copy, one run each, nothing else running. Expected saving about 30 s (advisor estimate); report the real before/after seconds.
+Load check first: `powershell -NoProfile -Command "(Get-CimInstance Win32_Processor).LoadPercentage"`; it must be below 20 %; if not, say so next to the numbers. Scratch copy of `designs/concept-a-param` under `C:/Users/trist/AppData/Local/Temp/claude/56ffcdcd7ae967f7/44b963d0-55e7-40b4-ab48-7fb9b502ef73/scratchpad/t180/` (a fresh copy each run). Command: `$PY -m hangar.cli design set <scratch-copy> parameters.span_mm --value 940 --why "t180 timing"`; one run on main (before), one on the branch (after), nothing else running. Report both wall times and the `moved 52 part(s), 58 joint(s); interference: 0 new, 0 cleared` line (identical in both).
 
 ## Export-hash check
-Per U16.1-env.md, SLUG `t180-set-cache`, DIRS = every folder under `designs/` (`diff .logs/hash-base.txt .logs/hash-after.txt` must print nothing). Core changes touch geometry caching, so this is mandatory.
+Per U16.1-env.md, SLUG `t180-set-cache`, DIRS = every folder under `designs/`. `diff .logs/hash-base.txt .logs/hash-after.txt` must print nothing (`validate` runs `tier1_geometry`, which calls `_contact_and_clash_checks` with the default).
 
 ## Pass check
-- `$PY -m pytest -q -n 0 -m "" tests/test_set_before_cache.py tests/test_design_edit.py tests/test_generated_wing.py` (use `ls tests | grep -i "wing\|sweep\|pocket"` and also run those files): all pass.
-- `git diff --name-only main`: only `core/hangar/geom/resolve.py` (and, if step 1 demands, one of `core/hangar/geometry.py`, `core/hangar/geom/sweeps.py`), `tests/test_set_before_cache.py`, `tests/fixtures/set_before_cache_golden.json`.
+- `$PY -m pytest -q -n 0 -m "" tests/test_set_interference_pairs.py tests/test_design_edit.py` all pass, plus any test file that names `interference_rows` or `regeneration_report` (`grep -ln "interference_rows\|regeneration_report" tests/*.py`).
+- `git diff --name-only main`: exactly the three files above.
 - hash diff empty; timing before/after pasted; CI green on the pushed branch (`headSha` equals your head); `git ls-files --eol | grep -c "i/crlf"` prints 0.
 
 ## Stop rule
-Stop and report (do not widen the change) if: step 1 shows the wing core is already built once per state (then the 14 to 15 s twice is two states and the saving must come from elsewhere: report the counts and where the time goes); the fix needs a module-level cache that outlives a call; any golden output or hash changes; or the fix needs to touch pocket geometry or cutter poses (that needs the conductor's OK, T180 note).
+If the filtered and the full-recompute `inter` dicts differ on either design, STOP and report the differing rows and the pair signature that was wrong; do not loosen the filter by guessing, and do not ship a filter that is not proven equal. Also stop if any hash changes, if the fix needs a persistent cache, or if the timing gain is under 20 % (report where the time still goes).
