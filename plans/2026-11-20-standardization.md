@@ -844,6 +844,8 @@ W4 wave rules (W3 lessons T41–T43):
 | W34-T10 | `tactician` | Sonnet | ledger T164 (add-linkage aileron differential option) and T165 (ES3054HV frames and ports) briefs | `briefs/U16.4-3-*.md`, `briefs/U16.3-3-*.md` | builder-ready bar |
 | W34-T11 | `tactician` | Sonnet | U16.5: briefs for rehearsal-5 gaps T174, T175, T177 (T176 if small) | `briefs/U16.5-*.md` | builder-ready bar |
 | W34-S4 | `scout` | Haiku | T173: a sub-9 g servo (e.g. 5 g class) datasheet dims, spline position, mass, torque, travel | `knowledge/sources/` entries | only sources opened |
+| W34-T12 | `tactician` | Sonnet | ledger T178 (imported wing area from core mesh only) and T172 (test_four_bar live c172 pin) briefs | `briefs/T178-*.md`, `briefs/T172-*.md` | builder-ready bar |
+| W34-A5 | `advisor` | Opus | ledger T176: how internal parts should be seated in a hollow fuselage (tray/wall model, joint contact vs mesh) | options + recommendation in chat | read-only |
 
 **Permissions for W4 (A and B):** read the whole repo; write `plans/2026-11-20-standardization/briefs/`, worktrees `C:/Users/trist/wt/<unit>`, `reviews/`; commands `git worktree|branch|commit|push` on `std/*`, `git push origin main` (conductor, after ACCEPT), `python -m pytest`, `plane *`, `npx playwright` (Studio fixes), `gh run list|view`. No PRs (D30). Same allow-list as W3 (`.claude/settings.local.json`); nothing new.
 
