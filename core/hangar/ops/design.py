@@ -34,10 +34,11 @@ def _render_list(r: OpResult) -> str:
     return "\n".join(lines)
 
 
-@op(name="design.list", summary="List every design under designs/.", render=_render_list)
-def list_op() -> OpResult:
+@op(name="design.list", summary="List designs under designs/ (archived ones, status retired, only with --all).",
+    render=_render_list)
+def list_op(*, all: bool = False) -> OpResult:  # noqa: A002 - the CLI flag is --all
     rows = []
-    for p in list_designs():
+    for p in list_designs(include_archived=all):
         try:
             d = load_design(p).data_without_mass()
         except Exception as e:  # noqa: BLE001

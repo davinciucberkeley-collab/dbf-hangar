@@ -222,6 +222,7 @@ To look at a design, run `plane studio`: it serves the app on http://127.0.0.1:8
 `plane build-index --out viewer/data` is for the static copy of the viewer (the GitHub Pages build runs it): it exports every design under `designs/` (mesh, scorecard, mass) and writes `index.json`, and it took about 5 minutes for 11 designs on 2026-11-24. `viewer/data/` is a build output and is gitignored.
 A new design shows up in Studio as soon as `designs/<id>/plane.yaml` exists. `plane design validate designs/<id> --tier all` prints the same scorecard without a browser.
 For one design use `plane build-index --design <id> --out <folder>`; designs using the local CAD overlay must be built outside the repo or into a git-ignored folder (docs/cad-overlay.md); `plane design render <path> --out <file.png>` writes quick PNG views.
+Designs with `status: retired` are archived: hidden from `plane design list`, `baseline check --all`, build-index and Studio's picker, and not validated in CI beyond a schema parse. Show them with `plane design list --all`, `plane build-index --archived`, or Studio `?archived=1`. Validate one locally with `plane design validate designs/<id>`. Nothing is deleted.
 
 ### Control surfaces and servos
 

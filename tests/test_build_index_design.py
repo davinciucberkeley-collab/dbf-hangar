@@ -29,7 +29,7 @@ def test_unknown_design_is_refused_and_creates_nothing(tmp_path):
 def test_only_the_named_design_is_built(tmp_path, monkeypatch):
     import hangar.index as index_mod
     paths = _real_paths()
-    chosen = [paths["example-tailsitter-wing"], paths["c0-a1"]]
+    chosen = [paths["example-tailsitter-wing"], paths["concept-a"]]
     monkeypatch.setattr(cli_mod, "list_designs", lambda: chosen)
     seen = []
     monkeypatch.setattr(index_mod, "design_entry", _stub_entry(seen))
@@ -45,19 +45,19 @@ def test_only_the_named_design_is_built(tmp_path, monkeypatch):
 def test_two_designs_and_default(tmp_path, monkeypatch):
     import hangar.index as index_mod
     paths = _real_paths()
-    chosen = [paths["example-tailsitter-wing"], paths["c0-a1"]]
+    chosen = [paths["example-tailsitter-wing"], paths["concept-a"]]
     monkeypatch.setattr(cli_mod, "list_designs", lambda: chosen)
     seen = []
     monkeypatch.setattr(index_mod, "design_entry", _stub_entry(seen))
     res = CliRunner().invoke(cli_mod.cli, ["build-index", "--out", str(tmp_path / "a"),
-                                           "--design", "example-tailsitter-wing", "--design", "c0-a1"])
+                                           "--design", "example-tailsitter-wing", "--design", "concept-a"])
     assert res.exit_code == 0, res.output
-    assert sorted(seen) == ["c0-a1", "example-tailsitter-wing"]
+    assert sorted(seen) == ["concept-a", "example-tailsitter-wing"]
 
     seen.clear()
     res = CliRunner().invoke(cli_mod.cli, ["build-index", "--out", str(tmp_path / "b")])
     assert res.exit_code == 0, res.output
-    assert sorted(seen) == ["c0-a1", "example-tailsitter-wing"]
+    assert sorted(seen) == ["concept-a", "example-tailsitter-wing"]
 
 
 def test_option_is_documented():

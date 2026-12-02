@@ -12,6 +12,9 @@ const LABELS = { designs: 'Model', compare: 'Compare', stress: 'Stress', updates
 const HINTS = { designs: 'Click a part, or a row in the list. Drag to orbit, scroll to zoom.', compare: 'Click designs in the list to fill slots A and B alternately.' };
 
 const state = { timelineOpen: false, index: null, selected: null, mode: 'designs', slotA: null, slotB: null, nextSlot: 'a', text: '', vtol: '' };
+// Archived designs (status: retired, D129) are hidden unless the URL has ?archived=1.
+const showArchived = () => new URLSearchParams(location.search).get('archived') === '1';
+const visible = () => (state.index?.designs || []).filter((d) => !d.archived || showArchived());
 const byId = (id) => state.index?.designs.find((d) => d.id === id);
 
 // ---------- views ----------
@@ -85,7 +88,7 @@ function renderSidebar() {
   updatePicker();
   const list = $('design-list'); list.replaceChildren();
   const q = state.text.toLowerCase();
-  const all = state.index.designs;
+  const all = visible();
   const shown = all.filter((d) => {
     if (state.vtol && (d.morphology?.vtol_method ?? '') !== state.vtol) return false;
     if (!q) return true;
@@ -96,7 +99,7 @@ function renderSidebar() {
   if (!shown.length) list.append(h('li', { class: 'empty' }, 'No designs match.'));
   for (const d of shown) {
     const sel = state.mode !== 'compare' ? state.selected === d.id : (state.slotA === d.id || state.slotB === d.id);
-    const badge = d.pending ? h('span', { class: 'badge pending' }, 'checking…') : d.error ? h('span', { class: 'badge error' }, 'error')
+    const badge = d.archived ? h('span', { class: 'badge archived' }, 'archived') : d.pending ? h('span', { class: 'badge pending' }, 'checking…') : d.error ? h('span', { class: 'badge error' }, 'error')
       : h('span', { class: 'badge ' + (d.accepted ? 'accepted' : 'rejected') }, d.accepted ? 'accepted' : 'rejected');
     const tags = Object.entries(d.morphology || {}).map(([k, v]) => h('span', { class: 'tag', title: k }, String(v)));
     const pills = TIERS.map((t) => { const s = d.tiers?.[t] ?? 'NONE'; return h('span', { class: 'pill ' + s, title: `Tier ${t}: ${s}` }, 'T' + t); });
@@ -111,6 +114,7 @@ function renderSidebar() {
 
 
 function choose(id) {
+  if (byId(id)?.archived) { alert(`Archived design: run \`plane design validate designs/${id}\` to check it.`); return; }
   if (state.mode === 'compare') { assign(state.nextSlot, id); return; }
   setPicker(false);
   if (id !== state.selected && !confirmDiscard()) return;
@@ -246,10 +250,10 @@ async function init() {
   const methods = [...new Set(state.index.designs.map((d) => d.morphology?.vtol_method).filter(Boolean))].sort();
   $('filter-vtol').append(...methods.map((m) => h('option', { value: m }, m)));
   $('generated').textContent = state.index.generated_at ? 'Data generated ' + state.index.generated_at : '';
-  for (const sel of [$('sel-a'), $('sel-b')]) sel.append(h('option', { value: '' }, '— none —'), ...state.index.designs.map((d) => h('option', { value: d.id }, d.name || d.id)));
+  for (const sel of [$('sel-a'), $('sel-b')]) sel.append(h('option', { value: '' }, '— none —'), ...visible().map((d) => h('option', { value: d.id }, d.name || d.id)));
 
   const p = new URLSearchParams(location.hash.slice(1));
-  state.selected = byId(p.get('d')) ? p.get('d') : state.index.designs.find((d) => !d.error)?.id ?? state.index.designs[0]?.id ?? null;
+  state.selected = byId(p.get('d')) ? p.get('d') : visible().find((d) => !d.error && !d.archived)?.id ?? visible()[0]?.id ?? null;
   state.slotA = byId(p.get('a'))?.id ?? null; state.slotB = byId(p.get('b'))?.id ?? null;
   if (p.get('m') === 'physics') { state.timelineOpen = true; p.set('m', 'designs'); } // old Physics links open the model with the timeline
   setMode(MODES.includes(p.get('m')) ? p.get('m') : p.has('a') || p.has('b') ? 'compare' : 'designs');
@@ -264,7 +268,7 @@ async function reload(selectId) {
   const prev = state.index;
   state.index = await r.json();
   cache.json.clear(); cache.glb.clear();
-  for (const sel of [$('sel-a'), $('sel-b')]) sel.replaceChildren(h('option', { value: '' }, '— none —'), ...state.index.designs.map((d) => h('option', { value: d.id }, d.name || d.id)));
+  for (const sel of [$('sel-a'), $('sel-b')]) sel.replaceChildren(h('option', { value: '' }, '— none —'), ...visible().map((d) => h('option', { value: d.id }, d.name || d.id)));
   if (selectId && byId(selectId)) { state.selected = selectId; if (state.mode === 'compare') return setMode('designs'); }
   if (!byId(state.selected)) state.selected = state.index.designs[0]?.id ?? null;
   renderSidebar();

@@ -255,11 +255,13 @@ plane design get <path> [--key <str>]
 
 ### `plane design list`
 
-List every design under designs/.
+List designs under designs/ (archived ones, status retired, only with --all).
 
 ```
-plane design list
+plane design list [--all]
 ```
+
+- `--all`: bool, optional
 
 ### `plane design mass`
 
@@ -923,7 +925,7 @@ Commands that are not registry operations (old forms and CLI-only commands):
 - `plane build-index`: Export glb, scorecard and mass for every design (or only the --design ones), then write index.json.
 - `plane export`: Export PATH to glb, stl, json, mjcf or mjcf-kinematic.
 - `plane import`: Import a design from another project.
-- `plane list`: List every design under designs/.
+- `plane list`: List designs under designs/ (archived ones with --all).
 - `plane mass`: Print mass properties of PATH as JSON.
 - `plane new`: Create designs/NEW_ID/plane.yaml from a template design.
 - `plane progress`: Print, write or check PROGRESS.md (generated from the plan, reviews and ledger).

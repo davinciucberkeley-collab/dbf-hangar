@@ -248,5 +248,19 @@ def load_standards() -> dict:
     return copy.deepcopy(data)
 
 
-def list_designs() -> list[Path]:
-    return sorted(DESIGNS_DIR.glob("*/plane.yaml"))
+def _is_archived(path: Path) -> bool:
+    """A design with top-level `status: retired` is archived (D129)."""
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - an unreadable file stays listed so its error is reported
+        return False
+    return isinstance(data, dict) and data.get("status") == "retired"
+
+
+def list_designs(include_archived: bool = False) -> list[Path]:
+    paths = sorted(DESIGNS_DIR.glob("*/plane.yaml"))
+    return paths if include_archived else [p for p in paths if not _is_archived(p)]
+
+
+def archived_designs() -> list[Path]:
+    return [p for p in sorted(DESIGNS_DIR.glob("*/plane.yaml")) if _is_archived(p)]

@@ -15,7 +15,7 @@ import yaml
 from . import __version__
 from .baseline import (baseline_path, baselines_at_ref, compare, growth, keys_of, read_baseline, removed, snapshot,
                        write_baseline)
-from .design import DESIGNS_DIR, FAIL, SCHEMA_PATH, SKIP, list_designs, load_design
+from .design import DESIGNS_DIR, FAIL, SCHEMA_PATH, SKIP, archived_designs, list_designs, load_design
 from .checks import validate
 from .export import export_glb, export_stl, export_json
 from .mass import mass_properties
@@ -113,9 +113,10 @@ def export_cmd(path, fmt, out):
 
 @cli.command("list")
 @click.option("--format", "fmt", type=click.Choice(["table", "json"]), default="table", show_default=True)
-def list_cmd(fmt):
-    """List every design under designs/."""
-    result = ops.call("design.list")
+@click.option("--all", "all_", is_flag=True, help="Include archived designs (status: retired).")
+def list_cmd(fmt, all_):
+    """List designs under designs/ (archived ones with --all)."""
+    result = ops.call("design.list", all=all_)
     if fmt == "json":
         click.echo(_dumps(result.data["designs"]))
         return
@@ -205,10 +206,13 @@ def new_blank_design(new_id: str) -> Path:
 @click.option("--out", "out_dir", type=click.Path(file_okay=False), required=True,
               help="Directory to write per-design artifacts and index.json into.")
 @click.option("--design", "wanted", multiple=True, help="Design folder name to build (repeatable); default: every design.")
-def build_index_cmd(out_dir, wanted):
+@click.option("--archived", "with_archived", is_flag=True, help="Also build archived designs (status: retired).")
+def build_index_cmd(out_dir, wanted, with_archived):
     """Export glb, scorecard and mass for every design (or only the --design ones), then write index.json."""
     from .index import design_entry, error_entry, index_extras
     designs = list_designs()
+    if with_archived:
+        designs = sorted(designs + archived_designs())
     if wanted:
         names = {p.parent.name for p in designs}
         missing = [w for w in wanted if w not in names]
@@ -444,6 +448,7 @@ def baseline_check_cmd(paths, all_designs, fmt, base_ref):
 def _baseline_check_body(paths, all_designs, fmt, base_ref):
     ref_baselines, ref_designs = baselines_at_ref(base_ref) if base_ref else ({}, set())
     reports = []
+    skipped = [p.parent.name for p in archived_designs()] if all_designs else []
     for design in _designs(paths, all_designs):
         folder_path = design.path.parent
         folder = folder_path.name
@@ -513,6 +518,9 @@ def _baseline_check_body(paths, all_designs, fmt, base_ref):
                 n = len(r["known"])
                 lines += ["", f"**New design: {n} known failures \u2014 confirm.**", ""]
                 lines += _md_table([dict(e, reason="new design") for e in r["known"]])
+        if skipped:
+            lines.append("")
+            lines += [f"{name}: archived, skipped" for name in skipped]
         click.echo("\n".join(lines) + "\n", nl=False)
         if os.environ.get("GITHUB_ACTIONS") == "true":
             for r in reports:
