@@ -2030,3 +2030,226 @@
   new: null
   why: 'T170: duplicate of m02 (RMRC pushrod/horn set already lists these pins)'
   kind: remove
+- date: '2026-12-02T03:52:10Z'
+  key: components[mec-001-r].position
+  old:
+  - 141.2
+  - 200
+  - 2.15
+  new:
+  - 141.2
+  - 200
+  - -0.39
+  why: 'T167 mesh: stub now exits the 28.4x13 face; lower servo so box top (z 11.0)
+    sits just under the arm plane z 11.96 and the stub spans the arm'
+  kind: modify
+  regenerated:
+  - mec-001-r
+- date: '2026-12-02T03:52:19Z'
+  key: components[mec-001-l].position
+  old:
+  - 141.2
+  - -200
+  - 2.15
+  new:
+  - 141.2
+  - -200
+  - -0.39
+  why: 'T167 mesh: stub now exits the 28.4x13 face; lower servo so box top (z 11.0)
+    sits just under the arm plane z 11.96 and the stub spans the arm'
+  kind: modify
+  regenerated:
+  - mec-001-l
+- date: '2026-12-02T03:54:44Z'
+  key: components[mec-001-r].position
+  old:
+  - 141.2
+  - 200
+  - -0.39
+  new:
+  - 141.2
+  - 200
+  - -1.4
+  why: 'T167 mesh: lower servo a further 1 mm so box top (z 10.0) clears the rod/screw;
+    stub still spans the arm plane z 11.96'
+  kind: modify
+  regenerated:
+  - mec-001-r
+- date: '2026-12-02T03:54:49Z'
+  key: components[mec-001-l].position
+  old:
+  - 141.2
+  - -200
+  - -0.39
+  new:
+  - 141.2
+  - -200
+  - -1.4
+  why: 'T167 mesh: lower servo a further 1 mm so box top (z 10.0) clears the rod/screw;
+    stub still spans the arm plane z 11.96'
+  kind: modify
+  regenerated:
+  - mec-001-l
+- date: '2026-12-02T04:01:25Z'
+  key: components[mec-001-r].position
+  old:
+  - 141.2
+  - 200
+  - -1.4
+  new:
+  - 141.2
+  - 200
+  - -17.69
+  why: 'T167: servo is 26.7 mm tall in z; cut a bay in the wing around it'
+  kind: modify
+- date: '2026-12-02T04:01:25Z'
+  key: components[wng-001].cavities
+  old: null
+  new:
+  - geometry:
+      box:
+        size:
+        - 29
+        - 13.6
+        - 28
+    position:
+    - 141.2
+    - 200
+    - -19.3
+    description: bay for mec-001-r
+  why: 'T167: servo is 26.7 mm tall in z; cut a bay in the wing around it'
+  kind: add
+- date: '2026-12-02T04:01:45Z'
+  key: components[mec-001-l].position
+  old:
+  - 141.2
+  - -200
+  - -1.4
+  new:
+  - 141.2
+  - -200
+  - -17.69
+  why: 'T167: servo is 26.7 mm tall in z; cut a bay in the wing around it'
+  kind: modify
+- date: '2026-12-02T04:01:45Z'
+  key: components[wng-001].cavities
+  old:
+  - geometry:
+      box:
+        size:
+        - 29
+        - 13.6
+        - 28
+    position:
+    - 141.2
+    - 200
+    - -19.3
+    description: bay for mec-001-r
+  new:
+  - geometry:
+      box:
+        size:
+        - 29
+        - 13.6
+        - 28
+    position:
+    - 141.2
+    - 200
+    - -19.3
+    description: bay for mec-001-r
+  - geometry:
+      box:
+        size:
+        - 29
+        - 13.6
+        - 28
+    position:
+    - 141.2
+    - -200
+    - -19.3
+    description: bay for mec-001-l
+  why: 'T167: servo is 26.7 mm tall in z; cut a bay in the wing around it'
+  kind: modify
+- date: '2026-12-02T04:01:54Z'
+  key: components[mec-001-r].position
+  old:
+  - 141.2
+  - 200
+  - -17.69
+  new:
+  - 141.2
+  - 200
+  - -1.4
+  why: 'T167: restore servo height so stub spans the arm plane z 11.96 (bay cut kept)'
+  kind: modify
+  regenerated:
+  - mec-001-r
+- date: '2026-12-02T04:02:05Z'
+  key: components[mec-001-l].position
+  old:
+  - 141.2
+  - -200
+  - -17.69
+  new:
+  - 141.2
+  - -200
+  - -1.4
+  why: 'T167: restore servo height so stub spans the arm plane z 11.96 (bay cut kept)'
+  kind: modify
+  regenerated:
+  - mec-001-l
+- date: '2026-12-02T04:06:01Z'
+  key: attachments[e-mec-01].location
+  old:
+  - 140.505
+  - 199.75
+  - -6.3
+  new:
+  - 140.505
+  - 206.5
+  - -5
+  why: 'T167: bay removed the pocket floor; glue point moves to the servo side face
+    / bay wall (y=206.5)'
+  kind: modify
+  regenerated:
+  - mec-001-l
+  - mec-001-r
+- date: '2026-12-02T04:06:01Z'
+  key: attachments[e-mec-06].location
+  old:
+  - 140.505
+  - -200.25
+  - -6.3
+  new:
+  - 140.505
+  - -206.5
+  - -5
+  why: 'T167: bay removed the pocket floor; glue point moves to the servo side face
+    / bay wall (y=206.5)'
+  kind: modify
+- date: '2026-12-02T04:06:01Z'
+  key: components[mec-001-r].position
+  old:
+  - 141.2
+  - 200
+  - -1.4
+  new:
+  - 141.2
+  - 200
+  - -2.4
+  why: 'T167: bay removed the pocket floor; glue point moves to the servo side face
+    / bay wall (y=206.5)'
+  kind: modify
+- date: '2026-12-02T04:06:01Z'
+  key: components[mec-001-l].position
+  old:
+  - 141.2
+  - -200
+  - -1.4
+  new:
+  - 141.2
+  - -200
+  - -2.4
+  why: 'T167: bay removed the pocket floor; glue point moves to the servo side face
+    / bay wall (y=206.5)'
+  kind: modify

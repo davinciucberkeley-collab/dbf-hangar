@@ -346,7 +346,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-14: carries 5.7 N; rating is a placeholder, not checked",
+      "example": "E-AVN-14: carries 10.2 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-AVN-14: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-14\"}",
       "status": "SKIP"
     },
@@ -388,7 +388,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-HRN-32: carries 21.1 N; rating is a placeholder, not checked",
+      "example": "E-HRN-32: carries 21.2 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-HRN-32: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-32\"}",
       "status": "SKIP"
     },
@@ -412,7 +412,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-PWR-02: carries 16.2 N; rating is a placeholder, not checked",
+      "example": "E-PWR-02: carries 16.1 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-PWR-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-02\"}",
       "status": "SKIP"
     },
@@ -430,7 +430,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-WNG-10: carries 3.3 N; rating is a placeholder, not checked",
+      "example": "E-WNG-10: carries 5.3 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-WNG-10: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-10\"}",
       "status": "SKIP"
     },
@@ -477,26 +477,14 @@
       "status": "SKIP"
     },
     {
-      "check_id": "T2.sim_drop_loads",
-      "example": "mec-l-horn-mount: peak 1.6 N in drop test exceeds rating 0.7 N",
-      "key": "T2.sim_drop_loads|mec-l-horn-mount: peak # N in drop test exceeds rating # N|{\"joint\":\"mec-l-horn-mount\"}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T2.sim_drop_loads",
-      "example": "mec-r-horn-mount: peak 1.2 N in drop test exceeds rating 0.7 N",
-      "key": "T2.sim_drop_loads|mec-r-horn-mount: peak # N in drop test exceeds rating # N|{\"joint\":\"mec-r-horn-mount\"}",
-      "status": "FAIL"
-    },
-    {
       "check_id": "T2.sim_rest",
-      "example": "tipped over after drop: landing axis 81 deg from vertical (limit 30), speed 0.011 m/s; tailsitter cannot stand on its landing gear",
+      "example": "tipped over after drop: landing axis 84 deg from vertical (limit 30), speed 0.007 m/s; tailsitter cannot stand on its landing gear",
       "key": "T2.sim_rest|tipped over after drop: landing axis # deg from vertical (limit #), speed # m/s; tailsitter cannot stand on its landing gear",
       "status": "FAIL"
     },
     {
       "check_id": "T3.static_margin",
-      "example": "16.4% MAC (NP x=59 mm, CG x=21 mm; target 5%-15%; fuselage effect not modelled) (mesh wing: chord measured at 41 stations)",
+      "example": "16.1% MAC (NP x=58 mm, CG x=21 mm; target 5%-15%; fuselage effect not modelled) (mesh wing: chord measured at 41 stations)",
       "key": "T3.static_margin|#% MAC (NP x=# mm, CG x=# mm; target #%#%; fuselage effect not modelled) (mesh wing: chord measured at # stations)|{\"band\":\"above\"}",
       "status": "FAIL"
     }
