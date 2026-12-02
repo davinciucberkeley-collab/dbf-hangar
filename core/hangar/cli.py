@@ -248,6 +248,10 @@ def build_index_cmd(out_dir, wanted, with_archived):
             entries.append(design_entry(design, out))
         except Exception as e:  # noqa: BLE001
             entries.append(error_entry(str(design.data.get("id", fallback_id)), str(e), design.data))
+    archived_ids = {p.parent.name for p in archived_designs()}
+    for p, entry in zip(designs, entries):
+        if p.parent.name in archived_ids:
+            entry["archived"] = True
     index = {"designs": entries, **index_extras(entries, DESIGNS_DIR.parent, public=True)}
     (out / "index.json").write_text(_dumps(index) + "\n")
     click.echo(str(out / "index.json"))
