@@ -1,0 +1,4 @@
+verts=627 faces=1254 to_mesh=0.00 extract=0.00 pinches=0.00 Trimesh=0.00
+verts=27390 faces=55000 to_mesh=10.88 extract=0.00 pinches=0.20 Trimesh=0.00
+verts=627 faces=1254 to_mesh=0.01 extract=0.00 pinches=0.00 Trimesh=0.00
+verts=27390 faces=55000 to_mesh=10.91 extract=0.00 pinches=0.20 Trimesh=0.00

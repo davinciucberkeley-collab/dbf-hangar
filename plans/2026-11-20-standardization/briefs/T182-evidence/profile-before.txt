@@ -1,0 +1,64 @@
+         418878 function calls (412805 primitive calls) in 13.951 seconds
+
+   Ordered by: cumulative time
+   List reduced from 510 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   13.950   13.950 C:\Users\trist\wt\t182\core\hangar\geometry.py:156(component_parts)
+        1    0.000    0.000   13.931   13.931 C:\Users\trist\wt\t182\core\hangar\geometry.py:143(_base_parts)
+        1    0.000    0.000   13.902   13.902 C:\Users\trist\wt\t182\core\hangar\geometry.py:73(_local_parts)
+        1    0.000    0.000   13.902   13.902 C:\Users\trist\wt\t182\core\hangar\geom\registry.py:124(build_component)
+        1    0.024    0.024   13.892   13.892 C:\Users\trist\wt\t182\core\hangar\geom\wing.py:161(_build)
+        2    0.024    0.012   11.843    5.922 C:\Users\trist\wt\t182\core\hangar\geom\kernel.py:95(difference)
+        2    0.006    0.003   11.590    5.795 C:\Users\trist\wt\t182\core\hangar\importers\dbf_geometry.py:171(_boolean)
+        2   11.008    5.504   11.238    5.619 C:\Users\trist\wt\t182\core\hangar\importers\dbf_geometry.py:164(_from_manifold)
+       40    0.002    0.000    0.647    0.016 C:\Users\trist\wt\t182\core\hangar\geom\wing.py:134(_load_cut)
+2264/1472    0.018    0.000    0.607    0.000 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\caching.py:115(get_cached)
+        1    0.000    0.000    0.551    0.551 C:\Users\trist\wt\t182\core\hangar\geom\wing.py:129(_loft)
+        1    0.001    0.001    0.550    0.550 C:\Users\trist\wt\t182\core\hangar\geom\kernel.py:80(loft)
+        2    0.000    0.000    0.542    0.271 C:\Users\trist\wt\t182\core\hangar\importers\dbf_geometry.py:302(body_mesh)
+        1    0.006    0.006    0.536    0.536 C:\Users\trist\wt\t182\core\hangar\importers\dbf_geometry.py:260(_loft)
+        2    0.000    0.000    0.530    0.265 C:\Users\trist\wt\t182\core\hangar\importers\dbf_geometry.py:99(_clean)
+        2    0.000    0.000    0.522    0.261 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\repair.py:159(fix_normals)
+        2    0.046    0.023    0.513    0.257 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\repair.py:33(fix_winding)
+      415    0.015    0.000    0.449    0.001 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\base.py:3286(copy)
+       40    0.001    0.000    0.445    0.011 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\exchange\load.py:74(load)
+       45    0.001    0.000    0.439    0.010 C:\Users\trist\wt\t182\core\hangar\geom\kernel.py:36(require_solid)
+     1104    0.098    0.000    0.411    0.000 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\grouping.py:552(group_rows)
+     6793    0.076    0.000    0.357    0.000 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\caching.py:673(__hash__)
+      311    0.334    0.001    0.345    0.001 C:\Users\trist\wt\t182\core\hangar\importers\dbf_geometry.py:109(_manifold)
+     6660    0.015    0.000    0.339    0.000 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\caching.py:358(verify)
+      375    0.034    0.000    0.335    0.001 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\base.py:2604(apply_transform)
+
+
+   Ordered by: cumulative time
+   List reduced from 510 to 1 due to restriction <'_from_manifold'>
+
+Function                                                                          was called by...
+                                                                                      ncalls  tottime  cumtime
+C:\Users\trist\wt\t182\core\hangar\importers\dbf_geometry.py:164(_from_manifold)  <-       2   11.008   11.238  C:\Users\trist\wt\t182\core\hangar\importers\dbf_geometry.py:171(_boolean)
+
+
+         418878 function calls (412805 primitive calls) in 13.951 seconds
+
+   Ordered by: internal time
+   List reduced from 510 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        2   11.008    5.504   11.238    5.619 C:\Users\trist\wt\t182\core\hangar\importers\dbf_geometry.py:164(_from_manifold)
+      311    0.334    0.001    0.345    0.001 C:\Users\trist\wt\t182\core\hangar\importers\dbf_geometry.py:109(_manifold)
+     1235    0.160    0.000    0.160    0.000 {method 'argsort' of 'numpy.ndarray' objects}
+       45    0.147    0.003    0.161    0.004 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:217(mass_properties)
+     8677    0.131    0.000    0.153    0.000 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\caching.py:44(hash_fallback)
+     1104    0.098    0.000    0.411    0.000 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\grouping.py:552(group_rows)
+     1146    0.083    0.000    0.127    0.000 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\grouping.py:170(hashable_rows)
+     6793    0.076    0.000    0.357    0.000 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\caching.py:673(__hash__)
+        2    0.073    0.036    0.228    0.114 C:\Users\trist\wt\t182\core\hangar\importers\dbf_geometry.py:122(_separate_pinches)
+     6025    0.069    0.000    0.077    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       12    0.058    0.005    0.058    0.005 {method 'at' of 'numpy.ufunc' objects}
+     9201    0.055    0.000    0.055    0.000 {built-in method numpy.array}
+        2    0.046    0.023    0.513    0.257 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\trimesh\repair.py:33(fix_winding)
+      380    0.045    0.000    0.131    0.000 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\numpy\_core\numeric.py:1563(cross)
+     1392    0.043    0.000    0.079    0.000 C:\Users\trist\dbf-hangar\.venv\Lib\site-packages\numpy\lib\_shape_base_impl.py:1157(tile)
+
+
