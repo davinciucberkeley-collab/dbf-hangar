@@ -310,7 +310,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "fuselage-servo-elev: carries 1.3 N; rating is a placeholder, not checked",
+      "example": "fuselage-servo-elev: carries 1.5 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|fuselage-servo-elev: carries # N; rating is a placeholder, not checked|{\"joint\":\"fuselage-servo-elev\"}",
       "status": "SKIP"
     },
@@ -334,7 +334,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "fuselage-tail: carries 1.8 N; rating is a placeholder, not checked",
+      "example": "fuselage-tail: carries 1.6 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|fuselage-tail: carries # N; rating is a placeholder, not checked|{\"joint\":\"fuselage-tail\"}",
       "status": "SKIP"
     },
@@ -370,13 +370,13 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-elevator-arm-rod: carries 0.6 N; rating is a placeholder, not checked",
+      "example": "tail-elevator-arm-rod: carries 0.8 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-elevator-arm-rod: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-elevator-arm-rod\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-elevator-horn-mount: carries 0.2 N; rating is a placeholder, not checked",
+      "example": "tail-elevator-horn-mount: carries 0.4 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-elevator-horn-mount: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-elevator-horn-mount\"}",
       "status": "SKIP"
     },
@@ -388,19 +388,19 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-elevator-servo-arm: carries 0.6 N; rating is a placeholder, not checked",
+      "example": "tail-elevator-servo-arm: carries 0.8 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-elevator-servo-arm: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-elevator-servo-arm\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-elevator: carries 0.4 N; rating is a placeholder, not checked",
+      "example": "tail-elevator: carries 0.5 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-elevator: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-elevator\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-rudder-arm-rod: carries 0.2 N; rating is a placeholder, not checked",
+      "example": "tail-rudder-arm-rod: carries 0.1 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-rudder-arm-rod: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-rudder-arm-rod\"}",
       "status": "SKIP"
     },
