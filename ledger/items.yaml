@@ -6366,3 +6366,25 @@ items:
     evidence: 56dc68e (integ11 validate 46795281949)
     decided_in: ''
     updated: '2026-12-01'
+  - id: T182
+    kind: task
+    text: 'design set perf next target: importers/dbf_geometry.py _from_manifold ~4.5 s per call, 17.7 s over 4 calls per design set on concept-a-param (T180 builder profile); also _min_distance 400-point sampling'
+    source: T180 report, merge 13f0a50
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-01'
+  - id: T183
+    kind: task
+    text: "Review nits from T181 (W34-R3 39) and T180 (W34-R2 38): Studio imports private _is_archived; build-index --archived entries lack archived: true; viewer reload() can fall back to an archived design; test_baseline_check_all_skips_archived takes 426 s locally (monkeypatch or mark slow); checks.py:525 missing space in 'label =a.get'"
+    source: reviews/2026-11-25-w34c.md 39; reviews/2026-11-25-w34b.md 38
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-01'

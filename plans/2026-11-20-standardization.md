@@ -855,6 +855,8 @@ W4 wave rules (W3 lessons T41–T43):
 | W34-A6 | `advisor` | Opus | T180: why design set got slower (profile, bisect, load) | diagnosis in chat, recorded in ledger T180 | read-only (row added after launch: process miss) |
 | W34-T15 | `tactician` | Sonnet | T181 / D129: archive unused designs so Studio hides them | `briefs/T181-archive-designs.md` | builder-ready bar |
 | W34-B4 | `builder-plus` | Sonnet | T181 / D129: archive designs per `briefs/T181-archive-designs.md` (class hard) | branch `std/t181-archive-designs` | brief tests pass; CI green; CI time reported |
+| W34-T16 | `tactician` | Sonnet | briefs: T179 + T183 (seat help, strip axes, review nits; one easy bundle), T182 (_from_manifold perf, hard), T167 (ES3054HV mesh orientation) | `briefs/T179-T183-polish.md`, `briefs/T182-from-manifold-perf.md`, `briefs/T167-es3054hv-orientation.md` | builder-ready bar |
+| W34-T17 | `tactician` | Sonnet | U14.1 / D128: talking points for the informal Dec 2 walkthrough (what was done since 11-20, what to click in Studio, which numbers to say) checked on current main | `u14.1/walkthrough-2026-12-02.md` | facts measured on main, nothing invented |
 
 **Permissions for W4 (A and B):** read the whole repo; write `plans/2026-11-20-standardization/briefs/`, worktrees `C:/Users/trist/wt/<unit>`, `reviews/`; commands `git worktree|branch|commit|push` on `std/*`, `git push origin main` (conductor, after ACCEPT), `python -m pytest`, `plane *`, `npx playwright` (Studio fixes), `gh run list|view`. No PRs (D30). Same allow-list as W3 (`.claude/settings.local.json`); nothing new.
 
