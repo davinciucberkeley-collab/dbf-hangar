@@ -399,6 +399,7 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D130 | T167: ES3054HV mesh orientation with no measurement | default taken: rebuild as a 28.4x13x26.7 box with the existing spline stub on the 28.4x13 face, labelled an estimate until measured; stop if any previously passing row turns FAIL (brief T167) | conductor | 12-01 | decided (default; Tristan may override) |
 | D131 | T167: the rebuilt ES3054HV mesh adds 28 FAIL rows on concept-a-test-refactor (servo arms overlap 54-76 %, mec-001 clips hwc-002 and rods) | default taken: fix the design, not the baseline (CLAUDE.md): design-engineer re-places mec-001-l/r and the servo arms on concept-a-test-refactor with the plane CLI on top of the T167 mesh; both merge together | conductor | 12-01 | decided (default) |
 | D132 | T185: lay-flat servos on concept-a-test-refactor need a rod slot or a new servo position | wait for a measured ES3054HV before more work; upright placement (D131) stays on main; attempt kept as local tag archive/std/t185-servo-lay-flat | Tristan | 12-01 | decided (Tristan P347) |
+| D133 | Archive concept-a-test-refactor, concept-a-param and example-tailsitter-wing (Tristan P348) | set `status: retired` with `plane design set` (D129 mechanism); tests that name them by path keep working; tests that enumerate designs adapt | Tristan | 12-01 | decided (Tristan P348) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -865,6 +866,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W34-B7 | `builder-plus` | Sonnet | T167 ES3054HV orientation per `briefs/T167-es3054hv-orientation.md` (D130) | branch `std/t167-es3054hv` | brief pass check; CI green |
 | W34-G4 | `design-engineer` | Sonnet | T167 / D131: re-place mec-001-l/r and the servo arms on concept-a-test-refactor for the rebuilt ES3054HV mesh, plane CLI only | branch `std/t167-design` (from `std/t167-es3054hv`), designs/concept-a-test-refactor only | baseline check 0 regressions vs main; no threshold change |
 | W34-G5 | `design-engineer` | Sonnet | T185: lay the concept-a-test-refactor ES3054HV servos on their side (shaft spanwise) and regenerate their linkages, plane CLI only | branch `std/t185-servo-lay-flat`, designs/concept-a-test-refactor only | baseline check 0 regressions; servo inside the skin; throws reported |
+| W34-B8 | `builder` | Haiku | D133: archive three designs via `plane design set status retired`; adapt enumerating tests only | branch `std/d133-archive-three` | CI green; baseline check --all exit 0 |
 
 **Permissions for W4 (A and B):** read the whole repo; write `plans/2026-11-20-standardization/briefs/`, worktrees `C:/Users/trist/wt/<unit>`, `reviews/`; commands `git worktree|branch|commit|push` on `std/*`, `git push origin main` (conductor, after ACCEPT), `python -m pytest`, `plane *`, `npx playwright` (Studio fixes), `gh run list|view`. No PRs (D30). Same allow-list as W3 (`.claude/settings.local.json`); nothing new.
 
