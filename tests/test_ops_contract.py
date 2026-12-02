@@ -40,7 +40,7 @@ def test_every_op_result_matches_schema():
 
 
 def test_cli_exposes_every_registered_op(cli_runner):
-    out = json.loads(cli_runner.invoke(cli, ["ops", "list", "--json"]).output)["data"]["ops"]
+    out = json.loads(cli_runner.invoke(cli, ["ops", "list", "--json"]).stdout)["data"]["ops"]
     assert {o["name"] for o in out} == set(registry())
 
 
@@ -70,7 +70,7 @@ def test_schema_file_is_a_valid_schema_and_rejects_junk():
 
 def test_bad_input_is_exit_2_and_valid_json(cli_runner, tmp_path):
     r = cli_runner.invoke(cli, ["design", "validate", str(tmp_path / "nope"), "--json"])
-    body = json.loads(r.output)
+    body = json.loads(r.stdout)
     jsonschema.validate(body, OP_RESULT_SCHEMA)
     assert r.exit_code == 2 and body["ok"] is False and body["data"]["error"] == "input"
     assert "no design folder at" in body["messages"][0]

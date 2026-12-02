@@ -1,14 +1,26 @@
 import importlib.metadata
+import tomllib
 from pathlib import Path
+
+import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 
 def test_package_is_hangar_and_cli_still_plane():
     import hangar
     assert hangar.__version__.startswith("1.0.0.dev")
-    # the installed console script is declared in metadata; checking PATH depends on the shell (venv Scripts not on PATH)
-    scripts = {e.name: e.value for e in importlib.metadata.entry_points(group="console_scripts")}
-    assert scripts.get("plane") == "hangar.cli:main"
+    # primary check: the declaration in pyproject.toml, independent of any install or PATH
+    declared = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))["project"]["scripts"]
+    assert declared["plane"] == "hangar.cli:main"
+    # optional check: the installed entry point loads to hangar.cli.main; skipped only when the package is not installed
+    try:
+        importlib.metadata.distribution("dbf-hangar")
+    except importlib.metadata.PackageNotFoundError:
+        pytest.skip("dbf-hangar is not installed; the pyproject declaration above was checked")
+    from hangar import cli as cli_module
+    eps = [e for e in importlib.metadata.entry_points(group="console_scripts") if e.name == "plane"]
+    assert eps and eps[0].value == "hangar.cli:main"
+    assert eps[0].load() is cli_module.main
 
 def test_no_aircraft_platform_package_left():
     assert not (REPO / "core" / "aircraft_platform").exists()
