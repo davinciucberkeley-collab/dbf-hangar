@@ -6443,3 +6443,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-01'
+  - id: I4
+    kind: idea
+    text: Turn on branch protection for main (at least block force-push and deletion; later require PR + green validate) once the repo leaves full development (Tristan P358)
+    source: P358
+    owner: Tristan
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-01'
