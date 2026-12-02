@@ -69,8 +69,8 @@ def test_option_is_documented():
 @pytest.mark.slow
 def test_real_single_design_build_is_slow_but_works(tmp_path):
     out = tmp_path / "o"
-    res = CliRunner().invoke(cli_mod.cli, ["build-index", "--out", str(out), "--design", "example-tailsitter-wing"])
-    assert res.exit_code == 0, res.output
+    res = CliRunner().invoke(cli_mod.cli, ["build-index", "--archived", "--out", str(out), "--design", "example-tailsitter-wing"])
+    assert res.exit_code == 0, res.output   # archived (D133): --archived lets --design name it
     assert (out / "example-tailsitter-wing.glb").exists()
     index = json.loads((out / "index.json").read_text())
     assert [d["id"] for d in index["designs"]] == ["example-tailsitter-wing"]
