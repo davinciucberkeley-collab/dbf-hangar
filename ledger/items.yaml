@@ -5562,9 +5562,9 @@ items:
     status: done
     due: ''
     units: []
-    evidence: 65974af (integ13; D130 estimate box, D131 re-placement; follow-up T185)
+    evidence: 65974af
     decided_in: ''
-    updated: '2026-12-01'
+    updated: '2026-12-02'
   - id: T168
     kind: task
     text: plane design cannot edit block-list ids in assembly.sequence, transport.disassembly or bom component_ids; after U16.3-3 replaces concept-a-test-refactor linkages, stale mec-002..005 ids make T7.assembly.once/touch, T7.transport, T8.budget, T8.bom.verified WARN (FAIL after 2026-12-08). Add an op (e.g. design set --replace-id old=new) or make add-linkage update those lists.
@@ -6352,9 +6352,9 @@ items:
     status: done
     due: ''
     units: []
-    evidence: 13f0a50 (integ12 validate 46797764485; next target _from_manifold ~17.7 s per design set)
+    evidence: 13f0a50
     decided_in: ''
-    updated: '2026-12-01'
+    updated: '2026-12-02'
   - id: T181
     kind: task
     text: 'Remove unused designs from Studio (Tristan P337): c0-a1, c0-a2, c0-a3, c0-lift-cruise; candidates also tiltwing-cakir (not pursued, P309). Decide hide-from-Studio (e.g. an archived flag or designs/_archive) vs delete; deleting designs is irreversible, so the exact list needs Tristan OK; check tests/fixtures and baselines that reference them.'
@@ -6363,9 +6363,9 @@ items:
     status: done
     due: ''
     units: []
-    evidence: 56dc68e (integ11 validate 46795281949)
+    evidence: 56dc68e
     decided_in: ''
-    updated: '2026-12-01'
+    updated: '2026-12-02'
   - id: T182
     kind: task
     text: 'design set perf next target: importers/dbf_geometry.py _from_manifold ~4.5 s per call, 17.7 s over 4 calls per design set on concept-a-param (T180 builder profile); also _min_distance 400-point sampling'

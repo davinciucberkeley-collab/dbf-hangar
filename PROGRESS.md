@@ -22,14 +22,14 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | W11 Parameter propagation and speed (D75, D81) | 2 | 2 |
 | W12 Any-aircraft capabilities (D77-D79, D82, D83) | 5 | 5 |
 | W13 Rehearsal gaps and visual fidelity | 8 | 8 |
-| W14 Presentation | 1 | 0 |
+| W14 Presentation | 1 | 1 |
 | W15 Authoring gaps and speed (D86) | 3 | 3 |
 | W16 3D generation close to the real aircraft (D85, D87) | 2 | 1 |
 | W17 Sourced gates (D88) | 1 | 0 |
 | W18 Physics checks (D89) | 4 | 4 |
 | W19 Studio UI and 3D viewer (D92) | 1 | 0 |
 | Other (no wave row) | 4 | 0 |
-| **all** | 78 | 68 |
+| **all** | 78 | 69 |
 
 ### Open ledger items by owner
 
@@ -193,7 +193,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 
 | unit | title | done/total | status | review |
 |---|---|---|---|---|
-| U14.1 | Dec 2 presentation package | 3/4 | in progress | ACCEPT |
+| U14.1 | Dec 2 presentation package | 4/4 | done | ACCEPT |
 
 ### W15 Authoring gaps and speed (D86)
 
