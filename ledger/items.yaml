@@ -6437,12 +6437,12 @@ items:
     text: 'U8.1: one-page docs/quickstart.md, first 30 minutes: clone, install, plane design validate, plane design set, propose/PR; every command checked on a fresh clone; linked from README and team-guide (external review suggestion, Tristan P357)'
     source: P357
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 0dffb61
     decided_in: ''
-    updated: '2026-12-01'
+    updated: '2026-12-02'
   - id: I4
     kind: idea
     text: Turn on branch protection for main (at least block force-push and deletion; later require PR + green validate) once the repo leaves full development (Tristan P358)
