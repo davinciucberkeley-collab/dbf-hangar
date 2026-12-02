@@ -209,9 +209,10 @@ def test_bad_new_id_and_empty_why(tmp_path):
 def test_changelog_entry(tmp_path):
     d = make(tmp_path)
     r = _rename(d, why="fix stale id")
+    base = yaml.safe_load((EXAMPLE_DIR / "CHANGELOG.yaml").read_text(encoding="utf-8")) if (EXAMPLE_DIR / "CHANGELOG.yaml").exists() else []
     log = yaml.safe_load((d / "CHANGELOG.yaml").read_bytes().decode())
-    assert len(log) == 1
-    e = log[0]
+    assert len(log) == len(base) + 1 and log[:len(base)] == base
+    e = log[-1]
     assert e["key"] == "rename-id" and e["old"] == "rn-old" and e["new"] == "rn-new" and e["why"] == "fix stale id"
     assert e["paths"] == r.data["paths"] and len(e["paths"]) == r.data["count"]
 

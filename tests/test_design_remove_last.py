@@ -53,8 +53,10 @@ def test_op_empties_attachments_of_a_design(d):
     text = (d / "plane.yaml").read_text(encoding="utf-8")
     assert yaml.safe_load(text)["attachments"] == []
     assert "\nattachments: []" in text
+    base = yaml.safe_load((EXAMPLE_DIR / "CHANGELOG.yaml").read_text(encoding="utf-8")) if (EXAMPLE_DIR / "CHANGELOG.yaml").exists() else []
     log = yaml.safe_load((d / "CHANGELOG.yaml").read_text(encoding="utf-8"))
-    assert len(log) == 11 and all(e["kind"] == "remove" for e in log)
+    assert len(log) == len(base) + 11 and log[:len(base)] == base
+    assert all(e["kind"] == "remove" for e in log[len(base):])
 
 
 def test_components_cannot_be_emptied(d):
