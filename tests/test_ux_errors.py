@@ -54,5 +54,5 @@ def test_new_with_unknown_template_lists_templates():
     r = call("design.new", new_id="zz-never-created", template="nope")
     assert not r.ok and r.exit_code == 2
     assert r.messages[0].startswith("template 'nope' not found; available: ")
-    assert "example-tailsitter-wing" in r.messages[0]
+    assert "concept-a" in r.messages[0]   # example-tailsitter-wing is archived (D133), so not listed
     assert not (REPO / "designs" / "zz-never-created").exists()

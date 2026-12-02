@@ -11,7 +11,8 @@ from click.testing import CliRunner
 from hangar import cli, design as design_mod, studio
 from hangar.design import DESIGNS_DIR, REPO_ROOT, SCHEMA_PATH, archived_designs, list_designs
 
-ARCHIVED = {"c0-a1", "c0-a2", "c0-a3", "c0-lift-cruise", "tiltwing-cakir"}
+ARCHIVED = {"c0-a1", "c0-a2", "c0-a3", "c0-lift-cruise", "tiltwing-cakir",
+            "concept-a-param", "concept-a-test-refactor", "example-tailsitter-wing"}  # + D133 (Tristan P348)
 
 
 def test_list_designs_hides_archived():
@@ -41,9 +42,10 @@ def test_baseline_check_all_skips_archived(monkeypatch):
 
 def test_archived_still_parse_t0():
     import jsonschema
+    from hangar.geom.params import resolve_references   # same "$name" resolution as checks.tier0_schema
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     for p in archived_designs():
-        jsonschema.validate(yaml.safe_load(p.read_text(encoding="utf-8")), schema)
+        jsonschema.validate(resolve_references(yaml.safe_load(p.read_text(encoding="utf-8"))), schema)
 
 
 def test_archived_validate_on_demand():
