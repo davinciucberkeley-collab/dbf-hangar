@@ -397,6 +397,7 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D128 | Dec 2 demo format | not a full presentation: Tristan talks through what was done and shows what can be shown live, mainly Plane Studio; the deck and the 8-min demo script are not required; the U14.1 dry-run findings stay as notes | Tristan | 12-01 | decided (Tristan P336) |
 | D129 | T181: unused designs in Studio (c0-a1, c0-a2, c0-a3, c0-lift-cruise; tiltwing-cakir not pursued) | archive, not delete (Tristan P338): archived designs are hidden from Studio's picker and `design list` by default and can be shown on request; nothing is deleted; mechanism chosen in the brief (flag vs folder); CI skips archived designs to save time (Tristan P339), they stay validatable on demand; tiltwing-cakir included | Tristan | 12-01 | decided (Tristan P338, P339) |
 | D130 | T167: ES3054HV mesh orientation with no measurement | default taken: rebuild as a 28.4x13x26.7 box with the existing spline stub on the 28.4x13 face, labelled an estimate until measured; stop if any previously passing row turns FAIL (brief T167) | conductor | 12-01 | decided (default; Tristan may override) |
+| D131 | T167: the rebuilt ES3054HV mesh adds 28 FAIL rows on concept-a-test-refactor (servo arms overlap 54-76 %, mec-001 clips hwc-002 and rods) | default taken: fix the design, not the baseline (CLAUDE.md): design-engineer re-places mec-001-l/r and the servo arms on concept-a-test-refactor with the plane CLI on top of the T167 mesh; both merge together | conductor | 12-01 | decided (default) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -861,6 +862,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W34-B5 | `builder` | Haiku | T179 + T183 polish bundle per `briefs/T179-T183-polish.md` | branch `std/t179-t183-polish` | brief tests pass; CI green |
 | W34-B6 | `builder-plus` | Sonnet | T182 `_from_manifold` perf per `briefs/T182-from-manifold-perf.md` | branch `std/t182-from-manifold` | brief pass check; hashes equal; CI green |
 | W34-B7 | `builder-plus` | Sonnet | T167 ES3054HV orientation per `briefs/T167-es3054hv-orientation.md` (D130) | branch `std/t167-es3054hv` | brief pass check; CI green |
+| W34-G4 | `design-engineer` | Sonnet | T167 / D131: re-place mec-001-l/r and the servo arms on concept-a-test-refactor for the rebuilt ES3054HV mesh, plane CLI only | branch `std/t167-design` (from `std/t167-es3054hv`), designs/concept-a-test-refactor only | baseline check 0 regressions vs main; no threshold change |
 
 **Permissions for W4 (A and B):** read the whole repo; write `plans/2026-11-20-standardization/briefs/`, worktrees `C:/Users/trist/wt/<unit>`, `reviews/`; commands `git worktree|branch|commit|push` on `std/*`, `git push origin main` (conductor, after ACCEPT), `python -m pytest`, `plane *`, `npx playwright` (Studio fixes), `gh run list|view`. No PRs (D30). Same allow-list as W3 (`.claude/settings.local.json`); nothing new.
 
