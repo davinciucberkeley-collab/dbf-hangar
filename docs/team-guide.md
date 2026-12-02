@@ -1,5 +1,7 @@
 # Team guide: working in dbf-hangar
 
+New here? Start with [quickstart.md](quickstart.md) (first 30 minutes in dbf-hangar).
+
 This guide is for the three teammates, for example Dillon, James and Vaibhav. Each of you has your own Claude on your own machine. All of you work in one repo, `dbf-hangar`, each on your own branch, so nothing interferes.
 
 You talk to Claude. Claude runs the tools. Read "The five rules", "Team rules" and "Pick your setup". Then jump to the task you need. The commands Claude runs are in the Appendix at the end.

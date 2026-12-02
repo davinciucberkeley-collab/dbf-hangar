@@ -4,6 +4,8 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one command-li
 
 Status: v1.0 in progress, due 2026-12-02; live status in [PROGRESS.md](PROGRESS.md).
 
+New here? Start with [docs/quickstart.md](docs/quickstart.md) (first 30 minutes in dbf-hangar).
+
 ## Quick start
 
 Use Python 3.12, which is what CI tests. Run these from the repo root.
