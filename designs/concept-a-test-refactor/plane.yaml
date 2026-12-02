@@ -7,7 +7,7 @@ schema_version: "1.3"
 id: concept-a-test-refactor
 name: "Concept A test refactor (copy of concept-a for the U16.1 features, U16.3)"
 authors: ["UC Berkeley DBF capstone team (source repo dbf-combined)", "imported for dbf-hangar by `plane import dbf`"]
-status: designed
+status: retired
 description: >
   Four canted motors (T-Motor MN2212 KV780, APC 9x4.5 props) on four carbon arms off a printed hub, a 0.90 m x 0.245 m
   XPS-foam wing (Selig S5010) with two elevons, two fin tubes that double as the four landing feet. Sits on the fin

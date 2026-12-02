@@ -7,7 +7,7 @@ import hangar.cli as cli_mod
 
 
 def _real_paths():
-    return {p.parent.name: p for p in cli_mod.list_designs()}
+    return {p.parent.name: p for p in cli_mod.list_designs(include_archived=True)}
 
 
 def _stub_entry(seen):
@@ -22,7 +22,7 @@ def test_unknown_design_is_refused_and_creates_nothing(tmp_path):
     res = CliRunner().invoke(cli_mod.cli, ["build-index", "--out", str(tmp_path / "o"), "--design", "nope"])
     assert res.exit_code != 0
     assert "unknown design(s): nope" in res.output
-    assert "example-tailsitter-wing" in res.output
+    assert "concept-a" in res.output
     assert not (tmp_path / "o").exists()
 
 
@@ -69,8 +69,8 @@ def test_option_is_documented():
 @pytest.mark.slow
 def test_real_single_design_build_is_slow_but_works(tmp_path):
     out = tmp_path / "o"
-    res = CliRunner().invoke(cli_mod.cli, ["build-index", "--out", str(out), "--design", "example-tailsitter-wing"])
-    assert res.exit_code == 0, res.output
+    res = CliRunner().invoke(cli_mod.cli, ["build-index", "--archived", "--out", str(out), "--design", "example-tailsitter-wing"])
+    assert res.exit_code == 0, res.output   # archived (D133): --archived lets --design name it
     assert (out / "example-tailsitter-wing.glb").exists()
     index = json.loads((out / "index.json").read_text())
     assert [d["id"] for d in index["designs"]] == ["example-tailsitter-wing"]

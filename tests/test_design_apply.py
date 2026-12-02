@@ -11,6 +11,12 @@ from hangar.ops import call, registry
 
 EXAMPLE_DIR = design_mod.DESIGNS_DIR / "example-tailsitter-wing"
 
+
+def _base_entries():
+    """Entries the example's CHANGELOG already holds (its D133 status entry); counts are relative to this."""
+    p = EXAMPLE_DIR / "CHANGELOG.yaml"
+    return len(yaml.safe_load(p.read_text(encoding="utf-8")) or []) if p.exists() else 0
+
 ATTACH = {"id": "probe-mount", "parent": "center_body", "child": "probe", "method": "glued",
           "location": [10, 0, 0], "embed_ok": True, "rated_load_n": 5}
 COMP = {"id": "probe", "type": "other", "geometry": {"point_mass": {}}, "position": [10, 0, 0], "mass_g": 2}
@@ -76,13 +82,14 @@ def test_one_compact_changelog_entry(pair, tmp_path):
     a, b = pair
     f = _file(tmp_path, EDITS, "my-edits.yaml")
     assert call("design.apply", path=str(a), edits=f, why="t").ok
+    base = _base_entries()
     _singles(b)
     log = yaml.safe_load((a / "CHANGELOG.yaml").read_text(encoding="utf-8"))
-    assert len(log) == 1
-    e = log[0]
+    assert len(log) == base + 1
+    e = log[-1]
     assert e["kind"] == "batch" and e["count"] == 5 and e["file"] == "my-edits.yaml"
     assert e["keys"] == ["components[center_body].mass_g", "attachments", "components", "attachments[fc-mount]", "flight.air_density_kgm3"]
-    assert len(yaml.safe_load((b / "CHANGELOG.yaml").read_text(encoding="utf-8"))) == 5
+    assert len(yaml.safe_load((b / "CHANGELOG.yaml").read_text(encoding="utf-8"))) == base + 5
 
 
 def _snap(d):
