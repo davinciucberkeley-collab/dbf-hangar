@@ -45,20 +45,20 @@ Read the scorecard from the top:
 - Each table row is `Tier | Status | Check | Result | Criterion`. FAIL and WARN rows say what to fix.
 - SKIP means a tool or input is missing, and the row names the fix. A SKIP is not a pass. Fix the design, never the threshold (thresholds live in `standards/*.yaml`).
 
-## 4. Make one change on a scratch copy (about 4 min)
+## 4. Make one change on a scratch copy (about 2 min)
 
 The scratch design is a new folder under `designs/`. Do not commit it.
 
 ```bash
-plane design new qs-scratch --template example-tailsitter-wing
+plane design new qs-scratch --template concept-a
 plane design set designs/qs-scratch flight.cl_max --value 1.2 --why "quickstart scratch change"
 plane design validate designs/qs-scratch
 rm -rf designs/qs-scratch
 ```
 
-- `set` prints the old and new value (`flight.cl_max: 1.0 -> 1.2`) and appends the change to `CHANGELOG.yaml`.
-- A bad value or key exits 2 and leaves the file untouched.
-- `flight.cl_max` changes the physics. `requirements.mtow_g` is a requirement and changes nothing in the results.
+- `set` prints the old and new value (`flight.cl_max: 0.75 -> 1.2`) and appends the change to `CHANGELOG.yaml`.
+- The validate run takes about 53 s and exits 1: concept-a is not accepted (10 FAIL, 148 WARN), and the scratch copy shows the same counts as `designs/concept-a`.
+- A bad value or key exits 2 and leaves the file untouched. `flight.cl_max` changes the physics; `requirements.mtow_g` does not change the results.
 
 ## 5. Propose a change, and three day-one rules
 
@@ -71,7 +71,7 @@ plane design propose designs/<id> "Short title"
 It commits only that design folder on a new branch `design/<id>/<slug>`, pushes it and opens a PR against `main`. Do not commit first. It needs `gh` logged in and push access. Do not run it on the scratch design.
 
 1. Designs are data. Change them with `plane design set` and the other `plane design` commands. Never edit code to change a design, and never edit a threshold to make a design pass.
-2. A PR that touches `designs/` does not touch `core/`. A commit that changes both needs a `migration:` line in its message, or CI fails.
+2. A PR that touches `designs/` must not touch `core/`, unless it has the `migration` label.
 3. CI must be green before review or merge. Check it with `gh run list --branch <your-branch>`.
 
 ## 6. Studio (about 2 minutes)
@@ -97,4 +97,4 @@ Stop with Ctrl+C. A new design appears in the list once `designs/<id>/plane.yaml
 - [cli.md](cli.md): every command with its arguments.
 - [pdl/README.md](pdl/README.md): the PDL language for `plane.yaml`.
 
-The O1 to O13 rules and the `plans/`, `ledger/` and `reviews/` process can wait. You do not edit those folders.
+The team rules, and the `plans/`, `ledger/` and `reviews/` process, can wait. You do not edit those folders.

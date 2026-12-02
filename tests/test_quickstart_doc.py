@@ -54,3 +54,18 @@ def test_every_plane_command_in_quickstart_is_a_real_subcommand():
         if res.exit_code != 0:
             bad.append(f"{cmd!r} -> exit {res.exit_code}: {res.output.strip()[:120]}")
     assert not bad, "\n".join(bad)
+
+
+FLAG = re.compile(r"(?<=\s)(--[a-z][a-z-]*)")
+
+
+def test_every_flag_in_quickstart_exists_on_its_subcommand():
+    cmds = _plane_commands(DOC.read_text(encoding="utf-8"))
+    bad = []
+    for cmd in cmds:
+        words = _subcommand_words(cmd)
+        help_text = CliRunner().invoke(cli, [*words, "--help"]).output
+        for flag in FLAG.findall(cmd):
+            if flag not in help_text:
+                bad.append(f"{cmd!r}: {flag} not in `plane {' '.join(words)} --help`")
+    assert not bad, "\n".join(bad)
