@@ -30,7 +30,8 @@ def test_design_list_cli_hides_and_all_shows():
     assert "retired" in full
 
 
-def test_baseline_check_all_skips_archived():
+def test_baseline_check_all_skips_archived(monkeypatch):
+    monkeypatch.setattr(cli, "_designs", lambda paths, all_designs: [])
     r = CliRunner().invoke(cli.cli, ["baseline", "check", "--all", "--format", "md"])
     assert r.exit_code == 0, r.output
     for i in ARCHIVED:
@@ -85,3 +86,11 @@ def test_build_index_skips_archived(tmp_path, monkeypatch):
     assert r.exit_code == 0, r.output
     ids2 = {d["id"] for d in json.loads((out2 / "index.json").read_text())["designs"]}
     assert ARCHIVED <= ids2
+
+
+def test_viewer_reload_falls_back_to_visible():
+    js = (REPO_ROOT / "viewer" / "app.js").read_text(encoding="utf-8")
+    start = js.index("async function reload")
+    body = js[start:js.index("window.planeViewer", start)]
+    assert "state.index.designs[0]" not in body
+    assert "visible()[0]" in body

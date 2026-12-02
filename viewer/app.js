@@ -270,7 +270,7 @@ async function reload(selectId) {
   cache.json.clear(); cache.glb.clear();
   for (const sel of [$('sel-a'), $('sel-b')]) sel.replaceChildren(h('option', { value: '' }, '— none —'), ...visible().map((d) => h('option', { value: d.id }, d.name || d.id)));
   if (selectId && byId(selectId)) { state.selected = selectId; if (state.mode === 'compare') return setMode('designs'); }
-  if (!byId(state.selected)) state.selected = state.index.designs[0]?.id ?? null;
+  if (!byId(state.selected)) state.selected = visible()[0]?.id ?? null;
   renderSidebar();
   const was = prev?.designs.find((d) => d.id === state.selected), now = byId(state.selected);
   if (state.mode === 'compare' || !was || JSON.stringify(was) !== JSON.stringify(now) || selectId) { syncHash(); renderMode(); }

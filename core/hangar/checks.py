@@ -522,7 +522,7 @@ def _contact_and_clash_checks(design: Design, std: dict, meshes: dict, tf: dict,
             continue
         if skip_pair and skip_pair(p, c):
             continue
-        label =a.get("id") or f"{p}->{c}"
+        label = a.get("id") or f"{p}->{c}"
         ptype, ctype = design.component(p)["type"], design.component(c)["type"]
         embed = a.get("embed_ok", False)
         if p not in meshes or c not in meshes:  # an end is a point mass: no extent to touch or overlap

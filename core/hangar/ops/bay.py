@@ -274,8 +274,18 @@ def _support_geometry(meshes, support, d) -> tuple:
     if not len(support):
         return False, None, 0.0
     pts = [to2(p) for p in support]
-    strip = min(max(q[i] for q in pts) - min(q[i] for q in pts) for i in (0, 1))
     hull = _hull(pts)
+    strip = 0.0
+    if len(hull) >= 3:
+        widths = []
+        for a, b in zip(hull, hull[1:] + hull[:1]):
+            ab = np.subtract(b, a); length = float(np.linalg.norm(ab))
+            if length == 0:
+                continue
+            nrm = np.array([-ab[1], ab[0]]) / length
+            proj = [float(np.dot(p, nrm)) for p in hull]
+            widths.append(max(proj) - min(proj))
+        strip = min(widths) if widths else 0.0
     c2 = to2(c)
     if len(hull) >= 3 and all((b[0] - a[0]) * (c2[1] - a[1]) - (b[1] - a[1]) * (c2[0] - a[0]) >= -1e-9
                               for a, b in zip(hull, hull[1:] + hull[:1])):
@@ -297,7 +307,7 @@ def _cg_warning(component: str, host: str, data: dict) -> str:
             f"{data['footprint_gap_mm']:.1f} mm); it may not rest on {host}")
 
 
-@op(name="design.seat", summary="Seat an internal part on a wall of a hollow host: move it along --along until it touches the host and write the contact point (0.5 mm into the host) as the joint location; --move none only sets the joint point from the closest contact pair. Reports the move, the contact support and a WARN when the part's centre of gravity lies outside its support. Idempotent; refuses when the part has no host surface in that direction.",
+@op(name="design.seat", summary="Seat an internal part on a wall of a hollow host: move it along --along until it touches the host and write the contact point (0.5 mm into the host) as the joint location; --move none only sets the joint point from the closest contact pair. Reports the move, the contact support and a WARN when the part's centre of gravity lies outside its support. Idempotent; refuses when the part has no host surface in that direction. The data and the WARN give the support strip width (narrow side of the contact patch, normal to --dir), the CG distance outside the patch (cg_offset) and the largest gap between the part's bottom and the host under it (footprint_gap: the shim or tray height).",
     mutates=True, render=lambda r: "\n".join(r.messages))
 def seat_op(path: str, component: str, *, host: str, along: str = "0,0,-1", move: Literal["part", "none"] = "part",
             joint: str = None, why: str) -> OpResult:

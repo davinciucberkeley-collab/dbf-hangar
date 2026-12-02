@@ -248,7 +248,7 @@ def load_standards() -> dict:
     return copy.deepcopy(data)
 
 
-def _is_archived(path: Path) -> bool:
+def is_archived(path: Path) -> bool:
     """A design with top-level `status: retired` is archived (D129)."""
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -259,8 +259,8 @@ def _is_archived(path: Path) -> bool:
 
 def list_designs(include_archived: bool = False) -> list[Path]:
     paths = sorted(DESIGNS_DIR.glob("*/plane.yaml"))
-    return paths if include_archived else [p for p in paths if not _is_archived(p)]
+    return paths if include_archived else [p for p in paths if not is_archived(p)]
 
 
 def archived_designs() -> list[Path]:
-    return [p for p in sorted(DESIGNS_DIR.glob("*/plane.yaml")) if _is_archived(p)]
+    return [p for p in sorted(DESIGNS_DIR.glob("*/plane.yaml")) if is_archived(p)]

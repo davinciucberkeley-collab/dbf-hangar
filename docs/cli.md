@@ -366,7 +366,7 @@ Writes files.
 
 ### `plane design seat`
 
-Seat an internal part on a wall of a hollow host: move it along --along until it touches the host and write the contact point (0.5 mm into the host) as the joint location; --move none only sets the joint point from the closest contact pair. Reports the move, the contact support and a WARN when the part's centre of gravity lies outside its support. Idempotent; refuses when the part has no host surface in that direction.
+Seat an internal part on a wall of a hollow host: move it along --along until it touches the host and write the contact point (0.5 mm into the host) as the joint location; --move none only sets the joint point from the closest contact pair. Reports the move, the contact support and a WARN when the part's centre of gravity lies outside its support. Idempotent; refuses when the part has no host surface in that direction. The data and the WARN give the support strip width (narrow side of the contact patch, normal to --dir), the CG distance outside the patch (cg_offset) and the largest gap between the part's bottom and the host under it (footprint_gap: the shim or tray height).
 
 ```
 plane design seat <path> <component> --host <str> [--along <str>] [--move <choice>] [--joint <str>] --why <str>

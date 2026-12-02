@@ -27,7 +27,7 @@ import yaml
 
 from . import __version__
 from .ids import ID_RE
-from .design import DESIGNS_DIR, REPO_ROOT, SCHEMA_PATH, STANDARDS_PATH, _is_archived, load_design
+from .design import DESIGNS_DIR, REPO_ROOT, SCHEMA_PATH, STANDARDS_PATH, is_archived, load_design
 from .index import design_entry, dumps, error_entry, index_extras
 from .ops import OpResult, call, registry
 from .surfaces import map_params
@@ -87,7 +87,7 @@ class Studio:
         for p in sorted(self.designs_dir.glob("*/plane.yaml")):
             did = p.parent.name
             seen.add(did)
-            if _is_archived(p):   # D129: metadata only, no check queued, no glb
+            if is_archived(p):   # D129: metadata only, no check queued, no glb
                 with self.lock:
                     e = self._placeholder(did, p)
                     e["pending"] = False

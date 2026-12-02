@@ -133,3 +133,22 @@ def test_rows_have_text(tmp_path):
             if row["status"] != "PASS":
                 assert row["title"], row["check_id"]
                 assert row["sentence"], row["check_id"]
+
+
+def test_build_index_archived_entries_are_tagged(tmp_path, monkeypatch):
+    import hangar.index as index_mod
+    from hangar.design import archived_designs
+    monkeypatch.setattr(index_mod, "design_entry",
+                        lambda design, out: {"id": design.data["id"], "name": "", "status": "", "morphology": {}})
+    out = tmp_path / "o"
+    res = CliRunner().invoke(cli_mod.cli, ["build-index", "--out", str(out), "--archived"])
+    assert res.exit_code == 0, res.output
+    archived = {p.parent.name for p in archived_designs()}
+    entries = json.loads((out / "index.json").read_text())["designs"]
+    tagged = [e["id"] for e in entries if e["id"] in archived]
+    assert tagged, "no archived entries were built"
+    for entry in entries:
+        if entry["id"] in archived:
+            assert entry.get("archived") is True, entry["id"]
+        else:
+            assert "archived" not in entry, entry["id"]
