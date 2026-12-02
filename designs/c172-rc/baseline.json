@@ -4,6 +4,12 @@
   "known": [
     {
       "check_id": "T1.kinematic_link",
+      "example": "range max of tail-elevator (30\u00b0): 1 pair(s) not checked \u2014 linkage path not modelled: elevator, tail-elevator-rod",
+      "key": "T1.kinematic_link|range max of tail-elevator (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: elevator, tail-elevator-rod|{\"parts\":[\"elevator\",\"tail-elevator-rod\"],\"pose\":\"range max of tail-elevator (30\u00b0)\",\"unchecked_pairs\":[\"tail-elevator-rod & elevator\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T1.kinematic_link",
       "example": "range max of wing-aileron-l (25\u00b0): 1 pair(s) not checked \u2014 linkage path not modelled: wing-aileron-l-horn, wing-aileron-l-rod",
       "key": "T1.kinematic_link|range max of wing-aileron-l (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: wing-aileron-l-horn, wing-aileron-l-rod|{\"parts\":[\"wing-aileron-l-horn\",\"wing-aileron-l-rod\"],\"pose\":\"range max of wing-aileron-l (25\u00b0)\",\"unchecked_pairs\":[\"wing-aileron-l-rod & wing-aileron-l-horn\"]}",
       "status": "SKIP"
@@ -12,12 +18,6 @@
       "check_id": "T1.kinematic_link",
       "example": "range max of wing-aileron-r (25\u00b0): 1 pair(s) not checked \u2014 linkage path not modelled: wing-aileron-r-horn, wing-aileron-r-rod",
       "key": "T1.kinematic_link|range max of wing-aileron-r (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: wing-aileron-r-horn, wing-aileron-r-rod|{\"parts\":[\"wing-aileron-r-horn\",\"wing-aileron-r-rod\"],\"pose\":\"range max of wing-aileron-r (25\u00b0)\",\"unchecked_pairs\":[\"wing-aileron-r-rod & wing-aileron-r-horn\"]}",
-      "status": "SKIP"
-    },
-    {
-      "check_id": "T1.kinematic_link",
-      "example": "range min of tail-elevator (-30\u00b0): 1 pair(s) not checked \u2014 linkage path not modelled: elevator, tail-elevator-rod",
-      "key": "T1.kinematic_link|range min of tail-elevator (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: elevator, tail-elevator-rod|{\"parts\":[\"elevator\",\"tail-elevator-rod\"],\"pose\":\"range min of tail-elevator (-30\u00b0)\",\"unchecked_pairs\":[\"tail-elevator-rod & elevator\"]}",
       "status": "SKIP"
     },
     {
@@ -334,7 +334,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "fuselage-tail: carries 1.4 N; rating is a placeholder, not checked",
+      "example": "fuselage-tail: carries 1.6 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|fuselage-tail: carries # N; rating is a placeholder, not checked|{\"joint\":\"fuselage-tail\"}",
       "status": "SKIP"
     },
@@ -370,31 +370,31 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-elevator-arm-rod: carries 0.9 N; rating is a placeholder, not checked",
+      "example": "tail-elevator-arm-rod: carries 0.8 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-elevator-arm-rod: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-elevator-arm-rod\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-elevator-horn-mount: carries 0.6 N; rating is a placeholder, not checked",
+      "example": "tail-elevator-horn-mount: carries 0.4 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-elevator-horn-mount: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-elevator-horn-mount\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-elevator-horn-pin: carries 0.1 N; rating is a placeholder, not checked",
+      "example": "tail-elevator-horn-pin: carries 0.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-elevator-horn-pin: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-elevator-horn-pin\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-elevator-servo-arm: carries 0.9 N; rating is a placeholder, not checked",
+      "example": "tail-elevator-servo-arm: carries 0.8 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-elevator-servo-arm: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-elevator-servo-arm\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-elevator: carries 0.6 N; rating is a placeholder, not checked",
+      "example": "tail-elevator: carries 0.5 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-elevator: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-elevator\"}",
       "status": "SKIP"
     },

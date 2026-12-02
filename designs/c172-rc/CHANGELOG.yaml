@@ -4787,3 +4787,607 @@
       follower_end: wing-aileron-l-horn-pin
   why: 'U16.4 D126: aileron arm offset -8, deflection 19.0 for up 20 / down 15 (left)'
   kind: modify
+- date: '2026-12-01T22:17:19Z'
+  key: attachments[tail-elevator].hinge_from
+  old: null
+  new: generator
+  why: Opt tail hinges in to the generator-derived pivot and axis (T174, W34-B3);
+    elevator axis flips -y to +y, range [-30,30] symmetric so unchanged
+  kind: add
+- date: '2026-12-01T22:17:19Z'
+  key: attachments[tail-rudder].hinge_from
+  old: null
+  new: generator
+  why: Opt tail hinges in to the generator-derived pivot and axis (T174, W34-B3);
+    elevator axis flips -y to +y, range [-30,30] symmetric so unchanged
+  kind: add
+- date: '2026-12-01T22:17:35Z'
+  key: mechanisms[tail-elevator-drive].expect
+  old:
+  - attachment: tail-elevator
+    ratio: -0.59
+  new:
+  - attachment: tail-elevator
+    ratio: 0.59
+  why: 'Re-declare elevator-drive expected ratio: derived elevator axis is +y, sign
+    flips (W34-B3)'
+  kind: modify
+- date: '2026-12-01T22:22:11Z'
+  key: components[tail-elevator-arm]
+  old:
+    id: tail-elevator-arm
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 584.5
+        - 9
+        - -10.8
+        end:
+        - 584.9601
+        - 2.6493
+        - -10.8
+        diameter: 1.5
+        chord: 4
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: laser-cut
+      machine: jacobs-laser
+  new:
+    id: tail-elevator-arm
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 584.5
+        - 9
+        - -10.8
+        end:
+        - 587.4889
+        - 5.4095
+        - -10.8
+        diameter: 1.5
+        chord: 4
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: laser-cut
+      machine: jacobs-laser
+  why: 'W34-B3: regenerate elevator linkage on the derived hinge'
+  kind: modify
+- date: '2026-12-01T22:22:11Z'
+  key: components[tail-elevator-rod]
+  old:
+    id: tail-elevator-rod
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 584.9601
+        - 2.6493
+        - -10.8
+        end:
+        - 732.7294
+        - 13.3555
+        - -10.8
+        diameter: 1.5
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: purchased
+  new:
+    id: tail-elevator-rod
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 587.4889
+        - 5.4095
+        - -10.8
+        end:
+        - 736.5872
+        - 129.5259
+        - -10.8
+        diameter: 1.5
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: purchased
+  why: 'W34-B3: regenerate elevator linkage on the derived hinge'
+  kind: modify
+- date: '2026-12-01T22:22:11Z'
+  key: components[tail-elevator-horn]
+  old:
+    id: tail-elevator-horn
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 734.167
+        - 15
+        - -2.3378
+        end:
+        - 734.7899
+        - 15
+        - -11.7978
+        diameter: 1.5
+        chord: 4
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: laser-cut
+      machine: jacobs-laser
+  new:
+    id: tail-elevator-horn
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 737.5253
+        - 132.3388
+        - -1.9304
+        end:
+        - 738.1917
+        - 132.3017
+        - -11.8034
+        diameter: 1.5
+        chord: 4
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: laser-cut
+      machine: jacobs-laser
+  why: 'W34-B3: regenerate elevator linkage on the derived hinge'
+  kind: modify
+- date: '2026-12-01T22:22:11Z'
+  key: components[tail-elevator-pin]
+  old:
+    id: tail-elevator-pin
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 734.7242
+        - 14.1
+        - -10.8
+        end:
+        - 734.7242
+        - 12.9
+        - -10.8
+        diameter: 1.5
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 0.2
+    manufacturing:
+      method: purchased
+  new:
+    id: tail-elevator-pin
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 738.1243
+        - 131.4054
+        - -10.8023
+        end:
+        - 738.1243
+        - 130.2055
+        - -10.7977
+        diameter: 1.5
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 0.2
+    manufacturing:
+      method: purchased
+  why: 'W34-B3: regenerate elevator linkage on the derived hinge'
+  kind: modify
+- date: '2026-12-01T22:22:11Z'
+  key: attachments[tail-elevator-arm-rod]
+  old:
+    id: tail-elevator-arm-rod
+    parent: tail-elevator-arm
+    child: tail-elevator-rod
+    method: hinge
+    location:
+    - 584.9601
+    - 2.6493
+    - -10.8
+    embed_ok: true
+    rated_load_n: 10
+    kinematic_link: true
+    rating_basis: placeholder
+  new:
+    id: tail-elevator-arm-rod
+    parent: tail-elevator-arm
+    child: tail-elevator-rod
+    method: hinge
+    location:
+    - 587.4889
+    - 5.4095
+    - -10.8
+    embed_ok: true
+    rated_load_n: 10
+    rating_basis: placeholder
+    kinematic_link: true
+  why: 'W34-B3: regenerate elevator linkage on the derived hinge'
+  kind: modify
+- date: '2026-12-01T22:22:11Z'
+  key: attachments[tail-elevator-horn-mount]
+  old:
+    id: tail-elevator-horn-mount
+    parent: elevator
+    child: tail-elevator-horn
+    method: glued
+    location:
+    - 734.2327
+    - 15
+    - -3.3357
+    embed_ok: true
+    rated_load_n: 10
+    rating_basis: placeholder
+  new:
+    id: tail-elevator-horn-mount
+    parent: elevator
+    child: tail-elevator-horn
+    method: glued
+    location:
+    - 737.5926
+    - 132.335
+    - -2.9281
+    embed_ok: true
+    rated_load_n: 10
+    rating_basis: placeholder
+  why: 'W34-B3: regenerate elevator linkage on the derived hinge'
+  kind: modify
+- date: '2026-12-01T22:22:11Z'
+  key: attachments[tail-elevator-horn-pin]
+  old:
+    id: tail-elevator-horn-pin
+    parent: tail-elevator-horn
+    child: tail-elevator-pin
+    method: bolted
+    location:
+    - 734.7242
+    - 13.5
+    - -10.8
+    embed_ok: true
+    rated_load_n: 10
+    rating_basis: placeholder
+  new:
+    id: tail-elevator-horn-pin
+    parent: tail-elevator-horn
+    child: tail-elevator-pin
+    method: bolted
+    location:
+    - 738.1243
+    - 130.8054
+    - -10.8
+    embed_ok: true
+    rated_load_n: 10
+    rating_basis: placeholder
+  why: 'W34-B3: regenerate elevator linkage on the derived hinge'
+  kind: modify
+- date: '2026-12-01T23:58:01Z'
+  key: components[tail-elevator-arm]
+  old:
+    id: tail-elevator-arm
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 584.5
+        - 9
+        - -10.8
+        end:
+        - 587.4889
+        - 5.4095
+        - -10.8
+        diameter: 1.5
+        chord: 4
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: laser-cut
+      machine: jacobs-laser
+  new:
+    id: tail-elevator-arm
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 584.5
+        - 9
+        - -10.8
+        end:
+        - 584.9546
+        - 2.6841
+        - -10.8
+        diameter: 1.5
+        chord: 4
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: laser-cut
+      machine: jacobs-laser
+  why: 'W34-B3 review fix: station negated for the +y derived axis, horn back near
+    y 13'
+  kind: modify
+- date: '2026-12-01T23:58:01Z'
+  key: components[tail-elevator-rod]
+  old:
+    id: tail-elevator-rod
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 587.4889
+        - 5.4095
+        - -10.8
+        end:
+        - 736.5872
+        - 129.5259
+        - -10.8
+        diameter: 1.5
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: purchased
+  new:
+    id: tail-elevator-rod
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 584.9546
+        - 2.6841
+        - -10.8
+        end:
+        - 729.5829
+        - 13.094
+        - -10.8
+        diameter: 1.5
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: purchased
+  why: 'W34-B3 review fix: station negated for the +y derived axis, horn back near
+    y 13'
+  kind: modify
+- date: '2026-12-01T23:58:01Z'
+  key: components[tail-elevator-horn]
+  old:
+    id: tail-elevator-horn
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 737.5253
+        - 132.3388
+        - -1.9304
+        end:
+        - 738.1917
+        - 132.3017
+        - -11.8034
+        diameter: 1.5
+        chord: 4
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: laser-cut
+      machine: jacobs-laser
+  new:
+    id: tail-elevator-horn
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 731.0287
+        - 14.7681
+        - -2.6719
+        end:
+        - 731.6451
+        - 14.7338
+        - -11.8034
+        diameter: 1.5
+        chord: 4
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 1
+    manufacturing:
+      method: laser-cut
+      machine: jacobs-laser
+  why: 'W34-B3 review fix: station negated for the +y derived axis, horn back near
+    y 13'
+  kind: modify
+- date: '2026-12-01T23:58:01Z'
+  key: components[tail-elevator-pin]
+  old:
+    id: tail-elevator-pin
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 738.1243
+        - 131.4054
+        - -10.8023
+        end:
+        - 738.1243
+        - 130.2055
+        - -10.7977
+        diameter: 1.5
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 0.2
+    manufacturing:
+      method: purchased
+  new:
+    id: tail-elevator-pin
+    type: other
+    geometry:
+      generator: strut
+      params:
+        start:
+        - 731.5777
+        - 13.8376
+        - -10.8023
+        end:
+        - 731.5777
+        - 12.6376
+        - -10.7977
+        diameter: 1.5
+    position:
+    - 0
+    - 0
+    - 0
+    mass_g: 0.2
+    manufacturing:
+      method: purchased
+  why: 'W34-B3 review fix: station negated for the +y derived axis, horn back near
+    y 13'
+  kind: modify
+- date: '2026-12-01T23:58:01Z'
+  key: attachments[tail-elevator-arm-rod]
+  old:
+    id: tail-elevator-arm-rod
+    parent: tail-elevator-arm
+    child: tail-elevator-rod
+    method: hinge
+    location:
+    - 587.4889
+    - 5.4095
+    - -10.8
+    embed_ok: true
+    rated_load_n: 10
+    kinematic_link: true
+    rating_basis: placeholder
+  new:
+    id: tail-elevator-arm-rod
+    parent: tail-elevator-arm
+    child: tail-elevator-rod
+    method: hinge
+    location:
+    - 584.9546
+    - 2.6841
+    - -10.8
+    embed_ok: true
+    rated_load_n: 10
+    rating_basis: placeholder
+    kinematic_link: true
+  why: 'W34-B3 review fix: station negated for the +y derived axis, horn back near
+    y 13'
+  kind: modify
+- date: '2026-12-01T23:58:01Z'
+  key: attachments[tail-elevator-horn-mount]
+  old:
+    id: tail-elevator-horn-mount
+    parent: elevator
+    child: tail-elevator-horn
+    method: glued
+    location:
+    - 737.5926
+    - 132.335
+    - -2.9281
+    embed_ok: true
+    rated_load_n: 10
+    rating_basis: placeholder
+  new:
+    id: tail-elevator-horn-mount
+    parent: elevator
+    child: tail-elevator-horn
+    method: glued
+    location:
+    - 731.0961
+    - 14.7644
+    - -3.6697
+    embed_ok: true
+    rated_load_n: 10
+    rating_basis: placeholder
+  why: 'W34-B3 review fix: station negated for the +y derived axis, horn back near
+    y 13'
+  kind: modify
+- date: '2026-12-01T23:58:01Z'
+  key: attachments[tail-elevator-horn-pin]
+  old:
+    id: tail-elevator-horn-pin
+    parent: tail-elevator-horn
+    child: tail-elevator-pin
+    method: bolted
+    location:
+    - 738.1243
+    - 130.8054
+    - -10.8
+    embed_ok: true
+    rated_load_n: 10
+    rating_basis: placeholder
+  new:
+    id: tail-elevator-horn-pin
+    parent: tail-elevator-horn
+    child: tail-elevator-pin
+    method: bolted
+    location:
+    - 731.5777
+    - 13.2376
+    - -10.8
+    embed_ok: true
+    rated_load_n: 10
+    rating_basis: placeholder
+  why: 'W34-B3 review fix: station negated for the +y derived axis, horn back near
+    y 13'
+  kind: modify
