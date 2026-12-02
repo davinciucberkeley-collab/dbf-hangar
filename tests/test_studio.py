@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import queue
+import re
 import shutil
 import threading
 import time
@@ -25,11 +26,20 @@ FIXTURES = Path(__file__).parent / "fixtures"
 EXAMPLE = design_mod.DESIGNS_DIR / "example-tailsitter-wing"
 
 
+def _copy_live_example(dst):
+    """Copy the example as a live design. The repo copy is archived (status: retired, D133), and Studio gives
+    archived designs metadata-only entries with no checks; these tests exercise the live path, so the sandbox
+    copy (only) is un-retired. The archived behaviour is covered by test_archived_designs."""
+    shutil.copytree(EXAMPLE, dst)
+    p = dst / "plane.yaml"
+    p.write_text(re.sub(r"(?m)^status: retired$", "status: concept", p.read_text(encoding="utf-8")), encoding="utf-8")
+
+
 @pytest.fixture
 def sandbox(tmp_path, monkeypatch):
     """A designs/ folder holding only the example design, and a private .studio/ cache."""
     designs = tmp_path / "designs"
-    shutil.copytree(EXAMPLE, designs / "example-tailsitter-wing")
+    _copy_live_example(designs / "example-tailsitter-wing")
     for mod in (cli, design_mod, studio):
         monkeypatch.setattr(mod, "DESIGNS_DIR", designs, raising=False)
     monkeypatch.setattr(studio, "STUDIO_DIR", tmp_path / ".studio")
@@ -448,7 +458,7 @@ def test_a_studio_keeps_to_the_folders_it_was_built_with(sandbox, tmp_path, monk
     monkeypatch.setattr(studio, "design_entry", held)
     a = studio.Studio()
     two = tmp_path / "two"
-    shutil.copytree(EXAMPLE, two / "designs" / did)
+    _copy_live_example(two / "designs" / did)
     sentinel = two / ".studio" / "data" / f"{did}-0123456789ab.glb"
     sentinel.parent.mkdir(parents=True)
     sentinel.write_text("x", encoding="utf-8")

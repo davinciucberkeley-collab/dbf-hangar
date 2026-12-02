@@ -4,7 +4,7 @@ schema_version: "1.0"
 id: example-tailsitter-wing
 name: Example twin-motor tailsitter flying wing
 authors: [platform bootstrap]
-status: concept
+status: retired
 description: >
   Swept flying wing with two tractor motors on leading-edge pods and wingtip fins that double as
   landing legs. Foamboard and laser-cut ply, sized for the Jacobs shop.

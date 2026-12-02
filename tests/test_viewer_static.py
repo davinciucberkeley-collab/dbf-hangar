@@ -4,6 +4,7 @@ from __future__ import annotations
 import functools
 import json
 import os
+import re
 import shutil
 import threading
 import time
@@ -43,8 +44,16 @@ def _serve(handler):
     return httpd
 
 
+def _copy_live_example(dst: Path):
+    """Copy the example as a live design. The repo copy is archived (status: retired, D133) and the viewer picker
+    hides archived designs; these tests drive the live example, so only the copy is un-retired."""
+    shutil.copytree(EXAMPLE, dst)
+    p = dst / "plane.yaml"
+    p.write_text(re.sub(r"(?m)^status: retired$", "status: concept", p.read_text(encoding="utf-8")), encoding="utf-8")
+
+
 def _seed(designs: Path):
-    shutil.copytree(EXAMPLE, designs / "example-tailsitter-wing")
+    _copy_live_example(designs / "example-tailsitter-wing")
     shutil.copytree(FIXTURES / "four-bar", designs / "four-bar")
     (designs / "mech-good").mkdir()
     shutil.copy(FIXTURES / "mech-good.yaml", designs / "mech-good" / "plane.yaml")

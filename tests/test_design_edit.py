@@ -13,6 +13,13 @@ from hangar.ops import call
 from hangar.ops import edit
 
 EXAMPLE_DIR = design_mod.DESIGNS_DIR / "example-tailsitter-wing"
+
+
+def _log_bytes(d):
+    """The design's CHANGELOG.yaml bytes, or b"" if it has none. The example already carries a D133 status entry,
+    so tests compare what an operation appends rather than the whole file."""
+    p = d / "CHANGELOG.yaml"
+    return p.read_bytes() if p.exists() else b""
 CONCEPT_A_DIR = design_mod.REPO_ROOT / "tests" / "fixtures" / "concept-a-frozen"
 
 
@@ -50,6 +57,7 @@ def test_set_changes_one_value_keeps_comments_and_logs(tmp_concept_a):
 
 
 def test_set_changes_only_target_bytes_on_crlf_with_comment(tmp_example):
+    log0 = _log_bytes(tmp_example)
     p = tmp_example / "plane.yaml"
     raw = p.read_bytes().replace(b"\r\n", b"\n")
     raw = _swap(raw, b"id: battery\n", b"mass_g: 250\n", b"mass_g: 250   # measured\n")
@@ -62,8 +70,10 @@ def test_set_changes_only_target_bytes_on_crlf_with_comment(tmp_example):
     r = call("design.set", path=str(tmp_example), key="components[battery].position[0]", value="100", why="move")
     assert r.ok, r.messages
     assert p.read_bytes() == _swap(after1, b"id: battery\r\n", b"position: [140, 0, -27.5]", b"position: [100, 0, -27.5]")
-    log = (tmp_example / "CHANGELOG.yaml").read_bytes()
-    assert log.count(b"\n") == log.count(b"\r\n") > 0     # the log follows the file's line endings
+    log = _log_bytes(tmp_example)
+    assert log.startswith(log0)
+    tail = log[len(log0):]
+    assert tail.count(b"\n") == tail.count(b"\r\n") > 0     # the appended entries follow the file's line endings
 
 
 def test_set_rejects_bad_path_and_type_without_writing(tmp_concept_a):
@@ -115,6 +125,7 @@ def test_copy_makes_new_design_with_new_id(tmp_path, monkeypatch):
 def test_sweep_never_touches_source(tmp_example, tmp_path, monkeypatch):
     monkeypatch.setattr(edit, "SWEEP_ROOT", tmp_path / "sweeps")
     before = (tmp_example / "plane.yaml").read_bytes()
+    log0 = _log_bytes(tmp_example)
     r = call("design.sweep", path=str(tmp_example), key="components[battery].position[0]", values=["100", "140"])
     assert r.ok, r.messages
     rows = r.data["rows"]
@@ -122,7 +133,7 @@ def test_sweep_never_touches_source(tmp_example, tmp_path, monkeypatch):
     assert set(rows[0]) == {"value", "accepted", "mass_g", "static_margin", "stall_speed_mps", "hover_tw", "failures"}
     assert isinstance(rows[0]["failures"], list) and rows[0]["mass_g"] > 0
     assert (tmp_example / "plane.yaml").read_bytes() == before
-    assert not (tmp_example / "CHANGELOG.yaml").exists()
+    assert _log_bytes(tmp_example) == log0, "a sweep must not write the source's CHANGELOG"
     assert (Path(r.data["sweep_dir"]) / "1" / "plane.yaml").is_file()
     assert Path(r.data["sweep_dir"]).parent == tmp_path / "sweeps" / "example-tailsitter-wing"
 
@@ -755,12 +766,15 @@ def test_list_flags_preserve_crlf(tmp_example):
     p = tmp_example / "plane.yaml"
     raw = p.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
     p.write_bytes(raw)
+    log0 = _log_bytes(tmp_example)
     assert _list_op(tmp_example, "authors", append="second author").ok
     assert p.read_bytes() == raw.replace(AUTHORS_ONE.encode(), b'authors: [platform bootstrap, "second author"]')
     assert _list_op(tmp_example, "authors", remove="second author").ok
     assert p.read_bytes() == raw
-    log = (tmp_example / "CHANGELOG.yaml").read_bytes()
-    assert log.count(b"\n") == log.count(b"\r\n") > 0
+    log = _log_bytes(tmp_example)
+    assert log.startswith(log0)
+    tail = log[len(log0):]
+    assert tail.count(b"\n") == tail.count(b"\r\n") > 0
 
 
 def test_append_item_and_remove_item_return_text_old_and_new(tmp_example):
