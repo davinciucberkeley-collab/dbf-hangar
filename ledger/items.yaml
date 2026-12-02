@@ -6465,3 +6465,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-01'
+  - id: T189
+    kind: task
+    text: 'design new: default template is the archived example-tailsitter-wing and copies inherit its CHANGELOG (only entry: retired); default to a live template and do not copy the source CHANGELOG; dedupe _copy_live_example in tests and assert its substitution'
+    source: reviews/2026-11-25-w34b.md 40
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-02'
