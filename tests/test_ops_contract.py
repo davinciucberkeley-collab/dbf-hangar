@@ -47,7 +47,9 @@ def test_cli_exposes_every_registered_op(cli_runner):
 def test_old_validate_alias_matches_new(cli_runner):
     a = cli_runner.invoke(cli, ["validate", str(EXAMPLE_DIR), "--format", "json"])
     b = cli_runner.invoke(cli, ["design", "validate", str(EXAMPLE_DIR), "--json"])
-    assert json.loads(a.output)["accepted"] == json.loads(b.output)["data"]["accepted"]
+    # stdout only: CliRunner.output mixes in stderr, and a Python UserWarning from core (asb_derivatives) reaches stderr
+    # whenever pytest's warnings capture is off, which breaks the JSON parse. The CLI's JSON contract is on stdout.
+    assert json.loads(a.stdout)["accepted"] == json.loads(b.stdout)["data"]["accepted"]
 
 
 def test_unknown_component_type_gives_skip_not_crash(tmp_design_with_type_wingletz):
