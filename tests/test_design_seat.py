@@ -2,12 +2,15 @@
 import shutil
 from pathlib import Path
 
+import numpy as np
 import pytest
+import trimesh
 import yaml
 
 from hangar.ops import call
 from hangar.design import load_design
 from hangar.checks import validate
+from hangar.ops.bay import _support_geometry
 
 FIX = Path(__file__).parent / "fixtures" / "seat"
 ROOT = Path(__file__).parent.parent
@@ -187,3 +190,12 @@ def test_cg_warning_is_actionable(tmp_path):
     assert 3.5 <= d["support"]["strip_mm"] <= 5.01
     assert d["footprint_gap_mm"] == pytest.approx(0.0, abs=0.01)
     assert 10.0 <= d["cg_offset_mm"] <= 11.0
+
+
+def test_strip_is_minimum_hull_width():
+    meshes = [trimesh.creation.box((10, 10, 10))]
+    d = np.array([0.0, 0.0, -1.0])
+    support = np.array([[0, 0, 0], [10, 10, 0], [1, 0, 0], [11, 10, 0]], float)
+    assert _support_geometry(meshes, support, d)[2] == pytest.approx(0.7071, abs=0.01)
+    support = np.array([[0, 0, 0], [20, 0, 0], [0, 4, 0], [20, 4, 0]], float)
+    assert _support_geometry(meshes, support, d)[2] == pytest.approx(4.0, abs=0.01)
