@@ -6421,3 +6421,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-01'
+  - id: T186
+    kind: task
+    text: 'Two fast tests fail on main 8b04140 (found by W34-B8): test_ops_contract::test_old_validate_alias_matches_new, test_seed::test_package_is_hangar_and_cli_still_plane; CI green, so likely local-env only; confirm and fix'
+    source: W34-B8 D133 report
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-01'
