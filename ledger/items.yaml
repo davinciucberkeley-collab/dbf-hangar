@@ -6388,3 +6388,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-01'
+  - id: T184
+    kind: task
+    text: 'c172-rc shows 2 tier-1 FAILs (servo overlap, contact) in local Studio/validate with the local CAD overlay (C:/Users/trist/parts-cad), 0 FAIL with PLANE_CAD_OVERLAY=off; probable cause: overlay servo meshes differ from library frames (unverified)'
+    source: W34-T17 walkthrough f14e718
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-01'
