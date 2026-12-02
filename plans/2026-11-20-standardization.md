@@ -863,6 +863,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W34-B6 | `builder-plus` | Sonnet | T182 `_from_manifold` perf per `briefs/T182-from-manifold-perf.md` | branch `std/t182-from-manifold` | brief pass check; hashes equal; CI green |
 | W34-B7 | `builder-plus` | Sonnet | T167 ES3054HV orientation per `briefs/T167-es3054hv-orientation.md` (D130) | branch `std/t167-es3054hv` | brief pass check; CI green |
 | W34-G4 | `design-engineer` | Sonnet | T167 / D131: re-place mec-001-l/r and the servo arms on concept-a-test-refactor for the rebuilt ES3054HV mesh, plane CLI only | branch `std/t167-design` (from `std/t167-es3054hv`), designs/concept-a-test-refactor only | baseline check 0 regressions vs main; no threshold change |
+| W34-G5 | `design-engineer` | Sonnet | T185: lay the concept-a-test-refactor ES3054HV servos on their side (shaft spanwise) and regenerate their linkages, plane CLI only | branch `std/t185-servo-lay-flat`, designs/concept-a-test-refactor only | baseline check 0 regressions; servo inside the skin; throws reported |
 
 **Permissions for W4 (A and B):** read the whole repo; write `plans/2026-11-20-standardization/briefs/`, worktrees `C:/Users/trist/wt/<unit>`, `reviews/`; commands `git worktree|branch|commit|push` on `std/*`, `git push origin main` (conductor, after ACCEPT), `python -m pytest`, `plane *`, `npx playwright` (Studio fixes), `gh run list|view`. No PRs (D30). Same allow-list as W3 (`.claude/settings.local.json`); nothing new.
 
