@@ -6432,3 +6432,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-01'
+  - id: T187
+    kind: task
+    text: 'U8.1: one-page docs/quickstart.md, first 30 minutes: clone, install, plane design validate, plane design set, propose/PR; every command checked on a fresh clone; linked from README and team-guide (external review suggestion, Tristan P357)'
+    source: P357
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-01'
