@@ -670,3 +670,10 @@
   new: 450 - $span_mm/2 - 379.858
   why: 'T129: placement follows parameters.span_mm'
   kind: modify
+- date: '2026-12-02T05:15:00Z'
+  key: status
+  old: designed
+  new: retired
+  why: 'Retire per D133 (Tristan P348): archived, hidden from enumeration, nothing
+    deleted'
+  kind: modify

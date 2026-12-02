@@ -1,0 +1,7 @@
+- date: '2026-12-02T05:15:12Z'
+  key: status
+  old: concept
+  new: retired
+  why: 'Retire per D133 (Tristan P348): archived, hidden from enumeration, nothing
+    deleted'
+  kind: modify

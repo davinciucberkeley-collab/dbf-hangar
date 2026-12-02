@@ -2253,3 +2253,10 @@
   why: 'T167: bay removed the pocket floor; glue point moves to the servo side face
     / bay wall (y=206.5)'
   kind: modify
+- date: '2026-12-02T05:14:58Z'
+  key: status
+  old: designed
+  new: retired
+  why: 'Retire per D133 (Tristan P348): archived, hidden from enumeration, nothing
+    deleted'
+  kind: modify
