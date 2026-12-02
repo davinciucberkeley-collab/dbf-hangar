@@ -7,7 +7,7 @@ url: https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v
 mass_g: 20.0
 dimensions_mm: [35.0, 35.0, 9.6]
 cad_status: representative-envelope
-cad_source: designs/concept-a/meshes/prp-003.stl (imported from DBF-Combined @ a93f14d; not vendor CAD)
+cad_source: "designs/concept-a/meshes/prp-003.stl (imported from DBF-Combined @ a93f14d; not vendor CAD); D127: mesh regenerated as a filled box from dimensions_mm (the imported shape was 48 % of its box)"
 verified: {by: DBF-Combined BOM-A.csv @ a93f14da, date: '2026-11-14', method: browser}
 geometry:
   generator: mesh_file

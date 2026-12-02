@@ -9,6 +9,7 @@ import yaml
 from hangar.geom import registry
 
 PARTS = Path(__file__).resolve().parents[1] / "knowledge" / "parts"
+TATTU_BOX_MM3 = 37.0 * 106.7 * 36.2
 
 
 def meshed():
@@ -52,7 +53,7 @@ def test_tattu_numbers():
     assert abs(m.extents[0] - 37.0) <= 0.1
     assert abs(m.extents[1] - 106.7) <= 0.1
     assert abs(m.extents[2] - 36.2) <= 0.1
-    assert abs(m.volume - 106353) <= 106353 * 1e-3
+    assert abs(m.volume - TATTU_BOX_MM3) <= TATTU_BOX_MM3 * 1e-3
     assert part["mass_g"] == 270.0
     assert part["dimensions_mm"] == [37.0, 106.7, 36.2]
 
@@ -71,4 +72,4 @@ def test_library_loader_still_builds_it(tmp_path):
     assert len(parts) == 1
     mesh = parts[0]
     assert mesh.is_watertight
-    assert abs(mesh.volume - 106353) <= 106353 * 1e-3
+    assert abs(mesh.volume - TATTU_BOX_MM3) <= TATTU_BOX_MM3 * 1e-3
