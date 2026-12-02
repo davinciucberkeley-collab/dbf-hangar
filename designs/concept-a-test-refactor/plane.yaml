@@ -1043,6 +1043,7 @@ components:
     # planform: amodel/common.py line 32 `C, B = 0.245, 0.90` (chord, span, DOC STRUCTURES s1); origin = frame origin at the wing LE (common.py line 12); rectangular, no sweep/dihedral constants in common.py
     planform: {lifting_surface: {span: 900, root_chord: 245, tip_chord: 245, sweep_le_deg: 0, dihedral_deg: 0, mirrored: true, airfoil: S5010}, origin: [0, 0, 0]}
     manufacturing: {method: hotwire-foam}
+    cavities: [{geometry: {box: {size: [29, 13.6, 28]}}, position: [141.2, 200, -19.3], description: "bay for mec-001-r"}, {geometry: {box: {size: [29, 13.6, 28]}}, position: [141.2, -200, -19.3], description: "bay for mec-001-l"}]
 
   # WNG-002 wing: Spar, CF tube 12x10 x 0.90 m
   # src: PARTS[WNG-002].mass_g 49.8 (redesign/qp/A/cad/amodel, via a_model.PARTS); geometry rebuilt from 1 body(ies) + 0 cut(s) (dbf_geometry), STL in meshes/; manufacturing: cut from the tube stock (parts-a.csv: Made (cut from the ... tube))
@@ -1245,7 +1246,7 @@ components:
     type: servo
     description: "Servo EMAX ES3054HV (R), library part"
     geometry: {generator: library_part, params: {part: emax-es3054hv-servo}}
-    position: [141.2, 200, 2.15]
+    position: [141.2, 200, -2.4]
     mass_g: 20.5
     material: "plastic / metal gear"
     manufacturing: {method: purchased, part_number: "BOM M01"}
@@ -1253,7 +1254,7 @@ components:
     type: servo
     description: "Servo EMAX ES3054HV (L), library part"
     geometry: {generator: library_part, params: {part: emax-es3054hv-servo}}
-    position: [141.2, -200, 2.15]
+    position: [141.2, -200, -2.4]
     mass_g: 20.5
     material: "plastic / metal gear"
     manufacturing: {method: purchased, part_number: "BOM M01"}
@@ -1709,8 +1710,8 @@ attachments:
   # E-ASM-01 CT-TIE (WNG-001 -> HRD-001): hardware lump
   # rating [placeholder] placeholder - not from source: CT-TIE has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 1.15 N, rounded up)
   - {id: E-ASM-01, parent: wng-001, child: hrd-001, method: zip-tie, location: [100, 0, 0], rated_load_n: 1.2, rating_basis: placeholder, connection: CT-TIE}
-  - {id: e-mec-01, parent: wng-001, child: mec-001-r, method: glued, location: [140.505, 199.75, -6.3], rated_load_n: 181.2, rating_basis: derived, connection: CT-EPOXY}
-  - {id: e-mec-06, parent: wng-001, child: mec-001-l, method: glued, location: [140.505, -200.25, -6.3], rated_load_n: 181.2, rating_basis: derived, connection: CT-EPOXY}
+  - {id: e-mec-01, parent: wng-001, child: mec-001-r, method: glued, location: [140.505, 206.5, -5], rated_load_n: 181.2, rating_basis: derived, connection: CT-EPOXY}
+  - {id: e-mec-06, parent: wng-001, child: mec-001-l, method: glued, location: [140.505, -206.5, -5], rated_load_n: 181.2, rating_basis: derived, connection: CT-EPOXY}
   - {id: mec-r-servo-arm, parent: mec-001-r, child: mec-r-arm, method: bolted, location: [130.5, 200, 11.96], embed_ok: true, rated_load_n: 931.5, rating_basis: derived, articulation: {type: revolute, pivot: [130.5, 200, 11.96], axis: [0, 0, 1], range_deg: [-30, 30]}, connection: CT-SERVO-SPLINE}
   - {id: mec-r-arm-rod, parent: mec-r-arm, child: mec-r-rod, method: hinge, location: [133.4968, 211.6198, 11.96], embed_ok: true, rated_load_n: 73, rating_basis: sourced, kinematic_link: true, connection: CT-CLEVIS}
   - {id: mec-r-horn-mount, parent: wng-006-r, child: mec-r-horn, method: glued, location: [189.702, 195, -0.5287], embed_ok: true, rated_load_n: 0.7, rating_basis: derived, connection: CT-EPOXY}

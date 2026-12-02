@@ -5,16 +5,16 @@ vendor: RMRC
 part_number: EMAX ES3054HV servo
 url: https://www.readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo
 mass_g: 20.5
-dimensions_mm: [28.4, 26.7, 16.9]
+dimensions_mm: [28.4, 13.0, 30.62]
 cad_status: representative-envelope
-cad_source: designs/concept-a/meshes/mec-001-l.stl (imported from DBF-Combined @ a93f14d; not vendor CAD)
+cad_source: "designs/concept-a/meshes/mec-001-l.stl (imported from DBF-Combined @ a93f14d; not vendor CAD); T167: mesh rebuilt as a 28.4 x 13 x 26.7 mm box with the spline on the 28.4 x 13 face (estimate, not measured)"
 verified: {by: DBF-Combined BOM-A.csv @ a93f14da, date: '2026-11-15', method: browser}
 geometry:
   generator: mesh_file
   params: {file: mesh.stl}
 frames:
-  output: {point: [-10.7, 0, 8.46], axis: [0, 0, 1]}
-  mount_face: {point: [0, 0, 4.54], normal: [0, 0, 1]}
-frames_source: "estimate from mesh.stl (no transform; envelope box 28.4 x 26.7 x 13 plus a spline stub): spline cluster (vertices z>7.3, span 4.0 x 4.0 mm, centre x -10.7 y 0) rises from the box top face z=4.54 to its top z=8.46, so output = cluster centre at z=8.46, axis +z; the mesh has no ear flanges, so mount_face is the box top face z=4.54; replace when measured"
-ports: {signal: {point: [14.2, 0, -3.46], direction: [1, 0, 0]}}
-ports_source: "estimate from mesh.stl: no lead exit modelled; signal at the end face opposite the spline (x=+14.2), 8 mm below the box top face z=4.54; replace when measured"
+  output: {point: [-10.7, 0, 15.31], axis: [0, 0, 1]}
+  mount_face: {point: [0, 0, 11.39], normal: [0, 0, 1]}
+frames_source: "estimate from the rebuilt mesh.stl (T167): 28.4 x 13 x 26.7 box plus a 4.0 x 4.0 x 3.92 spline stub; shaft exits the 28.4 x 13 face (+z) as on the real servo; output = stub top centre (x -10.7, y 0, z 15.31), mount_face = box top face z=11.39; replace when measured"
+ports: {signal: {point: [14.2, 0, 3.39], direction: [1, 0, 0]}}
+ports_source: "estimate from the rebuilt mesh.stl (T167): no lead exit modelled; signal at the end face opposite the spline (x=+14.2), 8 mm below the box top face z=11.39; replace when measured"
