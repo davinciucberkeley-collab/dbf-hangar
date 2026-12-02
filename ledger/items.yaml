@@ -6338,10 +6338,10 @@ items:
     text: 'design seat follow-up: document strip/footprint_gap/cg_offset in the op help summary (regenerate docs/cli.md) and measure the strip width along the contact patch principal axes instead of fixed axes (review W34-R2 36b).'
     source: reviews/2026-11-25-w34b.md 36b
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 00833d6
     decided_in: ''
     updated: '2026-12-01'
   - id: T180
@@ -6382,10 +6382,10 @@ items:
     text: "Review nits from T181 (W34-R3 39) and T180 (W34-R2 38): Studio imports private _is_archived; build-index --archived entries lack archived: true; viewer reload() can fall back to an archived design; test_baseline_check_all_skips_archived takes 426 s locally (monkeypatch or mark slow); checks.py:525 missing space in 'label =a.get'"
     source: reviews/2026-11-25-w34c.md 39; reviews/2026-11-25-w34b.md 38
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 00833d6
     decided_in: ''
     updated: '2026-12-01'
   - id: T184
