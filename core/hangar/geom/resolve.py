@@ -213,6 +213,68 @@ def regeneration_report(old_text: str, new_text: str, plane_path: Path) -> dict 
             "failing": {cid: msg for cid, msg in new_err.items()}, "interference": inter}
 
 
+def _pair_dirty(old: dict, new: dict, base_dir, content_key=None):
+    """dirty(a, b) -> True when the pair must be recomputed: False only when both parts exist in both states with equal
+    mesh content (`content_key`, default geometry._base_key; None counts as changed), equal relative pose, equal types
+    and equal attachment record(s) between them. Lives for one call (no cache)."""
+    import copy
+    import numpy as np
+    from hangar.geometry import _base_key, _transform
+    key = content_key or _base_key
+
+    def index(d):
+        comps = {c["id"]: c for c in d.get("components") or [] if isinstance(c, dict) and "id" in c}
+        atts = {}
+        for a in d.get("attachments") or []:
+            if isinstance(a, dict):
+                atts.setdefault(frozenset((a.get("parent"), a.get("child"))), []).append(a)
+        return comps, atts, {}
+
+    def att_sig(a, comps):
+        """The attachment with `location` and the articulation `pivot` in the parent's frame: a joint that moves rigidly
+        with its two parts is the same joint (the neutral-pose checks only measure the point against the parts)."""
+        inv = np.linalg.inv(_transform(comps[a["parent"]]))
+
+        def local(pt):
+            return [round(float(x), 6) + 0.0 for x in (inv @ np.append(np.asarray(pt, dtype=float), 1.0))[:3]]
+
+        b = copy.deepcopy(a)
+        if b.get("location") is not None:
+            b["location"] = local(b["location"])
+        if isinstance(b.get("articulation"), dict) and b["articulation"].get("pivot") is not None:
+            b["articulation"]["pivot"] = local(b["articulation"]["pivot"])
+        return json.dumps(b, sort_keys=True, default=str)
+
+    (oc, oa, ok), (nc, na, nk) = index(old), index(new)
+
+    def content(comps, memo, i):
+        if i not in memo:
+            try:
+                memo[i] = key(comps[i], base_dir)
+            except Exception:
+                memo[i] = None
+        return memo[i]
+
+    def dirty(a: str, b: str) -> bool:
+        if a not in oc or b not in oc or a not in nc or b not in nc:
+            return True
+        for i in (a, b):
+            co, cn = content(oc, ok, i), content(nc, nk, i)
+            if co is None or cn is None or co != cn or oc[i].get("type") != nc[i].get("type"):
+                return True
+        fs = frozenset((a, b))
+        try:
+            if sorted(att_sig(x, oc) for x in oa.get(fs, [])) != sorted(att_sig(x, nc) for x in na.get(fs, [])):
+                return True
+            rel_o = np.linalg.inv(_transform(oc[a])) @ _transform(oc[b])
+            rel_n = np.linalg.inv(_transform(nc[a])) @ _transform(nc[b])
+        except (KeyError, TypeError, ValueError, np.linalg.LinAlgError):
+            return True
+        return not np.allclose(rel_o, rel_n, atol=1e-6)
+
+    return dirty
+
+
 def _interference(old: dict, new: dict, plane_path: Path, inter: dict) -> None:
     """Fill `inter` (moved parts, changed joints, new and cleared neutral-pose interference rows) for two resolved designs."""
     from hangar.checks import interference_rows
@@ -245,10 +307,12 @@ def _interference(old: dict, new: dict, plane_path: Path, inter: dict) -> None:
     for a in changed.values():
         only |= {a.get("parent"), a.get("child")}
     std = load_standards()
+    dirty = _pair_dirty(old, new, Path(plane_path).parent)
+    skip = lambda a, b: not dirty(a, b)   # noqa: E731  (a pair equal in both states cancels out of new/cleared)
     rows = {}
     for tag, data in (("new", new), ("old", old)):
         out = {}
-        for r in interference_rows(Design(data, Path(plane_path)), std, only):
+        for r in interference_rows(Design(data, Path(plane_path)), std, only, skip_pair=skip):
             key = r.data["joint"] if "joint" in r.data else tuple(sorted(r.data["pair"]))
             out[(r.check_id, key)] = r
         rows[tag] = out

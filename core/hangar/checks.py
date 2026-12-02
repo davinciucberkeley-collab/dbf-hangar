@@ -495,7 +495,7 @@ def _kinematic_link_row(unchecked: list[tuple[str, str]]) -> CheckResult:
 
 def _contact_and_clash_checks(design: Design, std: dict, meshes: dict, tf: dict, atts: list[dict],
                               cache: _PairCache | None = None, only: set[str] | None = None,
-                              posed_rods: frozenset = frozenset()) -> list[CheckResult]:
+                              posed_rods: frozenset = frozenset(), skip_pair=None) -> list[CheckResult]:
     """Attachment contact / overlap / containment, motor-prop pairing and interference for ONE configuration.
     `meshes` holds solid components only (point masses, schema 0.4, are absent); `cache` shares results between
     configurations (see _PairCache)."""
@@ -520,7 +520,9 @@ def _contact_and_clash_checks(design: Design, std: dict, meshes: dict, tf: dict,
         attached_pairs.add(frozenset((p, c)))
         if only is not None and p not in only and c not in only:
             continue
-        label = a.get("id") or f"{p}->{c}"
+        if skip_pair and skip_pair(p, c):
+            continue
+        label =a.get("id") or f"{p}->{c}"
         ptype, ctype = design.component(p)["type"], design.component(c)["type"]
         embed = a.get("embed_ok", False)
         if p not in meshes or c not in meshes:  # an end is a point mass: no extent to touch or overlap
@@ -616,6 +618,8 @@ def _contact_and_clash_checks(design: Design, std: dict, meshes: dict, tf: dict,
         if frozenset((a_, b_)) in attached_pairs:
             continue
         if only is not None and a_ not in only and b_ not in only:
+            continue
+        if skip_pair and skip_pair(a_, b_):
             continue
         if (a_ in linked and b_ in moved) or (b_ in linked and a_ in moved):
             unchecked.append((a_, b_))
@@ -758,13 +762,14 @@ def _pocket_checks(design: Design, std: dict, meshes: dict, cache: _PairCache) -
     return out
 
 
-def interference_rows(design: Design, std: dict, only: set[str] | None = None) -> list[CheckResult]:
+def interference_rows(design: Design, std: dict, only: set[str] | None = None,
+                      skip_pair=None) -> list[CheckResult]:
     """FAIL rows of the neutral-pose contact, overlap and interference checks (tier 1, no articulation poses), restricted to parts in `only`."""
     all_ids = [c["id"] for c in design.components]
     meshes = {c["id"]: component_parts(c, design.base_dir) for c in design.components if not is_point_mass(c)}
     atts = design.data.get("attachments", [])
     identity = {cid: np.eye(4) for cid in all_ids}
-    res = _contact_and_clash_checks(design, std, meshes, identity, atts, _PairCache(), only=only)
+    res = _contact_and_clash_checks(design, std, meshes, identity, atts, _PairCache(), only=only, skip_pair=skip_pair)
     return [r for r in res if r.status == FAIL]
 
 
