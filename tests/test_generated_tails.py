@@ -95,10 +95,11 @@ def test_trim_rows_c172_rc(card):
     d = s.data
     assert d["tail"] == "tail-fixed"
     assert d["speed_mps"] == approx(8.05, abs=0.02)
-    assert d["tail_lift_n"] == approx(0.296, abs=0.005)
-    assert d["tail_cl"] == approx(0.2176, abs=0.003)
+    # D127: library battery and receiver are now filled boxes, so the CG moves forward and tail load drops
+    assert d["tail_lift_n"] == approx(0.294, abs=0.005)
+    assert d["tail_cl"] == approx(0.2148, abs=0.003)  # D127: CG moved forward with filled battery/receiver
     assert d["elevator_deg"] == approx(8.04, abs=0.1)  # D127 filled envelopes
-    # CI gives 257.8 and the local venv 257.9; 257.85 with abs=0.1 covers both.
+    # D127: filled battery/receiver moved the CG forward; measured locally 257.7 (CI not re-measured).
     assert d["x_cg_mm"] == approx(257.7, abs=0.1)  # D127 filled envelopes
     assert d["band"] == "within"
     assert "(the T3.stall speed)" in s.message
