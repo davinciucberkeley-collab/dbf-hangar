@@ -913,6 +913,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-T2 | `tactician` | Sonnet | U20.4 Step 2: briefs S2-1 (CI layout), S2-2 (fold verdict guards), S2-3 (viewer fixture sharing), S2-4 (R50 rule, D146, per-bug folds) from `u20.4/test-audit.md`; S2-5 later | `briefs/U20.4-S2-1..4-*.md` | builder-ready bar; each removed test names the test that keeps its coverage |
 | W35-B1 | `builder` | Haiku | U20.1-1 shell subtract per `briefs/U20.1-1-shell-subtract.md` (c0b0840) | branch `std/u20-1-shell` | brief pass check; net lines down; CI green |
 | W35-R | `reviewer` | Opus | review every W35 branch against its brief, the plan and `standards/review-scorecard.md`; reused for re-reviews | `reviews/2026-12-07-w35.md` | one `### Verdict:` per branch |
+| W35-B2 | `builder` | Haiku | U20.4 S2-1 CI layout per `briefs/U20.4-S2-1-ci-layout.md` (2a59a2f) | branch `std/u20-4-s2-1` | brief pass check; CI green; critical path reported |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1333,7 +1334,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope (Douglas 12-02 [26:44]-[31:04], [57:33]):** CI takes 18-25 min per push (1,720 tests in 166 files). Fold redundant per-bug tests into existing ones; run only the tests connected to what changed (requirement -> claim -> check -> test, reusing the claims graph); list conflicting requirements in the ledger. Put "before adding, see if you can adjust or subtract" at the top of `standards/agents.md` (R15 already says it for designs; R50 extends it to code and tests).
 
 - [x] **Step 1: Audit** (advisor): `u20.4/test-audit.md`: overlapping tests, slowest jobs, what a change-scoped run would skip, conflicts found in the ledger. *(W35-A2: critical path 20-25 min = windows shard 1 + serial baseline step; time is duplicated whole-design validation and per-test Studio/browser setup, not per-bug tests; 2,057 items; briefs S2-1 CI layout, S2-2 fold verdict guards, S2-3 viewer fixture sharing, S2-4 R50 rule + per-bug folds, S2-5 scoped selection last; D143-D146)*
-- [ ] **Step 2: Briefs** (tactician)
+- [x] **Step 2: Briefs** (tactician) *(W35-T2 2a59a2f: S2-1 CI layout (easy, first), S2-2 fold verdict guards (hard, after S2-1), S2-3 viewer fixtures (hard, after S2-1, U20.1-1, U20.1-4; page sharing not viable, folds only), S2-4 R50 rule + folds (hard, any time); S2-5 deferred (D143))*
 - [ ] **Step 3: Build** (builder)
 - [ ] **Step 4: Review** (reviewer)
 
