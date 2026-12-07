@@ -7653,3 +7653,14 @@ items:
     evidence: default, conductor 2026-12-07 (u20.4/test-audit.md)
     decided_in: ''
     updated: '2026-12-07'
+  - id: D147
+    kind: decision
+    text: U20.2 brief (W35-T1) leaves out the colour-by-cost view in the unit scope
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-07'
+    units: []
+    evidence: default, conductor 2026-12-07
+    decided_in: ''
+    updated: '2026-12-07'

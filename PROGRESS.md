@@ -252,7 +252,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | ruling | 10 | 36 | 9 | 1 | 0 | 56 |
 | task | 61 | 126 | 9 | 3 | 0 | 199 |
 | idea | 20 | 0 | 4 | 0 | 0 | 24 |
-| decision | 15 | 0 | 0 | 4 | 387 | 406 |
+| decision | 15 | 0 | 0 | 4 | 388 | 407 |
 
 ## Overdue
 

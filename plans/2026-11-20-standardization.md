@@ -429,6 +429,7 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D144 | U20.4 audit conflict 4: are archived designs (D129, D133) still guarded by tests? | no, beyond the T0 parse guard: tests that validate or pin verdicts of archived designs drop them, as `plane baseline check --all` already does | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 | D145 | Baseline check on ubuntu only? | no: keep both OSes (T188 showed OS/env differences) but move it into its own job in parallel with the unit tests | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 | D146 | U20.4 audit conflict 2: one new test function per bug (builder TDD contract) vs R48 | tactician briefs name an existing test to extend (new parametrize row or assert); a new test function needs a one-line reason; goes into builder, builder-plus and tactician role files in S2-4 | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
+| D147 | U20.2 brief (W35-T1) leaves out the colour-by-cost view in the unit scope | build the priced BOM/Budget mode first; colour-by-cost becomes a later step reusing colour-by-status (U19.1 B6b), only if Tristan asks | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -910,6 +911,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-A2 | `advisor` | Opus | U20.4 Step 1: test and CI audit (overlapping tests, slowest jobs from CI timings, change-scoped run design, requirement conflicts) | report saved by the conductor as `u20.4/test-audit.md` | every proposed deletion names the test that keeps the coverage; no full local pytest run |
 | W35-T1 | `tactician` | Sonnet | U20.1 Step 2: briefs 1 (shell subtract), 3 (BOM/Budget = U20.2) and 4 (inspector vendor link + claims) from `u20.1/merge-map.md` | `briefs/U20.1-1-shell-subtract.md`, `briefs/U20.2-bom-budget.md`, `briefs/U20.1-4-inspector.md` | builder-ready bar (`standards/agents.md`); class easy/hard marked |
 | W35-T2 | `tactician` | Sonnet | U20.4 Step 2: briefs S2-1 (CI layout), S2-2 (fold verdict guards), S2-3 (viewer fixture sharing), S2-4 (R50 rule, D146, per-bug folds) from `u20.4/test-audit.md`; S2-5 later | `briefs/U20.4-S2-1..4-*.md` | builder-ready bar; each removed test names the test that keeps its coverage |
+| W35-B1 | `builder` | Haiku | U20.1-1 shell subtract per `briefs/U20.1-1-shell-subtract.md` (c0b0840) | branch `std/u20-1-shell` | brief pass check; net lines down; CI green |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
