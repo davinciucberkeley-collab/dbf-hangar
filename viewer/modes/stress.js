@@ -1,4 +1,4 @@
-// Stress mode: per-part stress-check results (fea.json). Running a check needs Studio (button has data-edit).
+// Analysis mode (id stress): per-part stress-check results (fea.json). Running a check needs Studio (button has data-edit).
 import { STATUS_ORDER } from '../lib.js';
 
 export default async function render({ state, el, h, getJSON, byId, studio }) {

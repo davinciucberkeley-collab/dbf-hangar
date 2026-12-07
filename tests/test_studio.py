@@ -326,17 +326,14 @@ def _write(path, text):
 
 def test_index_extras_v2_shape(tmp_path):
     _write(tmp_path / "ledger" / "items.yaml", "schema: ledger/1\nitems:\n  - {id: R1, kind: ruling, text: t, source: s, status: open}\n")
-    _write(tmp_path / "updates" / "2026-11-16" / "updates.yaml",
-           'entries:\n  - {person: Ana, link: "https://example.com/a", changed: did x}\n')
     ex = index_extras([{"id": "a", "scorecard": "a.scorecard.json", "mechanisms": None}], tmp_path)
-    assert set(ex) == {"version", "generated_at", "scorecards", "mechanisms", "ledger", "updates"}
+    assert set(ex) == {"version", "generated_at", "scorecards", "mechanisms", "ledger"}
     assert ex["version"] == 2 and ex["scorecards"] == {"a": "a.scorecard.json"} and ex["mechanisms"] == {}
     assert ex["ledger"][0]["id"] == "R1"
-    assert ex["updates"] == [{"week": "2026-11-16", "entries": [{"person": "Ana", "link": "https://example.com/a", "changed": "did x"}]}]
     empty = tmp_path / "empty"
     empty.mkdir()
     ex = index_extras([], empty)
-    assert ex["ledger"] == [] and ex["updates"] == []
+    assert ex["ledger"] == []
 
 
 def test_mechanism_sweep_matches_gate_and_moves_parts():

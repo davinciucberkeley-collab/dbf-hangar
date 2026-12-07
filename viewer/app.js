@@ -7,8 +7,9 @@ import { refreshInspector } from './ui/inspector.js';
 import { initApplyBar, bindApplyBar } from './ui/applybar.js';
 
 const DATA = 'data/';
-const MODES = ['designs', 'compare', 'stress', 'ledger', 'updates'];
-const LABELS = { designs: 'Model', compare: 'Compare', stress: 'Stress', updates: 'Updates', ledger: 'Ledger' };
+const MODES = ['designs', 'compare', 'stress', 'ledger'];
+const TABS = MODES.filter((m) => m !== 'compare'); // compare is a view of Design, not a tab
+const LABELS = { designs: 'Design', stress: 'Analysis', ledger: 'Ledger' };
 const HINTS = { designs: 'Click a part, or a row in the list. Drag to orbit, scroll to zoom.', compare: 'Click designs in the list to fill slots A and B alternately.' };
 
 const state = { timelineOpen: false, index: null, selected: null, mode: 'designs', slotA: null, slotB: null, nextSlot: 'a', text: '', vtol: '' };
@@ -156,7 +157,8 @@ function setMode(id) {
   if (id !== state.mode && !confirmDiscard()) return;
   state.mode = id; document.body.dataset.mode = id;
   for (const m of MODES) $('mode-' + m).hidden = m !== id;
-  document.querySelectorAll('#modes button').forEach((b) => b.classList.toggle('active', b.dataset.mode === id));
+  document.querySelectorAll('#modes button').forEach((b) => b.classList.toggle('active', b.dataset.mode === (id === 'compare' ? 'designs' : id)));
+  $('compare-toggle').setAttribute('aria-pressed', String(id === 'compare')); $('compare-toggle').hidden = id !== 'designs' && id !== 'compare';
   $('mode-hint').textContent = HINTS[id] || '';
   if (id === 'compare') {
     if (!state.slotA) state.slotA = state.selected || state.index.designs[0]?.id;
@@ -185,7 +187,8 @@ async function init() {
     try { localStorage.setItem('plane-theme', next); } catch { /* ignore */ }
     setTimeout(() => Object.values(vps).forEach((v) => v.applyTheme()), 0);
   };
-  $('modes').append(...MODES.map((m) => h('button', { 'data-mode': m, role: 'tab', onclick: () => setMode(m) }, LABELS[m])));
+  $('modes').append(...TABS.map((m) => h('button', { 'data-mode': m, role: 'tab', onclick: () => setMode(m) }, LABELS[m])));
+  $('compare-toggle').onclick = () => setMode(state.mode === 'compare' ? 'designs' : 'compare');
   $('view-bar').append(...[['iso', 'Iso'], ['front', 'Front'], ['top', 'Top'], ['side', 'Side']].map(([n, t]) => h('button', { type: 'button', 'data-testid': 'view-' + n, onclick: () => vps.main?.view(n) }, t)),
     h('button', { type: 'button', 'data-testid': 'view-fit', onclick: () => vps.main?.fitTo(highlightIds.size ? [...highlightIds] : [...(vps.main.ids || [])]) }, 'Fit'));
   const si = $('see-inside'), q = (t) => si.querySelector(`[data-testid="${t}"]`);

@@ -32,10 +32,10 @@ def test_model_mode_has_one_canvas(browser, pages_base):
     _ready(page, "designs")
     assert page.locator("canvas").count() == 1
     page.goto(pages_base + "#m=compare&a=mech-good&b=example-tailsitter-wing")
-    page.click('#modes button[data-mode="compare"]')
+    page.click('[data-testid="compare-toggle"]')
     _ready(page, "compare")
     assert page.locator("canvas").count() == 2
-    page.click('#modes button[data-mode="designs"]')
+    page.click('[data-testid="compare-toggle"]')
     _ready(page, "designs")
     assert page.locator("canvas").count() == 1
     page.click('#modes button[data-mode="stress"]')
@@ -136,7 +136,7 @@ def test_stale_mode_callback_does_not_create_viewport(browser, pages_base):
             break
         page.wait_for_timeout(500)
     assert held, "the mechanisms request was not held"
-    page.click('#modes button[data-mode="compare"]')
+    page.click('[data-testid="compare-toggle"]')
     _ready(page, "compare")
     for r in held:
         r.continue_()
@@ -1099,7 +1099,7 @@ def test_toolbar_does_not_overlap_at_1280(browser, pages_base):
 def test_old_hashes_still_open_the_right_mode(browser, pages_base):
     cases = [("#m=designs&d=mech-good", "designs"), ("#m=physics&d=mech-good", "designs"),
              ("#m=compare&a=mech-good&b=example-tailsitter-wing", "compare"), ("#m=stress", "stress"),
-             ("#m=updates", "updates"), ("#m=ledger", "ledger"), ("#m=nonsense", "designs")]
+             ("#m=updates", "designs"), ("#m=ledger", "ledger"), ("#m=nonsense", "designs")]
     page = browser.new_page()
     errors = collect(page)
     for hash_, mode in cases:
@@ -1108,7 +1108,7 @@ def test_old_hashes_still_open_the_right_mode(browser, pages_base):
         page.wait_for_selector(f"#mode-{mode}[data-ready]", state="attached", timeout=60000)
         assert page.evaluate("document.body.dataset.mode") == mode, hash_
     names = page.locator("#modes button").all_inner_texts()
-    assert "Model" in names and "Designs" not in names and "Physics" not in names
+    assert names == ["Design", "Analysis", "Ledger"]
     assert errors == []
     page.close()
 
