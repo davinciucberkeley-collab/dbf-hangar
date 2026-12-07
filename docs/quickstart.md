@@ -87,7 +87,7 @@ First clicks, on the Model tab (the default):
 1. In the Designs list on the left, click `c172-rc`. The model loads.
 2. The side tab `Scorecard` shows the same rows as step 3.
 3. Click a part, or a row in the list, to open it in the inspector. Drag to orbit, scroll to zoom.
-4. The top tabs are Model, Compare, Stress, Updates and Ledger. On Compare, click designs to fill slots A and B.
+4. The top tabs are Design, Analysis and Ledger. The Compare button next to them splits Design into two views: click designs in the list to fill slots A and B.
 
 Stop with Ctrl+C. A new design appears in the list once `designs/<id>/plane.yaml` exists.
 

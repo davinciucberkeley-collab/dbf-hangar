@@ -31,7 +31,7 @@ REPO = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).parent / "fixtures"
 EXAMPLE = REPO / "designs" / "example-tailsitter-wing"
 CDN = "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
-MODES = ["designs", "compare", "stress", "updates", "ledger"]
+MODES = ["designs", "compare", "stress", "ledger"]
 
 
 class _Server(ThreadingHTTPServer):
@@ -65,9 +65,6 @@ def pages_base(tmp_path_factory):
     site = root / "site"
     shutil.copytree(REPO / "viewer", site, ignore=shutil.ignore_patterns("data", "updates", "docs"))
     _seed(root / "designs")
-    (root / "updates" / "2026-11-16").mkdir(parents=True)
-    (root / "updates" / "2026-11-16" / "updates.yaml").write_text(
-        'entries:\n  - {person: Ana, link: "https://example.com/a", changed: did x}\n')
     (root / "ledger").mkdir()
     (root / "ledger" / "items.yaml").write_text(
         "schema: ledger/1\nitems:\n  - {id: R1, kind: ruling, text: t, source: quote, status: open, evidence: secret}\n")
@@ -166,7 +163,7 @@ def test_pages_build_has_no_edit_controls(browser, pages_base, studio_base):
     page.goto(pages_base)
     page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
     assert page.locator("[data-edit]").count() == 0
-    assert page.locator("#modes button").count() == 5
+    assert page.locator("#modes button").count() == 3
     assert "studio" not in page.evaluate("fetch('data/index.json').then(r => r.json())")
     assert not any("modes/edit.js" in u for u in requests)
     assert page.locator('[data-testid="btn-edit"], [data-testid="btn-validate"], [data-testid="btn-propose"], [data-testid="save"]').count() == 0

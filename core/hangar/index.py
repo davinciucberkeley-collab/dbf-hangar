@@ -11,7 +11,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
-import yaml
 
 from . import fea
 from .checks import validate
@@ -161,23 +160,15 @@ def index_extras(entries: list[dict], root: Path, public: bool = False) -> dict:
     """index.json v2 keys shared by `plane build-index` and Plane Studio. public=True cuts the ledger to the
     fields that may be published on the (public) Pages site."""
     from .ledger import Ledger
-    from .ops.update import _read_entries
     ledger = []
     for it in Ledger(Path(root) / "ledger" / "items.yaml").items:
         d = asdict(it)
         ledger.append({"id": d["id"], "kind": d["kind"], "status": d["status"], "owner": d["owner"],
                        "summary": _summary(d["text"]), "due": d["due"], "decided_in": d["decided_in"]} if public else d)
-    updates = []
-    for f in sorted((Path(root) / "updates").glob("*/updates.yaml"), reverse=True):
-        try:
-            rows = _read_entries(f)
-        except yaml.YAMLError:
-            continue
-        updates.append({"week": f.parent.name, "entries": [{k: r.get(k) for k in ("person", "link", "changed")} for r in rows]})
     return {"version": 2, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "scorecards": {e["id"]: e["scorecard"] for e in entries if e.get("scorecard")},
             "mechanisms": {e["id"]: e["mechanisms"] for e in entries if e.get("mechanisms")},
-            "ledger": ledger, "updates": updates}
+            "ledger": ledger}
 
 
 def rows_json(card, design) -> dict:
