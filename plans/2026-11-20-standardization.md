@@ -425,6 +425,10 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D140 | U20.1 merge map: separate Physics and CAE modes, or one Analysis mode? | one **Analysis** mode (Physics already folded into the Design timeline, D97); Studio modes after the merge: Design, Analysis, BOM/Budget, Build, Ledger | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 | D141 | Delete Studio's Updates mode (merge map row 27)? | yes: D139 dropped the weekly record; `modes/updates.js`, `viewer/updates/`, the index `updates` key and their tests go in brief 1 (shell subtract); the `update.*` ops stay until U20.4 decides | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 | D142 | Build mode and the single stress route need Dillon (Q-D3) and Vaibhav (Q-V1) | Step 2 briefs 1 (shell subtract), 3 (BOM/Budget on concept-a-reborn, which already has unit_cost_usd from the D-264 import, PR #15) and 4 (inspector) go now; briefs 2 (stress route) and 5 (Build) wait for T198/T199 answers | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
+| D143 | U20.4 audit conflict 1: R48/R50 change-scoped tests vs D65 (full run on every PR) | amend D65: std/** pushes and PRs may run a scoped subset (`tests/areas.yaml`); main pushes and a nightly run stay full; merges still need a full green run on the head (T151, D118); scoped selection (S2-5) is built last | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
+| D144 | U20.4 audit conflict 4: are archived designs (D129, D133) still guarded by tests? | no, beyond the T0 parse guard: tests that validate or pin verdicts of archived designs drop them, as `plane baseline check --all` already does | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
+| D145 | Baseline check on ubuntu only? | no: keep both OSes (T188 showed OS/env differences) but move it into its own job in parallel with the unit tests | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
+| D146 | U20.4 audit conflict 2: one new test function per bug (builder TDD contract) vs R48 | tactician briefs name an existing test to extend (new parametrize row or assert); a new test function needs a one-line reason; goes into builder, builder-plus and tactician role files in S2-4 | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -905,6 +909,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-A1 | `advisor` | Opus | U20.1 Step 1: merge map of hangar Studio, Dillon's Concept-A Explorer (DBF-Combined origin/main `redesign/site/`) and OpenCAE Studio 2.0 console (OpenCAEModel origin/main) | report saved by the conductor as `u20.1/merge-map.md` | one row per feature with keep/replace/drop and what is deleted; questions for Dillon and Vaibhav listed |
 | W35-A2 | `advisor` | Opus | U20.4 Step 1: test and CI audit (overlapping tests, slowest jobs from CI timings, change-scoped run design, requirement conflicts) | report saved by the conductor as `u20.4/test-audit.md` | every proposed deletion names the test that keeps the coverage; no full local pytest run |
 | W35-T1 | `tactician` | Sonnet | U20.1 Step 2: briefs 1 (shell subtract), 3 (BOM/Budget = U20.2) and 4 (inspector vendor link + claims) from `u20.1/merge-map.md` | `briefs/U20.1-1-shell-subtract.md`, `briefs/U20.2-bom-budget.md`, `briefs/U20.1-4-inspector.md` | builder-ready bar (`standards/agents.md`); class easy/hard marked |
+| W35-T2 | `tactician` | Sonnet | U20.4 Step 2: briefs S2-1 (CI layout), S2-2 (fold verdict guards), S2-3 (viewer fixture sharing), S2-4 (R50 rule, D146, per-bug folds) from `u20.4/test-audit.md`; S2-5 later | `briefs/U20.4-S2-1..4-*.md` | builder-ready bar; each removed test names the test that keeps its coverage |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1324,7 +1329,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 **Scope (Douglas 12-02 [26:44]-[31:04], [57:33]):** CI takes 18-25 min per push (1,720 tests in 166 files). Fold redundant per-bug tests into existing ones; run only the tests connected to what changed (requirement -> claim -> check -> test, reusing the claims graph); list conflicting requirements in the ledger. Put "before adding, see if you can adjust or subtract" at the top of `standards/agents.md` (R15 already says it for designs; R50 extends it to code and tests).
 
-- [ ] **Step 1: Audit** (advisor): `u20.4/test-audit.md`: overlapping tests, slowest jobs, what a change-scoped run would skip, conflicts found in the ledger.
+- [x] **Step 1: Audit** (advisor): `u20.4/test-audit.md`: overlapping tests, slowest jobs, what a change-scoped run would skip, conflicts found in the ledger. *(W35-A2: critical path 20-25 min = windows shard 1 + serial baseline step; time is duplicated whole-design validation and per-test Studio/browser setup, not per-bug tests; 2,057 items; briefs S2-1 CI layout, S2-2 fold verdict guards, S2-3 viewer fixture sharing, S2-4 R50 rule + per-bug folds, S2-5 scoped selection last; D143-D146)*
 - [ ] **Step 2: Briefs** (tactician)
 - [ ] **Step 3: Build** (builder)
 - [ ] **Step 4: Review** (reviewer)

@@ -7609,3 +7609,47 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-07'
+  - id: D143
+    kind: decision
+    text: 'U20.4 audit conflict 1: R48/R50 change-scoped tests vs D65 (full run on every PR)'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-07'
+    units: []
+    evidence: default, conductor 2026-12-07 (u20.4/test-audit.md)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D144
+    kind: decision
+    text: 'U20.4 audit conflict 4: are archived designs (D129, D133) still guarded by tests?'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-07'
+    units: []
+    evidence: default, conductor 2026-12-07 (u20.4/test-audit.md)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D145
+    kind: decision
+    text: Baseline check on ubuntu only?
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-07'
+    units: []
+    evidence: default, conductor 2026-12-07 (u20.4/test-audit.md)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D146
+    kind: decision
+    text: 'U20.4 audit conflict 2: one new test function per bug (builder TDD contract) vs R48'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-07'
+    units: []
+    evidence: default, conductor 2026-12-07 (u20.4/test-audit.md)
+    decided_in: ''
+    updated: '2026-12-07'
