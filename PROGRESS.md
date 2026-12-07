@@ -28,18 +28,20 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | W17 Sourced gates (D88) | 1 | 0 |
 | W18 Physics checks (D89) | 4 | 4 |
 | W19 Studio UI and 3D viewer (D92) | 1 | 0 |
-| Other (no wave row) | 4 | 0 |
-| **all** | 78 | 69 |
+| Other (no wave row) | 10 | 0 |
+| **all** | 84 | 69 |
 
 ### Open ledger items by owner
 
 | owner | open | next due |
 |---|---|---|
-| Dillon | 30 | 2026-11-28 |
+| Dillon | 33 | 2026-11-28 |
+| Douglas | 1 | - |
 | James | 2 | 2026-11-29 |
-| Tristan | 12 | 2026-11-27 |
+| Tristan | 14 | 2026-11-27 |
+| Vaibhav | 1 | - |
 | conductor | 28 | 2026-12-08 |
-| (unassigned) | 2 | - |
+| (unassigned) | 40 | 2026-11-25 |
 
 ### Open items for teammates
 
@@ -53,7 +55,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 - T73 (Dillon, due 2026-12-08): concept-a drop test: E-MEC-05 1.2 N and E-MEC-10 1.3 N peak vs 0.7 N rating (T2.sim_drop_loads...
 - T74 (Dillon, due 2026-12-08): concept-a drop test: E-WNG-20 1.8 N and E-WNG-21 1.8 N vs 1.4 N rating (T2.sim_drop_loads FAIL,...
 - T75 (Dillon, due 2026-12-08): concept-a T2.sim_rest FAIL: tailsitter tips 81 deg on its gear; widen the gear footprint or lower...
-- and 22 more in `ledger/items.yaml`
+- and 27 more in `ledger/items.yaml`
 
 ## Units by wave
 
@@ -239,15 +241,21 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U16.4 | c172-rc linkage fixes from Tristan's look (P314) [hard] | 2/3 | in progress | - |
 | U16.5 | Fifth-rehearsal gap fixes (T173-T177) | 1/2 | in progress | - |
 | U19.2 | Human-readable scorecards (P315) | 2/3 | in progress | - |
+| U20.1 | One studio, from a couple to one (R54, R49, R47; T193; D138) [hard] | 0/4 | not started | - |
+| U20.2 | BOM and budget mode (R54; I10, I11, I12) | 0/3 | not started | - |
+| U20.3 | Each person's design in the one tool (R56, R25; T197, I8, I17; D135) | 0/3 | not started | - |
+| U20.4 | Subtract: fewer tests, faster CI, conflicts surfaced (R48, R50, R51, R47; I5, I6) | 0/4 | not started | - |
+| U20.5 | Highlight reel by 12-16 (R55; I18) | 0/3 | not started | - |
+| U20.6 | One record for tasks, status and links (R41-R44, R46; D134) | 0/3 | not started | - |
 
 ## Ledger
 
 | kind | open | done | dropped | superseded | decided | total |
 |---|---|---|---|---|---|---|
-| ruling | 2 | 36 | 1 | 1 | 0 | 40 |
-| task | 55 | 126 | 5 | 3 | 0 | 189 |
-| idea | 3 | 0 | 1 | 0 | 0 | 4 |
-| decision | 14 | 0 | 0 | 4 | 327 | 345 |
+| ruling | 18 | 36 | 1 | 1 | 0 | 56 |
+| task | 63 | 126 | 5 | 3 | 0 | 197 |
+| idea | 23 | 0 | 1 | 0 | 0 | 24 |
+| decision | 15 | 0 | 0 | 4 | 379 | 398 |
 
 ## Overdue
 

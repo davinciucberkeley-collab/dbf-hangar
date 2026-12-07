@@ -1,0 +1,47 @@
+items:
+  - {kind: ruling, text: "Each person should edit or update their own block in the weekly artifact to simplify it or fix what Claude got wrong.", source: "transcript 12-02 [06:31] Douglas"}
+  - {kind: decision, text: "Artifact auto-fills with last week's activity and each person writes their own section. Cleanup of the first run is deferred to next time.", source: "transcript 12-02 [07:23] James"}
+  - {kind: ruling, text: "Merge the task list and the done list into one record per task, showing its status and where it finished.", source: "transcript 12-02 [07:43] Douglas"}
+  - {kind: ruling, text: "Link each task to its related image or website instead of keeping a separate list of links.", source: "transcript 12-02 [07:43] Douglas"}
+  - {kind: ruling, text: "Say which links to read and which parts of each link matter.", source: "transcript 12-02 [07:43] Douglas"}
+  - {kind: task, text: "Send the link for his study, which runs to about mid-January, to people willing to take part.", source: "transcript 12-02 [10:05] Douglas", owner: Douglas}
+  - {kind: ruling, text: "Be able to add or fix hooks yourself when Claude gets them wrong. Douglas says the desktop app can do these things.", source: "transcript 12-02 [22:55] Douglas"}
+  - {kind: ruling, text: "Boil the useful parts of the artifact and timeline into one central requirements viewer that weekly updates connect to.", source: "transcript 12-02 [24:16] Douglas"}
+  - {kind: ruling, text: "Delete almost as much as you generate, in numbers of interfaces and similar output.", source: "transcript 12-02 [24:16] Douglas"}
+  - {kind: ruling, text: "Prune redundant tests. For each bug, edit the existing test instead of adding a new one that reruns every time.", source: "transcript 12-02 [26:44] Douglas"}
+  - {kind: idea, text: "Build a living map linking intent statements and rulings to goals, specs and tests, updated as the work changes.", source: "transcript 12-02 [28:39] Douglas"}
+  - {kind: idea, text: "Use the map for impact-based testing: a change retests only the connected requirements, not the whole plane.", source: "transcript 12-02 [28:39] Douglas"}
+  - {kind: ruling, text: "Have one tool do each job, instead of several tools doing the same job with different looks.", source: "transcript 12-02 [28:39] Douglas"}
+  - {kind: ruling, text: "Before adding anything, check whether existing items can be adjusted or subtracted.", source: "transcript 12-02 [31:04] Douglas"}
+  - {kind: ruling, text: "Find and resolve hidden conflicts between requirements or goals as the work is merged.", source: "transcript 12-02 [57:33] Douglas"}
+  - {kind: task, text: "Work on cutting the roughly 80-minute rerun of the build film and physics tests, which was in progress.", source: "transcript 12-02 [30:52] Dillon", owner: Dillon}
+  - {kind: task, text: "Keep debugging the DaVinci API import and its testing, which is still sketchy at times.", source: "transcript 12-02 [31:56] Dillon", owner: Dillon}
+  - {kind: ruling, text: "Build everything in DaVinci unless that is impossible. Bring in Claude-built work only when it is.", source: "transcript 12-02 [32:33] Douglas"}
+  - {kind: ruling, text: "Surface the right DaVinci API docs at the right time, since Claude forgets to read them.", source: "transcript 12-02 [32:33] Douglas"}
+  - {kind: idea, text: "Next DaVinci step: import and rebuild, keeping most things, and let Claude operate the DaVinci UI as needed.", source: "transcript 12-02 [32:33] Douglas"}
+  - {kind: task, text: "Move the Concept-A explorer design work into the hangar.", source: "transcript 12-02 [34:22] Dillon", owner: Dillon}
+  - {kind: idea, text: "One interface where each person has their own login or copy, so designs can be pulled up and compared across versions.", source: "transcript 12-02 [34:47] Douglas"}
+  - {kind: idea, text: "Place a first batch of rough part orders, or start some prints, in the next two to three weeks.", source: "transcript 12-02 [36:08] Dillon", due: "2026-12-23"}
+  - {kind: idea, text: "Work out the cost of a minimum MVP and how many build shots the team wants.", source: "transcript 12-02 [36:41] Douglas"}
+  - {kind: idea, text: "Add a budget filter to the plane viewer showing where money is spent, part by part, against the budget.", source: "transcript 12-02 [36:41] Douglas"}
+  - {kind: idea, text: "Connect the BOM to each part in the 3D plane viewer so clicking a part shows its BOM entry.", source: "transcript 12-02 [37:59] Douglas"}
+  - {kind: idea, text: "Share the visualization atlas with the team so they can pick chart and structure methods from it.", source: "transcript 12-02 [38:35] Douglas"}
+  - {kind: task, text: "Run the OpenCAE analysis on the drone design, once its STEP files are supplied.", source: "transcript 12-02 [44:31] Vaibhav", owner: Vaibhav}
+  - {kind: task, text: "Supply the drone's STEP files so OpenCAE can analyze it.", source: "transcript 12-02 [44:31] Vaibhav", owner: Tristan}
+  - {kind: idea, text: "Check how hard it is to deploy OpenCAE online. Vaibhav says its repo is on GitHub and install took under 30 minutes.", source: "transcript 12-02 [45:34] Douglas"}
+  - {kind: ruling, text: "Aim for one studio with different modes, so the plane design, simulation and other work sit in one place.", source: "transcript 12-02 [46:19] Douglas"}
+  - {kind: ruling, text: "Make a concise, detailed, cool-looking digital highlight reel of the work so far. A slideshow with GIFs is fine.", source: "transcript 12-02 [46:19] Douglas", due: "2026-12-16"}
+  - {kind: task, text: "Someone should watch the NTOP talk about interns building a plane.", source: "transcript 12-02 [54:32] Douglas", due: "2026-12-16"}
+  - {kind: decision, text: "Team agreed to use one shared hangar repo, with each person on their own branch and a distinct role.", source: "transcript 12-02 [56:29] James"}
+  - {kind: idea, text: "James could own the tests the aircraft needs quickly, such as battery life.", source: "transcript 12-02 [55:38] Tristan"}
+  - {kind: idea, text: "Dillon could own the design itself, and VibeOps could integrate and maintain OpenCAE.", source: "transcript 12-02 [55:38] Tristan"}
+  - {kind: ruling, text: "A build console is needed that can sync each person's login.", source: "transcript 12-02 [56:35] Douglas"}
+  - {kind: idea, text: "James could view Dillon's current design read-only, with one centralized plane kept by one person.", source: "transcript 12-02 [56:35] Douglas"}
+  - {kind: task, text: "Work on the login-sync build console over the next few weeks.", source: "transcript 12-02 [57:24] Tristan", owner: Tristan}
+  - {kind: idea, text: "Consider a presentation for the MEng capstone exam in January or February, with Kosa and program members.", source: "transcript 12-02 [58:36] Dillon"}
+  - {kind: idea, text: "Fable at low reasoning is the main model for long tasks; Douglas says higher Fable reasoning rarely helped much.", source: "transcript 12-02 [60:06] Douglas"}
+  - {kind: idea, text: "The conductor may write small code, and it is the only agent that lands work.", source: "transcript 12-02 [60:06] Douglas"}
+  - {kind: idea, text: "Keep Opus for figuring things out. Douglas found Sonnet tiring in back-and-forth troubleshooting.", source: "transcript 12-02 [60:06] Douglas"}
+  - {kind: idea, text: "Use an advisor role for hard research and diagnosis, instead of a scout.", source: "transcript 12-02 [60:06] Douglas"}
+  - {kind: idea, text: "Compare five-minute and one-hour prompt caching costs to find the cheapest option for the team.", source: "transcript 12-02 [60:06] Douglas"}
+  - {kind: idea, text: "Try agents on making a wing half the price, half the cost and half the weight, to see what happens.", source: "transcript 12-02 [60:06] Douglas"}

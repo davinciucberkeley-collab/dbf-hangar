@@ -6476,3 +6476,1070 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-02'
+  - id: R41
+    kind: ruling
+    text: Each person should edit or update their own block in the weekly artifact to simplify it or fix what Claude got wrong.
+    source: transcript 12-02 [06:31] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R42
+    kind: ruling
+    text: Merge the task list and the done list into one record per task, showing its status and where it finished.
+    source: transcript 12-02 [07:43] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R43
+    kind: ruling
+    text: Link each task to its related image or website instead of keeping a separate list of links.
+    source: transcript 12-02 [07:43] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R44
+    kind: ruling
+    text: Say which links to read and which parts of each link matter.
+    source: transcript 12-02 [07:43] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T190
+    kind: task
+    text: Send the link for his study, which runs to about mid-January, to people willing to take part.
+    source: transcript 12-02 [10:05] Douglas
+    owner: Douglas
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R45
+    kind: ruling
+    text: Be able to add or fix hooks yourself when Claude gets them wrong. Douglas says the desktop app can do these things.
+    source: transcript 12-02 [22:55] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R46
+    kind: ruling
+    text: Boil the useful parts of the artifact and timeline into one central requirements viewer that weekly updates connect to.
+    source: transcript 12-02 [24:16] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R47
+    kind: ruling
+    text: Delete almost as much as you generate, in numbers of interfaces and similar output.
+    source: transcript 12-02 [24:16] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R48
+    kind: ruling
+    text: Prune redundant tests. For each bug, edit the existing test instead of adding a new one that reruns every time.
+    source: transcript 12-02 [26:44] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I5
+    kind: idea
+    text: Build a living map linking intent statements and rulings to goals, specs and tests, updated as the work changes.
+    source: transcript 12-02 [28:39] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I6
+    kind: idea
+    text: 'Use the map for impact-based testing: a change retests only the connected requirements, not the whole plane.'
+    source: transcript 12-02 [28:39] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R49
+    kind: ruling
+    text: Have one tool do each job, instead of several tools doing the same job with different looks.
+    source: transcript 12-02 [28:39] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R50
+    kind: ruling
+    text: Before adding anything, check whether existing items can be adjusted or subtracted.
+    source: transcript 12-02 [31:04] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R51
+    kind: ruling
+    text: Find and resolve hidden conflicts between requirements or goals as the work is merged.
+    source: transcript 12-02 [57:33] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T191
+    kind: task
+    text: Work on cutting the roughly 80-minute rerun of the build film and physics tests, which was in progress.
+    source: transcript 12-02 [30:52] Dillon
+    owner: Dillon
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T192
+    kind: task
+    text: Keep debugging the DaVinci API import and its testing, which is still sketchy at times.
+    source: transcript 12-02 [31:56] Dillon
+    owner: Dillon
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R52
+    kind: ruling
+    text: Build everything in DaVinci unless that is impossible. Bring in Claude-built work only when it is.
+    source: transcript 12-02 [32:33] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R53
+    kind: ruling
+    text: Surface the right DaVinci API docs at the right time, since Claude forgets to read them.
+    source: transcript 12-02 [32:33] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I7
+    kind: idea
+    text: 'Next DaVinci step: import and rebuild, keeping most things, and let Claude operate the DaVinci UI as needed.'
+    source: transcript 12-02 [32:33] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T193
+    kind: task
+    text: Move the Concept-A explorer design work into the hangar.
+    source: transcript 12-02 [34:22] Dillon
+    owner: Dillon
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I8
+    kind: idea
+    text: One interface where each person has their own login or copy, so designs can be pulled up and compared across versions.
+    source: transcript 12-02 [34:47] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I9
+    kind: idea
+    text: Place a first batch of rough part orders, or start some prints, in the next two to three weeks.
+    source: transcript 12-02 [36:08] Dillon
+    owner: ''
+    status: open
+    due: '2026-12-23'
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I10
+    kind: idea
+    text: Work out the cost of a minimum MVP and how many build shots the team wants.
+    source: transcript 12-02 [36:41] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I11
+    kind: idea
+    text: Add a budget filter to the plane viewer showing where money is spent, part by part, against the budget.
+    source: transcript 12-02 [36:41] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I12
+    kind: idea
+    text: Connect the BOM to each part in the 3D plane viewer so clicking a part shows its BOM entry.
+    source: transcript 12-02 [37:59] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I13
+    kind: idea
+    text: Share the visualization atlas with the team so they can pick chart and structure methods from it.
+    source: transcript 12-02 [38:35] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T194
+    kind: task
+    text: Run the OpenCAE analysis on the drone design, once its STEP files are supplied.
+    source: transcript 12-02 [44:31] Vaibhav
+    owner: Vaibhav
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T195
+    kind: task
+    text: Supply the drone's STEP files so OpenCAE can analyze it.
+    source: transcript 12-02 [44:31] Vaibhav
+    owner: Tristan
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I14
+    kind: idea
+    text: Check how hard it is to deploy OpenCAE online. Vaibhav says its repo is on GitHub and install took under 30 minutes.
+    source: transcript 12-02 [45:34] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R54
+    kind: ruling
+    text: Aim for one studio with different modes, so the plane design, simulation and other work sit in one place.
+    source: transcript 12-02 [46:19] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R55
+    kind: ruling
+    text: Make a concise, detailed, cool-looking digital highlight reel of the work so far. A slideshow with GIFs is fine.
+    source: transcript 12-02 [46:19] Douglas
+    owner: ''
+    status: open
+    due: '2026-12-16'
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T196
+    kind: task
+    text: Someone should watch the NTOP talk about interns building a plane.
+    source: transcript 12-02 [54:32] Douglas
+    owner: ''
+    status: open
+    due: '2026-12-16'
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I15
+    kind: idea
+    text: James could own the tests the aircraft needs quickly, such as battery life.
+    source: transcript 12-02 [55:38] Tristan
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I16
+    kind: idea
+    text: Dillon could own the design itself, and VibeOps could integrate and maintain OpenCAE.
+    source: transcript 12-02 [55:38] Tristan
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: R56
+    kind: ruling
+    text: A build console is needed that can sync each person's login.
+    source: transcript 12-02 [56:35] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I17
+    kind: idea
+    text: James could view Dillon's current design read-only, with one centralized plane kept by one person.
+    source: transcript 12-02 [56:35] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T197
+    kind: task
+    text: Work on the login-sync build console over the next few weeks.
+    source: transcript 12-02 [57:24] Tristan
+    owner: Tristan
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I18
+    kind: idea
+    text: Consider a presentation for the MEng capstone exam in January or February, with Kosa and program members.
+    source: transcript 12-02 [58:36] Dillon
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I19
+    kind: idea
+    text: Fable at low reasoning is the main model for long tasks; Douglas says higher Fable reasoning rarely helped much.
+    source: transcript 12-02 [60:06] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I20
+    kind: idea
+    text: The conductor may write small code, and it is the only agent that lands work.
+    source: transcript 12-02 [60:06] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I21
+    kind: idea
+    text: Keep Opus for figuring things out. Douglas found Sonnet tiring in back-and-forth troubleshooting.
+    source: transcript 12-02 [60:06] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I22
+    kind: idea
+    text: Use an advisor role for hard research and diagnosis, instead of a scout.
+    source: transcript 12-02 [60:06] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I23
+    kind: idea
+    text: Compare five-minute and one-hour prompt caching costs to find the cheapest option for the team.
+    source: transcript 12-02 [60:06] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: I24
+    kind: idea
+    text: Try agents on making a wing half the price, half the cost and half the weight, to see what happens.
+    source: transcript 12-02 [60:06] Douglas
+    owner: ''
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D86
+    kind: decision
+    text: What does the Dec 2 demo actually show (shape, live change, overlay, prompt)?
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: decided at the Mon 11-30 dry run; until then the demo-script defaults stay provisional and the work is: keep improving the any-aircraft flow as much as possible'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D87
+    kind: decision
+    text: Keep rehearsing the prompt flow?
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: no: rehearsals stop until 3D generation gives a model genuinely close to the real aircraft (real linkages, joints, parts, wires); mechanical fidelity (I2, D85) starts now as U16.1 instead of after Dec 2'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D88
+    kind: decision
+    text: Source the gates?
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: yes: every threshold in standards/*.yaml that is `pending` or an internal/team convention gets an opened external source (or a derivation from sourced values, written out), else stays `pending` with the reason; ranked by how many blocking check rows it drives; designs fixed, not thresholds; baselines refreshed in designs-only commits'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D89
+    kind: decision
+    text: "Use OpenCAE Studio's new `opencae` CLI (OpenCAEModel main, 11-24: mass, propulsion operating point and current margins, CalculiX structure, SU2/OpenFOAM whole-aircraft CFD, 6-DOF hover) for hangar's physics checks?"
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: "default: yes (default taken, conductor 11-25, Tristan P282 pointed at it): run it as an external GPL program through a hangar adapter (PDL -> drone.json + mesh, `opencae run --json` -> check rows); no OpenCAE source copied; SKIP where it is not installed (CI); CFD via SU2 lifts the plan section 8 'no CFD' line for this external route only"
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D90
+    kind: decision
+    text: U16.1 showcase design and MJCF timing (design note u16.1/design-note.md)?
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: showcase = c172-rc (from rehearsal-4 PR #9), landed on main in a designs-only PR (S0); the kinematic MJCF export (S7) follows the Studio-visible steps and is not needed before Tristan judges D87'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D91
+    kind: decision
+    text: 'U17.1 inventory findings: 518 blocking rows (481 T4 manufacturing, 27 schema, 8 mtow, 2 connection types) have criteria that resolve to no threshold, and the fidelity count treats any source text but `pending`/`internal convention` as sourced'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: (a) add a core step to U17.1 that links those criteria to real keys so they count; (b) a `team constraint` counts as sourced only with a named owner and date (D88); scouts run packets 1, 6, 7, 2, 3, 4, 5, then 8, 9'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D92
+    kind: decision
+    text: Studio UI overhaul with a much better 3D viewer?
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: "default: yes (Tristan P285, 2026-11-25): new wave W19; recon of best-in-class web CAD/model viewers, then an advisor-led UI spec, then briefs; the viewer must show U16.1's moving linkages, wheels and wires; no GrabCAD geometry in published builds (D83)"
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D93
+    kind: decision
+    text: U18.1 study decisions (u18.1/study.md section 7)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: "default: (1) missing OpenCAE inputs (motor kv/R/i0, prop data, battery IR, ESC, material E/nu/yield) go in a sidecar `designs/<id>/opencae-inputs.yaml`, no PDL bump; (2) a pass on estimated inputs stays PASS with `; OpenCAE basis estimate` appended; (3) four provisional thresholds in operations.yaml with `source: pending` (U17.1 sources them); (4) brief -3 stops if a key- or id-enumerating test fails; SU2 download and pip install approved by Tristan (P287); the conductor's `opencae setup su2 --yes` was blocked by the session's permission classifier, Tristan ran it himself (P289)"
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D94
+    kind: decision
+    text: U18.2-U18.4 brief defaults (W34-T4, aec87ed)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: C172S reference is a test fixture, not a design; AeroSandbox stays opt-in (not in pyproject or CI), dynamic modes SKIP without it; elevator travel is a standards default until a PDL elevator field (schema bump later); U18.4 reads declared lifting_surface tails only; tail-volume bands stay pending until a real source is opened (the in-repo MIT attribution is not in the MIT note)'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D95
+    kind: decision
+    text: U19.1 spec decisions
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: three.js stays on the pinned CDN (spec default; vendoring into viewer/vendor is the fallback if the demo room has no network); Playwright installed locally in .venv (`pip install -e .[dev]`, `playwright install chromium`) as a brief step (installs approved, Tristan P287); U16.1 S9 drops its x-ray item (B3 covers it)'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D96
+    kind: decision
+    text: U16.1 brief defaults (W34-T5, 52e43ea)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: S1 jam = no root, transmission angle < 10 deg or follower step > 10 deg per deg (two new `pending` thresholds, FAIL rows); T1 pose sweeps keep rigid rods for now; S2 wheels stay type landing_gear; S3 servo frames are estimates and the c172 wing servos are report-only (wing ~14 mm thick vs 24 mm servo), tail servos are the acceptance; S4 arm 6 mm / horn 13 mm layout defaults; export-hash check on every design'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D97
+    kind: decision
+    text: U19.1 brief decisions (W34-T6, 277de38)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: B6 renames check-row keys (`pair` -> `unchecked_pairs` etc.) and refreshes concept-a and concept-a-param baselines in a second `migration:` commit with the `migration` label; joint rows resolve to parts through `parts.json` attachments (no check-row change); B5 adds two lines to edit.js; Physics tab folds into the timeline (B4); three pinned at 0.180.0 after a URL check'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D98
+    kind: decision
+    text: 'OpenCAE export: how are `pending` standards values and built-in defaults (air density 1.225) tagged in drone.json? (W34-R section 4)'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: as `estimate`, never `user`: an unsourced number may not support an OpenCAE pass; done in U18.1-3 together with the rows'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D99
+    kind: decision
+    text: How many agents at once?
+    source: plan §3
+    owner: ''
+    status: open
+    due: '2026-11-25'
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D100
+    kind: decision
+    text: 'U17.1 step 2b briefs (e6c36eb): owners and relabelling'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: criteria brief builds now (+516 rows resolve, statuses unchanged); team-owner Part 1 builds after values merges with owner Tristan, date 2026-11-25 as a placeholder owner that Tristan confirms; Part 2 (relabel 7 `internal convention` values as team decisions, +51) is NOT built until Tristan decides each value himself, because an agent may not create a team decision; schema/mtow/connection keys stay `pending`'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D101
+    kind: decision
+    text: U16.1 S6-S9 brief defaults (11653fa)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: S6 ships hinge_style none/bevel (round deferred); S7 kinematic MJCF with gravity 0, ball joint at the rod end + connect loop; S8 wires Catmull-Rom tubes 1.5 mm, visual-only, bend radius deferred, library ports labelled estimates; S9 clevis/screw-head drawing rules (not standards) behind an opt-in `display` block; S9c hollow fuselage changes mass/CG so its showcase opt-in waits for Tristan'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D102
+    kind: decision
+    text: 'U15.3: `design get/set` on generator designs still load trimesh because loading computes mass_g by building meshes'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: accept U15.3 as lazy imports only (`plane --help` 8.8 -> 3.5 s, outputs byte-identical); test 2 uses concept-a; a follow-up step U15.3-2 makes mass_g lazy (computed on first use) so get/set on parametric designs skip mesh building'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D103
+    kind: decision
+    text: U16.2 tier-1 time budget (D73)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: "default: relaxed to ~90 s for concept-a-param tier 1 (U16.2 measured 71 s alone, ~77-99 s loaded); U16.2 merges on ACCEPT + green CI, then concept-a-param's designs-only baseline refresh"
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D104
+    kind: decision
+    text: May a vendor's minimum strength with no stated test method count as a spar allowable?
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: yes (cfrp-tube 1379 MPa from Goodwinds stays, with its note)'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D105
+    kind: decision
+    text: Install AeroSandbox?
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: "default: yes locally in .venv now (installed 2026-11-25 via uv) so dynamic modes and the AeroSandbox code path run on Tristan's PC; adding it to CI (pyproject extra + validate.yml) is planned for later (ledger task)"
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D106
+    kind: decision
+    text: "What does Studio x-ray ghost? (B3 review: type-based ghosting misses concept-a's shell typed structure/other)"
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: invert it: x-ray ghosts every part except internal types (battery, esc, servo, receiver, flight_controller, motor, harness/wire, sensor), so internals show on any design without re-typing; CG marker gets a colour distinct from the selection'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D107
+    kind: decision
+    text: Team-constraint owners, and the parked std/u4.25-pockets branch
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: all 19 team constraints: owner Tristan, date 2026-11-25 (confirmed); delete remote std/u4.25-pockets after U16.2 merges'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D108
+    kind: decision
+    text: 'U18.4-3: builder sourced three dynamic-mode limits from MIL-F-8785C (via NASA CR-1796) instead of stopping'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: approved: short-period zeta 0.30, Dutch roll zeta 0.08, spiral time-to-double 20 s (Level 1, Category B, cruise); phugoid stays pending; T3.dynamic_modes stays non-blocking until the spec text itself is opened'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D109
+    kind: decision
+    text: "Explode: the brief's hierarchy formula telescopes to the radial one (B4 builder)"
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: "default: hierarchy moves whole subassemblies: every part takes the offset of its ancestor at the chosen level, t x 1.5 x (C(anc) - C(root)) (the brief's 1.5 factor kept for both styles), so parts inside a subassembly keep their relative positions; radial moves each part by t x (C(p) - C(root)); with level All, hierarchy uses each part's top-level child of the root"
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D110
+    kind: decision
+    text: U15.3-4 / U18.4-4 brief scope (4011789)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-25'
+    units: []
+    evidence: 'default: lazy mass makes `design get` mesh-free; `design set` keeps one mesh build (its refuse rule needs failing-part detection) and only skips the two mass_properties runs when nothing regenerated; trim stall keeps default CLmax 1.1 (1.54 is the full-size value, no model-scale source); fins: conventional and T layouts only'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D111
+    kind: decision
+    text: Overnight staffing (Tristan away)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: keep at least 3 builders and 2 reviewers running while free RAM allows; launch more when RAM is idle; hourly audits continue'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D112
+    kind: decision
+    text: 'S9c hollow fuselage: may the c172-rc showcase opt in (mass/CG change)?'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: yes (Tristan P307): Part B may apply it once S9c core merges and the scratch report shows no new FAIL'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D113
+    kind: decision
+    text: Studio colour-by-status shows concept-a almost all amber because report-only SKIPs display as WARN
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: a WARN row whose original status was SKIP (report-only wrapper) colours as "not judged" (grey), not amber; an empty click also ends a row focus'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D114
+    kind: decision
+    text: U16.1 S3 brief defects (builder stop)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: "default: correct the brief's arithmetic (bay y 12.1, removed 5082.97 mm3); fixture joint point moved into host material; rotation ranking = fewest non-zero angles, then least sum, then largest roll/pitch/yaw; CLI flag --host (registry derives it); manifold half-space for inside fraction (no shapely); Part B: rudder servo on the upper face, solve the servo-elev / tail-fixed clip"
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D115
+    kind: decision
+    text: 'Studio status colours: design-level rows (e.g. T7.transport naming 64+ parts) paint the whole aircraft amber'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: design-level checks (the DESIGN_LEVEL set the baseline already uses, plus any row naming more than a third of the parts) are counted in the legend but do not paint parts; part-specific rows (T8.bom, T7.wiring, T6.link, ...) still do'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D116
+    kind: decision
+    text: 'U16.1 S7: the kinematic MJCF fixes the root with the wheels touching the ground plane, so ground friction and hinge damping 1e-5 stop the wheels (18 / -86 / -438 deg after 1 s at 10 rad/s, ~573 expected; W34-R3 15)'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: reopen S7 in place: in the kinematic export the ground plane sits 1 mm below the lowest wheel point, and continuous (wheel) joints get damping 1e-7 (revolute joints keep 1e-5); a test spins each c172-rc-like fixture wheel at 10 rad/s for 1 s and asserts > 500 deg with 0 contacts; mechanism angles unchanged'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D117
+    kind: decision
+    text: "U16.1 S4: the brief's construction on its exact fixture gives T1 FAILs (fixture servo 12.2 mm from the stab; embed_ok arm/pin overlap 48-50% vs 35%; rod-servo 2 mm^3 and horn-stab 4-8 mm^3 interference) while T6 passes"
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: test 3 asserts T6 rows PASS and no T0 FAIL, and that the T1 rows naming the new parts are returned in data.rows (reported, not hidden); the fixture servo moves to touch the stab (fixture error); the builder reports a sweep of --arm-length 6/10/14 x --horn-height 10/13/16 on the fixture saying which combos clear T1; Part B (c172) must reach 0 new T1 FAIL with op parameters (layout values, not thresholds), else a clearance-aware construction step is planned; no threshold changes'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D118
+    kind: decision
+    text: 'Merge queue: several ACCEPTed units each green on the same main would need one serial CI round each (about 25 min) under T151'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: batch them through `std/integration-<wave>-<n>`: main + each ACCEPTed branch merged --no-ff in a stated order, local smoke tests, push; merge the integration head into main only when its own validate run is green (the head then contains all main code and every unit); a conflict or red run drops back to serial merges'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D119
+    kind: decision
+    text: "U16.1 S4-2: the clearance brief's hand values used h_top = 1.5 from the local licensed servo CAD overlay; CI forces PLANE_CAD_OVERLAY=off where the part.yaml envelope gives h_top = 0, so the op's output would depend on who runs it"
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: the op reads servo geometry only from the part.yaml envelope (overlay explicitly off inside the op), so plane.yaml written by add-linkage is the same on every machine; hand values and the c172 proof are re-derived with the overlay off; no threshold change'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D120
+    kind: decision
+    text: 'U16.1 c172 Part B order: S3 Part B (tail servos in bays) and S4 Part B (generated linkages, servo flips and z moves from the S4-2 brief) both move the same servos, and both were measured before S6 Part B and S9c Part B changed c172-rc'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: fold S3 Part B into S4 Part B: after S4-2 merges, one tactician re-measures on the current c172-rc (hollow fuselage, hinge gaps) and writes one designs-only brief that places the servos and replaces the hand-made linkages with add-linkage, target 0 new FAIL'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D121
+    kind: decision
+    text: 'U16.1 S8 Part B: with the c172-rc fuselage hollow (S9c wall 3), every routed harness inside the cabin leaves the fuselage envelope by 21-48 mm (T7.wiring WARN), because the envelope is the 3 mm skin, not the enclosed cabin'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: T7.wiring (and any route-envelope test) uses the closed OUTER volume of a hollow generator part (fuselage_loft with wall > 0: the same loft with wall 0), so a wire in the cabin counts as inside; mass, T1 contact and export keep the hollow mesh; small core change on its own branch with a test (point in the cabin: inside for routing, outside for material); no threshold change, no exposed_ok'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D122
+    kind: decision
+    text: 'U16.4: c172 servo throw for C172-like deflections (target FAA TCDS 3A12: elevator up 28/down 23, aileron up 20/down 15, rudder +-17.7 deg) needs about +-45 deg servo input; the ES08MA II travel is unsourced (part.yaml has none)'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: use input +-45 (rudder +-40), servo range +-50, hinge range +-30 with hinge_throw_deg 30, aileron arm about 12 mm; record the servo travel as pending a source (ledger), not as a threshold'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D123
+    kind: decision
+    text: 'U16.4: aileron differential (+20/-15) needs a new add-linkage option (the op squares arm and rod at neutral, so travel is symmetric)'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: keep symmetric aileron travel now; differential is a later add-linkage option (ledger)'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D124
+    kind: decision
+    text: "add-linkage default deflection (P317; recon u16.4/recon-throws.md, 943e087): today's defaults give about +-9.7 deg; RC manuals put low rates at about 11-20 deg, full-size C172 at 15-28 deg"
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: new option `--deflection D` (default 15 deg per side): the op solves the arm length from the gate ratio (arm = ratio x horn lever) and reports the achieved deflection; `--arm-length` stays as an override; existing designs unchanged until re-run; hand-value tests for the default call are re-derived'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D125
+    kind: decision
+    text: "U16.3-3: replacing concept-a-test-refactor's hand-made linkages with add-linkage turns sourced joint ratings into placeholders, so the E-MEC-05/10 drop-load FAILs disappear as SKIPs instead of being fixed (W34-R3 27, [J6#2])"
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: "default: carry the old joints' sourced ratings over: after add-linkage, `design set` each new joint's rated_load_n, rating_basis and connection from the joint it replaces, so the honest FAILs come back; core follow-up (ledger): add-linkage never overwrites an existing non-placeholder rating on re-run"
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D126
+    kind: decision
+    text: 'U16.4-2: on c172-rc the aileron follower + is trailing-edge DOWN, so --arm-offset-deg +22 gives up 15 / down 19.4, the reverse of the TCDS up 20 / down 15'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-11-26'
+    units: []
+    evidence: 'default: use --arm-offset-deg -22 on both ailerons (sign follows the surface direction, as the U16.4-3 brief allowed); if that fails T1/T6 or misses the split, swap the input direction instead; pick the one with 0 new FAIL and closest to 20/15, report both'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D127
+    kind: decision
+    text: 'T176: seating internal parts in a hollow fuselage (advisor W34-A5: options seat op / fuselage tray / outer-volume contact / filled library meshes)'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-01'
+    units: []
+    evidence: 'default: build `plane design seat` first (move a part along a direction until it touches the host, write the contact point as the joint location; `--move none` sets only the joint point); `cg_over_support: false` is a WARN in the op output only, no new T1 row or threshold; then a small library brief rebuilding rx/battery meshes as filled envelopes; a fuselage tray generator later; outer-volume contact rejected (lets floating parts pass)'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D128
+    kind: decision
+    text: Dec 2 demo format
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-01'
+    units: []
+    evidence: 'default: not a full presentation: Tristan talks through what was done and shows what can be shown live, mainly Plane Studio; the deck and the 8-min demo script are not required; the U14.1 dry-run findings stay as notes'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D129
+    kind: decision
+    text: 'T181: unused designs in Studio (c0-a1, c0-a2, c0-a3, c0-lift-cruise; tiltwing-cakir not pursued)'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-01'
+    units: []
+    evidence: "default: archive, not delete (Tristan P338): archived designs are hidden from Studio's picker and `design list` by default and can be shown on request; nothing is deleted; mechanism chosen in the brief (flag vs folder); CI skips archived designs to save time (Tristan P339), they stay validatable on demand; tiltwing-cakir included"
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D130
+    kind: decision
+    text: 'T167: ES3054HV mesh orientation with no measurement'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-01'
+    units: []
+    evidence: 'default: default taken: rebuild as a 28.4x13x26.7 box with the existing spline stub on the 28.4x13 face, labelled an estimate until measured; stop if any previously passing row turns FAIL (brief T167)'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D131
+    kind: decision
+    text: 'T167: the rebuilt ES3054HV mesh adds 28 FAIL rows on concept-a-test-refactor (servo arms overlap 54-76 %, mec-001 clips hwc-002 and rods)'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-01'
+    units: []
+    evidence: 'default: default taken: fix the design, not the baseline (CLAUDE.md): design-engineer re-places mec-001-l/r and the servo arms on concept-a-test-refactor with the plane CLI on top of the T167 mesh; both merge together'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D132
+    kind: decision
+    text: 'T185: lay-flat servos on concept-a-test-refactor need a rod slot or a new servo position'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-01'
+    units: []
+    evidence: 'default: wait for a measured ES3054HV before more work; upright placement (D131) stays on main; attempt kept as local tag archive/std/t185-servo-lay-flat'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D133
+    kind: decision
+    text: Archive concept-a-test-refactor, concept-a-param and example-tailsitter-wing (Tristan P348)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-01'
+    units: []
+    evidence: 'default: set `status: retired` with `plane design set` (D129 mechanism); tests that name them by path keep working; tests that enumerate designs adapt'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D134
+    kind: decision
+    text: 'Weekly update artifact: who writes what? (12-02 [07:23])'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-02'
+    units: []
+    evidence: "default: auto-filled from last week's activity; each person writes and corrects their own section (R41)"
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D135
+    kind: decision
+    text: One shared repo or a new one? (12-02 [55:38]-[56:29])
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-02'
+    units: []
+    evidence: 'default: dbf-hangar is the one repo; each person works on their own branch with a distinct role (ideas I15, I16); the design keeper merges (R25)'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D136
+    kind: decision
+    text: R52 "build everything in DaVinci" vs the standing rule that hangar's DaVinci API use is GET-only
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-07'
+    units: []
+    evidence: "default: hangar stays GET-only (reads and imports DaVinci data); building in DaVinci is Dillon's work inside DaVinci; R52/R53 are tracked to Dillon, not to a hangar unit"
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D137
+    kind: decision
+    text: "Douglas's agent setup (I19-I22: Fable low for long runs, conductor writes small code and lands everything, advisor does hard research): change our roles?"
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-09'
+    units: []
+    evidence: 'default: no change to roles or models until Tristan decides; the ideas stay open in the ledger; R50 (adjust or subtract first) goes into `standards/agents.md` via U20.4'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D138
+    kind: decision
+    text: Order of the U20 units (from the 12-02 meeting)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-07'
+    units: []
+    evidence: 'default: U20.5 highlight reel first (due 12-16) and U20.1 merge map in parallel; then U20.2, U20.6, U20.4; U20.3 after U20.1; each unit stays lean (R47)'
+    decided_in: ''
+    updated: '2026-12-07'

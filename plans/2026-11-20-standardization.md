@@ -85,6 +85,22 @@ Every requirement has an id. The ledger (U0.3) is seeded from this table; a unit
 | R38 | A 11-11 | Morphological chart from literature, not reinvented; synthesize options | U2.4 (`morph.*`) |
 | R39 | T 11-20 (Tristan) | One new repo, `dbf-hangar`, that adapts what the other repos have so everything fits the advisor's vision; Tristan owns all of it | §1b, U0.4, U1.5, U1.6, U2.5 |
 | R40 | A 11-11 | At least one person threads the side quests into the main quest; one software tool everyone works on, not four personal ones; integrate before adding | §1b, U0.4, U2.5 |
+| R41 | A 12-02 | Each person should edit or update their own block in the weekly artifact to simplify it or fix what Claude got wrong. | U20.6 |
+| R42 | A 12-02 | Merge the task list and the done list into one record per task, showing its status and where it finished. | U20.6 |
+| R43 | A 12-02 | Link each task to its related image or website instead of keeping a separate list of links. | U20.6 |
+| R44 | A 12-02 | Say which links to read and which parts of each link matter. | U20.6 |
+| R45 | A 12-02 | Be able to add or fix hooks yourself when Claude gets them wrong. Douglas says the desktop app can do these things. | U8.1 |
+| R46 | A 12-02 | Boil the useful parts of the artifact and timeline into one central requirements viewer that weekly updates connect to. | U20.6 |
+| R47 | A 12-02 | Delete almost as much as you generate, in numbers of interfaces and similar output. | U20.1, U20.4 |
+| R48 | A 12-02 | Prune redundant tests. For each bug, edit the existing test instead of adding a new one that reruns every time. | U20.4 |
+| R49 | A 12-02 | Have one tool do each job, instead of several tools doing the same job with different looks. | U20.1 |
+| R50 | A 12-02 | Before adding anything, check whether existing items can be adjusted or subtracted. | U20.4 |
+| R51 | A 12-02 | Find and resolve hidden conflicts between requirements or goals as the work is merged. | U20.4 |
+| R52 | A 12-02 | Build everything in DaVinci unless that is impossible. Bring in Claude-built work only when it is. | D136 (Dillon, in DaVinci) |
+| R53 | A 12-02 | Surface the right DaVinci API docs at the right time, since Claude forgets to read them. | D136 (Dillon, in DaVinci) |
+| R54 | A 12-02 | Aim for one studio with different modes, so the plane design, simulation and other work sit in one place. | U20.1, U20.2 |
+| R55 | A 12-02 | Make a concise, detailed, cool-looking digital highlight reel of the work so far. A slideshow with GIFs is fine. | U20.5 |
+| R56 | A 12-02 | A build console is needed that can sync each person's login. | U20.3 |
 
 ## 1b. What each source repo contributes (R39, R40)
 
@@ -400,6 +416,11 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D131 | T167: the rebuilt ES3054HV mesh adds 28 FAIL rows on concept-a-test-refactor (servo arms overlap 54-76 %, mec-001 clips hwc-002 and rods) | default taken: fix the design, not the baseline (CLAUDE.md): design-engineer re-places mec-001-l/r and the servo arms on concept-a-test-refactor with the plane CLI on top of the T167 mesh; both merge together | conductor | 12-01 | decided (default) |
 | D132 | T185: lay-flat servos on concept-a-test-refactor need a rod slot or a new servo position | wait for a measured ES3054HV before more work; upright placement (D131) stays on main; attempt kept as local tag archive/std/t185-servo-lay-flat | Tristan | 12-01 | decided (Tristan P347) |
 | D133 | Archive concept-a-test-refactor, concept-a-param and example-tailsitter-wing (Tristan P348) | set `status: retired` with `plane design set` (D129 mechanism); tests that name them by path keep working; tests that enumerate designs adapt | Tristan | 12-01 | decided (Tristan P348) |
+| D134 | Weekly update artifact: who writes what? (12-02 [07:23]) | auto-filled from last week's activity; each person writes and corrects their own section (R41) | team | 12-02 | decided (meeting 12-02 [07:23], James) |
+| D135 | One shared repo or a new one? (12-02 [55:38]-[56:29]) | dbf-hangar is the one repo; each person works on their own branch with a distinct role (ideas I15, I16); the design keeper merges (R25) | team | 12-02 | decided (meeting 12-02 [56:29]) |
+| D136 | R52 "build everything in DaVinci" vs the standing rule that hangar's DaVinci API use is GET-only | hangar stays GET-only (reads and imports DaVinci data); building in DaVinci is Dillon's work inside DaVinci; R52/R53 are tracked to Dillon, not to a hangar unit | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
+| D137 | Douglas's agent setup (I19-I22: Fable low for long runs, conductor writes small code and lands everything, advisor does hard research): change our roles? | no change to roles or models until Tristan decides; the ideas stay open in the ledger; R50 (adjust or subtract first) goes into `standards/agents.md` via U20.4 | Tristan | 12-09 | decided (default, conductor 2026-12-07) |
+| D138 | Order of the U20 units (from the 12-02 meeting) | U20.5 highlight reel first (due 12-16) and U20.1 merge map in parallel; then U20.2, U20.6, U20.4; U20.3 after U20.1; each unit stays lean (R47) | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -869,6 +890,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W34-B8 | `builder` | Haiku | D133: archive three designs via `plane design set status retired`; adapt enumerating tests only | branch `std/d133-archive-three` | CI green; baseline check --all exit 0 |
 | W34-B9 | `builder` | Haiku | T187: docs/quickstart.md (first 30 minutes), commands verified on a fresh clone | branch `std/quickstart` | every command in the doc ran; test_cli_doc-style check passes; CI green |
 | W34-B10 | `builder` | Haiku | T186: the two local-only test failures (test_ops_contract alias, test_seed package name): diagnose, fix or xfail with reason | branch `std/t186-local-failures` | both pass or xfail with a stated cause on this machine; CI green |
+| W34-S5 | `scout` | Haiku | 12-02 meeting transcript -> `ledger/inbox/2026-12-02.yaml` (one entry per ruling/task/idea/decision, `[mm:ss]` source, speaker label as given) | `ledger/inbox/2026-12-02.yaml` | `plane ledger ingest --dry-run` passes |
 
 **Permissions for W4 (A and B):** read the whole repo; write `plans/2026-11-20-standardization/briefs/`, worktrees `C:/Users/trist/wt/<unit>`, `reviews/`; commands `git worktree|branch|commit|push` on `std/*`, `git push origin main` (conductor, after ACCEPT), `python -m pytest`, `plane *`, `npx playwright` (Studio fixes), `gh run list|view`. No PRs (D30). Same allow-list as W3 (`.claude/settings.local.json`); nothing new.
 
@@ -1258,6 +1280,56 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 - [x] **Step 2: Briefs** (tactician W34-T6) from the spec *(277de38: B6 part ids (easy, core, own PR), then B0 three 0.180 + split + Playwright, B1 look, B2 tree/inspector/parts.json, B3 see inside, B4 explode + timeline (Physics tab folds in), B5 move + apply, B6b colour by status, B7 layout, B8 measure + cube; strictly sequential after B0; D97)*
 - [x] **Step 3: Build** (W34-B), one brief at a time *(B0 three 0.180 + split merged 335d304; B6 part ids merged 594c831 (PR #13, migration label); B1 look merged b7e3ade; B2 tree/inspector merged 84c3b7e; B3 see inside merged 79fb2c6 (D106: x-ray ghosts all but internal types; Tristan to look); B4 explode + timeline merged 221b3d9 (Physics tab folded in, opens at input 0); B5 move + apply merged 53e842f (Tristan to look); B6b colour by status merged 004b1a6 (D115); B7 layout and B8 measure + view cube merged 211ebdb (B7 nits fixed in the B8 polish; Tristan to look))*
 - [ ] **Step 4: Review** (W34-R); merge; Tristan tries it in Studio *(Tristan looked 11-26 (P312): not perfect, many problems remain; parked for now, rehearsals stay paused (D87))*
+
+### Unit U20.1: One studio, from a couple to one (R54, R49, R47; T193; D138) [hard]
+
+**Scope (Douglas 12-02 [46:19]):** three tools show the same plane today: hangar Studio (modes designs, compare, edit, ledger, stress, updates; BOM panel; physics timeline), Dillon's Concept-A Explorer (DBF-Combined `redesign/site/`, 237 commits since our 11-18 import: build guide and build film, drawings, proofs, sims summary, BOM at $1,997.94, auto-regen script) and Vaibhav's OpenCAE command console (fluid, structural, thermal runs from short commands). Decide per feature: becomes a Studio mode, is replaced by an existing Studio feature, or is dropped. Studio becomes the one shell with modes (Design, Physics, CAE, BOM/Budget, Build). Each step lists what it deletes (R47).
+
+- [ ] **Step 1: Merge map** (advisor): `u20.1/merge-map.md`, one row per feature of the three tools: where it lives, what it becomes, what is deleted; questions for Dillon and Vaibhav marked.
+- [ ] **Step 2: Briefs** (tactician) from the map, one per mode.
+- [ ] **Step 3: Build** (builder / builder-plus), one brief at a time.
+- [ ] **Step 4: Review** (reviewer); Tristan, Dillon and Vaibhav try it.
+
+### Unit U20.2: BOM and budget mode (R54; I10, I11, I12)
+
+**Scope (Douglas 12-02 [36:41]-[38:14]):** the BOM tied to the 3D parts (click a row and the part highlights; click a part and its row and cost show); a budget view that colours the plane by cost; totals per subsystem against the $2,000 cap; the cost of one minimum build (MVP) and how many build attempts the budget allows when printed parts are re-made and motors and electronics re-used.
+
+- [ ] **Step 1: Brief** (tactician)
+- [ ] **Step 2: Build** (builder)
+- [ ] **Step 3: Review** (reviewer)
+
+### Unit U20.3: Each person's design in the one tool (R56, R25; T197, I8, I17; D135)
+
+**Scope (Douglas 12-02 [34:47], [56:35]; Tristan [55:38]):** each teammate works on their own branch and role; Studio opens any teammate's branch read-only and compares it with main; one keeper per design merges (R25). The public Pages build (https://davinciucberkeley-collab.github.io/dbf-hangar/) shows the same read-only explorer so anyone can look at the plane without installing.
+
+- [ ] **Step 1: Recon and brief** (recon, then tactician)
+- [ ] **Step 2: Build** (builder-plus)
+- [ ] **Step 3: Review** (reviewer)
+
+### Unit U20.4: Subtract: fewer tests, faster CI, conflicts surfaced (R48, R50, R51, R47; I5, I6)
+
+**Scope (Douglas 12-02 [26:44]-[31:04], [57:33]):** CI takes 18-25 min per push (1,720 tests in 166 files). Fold redundant per-bug tests into existing ones; run only the tests connected to what changed (requirement -> claim -> check -> test, reusing the claims graph); list conflicting requirements in the ledger. Put "before adding, see if you can adjust or subtract" at the top of `standards/agents.md` (R15 already says it for designs; R50 extends it to code and tests).
+
+- [ ] **Step 1: Audit** (advisor): `u20.4/test-audit.md`: overlapping tests, slowest jobs, what a change-scoped run would skip, conflicts found in the ledger.
+- [ ] **Step 2: Briefs** (tactician)
+- [ ] **Step 3: Build** (builder)
+- [ ] **Step 4: Review** (reviewer)
+
+### Unit U20.5: Highlight reel by 12-16 (R55; I18)
+
+**Scope (Douglas 12-02 [46:19]):** a short, good-looking showcase of the semester's work (Studio, gates, requirement tracker, mechanisms and physics, OpenCAE console, Concept-A Explorer and build film, DaVinci import): slides or a page with GIFs, for Kosa and the lab. Each teammate owns their section. Reused as the start of the MEng exam presentation (Jan/Feb).
+
+- [ ] **Step 1: Outline and shot list** (tactician)
+- [ ] **Step 2: Captures** (builder: Studio GIFs via Playwright)
+- [ ] **Step 3: Review** (reviewer); Tristan sends it to Douglas
+
+### Unit U20.6: One record for tasks, status and links (R41-R44, R46; D134)
+
+**Scope (Douglas 12-02 [07:43], [24:16]):** the weekly update stops being two lists (tasks, then what was done): each task is one row with its status, where it finished and its links, and says which link to read and which part of it. The rows come from the ledger (one source, R49); each person edits their own block (R41). Studio's Ledger and Updates modes become that one requirements-and-updates viewer.
+
+- [ ] **Step 1: Brief** (tactician), with James (his update artifact)
+- [ ] **Step 2: Build** (builder)
+- [ ] **Step 3: Review** (reviewer)
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 
