@@ -6481,55 +6481,55 @@ items:
     text: Each person should edit or update their own block in the weekly artifact to simplify it or fix what Claude got wrong.
     source: transcript 12-02 [06:31] Douglas
     owner: ''
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: R42
     kind: ruling
     text: Merge the task list and the done list into one record per task, showing its status and where it finished.
     source: transcript 12-02 [07:43] Douglas
     owner: ''
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: R43
     kind: ruling
     text: Link each task to its related image or website instead of keeping a separate list of links.
     source: transcript 12-02 [07:43] Douglas
     owner: ''
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: R44
     kind: ruling
     text: Say which links to read and which parts of each link matter.
     source: transcript 12-02 [07:43] Douglas
     owner: ''
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: T190
     kind: task
     text: Send the link for his study, which runs to about mid-January, to people willing to take part.
     source: transcript 12-02 [10:05] Douglas
     owner: Douglas
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: R45
     kind: ruling
@@ -6547,11 +6547,11 @@ items:
     text: Boil the useful parts of the artifact and timeline into one central requirements viewer that weekly updates connect to.
     source: transcript 12-02 [24:16] Douglas
     owner: ''
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: R47
     kind: ruling
@@ -6635,44 +6635,44 @@ items:
     text: Work on cutting the roughly 80-minute rerun of the build film and physics tests, which was in progress.
     source: transcript 12-02 [30:52] Dillon
     owner: Dillon
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: T192
     kind: task
     text: Keep debugging the DaVinci API import and its testing, which is still sketchy at times.
     source: transcript 12-02 [31:56] Dillon
     owner: Dillon
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: R52
     kind: ruling
     text: Build everything in DaVinci unless that is impossible. Bring in Claude-built work only when it is.
     source: transcript 12-02 [32:33] Douglas
     owner: ''
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: R53
     kind: ruling
     text: Surface the right DaVinci API docs at the right time, since Claude forgets to read them.
     source: transcript 12-02 [32:33] Douglas
     owner: ''
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: I7
     kind: idea
@@ -6712,11 +6712,11 @@ items:
     text: Place a first batch of rough part orders, or start some prints, in the next two to three weeks.
     source: transcript 12-02 [36:08] Dillon
     owner: ''
-    status: open
+    status: dropped
     due: '2026-12-23'
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: I10
     kind: idea
@@ -6756,11 +6756,11 @@ items:
     text: Share the visualization atlas with the team so they can pick chart and structure methods from it.
     source: transcript 12-02 [38:35] Douglas
     owner: ''
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: T194
     kind: task
@@ -6811,22 +6811,22 @@ items:
     text: Make a concise, detailed, cool-looking digital highlight reel of the work so far. A slideshow with GIFs is fine.
     source: transcript 12-02 [46:19] Douglas
     owner: ''
-    status: open
+    status: dropped
     due: '2026-12-16'
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: T196
     kind: task
     text: Someone should watch the NTOP talk about interns building a plane.
     source: transcript 12-02 [54:32] Douglas
     owner: ''
-    status: open
+    status: dropped
     due: '2026-12-16'
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: I15
     kind: idea
@@ -6888,11 +6888,11 @@ items:
     text: Consider a presentation for the MEng capstone exam in January or February, with Kosa and program members.
     source: transcript 12-02 [58:36] Dillon
     owner: ''
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
+    decided_in: D139 (Tristan P367)
     updated: '2026-12-07'
   - id: I19
     kind: idea
@@ -7541,5 +7541,16 @@ items:
     due: '2026-12-07'
     units: []
     evidence: 'default: U20.5 highlight reel first (due 12-16) and U20.1 merge map in parallel; then U20.2, U20.6, U20.4; U20.3 after U20.1; each unit stays lean (R47)'
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D139
+    kind: decision
+    text: Scope of the 12-02 items (Tristan P367)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-07'
+    units: []
+    evidence: 'Tristan P367: only dbf-hangar work'
     decided_in: ''
     updated: '2026-12-07'

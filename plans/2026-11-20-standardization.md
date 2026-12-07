@@ -85,21 +85,21 @@ Every requirement has an id. The ledger (U0.3) is seeded from this table; a unit
 | R38 | A 11-11 | Morphological chart from literature, not reinvented; synthesize options | U2.4 (`morph.*`) |
 | R39 | T 11-20 (Tristan) | One new repo, `dbf-hangar`, that adapts what the other repos have so everything fits the advisor's vision; Tristan owns all of it | §1b, U0.4, U1.5, U1.6, U2.5 |
 | R40 | A 11-11 | At least one person threads the side quests into the main quest; one software tool everyone works on, not four personal ones; integrate before adding | §1b, U0.4, U2.5 |
-| R41 | A 12-02 | Each person should edit or update their own block in the weekly artifact to simplify it or fix what Claude got wrong. | U20.6 |
-| R42 | A 12-02 | Merge the task list and the done list into one record per task, showing its status and where it finished. | U20.6 |
-| R43 | A 12-02 | Link each task to its related image or website instead of keeping a separate list of links. | U20.6 |
-| R44 | A 12-02 | Say which links to read and which parts of each link matter. | U20.6 |
+| R41 | A 12-02 | Each person should edit or update their own block in the weekly artifact to simplify it or fix what Claude got wrong. | — (dropped, D139) |
+| R42 | A 12-02 | Merge the task list and the done list into one record per task, showing its status and where it finished. | — (dropped, D139) |
+| R43 | A 12-02 | Link each task to its related image or website instead of keeping a separate list of links. | — (dropped, D139) |
+| R44 | A 12-02 | Say which links to read and which parts of each link matter. | — (dropped, D139) |
 | R45 | A 12-02 | Be able to add or fix hooks yourself when Claude gets them wrong. Douglas says the desktop app can do these things. | U8.1 |
-| R46 | A 12-02 | Boil the useful parts of the artifact and timeline into one central requirements viewer that weekly updates connect to. | U20.6 |
+| R46 | A 12-02 | Boil the useful parts of the artifact and timeline into one central requirements viewer that weekly updates connect to. | — (dropped, D139) |
 | R47 | A 12-02 | Delete almost as much as you generate, in numbers of interfaces and similar output. | U20.1, U20.4 |
 | R48 | A 12-02 | Prune redundant tests. For each bug, edit the existing test instead of adding a new one that reruns every time. | U20.4 |
 | R49 | A 12-02 | Have one tool do each job, instead of several tools doing the same job with different looks. | U20.1 |
 | R50 | A 12-02 | Before adding anything, check whether existing items can be adjusted or subtracted. | U20.4 |
 | R51 | A 12-02 | Find and resolve hidden conflicts between requirements or goals as the work is merged. | U20.4 |
-| R52 | A 12-02 | Build everything in DaVinci unless that is impossible. Bring in Claude-built work only when it is. | D136 (Dillon, in DaVinci) |
-| R53 | A 12-02 | Surface the right DaVinci API docs at the right time, since Claude forgets to read them. | D136 (Dillon, in DaVinci) |
+| R52 | A 12-02 | Build everything in DaVinci unless that is impossible. Bring in Claude-built work only when it is. | — (dropped, D139) |
+| R53 | A 12-02 | Surface the right DaVinci API docs at the right time, since Claude forgets to read them. | — (dropped, D139) |
 | R54 | A 12-02 | Aim for one studio with different modes, so the plane design, simulation and other work sit in one place. | U20.1, U20.2 |
-| R55 | A 12-02 | Make a concise, detailed, cool-looking digital highlight reel of the work so far. A slideshow with GIFs is fine. | U20.5 |
+| R55 | A 12-02 | Make a concise, detailed, cool-looking digital highlight reel of the work so far. A slideshow with GIFs is fine. | — (dropped, D139) |
 | R56 | A 12-02 | A build console is needed that can sync each person's login. | U20.3 |
 
 ## 1b. What each source repo contributes (R39, R40)
@@ -420,7 +420,8 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D135 | One shared repo or a new one? (12-02 [55:38]-[56:29]) | dbf-hangar is the one repo; each person works on their own branch with a distinct role (ideas I15, I16); the design keeper merges (R25) | team | 12-02 | decided (meeting 12-02 [56:29]) |
 | D136 | R52 "build everything in DaVinci" vs the standing rule that hangar's DaVinci API use is GET-only | hangar stays GET-only (reads and imports DaVinci data); building in DaVinci is Dillon's work inside DaVinci; R52/R53 are tracked to Dillon, not to a hangar unit | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 | D137 | Douglas's agent setup (I19-I22: Fable low for long runs, conductor writes small code and lands everything, advisor does hard research): change our roles? | no change to roles or models until Tristan decides; the ideas stay open in the ledger; R50 (adjust or subtract first) goes into `standards/agents.md` via U20.4 | Tristan | 12-09 | decided (default, conductor 2026-12-07) |
-| D138 | Order of the U20 units (from the 12-02 meeting) | U20.5 highlight reel first (due 12-16) and U20.1 merge map in parallel; then U20.2, U20.6, U20.4; U20.3 after U20.1; each unit stays lean (R47) | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
+| D138 | Order of the U20 units (from the 12-02 meeting) | U20.1 merge map first; then U20.2 and U20.4; U20.3 after U20.1; each unit stays lean (R47); U20.5 and U20.6 removed (D139) | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
+| D139 | Scope of the 12-02 items (Tristan P367) | only dbf-hangar work: the highlight reel (R55, U20.5), the weekly update record (R41-R44, R46, U20.6), DaVinci work (R52, R53, T192), part orders (I9), the MEng exam (I18), Douglas's study and atlas (T190, I13), the nTop talk (T196) and Dillon's Explorer re-runs (T191) are dropped from the plan | Tristan | 12-07 | decided (Tristan P367) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -1314,22 +1315,6 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 - [ ] **Step 2: Briefs** (tactician)
 - [ ] **Step 3: Build** (builder)
 - [ ] **Step 4: Review** (reviewer)
-
-### Unit U20.5: Highlight reel by 12-16 (R55; I18)
-
-**Scope (Douglas 12-02 [46:19]):** a short, good-looking showcase of the semester's work (Studio, gates, requirement tracker, mechanisms and physics, OpenCAE console, Concept-A Explorer and build film, DaVinci import): slides or a page with GIFs, for Kosa and the lab. Each teammate owns their section. Reused as the start of the MEng exam presentation (Jan/Feb).
-
-- [ ] **Step 1: Outline and shot list** (tactician)
-- [ ] **Step 2: Captures** (builder: Studio GIFs via Playwright)
-- [ ] **Step 3: Review** (reviewer); Tristan sends it to Douglas
-
-### Unit U20.6: One record for tasks, status and links (R41-R44, R46; D134)
-
-**Scope (Douglas 12-02 [07:43], [24:16]):** the weekly update stops being two lists (tasks, then what was done): each task is one row with its status, where it finished and its links, and says which link to read and which part of it. The rows come from the ledger (one source, R49); each person edits their own block (R41). Studio's Ledger and Updates modes become that one requirements-and-updates viewer.
-
-- [ ] **Step 1: Brief** (tactician), with James (his update artifact)
-- [ ] **Step 2: Build** (builder)
-- [ ] **Step 3: Review** (reviewer)
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 
