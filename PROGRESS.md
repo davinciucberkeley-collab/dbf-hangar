@@ -35,10 +35,10 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 
 | owner | open | next due |
 |---|---|---|
-| Dillon | 31 | 2026-11-28 |
+| Dillon | 32 | 2026-11-28 |
 | James | 2 | 2026-11-29 |
 | Tristan | 14 | 2026-11-27 |
-| Vaibhav | 1 | - |
+| Vaibhav | 2 | - |
 | conductor | 28 | 2026-12-08 |
 | (unassigned) | 28 | 2026-11-25 |
 
@@ -54,7 +54,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 - T73 (Dillon, due 2026-12-08): concept-a drop test: E-MEC-05 1.2 N and E-MEC-10 1.3 N peak vs 0.7 N rating (T2.sim_drop_loads...
 - T74 (Dillon, due 2026-12-08): concept-a drop test: E-WNG-20 1.8 N and E-WNG-21 1.8 N vs 1.4 N rating (T2.sim_drop_loads FAIL,...
 - T75 (Dillon, due 2026-12-08): concept-a T2.sim_rest FAIL: tailsitter tips 81 deg on its gear; widen the gear footprint or lower...
-- and 24 more in `ledger/items.yaml`
+- and 26 more in `ledger/items.yaml`
 
 ## Units by wave
 
@@ -240,7 +240,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U16.4 | c172-rc linkage fixes from Tristan's look (P314) [hard] | 2/3 | in progress | - |
 | U16.5 | Fifth-rehearsal gap fixes (T173-T177) | 1/2 | in progress | - |
 | U19.2 | Human-readable scorecards (P315) | 2/3 | in progress | - |
-| U20.1 | One studio, from a couple to one (R54, R49, R47; T193; D138) [hard] | 0/4 | not started | - |
+| U20.1 | One studio, from a couple to one (R54, R49, R47; T193; D138) [hard] | 1/4 | in progress | - |
 | U20.2 | BOM and budget mode (R54; I10, I11, I12) | 0/3 | not started | - |
 | U20.3 | Each person's design in the one tool (R56, R25; T197, I8, I17; D135) | 0/3 | not started | - |
 | U20.4 | Subtract: fewer tests, faster CI, conflicts surfaced (R48, R50, R51, R47; I5, I6) | 0/4 | not started | - |
@@ -250,9 +250,9 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | kind | open | done | dropped | superseded | decided | total |
 |---|---|---|---|---|---|---|
 | ruling | 10 | 36 | 9 | 1 | 0 | 56 |
-| task | 59 | 126 | 9 | 3 | 0 | 197 |
+| task | 61 | 126 | 9 | 3 | 0 | 199 |
 | idea | 20 | 0 | 4 | 0 | 0 | 24 |
-| decision | 15 | 0 | 0 | 4 | 380 | 399 |
+| decision | 15 | 0 | 0 | 4 | 383 | 402 |
 
 ## Overdue
 

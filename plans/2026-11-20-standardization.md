@@ -422,6 +422,9 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D137 | Douglas's agent setup (I19-I22: Fable low for long runs, conductor writes small code and lands everything, advisor does hard research): change our roles? | no change to roles or models until Tristan decides; the ideas stay open in the ledger; R50 (adjust or subtract first) goes into `standards/agents.md` via U20.4 | Tristan | 12-09 | decided (default, conductor 2026-12-07) |
 | D138 | Order of the U20 units (from the 12-02 meeting) | U20.1 merge map first; then U20.2 and U20.4; U20.3 after U20.1; each unit stays lean (R47); U20.5 and U20.6 removed (D139) | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 | D139 | Scope of the 12-02 items (Tristan P367) | only dbf-hangar work: the highlight reel (R55, U20.5), the weekly update record (R41-R44, R46, U20.6), DaVinci work (R52, R53, T192), part orders (I9), the MEng exam (I18), Douglas's study and atlas (T190, I13), the nTop talk (T196) and Dillon's Explorer re-runs (T191) are dropped from the plan | Tristan | 12-07 | decided (Tristan P367) |
+| D140 | U20.1 merge map: separate Physics and CAE modes, or one Analysis mode? | one **Analysis** mode (Physics already folded into the Design timeline, D97); Studio modes after the merge: Design, Analysis, BOM/Budget, Build, Ledger | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
+| D141 | Delete Studio's Updates mode (merge map row 27)? | yes: D139 dropped the weekly record; `modes/updates.js`, `viewer/updates/`, the index `updates` key and their tests go in brief 1 (shell subtract); the `update.*` ops stay until U20.4 decides | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
+| D142 | Build mode and the single stress route need Dillon (Q-D3) and Vaibhav (Q-V1) | Step 2 briefs 1 (shell subtract), 3 (BOM/Budget on concept-a-reborn, which already has unit_cost_usd from the D-264 import, PR #15) and 4 (inspector) go now; briefs 2 (stress route) and 5 (Build) wait for T198/T199 answers | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -901,6 +904,7 @@ W4 wave rules (W3 lessons T41–T43):
 |---|---|---|---|---|---|
 | W35-A1 | `advisor` | Opus | U20.1 Step 1: merge map of hangar Studio, Dillon's Concept-A Explorer (DBF-Combined origin/main `redesign/site/`) and OpenCAE Studio 2.0 console (OpenCAEModel origin/main) | report saved by the conductor as `u20.1/merge-map.md` | one row per feature with keep/replace/drop and what is deleted; questions for Dillon and Vaibhav listed |
 | W35-A2 | `advisor` | Opus | U20.4 Step 1: test and CI audit (overlapping tests, slowest jobs from CI timings, change-scoped run design, requirement conflicts) | report saved by the conductor as `u20.4/test-audit.md` | every proposed deletion names the test that keeps the coverage; no full local pytest run |
+| W35-T1 | `tactician` | Sonnet | U20.1 Step 2: briefs 1 (shell subtract), 3 (BOM/Budget = U20.2) and 4 (inspector vendor link + claims) from `u20.1/merge-map.md` | `briefs/U20.1-1-shell-subtract.md`, `briefs/U20.2-bom-budget.md`, `briefs/U20.1-4-inspector.md` | builder-ready bar (`standards/agents.md`); class easy/hard marked |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1295,7 +1299,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 **Scope (Douglas 12-02 [46:19]):** three tools show the same plane today: hangar Studio (modes designs, compare, edit, ledger, stress, updates; BOM panel; physics timeline), Dillon's Concept-A Explorer (DBF-Combined `redesign/site/`, 237 commits since our 11-18 import: build guide and build film, drawings, proofs, sims summary, BOM at $1,997.94, auto-regen script) and Vaibhav's OpenCAE command console (fluid, structural, thermal runs from short commands). Decide per feature: becomes a Studio mode, is replaced by an existing Studio feature, or is dropped. Studio becomes the one shell with modes (Design, Physics, CAE, BOM/Budget, Build). Each step lists what it deletes (R47).
 
-- [ ] **Step 1: Merge map** (advisor): `u20.1/merge-map.md`, one row per feature of the three tools: where it lives, what it becomes, what is deleted; questions for Dillon and Vaibhav marked.
+- [x] **Step 1: Merge map** (advisor): `u20.1/merge-map.md`, one row per feature of the three tools: where it lives, what it becomes, what is deleted; questions for Dillon and Vaibhav marked. *(W35-A1: 32 rows; 5 modes Design, Analysis, BOM/Budget, Build, Ledger (D140); Updates mode deleted (D141); 5 briefs, 2 and 5 blocked on Dillon/Vaibhav (D142, T198, T199); Q-D2 note: hangar already has concept-a-reborn at D-264 (PR 15), the Explorer is at D-267)*
 - [ ] **Step 2: Briefs** (tactician) from the map, one per mode.
 - [ ] **Step 3: Build** (builder / builder-plus), one brief at a time.
 - [ ] **Step 4: Review** (reviewer); Tristan, Dillon and Vaibhav try it.
