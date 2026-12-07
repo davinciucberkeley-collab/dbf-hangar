@@ -912,6 +912,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-T1 | `tactician` | Sonnet | U20.1 Step 2: briefs 1 (shell subtract), 3 (BOM/Budget = U20.2) and 4 (inspector vendor link + claims) from `u20.1/merge-map.md` | `briefs/U20.1-1-shell-subtract.md`, `briefs/U20.2-bom-budget.md`, `briefs/U20.1-4-inspector.md` | builder-ready bar (`standards/agents.md`); class easy/hard marked |
 | W35-T2 | `tactician` | Sonnet | U20.4 Step 2: briefs S2-1 (CI layout), S2-2 (fold verdict guards), S2-3 (viewer fixture sharing), S2-4 (R50 rule, D146, per-bug folds) from `u20.4/test-audit.md`; S2-5 later | `briefs/U20.4-S2-1..4-*.md` | builder-ready bar; each removed test names the test that keeps its coverage |
 | W35-B1 | `builder` | Haiku | U20.1-1 shell subtract per `briefs/U20.1-1-shell-subtract.md` (c0b0840) | branch `std/u20-1-shell` | brief pass check; net lines down; CI green |
+| W35-R | `reviewer` | Opus | review every W35 branch against its brief, the plan and `standards/review-scorecard.md`; reused for re-reviews | `reviews/2026-12-07-w35.md` | one `### Verdict:` per branch |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
