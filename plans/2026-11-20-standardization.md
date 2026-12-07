@@ -895,6 +895,15 @@ W4 wave rules (W3 lessons T41–T43):
 
 **Permissions for W4 (A and B):** read the whole repo; write `plans/2026-11-20-standardization/briefs/`, worktrees `C:/Users/trist/wt/<unit>`, `reviews/`; commands `git worktree|branch|commit|push` on `std/*`, `git push origin main` (conductor, after ACCEPT), `python -m pytest`, `plane *`, `npx playwright` (Studio fixes), `gh run list|view`. No PRs (D30). Same allow-list as W3 (`.claude/settings.local.json`); nothing new.
 
+### 6o. Agent table for W35 (U20 from the 12-02 meeting; Tristan P368: at most two agents at a time, light on CPU)
+
+| Agent | Role | Model | Task | Output | Pass check |
+|---|---|---|---|---|---|
+| W35-A1 | `advisor` | Opus | U20.1 Step 1: merge map of hangar Studio, Dillon's Concept-A Explorer (DBF-Combined origin/main `redesign/site/`) and OpenCAE Studio 2.0 console (OpenCAEModel origin/main) | report saved by the conductor as `u20.1/merge-map.md` | one row per feature with keep/replace/drop and what is deleted; questions for Dillon and Vaibhav listed |
+| W35-A2 | `advisor` | Opus | U20.4 Step 1: test and CI audit (overlapping tests, slowest jobs from CI timings, change-scoped run design, requirement conflicts) | report saved by the conductor as `u20.4/test-audit.md` | every proposed deletion names the test that keeps the coverage; no full local pytest run |
+
+**Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
+
 ## 7. Units
 
 Conventions for every unit: worktree + branch `std/<unit-id>`; `export PYTHONPATH=$PWD/core` in worktrees; finish with
