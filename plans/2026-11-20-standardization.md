@@ -1309,8 +1309,8 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope (Douglas 12-02 [46:19]):** three tools show the same plane today: hangar Studio (modes designs, compare, edit, ledger, stress, updates; BOM panel; physics timeline), Dillon's Concept-A Explorer (DBF-Combined `redesign/site/`, 237 commits since our 11-18 import: build guide and build film, drawings, proofs, sims summary, BOM at $1,997.94, auto-regen script) and Vaibhav's OpenCAE command console (fluid, structural, thermal runs from short commands). Decide per feature: becomes a Studio mode, is replaced by an existing Studio feature, or is dropped. Studio becomes the one shell with modes (Design, Physics, CAE, BOM/Budget, Build). Each step lists what it deletes (R47).
 
 - [x] **Step 1: Merge map** (advisor): `u20.1/merge-map.md`, one row per feature of the three tools: where it lives, what it becomes, what is deleted; questions for Dillon and Vaibhav marked. *(W35-A1: 32 rows; 5 modes Design, Analysis, BOM/Budget, Build, Ledger (D140); Updates mode deleted (D141); 5 briefs, 2 and 5 blocked on Dillon/Vaibhav (D142, T198, T199); Q-D2 note: hangar already has concept-a-reborn at D-264 (PR 15), the Explorer is at D-267)*
-- [ ] **Step 2: Briefs** (tactician) from the map, one per mode.
-- [ ] **Step 3: Build** (builder / builder-plus), one brief at a time.
+- [ ] **Step 2: Briefs** (tactician) from the map, one per mode. *(W35-T1 c0b0840: brief 1 shell subtract (easy), 3 = U20.2 BOM/Budget (hard), 4 inspector (easy); briefs 2 stress route and 5 Build wait on T199/T198 (D142))*
+- [ ] **Step 3: Build** (builder / builder-plus), one brief at a time. *(brief 1 shell subtract merged ef76952 (W35-B1, one REOPEN: two doc lines))*
 - [ ] **Step 4: Review** (reviewer); Tristan, Dillon and Vaibhav try it.
 
 ### Unit U20.2: BOM and budget mode (R54; I10, I11, I12)
