@@ -15,6 +15,7 @@ from pathlib import Path
 
 from .design import load_design
 from .geom import overlay
+from .ids import ID_RE
 from .index import design_entry, error_entry, dumps
 
 FILE_KEYS = ("glb", "scorecard", "rows", "mass", "parts", "mechanisms", "fea", "bom", "claims")
@@ -110,63 +111,71 @@ def build_branches(repo: Path, out: Path, *, base: str | None = None, include_lo
         shutil.rmtree(child, ignore_errors=True)
     _git(repo, "worktree", "prune")
     listed = []
-    for info in infos:
-        slug, sha = info["slug"], info["sha"]
-        row = {"ref": info["ref"], "slug": slug, "sha": sha, "author": info["author"], "date": info["date"],
-               "changed_designs": info["changed"], "index": f"branches/{slug}/index.json", "error": None}
-        ipath = bdir / slug / "index.json"
-        wt = work / slug
-        try:
-            if reuse and ipath.is_file():
-                try:
-                    old = json.loads(ipath.read_text(encoding="utf-8"))
-                except ValueError:
-                    old = {}
-                if old.get("sha") == sha and old.get("base_sha") == base_sha:
-                    row["changed_designs"] = [d["id"] for d in old.get("designs", [])]
-                    listed.append(row)
-                    continue
-            shutil.rmtree(bdir / slug, ignore_errors=True)
-            _git(repo, "worktree", "add", "--detach", str(wt), sha)
-            bout = bdir / slug
-            bout.mkdir(parents=True, exist_ok=True)
-            allowed, _why = overlay.output_allowed(bout)
-            entries = []
-            for name in info["changed"]:
-                plane = wt / "designs" / name / "plane.yaml"
-                if not plane.is_file():
-                    continue
-                try:
-                    design = load_design(plane)
-                except Exception as e:  # noqa: BLE001
-                    entries.append(_prefixed(error_entry(name, str(e)), slug))
-                    continue
-                did = str(design.data.get("id", name))
-                if not allowed and overlay.design_overlay_parts(design):
-                    entries.append(_prefixed(error_entry(did, "uses licensed CAD overlay parts; not published",
-                                                         design.data), slug))
-                    continue
-                try:
-                    entry = design_entry(design, bout)
-                except Exception as e:  # noqa: BLE001
-                    entry = error_entry(did, str(e), design.data)
-                entries.append(_prefixed(entry, slug))
-            ipath.write_text(dumps({"version": 2, "ref": info["ref"], "slug": slug, "sha": sha, "base_sha": base_sha,
-                                    "designs": entries}) + "\n", encoding="utf-8")
-            row["changed_designs"] = [e["id"] for e in entries]
-        except (subprocess.CalledProcessError, OSError) as e:
-            log(f"branch {info['ref']} failed: {e}")
-            row["index"], row["error"] = None, str(e)
-        finally:
+    try:
+        for info in infos:
+            slug, sha = info["slug"], info["sha"]
+            row = {"ref": info["ref"], "slug": slug, "sha": sha, "author": info["author"], "date": info["date"],
+                   "changed_designs": info["changed"], "index": f"branches/{slug}/index.json", "error": None}
+            ipath = bdir / slug / "index.json"
+            wt = work / slug
             try:
-                _git(repo, "worktree", "remove", "--force", str(wt))
-            except (subprocess.CalledProcessError, OSError):
-                pass
-            shutil.rmtree(wt, ignore_errors=True)
-        listed.append(row)
-    _git(repo, "worktree", "prune")
-    if temp:
-        shutil.rmtree(work, ignore_errors=True)
+                if reuse and ipath.is_file():
+                    try:
+                        old = json.loads(ipath.read_text(encoding="utf-8"))
+                    except ValueError:
+                        old = {}
+                    if old.get("sha") == sha and old.get("base_sha") == base_sha:
+                        row["changed_designs"] = [d["id"] for d in old.get("designs", [])]
+                        listed.append(row)
+                        continue
+                shutil.rmtree(bdir / slug, ignore_errors=True)
+                _git(repo, "worktree", "add", "--detach", str(wt), sha)
+                bout = bdir / slug
+                bout.mkdir(parents=True, exist_ok=True)
+                allowed, _why = overlay.output_allowed(bout)
+                entries = []
+                for name in info["changed"]:
+                    plane = wt / "designs" / name / "plane.yaml"
+                    if not plane.is_file():
+                        continue
+                    try:
+                        design = load_design(plane)
+                    except Exception as e:  # noqa: BLE001
+                        entries.append(_prefixed(error_entry(name, str(e)), slug))
+                        continue
+                    did = str(design.data.get("id", name))
+                    if not ID_RE.fullmatch(did):
+                        entries.append(_prefixed(error_entry(name, f"design id {did!r} is not a slug; not built"), slug))
+                        continue
+                    if not allowed and overlay.design_overlay_parts(design):
+                        entries.append(_prefixed(error_entry(did, "uses licensed CAD overlay parts; not published",
+                                                             design.data), slug))
+                        continue
+                    try:
+                        entry = design_entry(design, bout)
+                    except Exception as e:  # noqa: BLE001
+                        entry = error_entry(did, str(e), design.data)
+                    entries.append(_prefixed(entry, slug))
+                ipath.write_text(dumps({"version": 2, "ref": info["ref"], "slug": slug, "sha": sha, "base_sha": base_sha,
+                                        "designs": entries}) + "\n", encoding="utf-8")
+                row["changed_designs"] = [e["id"] for e in entries]
+            except (subprocess.CalledProcessError, OSError) as e:
+                log(f"branch {info['ref']} failed: {e}")
+                row["index"], row["error"] = None, str(e)
+            finally:
+                try:
+                    _git(repo, "worktree", "remove", "--force", str(wt))
+                except (subprocess.CalledProcessError, OSError):
+                    pass
+                shutil.rmtree(wt, ignore_errors=True)
+            listed.append(row)
+    finally:
+        try:
+            _git(repo, "worktree", "prune")
+        except (subprocess.CalledProcessError, OSError):
+            pass
+        if temp:
+            shutil.rmtree(work, ignore_errors=True)
     res = {"version": 1, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "base": base,
            "branches": listed}
     out.mkdir(parents=True, exist_ok=True)

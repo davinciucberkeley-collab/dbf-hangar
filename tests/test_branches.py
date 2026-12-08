@@ -132,6 +132,23 @@ def test_one_failing_design_is_an_error_entry_and_the_rest_still_builds(clone, t
     by = {d["id"]: d for d in ix["designs"]}
     assert by["a"]["error"] == "boom" and by["a"]["glb"] is None
     assert by["new"]["error"] is None
+    # a branch design whose id is not a slug is refused before design_entry (it would write outside branches/<slug>/)
+    real_load = br.load_design
+    def evil_load(p):
+        d = real_load(p)
+        if d.data["id"] == "new":
+            d.data["id"] = "../x"
+        return d
+    monkeypatch.setattr(br, "load_design", evil_load)
+    stubs.clear()
+    out2 = tmp_path / "o2" / "deep"
+    br.build_branches(clone, out2, work_dir=tmp_path / "w2")
+    ix2 = json.loads((out2 / "branches/feat-x/index.json").read_text())
+    bad = [d for d in ix2["designs"] if "not a slug" in (d["error"] or "")]
+    assert [d["id"] for d in bad] == ["new"] and bad[0]["glb"] is None
+    assert "../x" not in stubs
+    assert sorted(p.name for p in (tmp_path / "o2").iterdir()) == ["deep"]
+    assert sorted(p.name for p in out2.iterdir()) == ["branches", "branches.json"]
 
 
 def test_licensed_overlay_design_is_not_built_into_a_tracked_folder(clone, tmp_path, stubs, monkeypatch):
