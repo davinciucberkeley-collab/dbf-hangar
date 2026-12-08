@@ -274,9 +274,9 @@ def design_overlay_parts(design) -> list[str]:
     return sorted(ids)
 
 
-def output_allowed(path) -> tuple[bool, str]:
+def output_allowed(path, root=None) -> tuple[bool, str]:
     p = Path(path).resolve()
-    root = Path(REPO_ROOT).resolve()
+    root = Path(REPO_ROOT if root is None else root).resolve()
     if p != root and root not in p.parents:
         return True, "outside the repository"
 

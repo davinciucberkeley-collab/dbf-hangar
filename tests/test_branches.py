@@ -66,15 +66,26 @@ def test_slugify_is_url_safe_and_unique():
     assert br.slugify("feat-x", {"feat-x"}) == "feat-x-2"
     assert br.slugify("feat-x", {"feat-x", "feat-x-2"}) == "feat-x-3"
     assert br.slugify("///") == "branch"
+    assert br.slugify("con") == "branch-con" and br.slugify("NUL.txt") == "branch-NUL.txt" and br.slugify("com1") == "branch-com1"   # Windows device names
+    assert br.slugify("console") == "console" and br.slugify("feat/con") == "feat-con"
 
 
-def test_list_branches_keeps_only_non_main_branches_that_change_designs(repo):
+def test_list_branches_keeps_only_non_main_branches_that_change_designs(repo, monkeypatch):
     got = br.list_branches(repo, "main", include_local=True)
     assert [g["ref"] for g in got] == ["feat/x"]
     assert got[0]["changed"] == ["a", "new"]
     assert got[0]["author"] == "Test Author"
     assert len(got[0]["sha"]) == 40
     assert br.list_branches(repo, "main") == []
+    # sorted by instant, not by the date text: 10:00-05:00 is 15:00Z, later than 12:00+00:00 (T201)
+    for name, when in (("late-west", "2026-01-01T10:00:00-0500"), ("early-utc", "2026-01-01T12:00:00+0000")):
+        monkeypatch.setenv("GIT_COMMITTER_DATE", when)
+        monkeypatch.setenv("GIT_AUTHOR_DATE", when)
+        _git(repo, "checkout", "-b", name, "main")
+        _write(repo, "designs/b/plane.yaml", f"id: b\nname: {name}\nstatus: concept\n")
+        _git(repo, "add", "."); _git(repo, "commit", "-m", name)
+    _git(repo, "checkout", "main")
+    assert [g["ref"] for g in br.list_branches(repo, "main", include_local=True)] == ["feat/x", "late-west", "early-utc"]
 
 
 def test_list_branches_reads_remote_refs_of_a_clone(clone):
@@ -154,7 +165,11 @@ def test_one_failing_design_is_an_error_entry_and_the_rest_still_builds(clone, t
 
 
 def test_licensed_overlay_design_is_not_built_into_a_tracked_folder(clone, tmp_path, stubs, monkeypatch):
-    monkeypatch.setattr(br.overlay, "output_allowed", lambda out: (False, "tracked"))
+    roots = []
+    def refuse(out, root=None):
+        roots.append(root)
+        return False, "tracked"
+    monkeypatch.setattr(br.overlay, "output_allowed", refuse)
     monkeypatch.setattr(br.overlay, "design_overlay_parts", lambda d: ["lic"] if d.data["id"] == "a" else [])
     out = tmp_path / "o"
     br.build_branches(clone, out, work_dir=tmp_path / "w")
@@ -162,6 +177,7 @@ def test_licensed_overlay_design_is_not_built_into_a_tracked_folder(clone, tmp_p
     ix = json.loads((out / "branches/feat-x/index.json").read_text())
     a = [d for d in ix["designs"] if d["id"] == "a"][0]
     assert "licensed CAD overlay" in a["error"]
+    assert None in roots and clone in roots   # judged against the running checkout and against --repo
 
 
 def test_branch_that_cannot_be_checked_out_is_listed_with_an_error(clone, tmp_path, stubs, monkeypatch):
