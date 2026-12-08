@@ -89,7 +89,7 @@ Every requirement has an id. The ledger (U0.3) is seeded from this table; a unit
 | R42 | A 12-02 | Merge the task list and the done list into one record per task, showing its status and where it finished. | — (dropped, D139) |
 | R43 | A 12-02 | Link each task to its related image or website instead of keeping a separate list of links. | — (dropped, D139) |
 | R44 | A 12-02 | Say which links to read and which parts of each link matter. | — (dropped, D139) |
-| R45 | A 12-02 | Be able to add or fix hooks yourself when Claude gets them wrong. Douglas says the desktop app can do these things. | U8.1 |
+| R45 | A 12-02 | Be able to add or fix hooks yourself when Claude gets them wrong. Douglas says the desktop app can do these things. | U8.1, U20.7 |
 | R46 | A 12-02 | Boil the useful parts of the artifact and timeline into one central requirements viewer that weekly updates connect to. | — (dropped, D139) |
 | R47 | A 12-02 | Delete almost as much as you generate, in numbers of interfaces and similar output. | U20.1, U20.4 |
 | R48 | A 12-02 | Prune redundant tests. For each bug, edit the existing test instead of adding a new one that reruns every time. | U20.4 |
@@ -419,7 +419,7 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D134 | Weekly update artifact: who writes what? (12-02 [07:23]) | auto-filled from last week's activity; each person writes and corrects their own section (R41) | team | 12-02 | decided (meeting 12-02 [07:23], James) |
 | D135 | One shared repo or a new one? (12-02 [55:38]-[56:29]) | dbf-hangar is the one repo; each person works on their own branch with a distinct role (ideas I15, I16); the design keeper merges (R25) | team | 12-02 | decided (meeting 12-02 [56:29]) |
 | D136 | R52 "build everything in DaVinci" vs the standing rule that hangar's DaVinci API use is GET-only | hangar stays GET-only (reads and imports DaVinci data); building in DaVinci is Dillon's work inside DaVinci; R52/R53 are tracked to Dillon, not to a hangar unit | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
-| D137 | Douglas's agent setup (I19-I22: Fable low for long runs, conductor writes small code and lands everything, advisor does hard research): change our roles? | no change to roles or models until Tristan decides; the ideas stay open in the ledger; R50 (adjust or subtract first) goes into `standards/agents.md` via U20.4 | Tristan | 12-09 | decided (default, conductor 2026-12-07) |
+| D137 | Douglas's agent setup (I19-I22: Fable low for long runs, conductor writes small code and lands everything, advisor does hard research): change our roles? | no change to roles or models until Tristan decides; the ideas stay open in the ledger; R50 (adjust or subtract first) goes into `standards/agents.md` via U20.4 | Tristan | 12-09 | decided (Tristan confirmed 12-08, P373) |
 | D138 | Order of the U20 units (from the 12-02 meeting) | U20.1 merge map first; then U20.2 and U20.4; U20.3 after U20.1; each unit stays lean (R47); U20.5 and U20.6 removed (D139) | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 | D139 | Scope of the 12-02 items (Tristan P367) | only dbf-hangar work: the highlight reel (R55, U20.5), the weekly update record (R41-R44, R46, U20.6), DaVinci work (R52, R53, T192), part orders (I9), the MEng exam (I18), Douglas's study and atlas (T190, I13), the nTop talk (T196) and Dillon's Explorer re-runs (T191) are dropped from the plan | Tristan | 12-07 | decided (Tristan P367) |
 | D140 | U20.1 merge map: separate Physics and CAE modes, or one Analysis mode? | one **Analysis** mode (Physics already folded into the Design timeline, D97); Studio modes after the merge: Design, Analysis, BOM/Budget, Build, Ledger | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
@@ -938,6 +938,8 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-B13 | `builder` | Haiku | U20.5 T200 per `briefs/U20.5-T200-test-leftovers.md` | branch `std/u20-5-t200` | brief pass check; CI green |
 | W35-B14 | `builder-plus` | Sonnet | U20.5 T201 per `briefs/U20.5-T201-branches-hardening.md` (hard) | branch `std/u20-5-t201` | brief pass check; CI green |
 | W35-B15 | `builder` | Haiku | U20.5 T202 per `briefs/U20.5-T202-revert-after-second-apply.md` | branch `std/u20-5-t202` | brief pass check; CI green |
+| W35-T6 | `tactician` | Sonnet | U20.6 Step 1 (flip prerequisites, brief, verdict-change preview per design) and U20.7 Step 1 (R45 guide section, O6 conflict default) | `briefs/U20.6-*.md`, `briefs/U20.7-*.md` | builder-ready bar; class marked; flip brief lists every design's expected verdict change |
+| W35-S1 | `scout` | Haiku | T162: opened sources for rated_load_n of CT-SERVO-SPLINE, CT-M3-SHCS-MOTOR, CT-M3-SHCS-NYLOC | `knowledge/sources/` notes via template; report to conductor | cite only opened sources; none found = say so |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -956,7 +958,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 - [x] **Step 2: Write** (builder-plus W19-B): `docs/team-guide.md` *(b8e6074, 777 lines, 80 fenced commands all verified)*
 - [x] **Step 2b: Rework in place for D64** (recon W19-X facts on Claude Desktop; tactician W19-T amends the brief; builder-plus W19-B rewrites on the same branch): conversation-first, Claude Code and Claude Desktop setups
 - [x] **Step 3: Review** (reviewer W19-R follows the guide on a fresh clone as a newcomer); merge *(REOPEN on b8e6074, 9ad7d18, 5d01843; ACCEPT 5fdf401; merged b547fb1; follow-ups T111, T112)*
-- [ ] **Step 4:** Tristan reads it and sends it to the team
+- [x] **Step 4:** Tristan reads it and sends it to the team *(Tristan 12-08 (P373): ok; R45 (fix hooks yourself, added 12-02) is not in the guide yet: stays open)*
 
 ### Unit U8.2: Faster CI unit tests (T11; P194)
 
@@ -1249,7 +1251,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Survey and briefs** (tactician W34-T8): what applies to concept-a's layout, measured on a scratch copy; one designs-only brief per feature group, class easy where it is a command list *(7ede55f: briefs 0 copy, 1 visual detail (migrate 1.3, clevises, screw heads), 2 routes 8 of 14 harnesses; hinges, hollow fuselage, wheels n/a (all concept-a parts are meshes); servos/add-linkage blocked (ES3054HV part has no frames, ledger); 6 harnesses blocked (mesh parts have no ports, ledger))*
 - [x] **Step 2: Copy and build** (W34-B), briefs in order on one branch per brief *(one stacked branch: copy, PDL 1.3 + clevises/screw heads, 8 harnesses routed (8 WARN -> PASS, FAIL 6 unchanged); merged 7eed81e; brief 3 library ES3054HV servos + generated linkages merged 5c7b397 (sourced ratings carried over, D125; 2 honest horn-glue FAILs); stale ids renamed with rename-id (T168) merged 6ba5362)*
-- [ ] **Step 3: Review** (W34-R2/R3); merge; Tristan looks in Studio
+- [x] **Step 3: Review** (W34-R2/R3); merge; Tristan looks in Studio *(reviews W34c 25, 27, 30 ACCEPT; merged 7eed81e, 5c7b397, 6ba5362; Tristan 12-08 (P373): ok)*
 
 ### Unit U16.4: c172-rc linkage fixes from Tristan's look (P314) [hard]
 
@@ -1257,7 +1259,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Diagnosis** (advisor W34-A4): root cause of each problem with evidence (renders/screenshots, the numbers), and the fix order *(1: local servo overlay matrix flips the spline (z), plus core guard; 2: commanded ranges +-10/+-20, not a bug (D122); 3: follower clevis rides the pin/surface instead of the rod, two pins drawn; fix order overlay matrix, core clevis+guard PR, c172 design PR)*
 - [x] **Step 2: Briefs** (tactician) from the diagnosis *(U16.4-0 local overlay matrix applied (not in git); U16.4-1 core merged d73769a; -4 --deflection merged e0f0e24; -3 differential merged 4711e1c; -2 c172 throws merged cb0eb08 (elevator 29/22, rudder 19/16, ailerons 19.8/15.2 vs TCDS 28/23, 17.7, 20/15))*
-- [ ] **Step 3: Build** (W34-B), review (W34-R2/R3), merge; Tristan looks in Studio *(all U16.4 briefs merged by cb0eb08; Tristan to look)*
+- [x] **Step 3: Build** (W34-B), review (W34-R2/R3), merge; Tristan looks in Studio *(all U16.4 briefs merged by cb0eb08; Tristan to look); Tristan 12-08 (P373): ok)*
 
 ### Unit U19.2: Human-readable scorecards (P315)
 
@@ -1265,7 +1267,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Spec and briefs** (tactician W34-T9): inventory of check ids and their messages, a proposed row format with 6-8 before/after examples from c172-rc and concept-a, where the plain text lives (one registry next to the gates, not in the viewer), then builder-ready briefs *(9b9611d: u19.2/spec.md with 8 before/after examples; 1225 rows, 50 families, 355 non-PASS, 31% state number and limit; text in core/hangar/gates/describe.yaml, limits read from standards; Studio rows.json sidecar; JSON byte-identical; briefs 1 registry (hard), 2 markdown, 3 rows-json, 4 Studio (hard); default Studio grouping Problem)*
 - [x] **Step 2: Tristan reads the before/after examples** (short; the format is his call) *(Tristan 11-26 (P321): examples look good; Studio default grouping by problem and `plane validate --format md` taken as defaults)*
-- [ ] **Step 3: Build** (W34-B), review, merge *(brief 1 describe registry merged d73769a; briefs 2 markdown and 3 rows-json merged aa0a32a; neutral SKIP titles (T171) merged 6ba5362; 4 Studio merged 5bec88c; Tristan looks next)*
+- [x] **Step 3: Build** (W34-B), review, merge *(brief 1 describe registry merged d73769a; briefs 2 markdown and 3 rows-json merged aa0a32a; neutral SKIP titles (T171) merged 6ba5362; 4 Studio merged 5bec88c; Tristan looks next); Tristan 12-08 (P373): ok)*
 
 ### Unit U16.5: Fifth-rehearsal gap fixes (T173-T177)
 
@@ -1282,7 +1284,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 - [x] **Step 2: Sources** (scouts W34-S, up to 3 at a time; worktree C:/Users/trist/wt/u17.1, branch std/u17.1-sources) *(9 packets + a second pass with pdftotext for binary PDFs; about 45 source files; disagreements for the team: tip_angle_max_deg 30 vs ~15 deg tip-back, fw_static_margin_max 0.25 vs 0.05-0.15, wire_clearance_mm 5 vs 9.5-12.7 mm (AC 43.13-1B), LulzBot Z 256 vs 250 mm, attach/planform tolerances looser than printer accuracy, XPS 25 kg/m3 below the denser grades; hover-moment rows unsourced)*
 - [x] **Step 2b: Criteria that resolve to no threshold, and team-constraint owner/date in the fidelity count** (D91; tactician brief, builder-plus) *(briefs e6c36eb: -criteria merged 4daec00 (sourced blocking 282 -> 798 of 2816, statuses unchanged; one REOPEN: duplicate alias re-added by a stray process); -team-owner Part 1 merged c3f6385 (19 owners Tristan, D107); Part 2 held for Tristan (D100))*
 - [x] **Step 3: Values into standards; re-run; baselines** (W34-B) *(merged 0f67f27: 8 entries sourced, no value changed, fidelity +1 per design; disagreements listed for Tristan)*
-- [ ] **Step 4: Review** (W34-R); merge; fidelity line before/after in the plan
+- [x] **Step 4: Review** (W34-R); merge; fidelity line before/after in the plan *(W34-R 7 / W34b-R 6 ACCEPT, merged 0f67f27: fidelity +1 per design, statuses unchanged; Tristan 12-08 (P373): ok)*
 
 ### Unit U18.1: OpenCAE CLI as hangar's physics backend (D89; P282) [hard]
 
@@ -1326,7 +1328,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 - [x] **Step 1: Recon and UI spec** (recon W34-X2, then advisor W34-A2): `u19.1/recon.md`, `u19.1/ui-spec.md` *(extend our three.js app; three panes (part tree, viewport + toolbar/view cube/apply bar/timeline, inspector); Apply via existing /api/op/design.set; steps B0 three upgrade + one renderer + split app.js, B1 lighting/edges, B2 tree + parts.json, B3 see inside, B4 explode + timeline, B5 move + apply, B6 part ids on check rows (core, first as its own PR), B7 layout, B8 measure + view cube; concept-a GLB 2.29 MB / 118k tris; D95)*
 - [x] **Step 2: Briefs** (tactician W34-T6) from the spec *(277de38: B6 part ids (easy, core, own PR), then B0 three 0.180 + split + Playwright, B1 look, B2 tree/inspector/parts.json, B3 see inside, B4 explode + timeline (Physics tab folds in), B5 move + apply, B6b colour by status, B7 layout, B8 measure + cube; strictly sequential after B0; D97)*
 - [x] **Step 3: Build** (W34-B), one brief at a time *(B0 three 0.180 + split merged 335d304; B6 part ids merged 594c831 (PR #13, migration label); B1 look merged b7e3ade; B2 tree/inspector merged 84c3b7e; B3 see inside merged 79fb2c6 (D106: x-ray ghosts all but internal types; Tristan to look); B4 explode + timeline merged 221b3d9 (Physics tab folded in, opens at input 0); B5 move + apply merged 53e842f (Tristan to look); B6b colour by status merged 004b1a6 (D115); B7 layout and B8 measure + view cube merged 211ebdb (B7 nits fixed in the B8 polish; Tristan to look))*
-- [ ] **Step 4: Review** (W34-R); merge; Tristan tries it in Studio *(Tristan looked 11-26 (P312): not perfect, many problems remain; parked for now, rehearsals stay paused (D87))*
+- [x] **Step 4: Review** (W34-R); merge; Tristan tries it in Studio *(Tristan looked 11-26 (P312): not perfect, many problems remain; parked for now, rehearsals stay paused (D87)); Tristan 12-08 (P373): ok)*
 
 ### Unit U20.1: One studio, from a couple to one (R54, R49, R47; T193; D138) [hard]
 
@@ -1369,6 +1371,21 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 - [x] **Step 1: Briefs** (tactician) *(W35-T5 3e802d9: T200 test left-overs (easy), T201 branches hardening (hard), T202 revert test race (easy, test-only); D152, D153)*
 - [x] **Step 2: Build** (builder / builder-plus per class) *(T200 W35-B13, T201 W35-B14, T202 W35-B15; merged 6ee1bff via integration W35-4)*
 - [x] **Step 3: Review** (reviewer); merge *(W35-R 13, 14, 15 ACCEPT; merged 6ee1bff)*
+
+### Unit U20.6: The 12-08 blocking flip (D7, D20, D22; T146, T162, T166, T170)
+
+**Scope (Tristan 12-08, P373: yes):** D7's date: T7.integration, T8.sourcing and the report-only discipline checks in `standards/gates.yaml` become blocking; the "report-only until 2026-12-08" wrapper stops applying; D22 keeps `T8.program.budget` report-only for designs without a `bom` block. Prerequisites the plan or ledger tie to the flip are checked first (T19 `standards.pending` over gate-thresholds.yaml, the T7 point-mass SKIPs, D22). `tests/fixtures/design-verdicts.json` regenerated as its docstring says (T146); design baselines refreshed in separate designs-only commits; every design's verdict change listed (accepted -> not accepted is expected and is a finding, not a reason to loosen a threshold). T162 (three c172-rc connection ratings): a scout looks for opened sources first; unsourced ones become findings. T166 and T170 become findings on their designs.
+
+- [ ] **Step 1: Prerequisites and brief** (tactician)
+- [ ] **Step 2: Build** (builder-plus: core/standards flip + fixture; designs-only baseline commit separate)
+- [ ] **Step 3: Review** (reviewer); merge; verdict-change table in the plan
+
+### Unit U20.7: Team guide: fix hooks yourself (R45)
+
+**Scope (Douglas 12-02 [22:55]):** the team guide says nobody edits `.claude/` or `harness/` on a topic branch (O6), which conflicts with R45 (a teammate can add or fix a hook when Claude gets it wrong; Douglas: the desktop app can do this). Resolve the conflict (R51) and add a short guide section: where hooks live, how to disable one locally, how to propose a fix (branch, test, review), with the commands verified.
+
+- [ ] **Step 1: Brief** (tactician)
+- [ ] **Step 2: Write** (builder) and review; merge
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 

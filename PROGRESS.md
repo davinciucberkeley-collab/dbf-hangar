@@ -16,7 +16,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | W5 Overnight core fixes | 5 | 5 |
 | W6 Hardening and v1.1 batch 1 | 4 | 4 |
 | W7 Dec 2 prep, BOM, v1.1 batch 2, research import | 5 | 5 |
-| W8 Team adoption, CI, ratings, process | 4 | 2 |
+| W8 Team adoption, CI, ratings, process | 4 | 3 |
 | W9 Parametric geometry for the demo (D70) | 2 | 2 |
 | W10 Freeze fixes and fresh-session findings | 5 | 5 |
 | W11 Parameter propagation and speed (D75, D81) | 2 | 2 |
@@ -25,11 +25,11 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | W14 Presentation | 1 | 1 |
 | W15 Authoring gaps and speed (D86) | 3 | 3 |
 | W16 3D generation close to the real aircraft (D85, D87) | 2 | 1 |
-| W17 Sourced gates (D88) | 1 | 0 |
+| W17 Sourced gates (D88) | 1 | 1 |
 | W18 Physics checks (D89) | 4 | 4 |
-| W19 Studio UI and 3D viewer (D92) | 1 | 0 |
-| Other (no wave row) | 9 | 4 |
-| **all** | 83 | 73 |
+| W19 Studio UI and 3D viewer (D92) | 1 | 1 |
+| Other (no wave row) | 11 | 7 |
+| **all** | 85 | 79 |
 
 ### Open ledger items by owner
 
@@ -37,7 +37,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 |---|---|---|
 | Dillon | 31 | 2026-12-08 |
 | James | 1 | 2026-12-08 |
-| Tristan | 13 | 2026-11-28 |
+| Tristan | 13 | 2026-12-15 |
 | Vaibhav | 2 | - |
 | conductor | 28 | 2026-12-08 |
 | (unassigned) | 23 | - |
@@ -138,7 +138,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 
 | unit | title | done/total | status | review |
 |---|---|---|---|---|
-| U8.1 | Team guide: how the team works in dbf-hangar (P189) | 4/5 | in progress | - |
+| U8.1 | Team guide: how the team works in dbf-hangar (P189) | 5/5 | done | - |
 | U8.2 | Faster CI unit tests (T11; P194) | 3/3 | done | ACCEPT |
 | U8.3 | Source the joint ratings behind concept-a's SKIPs and drop failures (D67; T82; P198) | 3/4 | in progress | - |
 | U8.4 | Process trim (D66; T112; P198) | 3/3 | done | ACCEPT |
@@ -215,7 +215,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 
 | unit | title | done/total | status | review |
 |---|---|---|---|---|
-| U17.1 | Source every gate threshold (D88; T19, T82) | 4/5 | in progress | - |
+| U17.1 | Source every gate threshold (D88; T19, T82) | 5/5 | done | - |
 
 ### W18 Physics checks (D89)
 
@@ -230,21 +230,23 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 
 | unit | title | done/total | status | review |
 |---|---|---|---|---|
-| U19.1 | Studio UI overhaul and a better 3D viewer (D92; P285) [hard] | 3/4 | in progress | - |
+| U19.1 | Studio UI overhaul and a better 3D viewer (D92; P285) [hard] | 4/4 | done | - |
 
 ### Unscheduled
 
 | unit | title | done/total | status | review |
 |---|---|---|---|---|
-| U16.3 | concept-a-test-refactor: the U16.1 features on a copy of concept-a (P313) | 2/3 | in progress | - |
-| U16.4 | c172-rc linkage fixes from Tristan's look (P314) [hard] | 2/3 | in progress | - |
+| U16.3 | concept-a-test-refactor: the U16.1 features on a copy of concept-a (P313) | 3/3 | done | - |
+| U16.4 | c172-rc linkage fixes from Tristan's look (P314) [hard] | 3/3 | done | - |
 | U16.5 | Fifth-rehearsal gap fixes (T173-T177) | 1/2 | in progress | - |
-| U19.2 | Human-readable scorecards (P315) | 2/3 | in progress | - |
+| U19.2 | Human-readable scorecards (P315) | 3/3 | done | - |
 | U20.1 | One studio, from a couple to one (R54, R49, R47; T193; D138) [hard] | 1/4 | in progress | - |
 | U20.2 | BOM and budget mode (R54; I10, I11, I12) | 3/3 | done | - |
 | U20.3 | Each person's design in the one tool (R56, R25; T197, I8, I17; D135) | 3/3 | done | - |
 | U20.4 | Subtract: fewer tests, faster CI, conflicts surfaced (R48, R50, R51, R47; I5, I6) | 4/4 | done | - |
 | U20.5 | W35 left-overs (T200, T201, T202) | 3/3 | done | - |
+| U20.6 | The 12-08 blocking flip (D7, D20, D22; T146, T162, T166, T170) | 0/3 | not started | - |
+| U20.7 | Team guide: fix hooks yourself (R45) | 0/2 | not started | - |
 
 ## Ledger
 

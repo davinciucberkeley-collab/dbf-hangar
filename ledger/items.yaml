@@ -5159,15 +5159,15 @@ items:
     updated: '2026-11-24'
   - id: T135
     kind: task
-    text: "Download real 3D models (STEP or STL, with licence noted) for the demo's parts into C:/Users/trist/parts-cad/<part-id>/: servo emax-es08maii-metal, motor sunnysky-x2814-v3-900kv, ESC hobbywing-flyfun-40a-v5, receiver radiomaster-er5a (GrabCAD or vendor pages; login needed). Agents then swap them into knowledge/parts/"
+    text: "Download real 3D models (STEP or STL, with licence noted) for the demo's parts into C:/Users/trist/parts-cad/<part-id>/: servo emax-es08maii-metal, motor sunnysky-x2814-v3-900kv, ESC hobbywing-flyfun-40a-v5, receiver radiomaster-er5a (GrabCAD or vendor pages; login needed). Agents then swap them into knowledge/parts/ [Tristan 12-08 (P373): later]"
     source: D82, 2026-11-24
     owner: Tristan
     status: open
-    due: '2026-11-28'
+    due: '2026-12-16'
     units: []
     evidence: ''
     decided_in: ''
-    updated: '2026-11-24'
+    updated: '2026-12-07'
   - id: D83
     kind: decision
     text: GrabCAD models (non-commercial, internal use, no re-upload) never enter git, CI, the public viewer or any committed GLB. A local, git-ignored CAD overlay folder supplies real meshes for library parts on team PCs only; committed library parts keep dimension-accurate envelopes plus the source URL and licence note; a design built with the overlay renders real CAD in local Studio
