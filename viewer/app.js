@@ -12,11 +12,12 @@ const TABS = MODES.filter((m) => m !== 'compare'); // compare is a view of Desig
 const LABELS = { designs: 'Design', stress: 'Analysis', bom: 'BOM/Budget', ledger: 'Ledger' };
 const HINTS = { designs: 'Click a part, or a row in the list. Drag to orbit, scroll to zoom.', compare: 'Click designs in the list to fill slots A and B alternately.' };
 
-const state = { timelineOpen: false, index: null, selected: null, mode: 'designs', slotA: null, slotB: null, nextSlot: 'a', text: '', vtol: '' };
+const state = { ref: 'main', branches: [], timelineOpen: false, index: null, selected: null, mode: 'designs', slotA: null, slotB: null, nextSlot: 'a', text: '', vtol: '' };
 // Archived designs (status: retired, D129) are hidden unless the URL has ?archived=1.
 const showArchived = () => new URLSearchParams(location.search).get('archived') === '1';
-const visible = () => (state.index?.designs || []).filter((d) => !d.archived || showArchived());
-const byId = (id) => state.index?.designs.find((d) => d.id === id);
+const selectable = () => (state.index?.designs || []).filter((d) => !d.archived || showArchived());
+const visible = () => selectable().filter((d) => (d.ref || 'main') === state.ref);
+const byId = (id) => state.index?.designs.find((d) => d.id === id) ?? (id?.startsWith('main:') ? byId(id.slice(5)) : undefined);
 
 // ---------- views ----------
 // Viewports are created lazily, one WebGL context per visible viewport; setMode() releases the unused ones.
@@ -79,7 +80,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { if (v?.state().tool === 'measure') { if (v.measure.active()) v.clearMeasure(); else v.setTool('select'); } else if (v?.axisLocked()) v.lockAxis(null); else if (v?.focusKey) v.clearFocus(); else if (highlightIds.size) setHighlight([]); return; }
   if (!v) return;
   if (e.key === 'd') v.setTool(v.state().tool === 'measure' ? 'select' : 'measure');
-  else if (e.key === 'm') v.setTool(v.state().tool === 'move' ? 'select' : 'move');
+  else if (e.key === 'm' && !document.body.classList.contains('readonly')) v.setTool(v.state().tool === 'move' ? 'select' : 'move');
   else if (v.state().tool === 'move' && 'xyz'.includes(e.key) && e.key.length === 1) v.lockAxis(e.key);
   else if (e.key === 'h') v.setHidden([...highlightIds], true);
   else if (e.key === 'i') { if (highlightIds.size) v.isolate([...highlightIds]); }
@@ -87,6 +88,27 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'g') { const ids = [...highlightIds], gh = new Set(v.state().ghosted); if (ids.length) v.setGhost(ids, !ids.every((i) => gh.has(i))); }
 });
 
+// Branch views (plane build-branches): each branch design joins state.index.designs as "<slug>:<id>"; its file paths already carry branches/<slug>/.
+async function loadBranches() {
+  state.index.designs = state.index.designs.filter((d) => !d.ref); state.branches = [];
+  try {
+    const r = await fetch(DATA + 'branches.json', { cache: 'no-store' });
+    if (!r.ok) return;
+    const fetched = await Promise.all(((await r.json()).branches || []).filter((b) => b.index).map(async (b) => [b, await fetch(DATA + b.index, { cache: 'no-store' }).then((x) => (x.ok ? x.json() : null)).catch(() => null)]));
+    for (const [b, ix] of fetched) {
+      if (!ix) continue;
+      state.branches.push(b);
+      for (const e of ix.designs || []) state.index.designs.push({ ...e, base: e.id, id: b.slug + ':' + e.id, ref: b.slug, author: b.author });
+    }
+  } catch { /* no branch data: main only */ }
+}
+function fillRefs() {
+  const sel = $('filter-ref'); sel.hidden = !state.branches.length;
+  sel.replaceChildren(h('option', { value: 'main' }, 'main'), ...state.branches.map((b) => h('option', { value: b.slug }, `${b.ref} (${b.author})`)));
+  if (![...sel.options].some((o) => o.value === state.ref)) state.ref = 'main';
+  sel.value = state.ref;
+}
+const fillSels = () => { for (const sel of [$('sel-a'), $('sel-b')]) sel.replaceChildren(h('option', { value: '' }, '— none —'), ...selectable().map((d) => h('option', { value: d.id }, (d.ref ? d.ref + ': ' : '') + (d.name || d.id)))); };
 function renderSidebar() {
   updatePicker();
   const list = $('design-list'); list.replaceChildren();
@@ -143,6 +165,7 @@ function assign(slot, id) {
 // ---------- modes / hash / init ----------
 async function renderMode() {
   const id = state.mode, el = $('mode-' + id), gen = ++renderGen;
+  document.body.classList.toggle('readonly', id === 'designs' && !!byId(state.selected)?.ref);
   delete el.dataset.ready;
   const vm = vps.main; // a re-render of the open design keeps what the person had set (view, selection, pending moves)
   if (id === 'designs' && vm?.transforms && vm.mountInfo?.id === state.selected) vm.keepNext = vm.snapshot();
@@ -164,7 +187,7 @@ function setMode(id) {
   $('mode-hint').textContent = HINTS[id] || '';
   if (id === 'compare') {
     if (!state.slotA) state.slotA = state.selected || state.index.designs[0]?.id;
-    if (!state.slotB) state.slotB = state.index.designs.find((d) => d.id !== state.slotA)?.id ?? null;
+    if (!state.slotB) state.slotB = selectable().find((d) => d.id !== state.slotA)?.id ?? null;
   }
   syncHash(); renderSidebar();
   for (const n of Object.keys(vps)) if (!(VP_NEEDED[id] || []).includes(n)) { vps[n].dispose(); delete vps[n]; }
@@ -238,6 +261,7 @@ async function init() {
   document.addEventListener('click', (e) => { if (!$('sidebar').hidden && !e.composedPath().some((n) => n.classList?.contains('picker-wrap'))) setPicker(false); });
   $('filter-text').oninput = (e) => { state.text = e.target.value.trim(); renderSidebar(); };
   $('filter-vtol').onchange = (e) => { state.vtol = e.target.value; renderSidebar(); };
+  $('filter-ref').onchange = (e) => { state.ref = e.target.value; renderSidebar(); };
   $('sel-a').onchange = (e) => assign('a', e.target.value); $('sel-b').onchange = (e) => assign('b', e.target.value);
 
   try {
@@ -250,13 +274,14 @@ async function init() {
     getVp('main').message('No data loaded', true);
     return;
   }
+  await loadBranches();
   const methods = [...new Set(state.index.designs.map((d) => d.morphology?.vtol_method).filter(Boolean))].sort();
   $('filter-vtol').append(...methods.map((m) => h('option', { value: m }, m)));
   $('generated').textContent = state.index.generated_at ? 'Data generated ' + state.index.generated_at : '';
-  for (const sel of [$('sel-a'), $('sel-b')]) sel.append(h('option', { value: '' }, '— none —'), ...visible().map((d) => h('option', { value: d.id }, d.name || d.id)));
+  fillSels();
 
-  const p = new URLSearchParams(location.hash.slice(1));
-  state.selected = byId(p.get('d')) ? p.get('d') : visible().find((d) => !d.error && !d.archived)?.id ?? visible()[0]?.id ?? null;
+  const p = new URLSearchParams(location.hash.slice(1)); const sd = byId(p.get('d')); state.ref = sd?.ref || 'main'; fillRefs();
+  state.selected = sd ? sd.id : visible().find((d) => !d.error && !d.archived)?.id ?? visible()[0]?.id ?? null;
   state.slotA = byId(p.get('a'))?.id ?? null; state.slotB = byId(p.get('b'))?.id ?? null;
   if (p.get('m') === 'physics') { state.timelineOpen = true; p.set('m', 'designs'); } // old Physics links open the model with the timeline
   setMode(MODES.includes(p.get('m')) ? p.get('m') : p.has('a') || p.has('b') ? 'compare' : 'designs');
@@ -270,8 +295,9 @@ async function reload(selectId) {
   if (!r.ok) return;
   const prev = state.index;
   state.index = await r.json();
+  await loadBranches(); fillRefs();
   cache.json.clear(); cache.glb.clear();
-  for (const sel of [$('sel-a'), $('sel-b')]) sel.replaceChildren(h('option', { value: '' }, '— none —'), ...visible().map((d) => h('option', { value: d.id }, d.name || d.id)));
+  fillSels();
   if (selectId && byId(selectId)) { state.selected = selectId; if (state.mode === 'compare') return setMode('designs'); }
   if (!byId(state.selected)) state.selected = visible()[0]?.id ?? null;
   renderSidebar();

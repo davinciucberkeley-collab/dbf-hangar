@@ -21,6 +21,7 @@ python3 -m http.server -d viewer      # http://localhost:8000
 - `<id>.claims.json`: the claims (id, title, status, part ids) that name parts, for the inspector; absent when the design has no claims.yaml.
 - `<id>.mass.json`: `{mass_g, cg_mm, inertia_gmm2, per_component:[{id, mass_g, cg_mm}]}`.
 - `branches.json` and `branches/<slug>/index.json`: read-only views of teammates' branches that change designs/ (written by `plane build-branches --out viewer/data`); absent when there are none.
+Branch designs (from branches.json) appear in the design popover under the Branch menu and in Compare as `<slug>:<design id>`; they are read-only, and Compare links accept `main:<id>` for main.
 
 ## Features
 One app, Plane Studio, with four tabs: Design (3D view with click-to-highlight, CG marker, scorecard with FAIL rows first; an Explode slider pulls the plane apart by assembly level, and designs with mechanisms get a timeline under the model that plays the sweep on the real parts, also while exploded; old `#m=physics` links open it; a Compare switch beside the tabs opens a split view (two viewports plus table of mass, CG, tiers and key numbers)), Analysis (per-part stress-check results; replaces the OpenCAE dashboard), BOM/Budget (priced rows tied to the parts, totals vs the program cap) and Ledger (filterable). Sidebar with text and VTOL-method filters. Deep links: `#m=<mode>&d=<id>` or `#m=compare&a=<id>&b=<id>` (`#d=<id>` and `#a=<id>&b=<id>` still work). Each mode is `modes/<id>.js`; shared helpers are in `lib.js`.

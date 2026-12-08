@@ -352,3 +352,4 @@ details.fold > .results { padding: 6px 0 2px; }
 .pc .cid { font: 11px var(--mono); color: var(--muted); background: var(--panel-2); border-radius: 999px; padding: 0 6px; }
 .pc .title { font-weight: 700; margin-top: 2px; }
 .pc .msg { color: var(--muted); }
+body.readonly [data-edit], body.readonly [data-testid="tool-move"] { display: none !important; }
