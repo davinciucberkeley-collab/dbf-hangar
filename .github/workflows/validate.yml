@@ -7,13 +7,46 @@ on:
   push:
     branches: [main, 'std/**']
     paths-ignore: ['plans/**', 'reviews/**', 'PROGRESS.md', 'ledger/**']
+  schedule:
+    - cron: '17 3 * * *'   # nightly, 03:17 UTC, default branch: always a full run
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'false = scoped selection, true = full run (use true to get the T151 proof)'
+        type: boolean
+        default: true
 
 concurrency:
-  group: validate-${{ github.ref }}${{ github.ref == 'refs/heads/main' && format('-{0}', github.sha) || '' }}
+  group: validate-${{ github.ref }}-${{ github.event_name }}${{ github.ref == 'refs/heads/main' && format('-{0}', github.sha) || '' }}
   cancel-in-progress: ${{ startsWith(github.ref, 'refs/heads/std/') || github.event_name == 'pull_request' }}
 
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      full: ${{ steps.sel.outputs.full }}
+      reason: ${{ steps.sel.outputs.reason }}
+      files: ${{ steps.sel.outputs.files }}
+      baseline: ${{ steps.sel.outputs.baseline }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Select tests
+        id: sel
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.head_ref || github.ref_name }}
+          DISPATCH_FULL: ${{ github.event.inputs.full }}
+        run: python harness/ci/select_tests.py --event "$EVENT" --ref-name "$REF" --dispatch-full "${DISPATCH_FULL:-true}" | tee -a "$GITHUB_STEP_SUMMARY"
+
   validate:
+    needs: scope
     strategy:
       fail-fast: false
       matrix:
@@ -49,7 +82,9 @@ jobs:
           if [ "$RUNNER_OS" = "Linux" ]; then python -m playwright install-deps chromium; fi
       - name: Unit tests (shard ${{ matrix.shard }} of 3)
         shell: bash
-        run: pytest -q -n auto -m "" --shard ${{ matrix.shard }}/3 --durations=30
+        env:
+          FILES: ${{ needs.scope.outputs.full == 'true' && '' || needs.scope.outputs.files }}
+        run: pytest -q -n auto -m "" --shard ${{ matrix.shard }}/3 --durations=30 $FILES
       - name: Designs and code stay apart
         if: matrix.shard == 1
         shell: bash
@@ -68,6 +103,7 @@ jobs:
         run: plane progress --check
 
   baseline:
+    needs: scope
     strategy:
       fail-fast: false
       matrix:
@@ -86,7 +122,13 @@ jobs:
       - run: pip install -e ".[mcp,dev]"
       - name: Check designs against their baselines
         shell: bash
+        env:
+          SCOPE_BASELINE: ${{ needs.scope.outputs.full == 'true' && 'all' || needs.scope.outputs.baseline }}
         run: |
+          if [ "$SCOPE_BASELINE" = "none" ]; then
+            echo "baseline check skipped: no design or code change in this scoped run" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             base="origin/${{ github.base_ref || 'main' }}"
           elif [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
@@ -94,8 +136,25 @@ jobs:
           else
             base=""
           fi
-          args=(--all --format md)
+          if [ "$SCOPE_BASELINE" = "all" ]; then args=(--all --format md); else args=($SCOPE_BASELINE --format md); fi
           if [ -n "$base" ]; then args+=(--base-ref "$base"); fi
           echo "# Baseline check" >> "$GITHUB_STEP_SUMMARY"
           plane baseline check "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           exit ${PIPESTATUS[0]}
+
+  verdict:
+    needs: [scope, validate, baseline]
+    if: always()
+    name: ${{ needs.scope.outputs.full == 'true' && 'full-run' || 'scoped-run' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verdict
+        shell: bash
+        run: |
+          fail=0
+          for r in "scope=${{ needs.scope.result }}" "validate=${{ needs.validate.result }}" "baseline=${{ needs.baseline.result }}"; do
+            if [ "${r#*=}" != "success" ]; then echo "not green: $r"; fail=1; fi
+          done
+          if [ "$fail" = "1" ]; then exit 1; fi
+          echo "${{ needs.scope.outputs.full == 'true' && 'FULL run green' || 'SCOPED run green: NOT a merge proof (T151)' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "reason: ${{ needs.scope.outputs.reason }}" >> "$GITHUB_STEP_SUMMARY"
