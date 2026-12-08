@@ -28,8 +28,8 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | W17 Sourced gates (D88) | 1 | 1 |
 | W18 Physics checks (D89) | 4 | 4 |
 | W19 Studio UI and 3D viewer (D92) | 1 | 1 |
-| Other (no wave row) | 15 | 13 |
-| **all** | 89 | 85 |
+| Other (no wave row) | 16 | 13 |
+| **all** | 90 | 85 |
 
 ### Open ledger items by owner
 
@@ -251,6 +251,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.9 | Post-flip follow-ups (T205; W35-R 14 note) | 2/2 | done | - |
 | U20.10 | Gate correctness after the flip, and the design-new template (T38, T49, T189) | 2/2 | done | - |
 | U20.11 | Same verdict everywhere: environment parity for T1 (T184, T188) | 3/3 | done | - |
+| U20.12 | design set speed on the active designs (T182) | 0/2 | not started | - |
 
 ## Ledger
 

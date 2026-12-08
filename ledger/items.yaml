@@ -6373,10 +6373,11 @@ items:
     owner: conductor
     status: open
     due: ''
-    units: []
+    units:
+      - U20.12
     evidence: ''
     decided_in: ''
-    updated: '2026-12-01'
+    updated: '2026-12-08'
   - id: T183
     kind: task
     text: "Review nits from T181 (W34-R3 39) and T180 (W34-R2 38): Studio imports private _is_archived; build-index --archived entries lack archived: true; viewer reload() can fall back to an archived design; test_baseline_check_all_skips_archived takes 426 s locally (monkeypatch or mark slow); checks.py:525 missing space in 'label =a.get'"
