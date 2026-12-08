@@ -7593,7 +7593,7 @@ items:
     updated: '2026-12-07'
   - id: T198
     kind: task
-    text: Answer U20.1 merge-map questions Q-D1..Q-D5 (Explorer retire?, canonical concept A BOM, build stages as data, SITL/landing/stress as claims, drawings publishable) in plans/2026-11-20-standardization/u20.1/merge-map.md
+    text: Answer U20.1 merge-map questions Q-D1..Q-D5 (Explorer retire?, canonical concept A BOM, build stages as data, SITL/landing/stress as claims, drawings publishable) in plans/2026-11-20-standardization/u20.1/merge-map.md [Q-D3 answered yes by Tristan (D164, P379); Build mode merged c7ff28a; Q-D1, Q-D2, Q-D4, Q-D5 still open]
     source: W35-A1 merge map
     owner: Dillon
     status: open
@@ -7601,7 +7601,7 @@ items:
     units: []
     evidence: ''
     decided_in: ''
-    updated: '2026-12-07'
+    updated: '2026-12-08'
   - id: T199
     kind: task
     text: Answer U20.1 merge-map questions Q-V1..Q-V4 (opencae run structure equals old fea route?, thermal/modal for drones, console in Studio?, results.json stable to read) [Q-V1..Q-V4 answered from the OpenCAE repo by W35-S4 (u20.1/q-v1.md); Vaibhav to confirm or correct]
