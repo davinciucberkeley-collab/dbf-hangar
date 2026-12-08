@@ -97,7 +97,7 @@ export class Viewport {
   moveBy(id, dMm, opts) { return this.mover.moveBy(id, dMm, opts); }
   pending() { return this.mover.pending(); }
   revertMoves() { this.measure.clear(); this.mover.revert(); }
-  clearMovesAfterSave() { this.measure.clear(); this.mover.clearAfterSave(); } // drops the edits without redrawing: the reload that follows replaces the model
+  clearMovesAfterSave() { this.keepNext = null; this.measure.clear(); this.mover.clearAfterSave(); } // drops the edits without redrawing: the reload that follows replaces the model; a snapshot taken before the save must not bring them back
   setTool(t) {
     const cv = this.renderer.domElement;
     if (t === 'measure') { this.mover.tool = 'measure'; cv.style.cursor = 'crosshair'; this.mover.sync(); this.emit(); return true; } // the gizmo detaches: target() is null outside the Move tool
