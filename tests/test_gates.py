@@ -133,7 +133,7 @@ def test_stale_bom_line_fails():
     assert status(base(), "T8.bom.verified.motor", tiers={8}) == PASS
 
 
-_COMMITTED = sorted(p.parent for p in DESIGNS_DIR.glob("*/baseline.json"))
+_COMMITTED = sorted(p.parent for p in list_designs() if (p.parent / "baseline.json").is_file())   # active designs only (D144)
 
 
 def _tier_of(check_id):
@@ -365,6 +365,21 @@ def _active_designs():
 
 @pytest.mark.slow
 @pytest.mark.parametrize("d", _active_designs(), ids=[p.name for p in _active_designs()])
-def test_program_constraints_apply_to_every_active_design(d):
-    card = validate(load_design(d), max_tier=8)
-    assert "T8.program.budget" in {r.check_id for t in card.tiers for r in t.results}
+def test_active_design_card(d):
+    """One full validate per active design; three checks read the same card (U20.4 S2-2)."""
+    from hangar.baseline import DESIGN_LEVEL, SUBJECT_KEYS, is_blocking
+    card = validate(load_design(d))
+    ids = {r.check_id for t in card.tiers for r in t.results}
+    assert "T8.program.budget" in ids                      # was test_gates::test_program_constraints_apply_to_every_active_design
+    missing = []                                           # was test_baseline::test_every_fail_or_skip_names_its_subject_or_is_design_level (active designs part)
+    for t in card.tiers:
+        for r in t.results:
+            if r.status not in (FAIL, SKIP) or r.not_applicable or is_blocking(r.check_id, r.status, r.message):
+                continue
+            if any(k in r.data for k in SUBJECT_KEYS) or r.check_id in DESIGN_LEVEL:
+                continue
+            missing.append((d.name, r.check_id, r.message[:90]))
+    assert not missing, missing
+    if d.name == "concept-a":                              # was test_discipline_gates::test_existing_gate_rows_fire_concept_a
+        for cid in ("T1.interference", "T3.static_margin", "T3.hover_tw"):
+            assert cid in ids, cid

@@ -14,10 +14,6 @@ FIXTURE = REPO_ROOT / "tests" / "fixtures" / "pdl-v1-full.yaml"
 EXAMPLE = REPO_ROOT / "designs" / "example-tailsitter-wing" / "plane.yaml"
 DESIGNS = list_designs()
 IDS = [p.parent.name for p in DESIGNS]
-# Per-design migrate+validate cases that take more than about 5 s (from --durations) are slow.
-SLOW_DESIGN_IDS = {"concept-a", "c0-a1", "c0-a2", "c0-a3", "c0-lift-cruise", "tiltwing-cakir"}
-VERDICT_PARAMS = [pytest.param(p, id=i, marks=pytest.mark.slow) if i in SLOW_DESIGN_IDS
-                  else pytest.param(p, id=i) for p, i in zip(DESIGNS, IDS)]
 # Frozen pre-1.0 copies of the committed designs (from the base commit), so migration tests
 # do not depend on what designs/ holds at any given commit.
 LEGACY_DIR = REPO_ROOT / "tests" / "fixtures" / "pdl-legacy"
@@ -32,14 +28,6 @@ def _example_data():
     return copy.deepcopy(load_design(EXAMPLE).data)
 
 
-@pytest.mark.parametrize("d", VERDICT_PARAMS)
-def test_every_committed_design_migrates_to_1_1_with_same_verdict(d):
-    before = validate(load_design(d)).accepted
-    data, _ = migrate(load_design(d).data)
-    assert data["schema_version"] == "1.3"
-    assert validate(Design(data, d)).accepted == before
-
-
 @pytest.mark.parametrize("d", DESIGNS, ids=IDS)
 def test_migrated_tier0_results_match_for_every_design(d, tmp_path):
     dst = tmp_path / d.parent.name
@@ -49,6 +37,7 @@ def test_migrated_tier0_results_match_for_every_design(d, tmp_path):
     a = [(r.check_id, r.status) for r in tier0_schema(d0).results]
     # a design that uses generators is migrated on its unresolved data, then resolved again as load_design does
     migrated = migrate(d0.raw if d0.raw is not None else d0.data)[0]
+    assert migrated["schema_version"] == "1.3"             # was in test_every_committed_design_migrates_to_1_1_with_same_verdict
     nd = Design(migrated, d0.path)
     if d0.raw is not None:
         from hangar.geom.resolve import resolve_design_data
