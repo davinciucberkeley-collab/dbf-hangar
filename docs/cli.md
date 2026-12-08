@@ -78,7 +78,7 @@ plane bom list <path>
 Record that someone verified a BOM line (browser, datasheet, in-hand or webfetch). Records only; the CLI never scrapes a shop.
 
 ```
-plane bom verify <path> <item> <method> <evidence> <by>
+plane bom verify <path> <item> <method> <evidence> <by> [--reverify]
 ```
 
 Writes files.
@@ -88,6 +88,7 @@ Writes files.
 - `<method>`: choice, one of browser, datasheet, in-hand, webfetch, required
 - `<evidence>`: str, required
 - `<by>`: str, required
+- `--reverify`: bool, optional
 
 ## claim
 

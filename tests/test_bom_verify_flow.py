@@ -6,6 +6,7 @@ import shutil
 from datetime import date
 from pathlib import Path
 
+import pytest
 import yaml
 
 from hangar.checks import validate
@@ -114,3 +115,39 @@ def test_t8_sees_the_stamp(tmp_path):
     card = validate(load_design(g))
     rows = [r for t in card.tiers for r in t.results if "servo" in (r.message or "") and "(webfetch)" in (r.message or "")]
     assert rows, [r.message for t in card.tiers for r in t.results if "servo" in (r.message or "")]
+
+
+_OLD = '{by: team, date: "2000-01-01", method: datasheet, evidence: "datasheet"}'
+_BLOCK_VERIFIED = ("bom:\n  items:\n    - id: a\n      qty: 1\n      verified:\n        by: team\n"
+                   "        date: \"2000-01-01\"\n        method: datasheet\n        evidence: datasheet\n      note: keep\n"
+                   "    - id: b\n      qty: 2\n")
+
+
+@pytest.mark.parametrize("style", ["block", "flow"])
+def test_reverify_replaces_the_record_in_place(tmp_path, style):
+    """D159: --reverify swaps the old record in place; without it the refusal stands (block and flow style)."""
+    if style == "block":
+        g = _blank(tmp_path, BLANK_DESIGN_TEXT.replace("<id>", "x") + _BLOCK_VERIFIED)
+        item, gone = "a", 5
+    else:
+        g = _gates(tmp_path)
+        item, gone = "battery", 1
+    before = g.read_text(encoding="utf-8")
+    args = dict(path=str(g), item=item, method="browser", evidence="vendor page", by="agent")
+    r = call("bom.verify", **args)
+    assert r.ok is False and "already verified by team on 2000-01-01" in " ".join(r.messages)
+    assert g.read_text(encoding="utf-8") == before
+    assert not g.with_name("CHANGELOG.yaml").exists() or "reverify" not in g.with_name("CHANGELOG.yaml").read_text()
+
+    r = call("bom.verify", reverify=True, **args)
+    assert r.exit_code == 0, r.messages
+    today = date.today().isoformat()
+    assert _item(g, item)["verified"] == {"by": "agent", "date": today, "method": "browser", "evidence": "vendor page"}
+    changed = _changed(before, g.read_text(encoding="utf-8"))
+    assert len(changed) == gone + 1, changed
+    assert all(ln.startswith("-") for ln in changed[:gone]) and changed[gone].startswith("+"), changed
+    assert "date: \"" + today + "\"" in changed[gone]
+    log = yaml.safe_load(g.with_name("CHANGELOG.yaml").read_text(encoding="utf-8"))[-1]
+    assert log["key"] == f"bom.items[{item}].verified" and log["old"]["by"] == "team"
+    assert str(log["old"]["date"]) == "2000-01-01" and log["new"]["by"] == "agent"
+    assert "team" in log["why"] and "2000-01-01" in log["why"]
