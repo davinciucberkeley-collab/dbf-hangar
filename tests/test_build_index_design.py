@@ -165,14 +165,14 @@ def test_bom_json_concept_a_reborn_numbers():
     assert b["cap_usd"] == 2000
     assert len(b["rows"]) == 55
     assert b["unpriced"] == []
-    assert b["total_usd"] == 1418.74
-    assert b["mvp_usd"] == 1418.74
-    assert b["reusable_usd"] == 900.70
+    assert b["total_usd"] == 1418.57  # U20.8 re-verified prices 2026-12-08
+    assert b["mvp_usd"] == 1418.57  # U20.8 re-verified prices 2026-12-08
+    assert b["reusable_usd"] == 900.53  # U20.8 re-verified prices 2026-12-08
     assert b["consumable_usd"] == 518.04
-    assert b["remaining_usd"] == 581.26
+    assert b["remaining_usd"] == 581.43  # U20.8 re-verified prices 2026-12-08
     assert b["attempts"] == 2
     assert {s["key"]: s["cost_usd"] for s in b["subsystems"]} == {
-        "p": 147.02, "w": 247.15, "v": 358.77, "m": 36.97, "r": 253.46, "t": 224.92, "g": 118.45, "b": 32.0}
+        "p": 147.47, "w": 246.78, "v": 358.52, "m": 36.97, "r": 253.46, "t": 224.92, "g": 118.45, "b": 32.0}  # U20.8 re-verified prices 2026-12-08
     assert round(sum(s["cost_usd"] for s in b["subsystems"]), 2) == b["total_usd"]
     by = {r["id"]: r for r in b["rows"]}
     for i in ("p01", "w01", "t9"):
