@@ -1403,7 +1403,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope:** concept-a and concept-a-reborn BOM lines were verified 2026-11-14/15 (imported from DBF-Combined BOM-A.csv); the 30-day limit (`bom_verified_max_age_days`) makes them blocking FAILs on 2026-12-15 UTC after the U20.6 flip, turning main red without a commit. A scout opens each line's vendor URL and records what the page shows (item matches `part_number`, price, in stock); a design-engineer records `plane bom verify` only for lines the page confirms, and changes a unit cost with `plane design set` where the price moved. Lines a page cannot confirm stay as they are and are listed for Dillon (T79). Designs-only; the limit is not changed; concept-a's keeper (Dillon) is told in the ledger.
 
 - [x] **Step 1: Vendor check** (scout): `u20.8/bom-check.md`, one row per line *(W35-S2 978d5b4: concept-a 14 confirmed, 6 price moved, 5 unconfirmed, 1 blocked; reborn 10, 3, 3, 1; D158)*
-- [ ] **Step 2: Record** (design-engineer), designs-only branch, baselines refreshed only if they change
+- [ ] **Step 2: Record** (design-engineer), designs-only branch, baselines refreshed only if they change *(blocked on a CLI guard; U20.8-1 `bom verify --reverify` merged 18518bf (W35-B18, W35-R 18 ACCEPT, D159); W35-D1 resumes)*
 - [ ] **Step 3: Review** (reviewer); merge before 12-14
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
