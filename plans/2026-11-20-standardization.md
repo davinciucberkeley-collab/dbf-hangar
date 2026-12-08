@@ -1389,7 +1389,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope (Douglas 12-02 [22:55]):** the team guide says nobody edits `.claude/` or `harness/` on a topic branch (O6), which conflicts with R45 (a teammate can add or fix a hook when Claude gets it wrong; Douglas: the desktop app can do this). Resolve the conflict (R51) and add a short guide section: where hooks live, how to disable one locally, how to propose a fix (branch, test, review), with the commands verified.
 
 - [x] **Step 1: Brief** (tactician) *(W35-T6 6c75761; D155)*
-- [ ] **Step 2: Write** (builder) and review; merge
+- [x] **Step 2: Write** (builder) and review; merge *(W35-B17; one REOPEN (exception wording, .gitignore line); W35-R 16b ACCEPT; merged b7a97e8)*
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 

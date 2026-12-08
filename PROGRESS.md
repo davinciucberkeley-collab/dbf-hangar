@@ -28,8 +28,8 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | W17 Sourced gates (D88) | 1 | 1 |
 | W18 Physics checks (D89) | 4 | 4 |
 | W19 Studio UI and 3D viewer (D92) | 1 | 1 |
-| Other (no wave row) | 11 | 7 |
-| **all** | 85 | 79 |
+| Other (no wave row) | 11 | 8 |
+| **all** | 85 | 80 |
 
 ### Open ledger items by owner
 
@@ -40,7 +40,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | Tristan | 13 | 2026-12-15 |
 | Vaibhav | 2 | - |
 | conductor | 28 | 2026-12-08 |
-| (unassigned) | 23 | - |
+| (unassigned) | 22 | - |
 
 ### Open items for teammates
 
@@ -246,13 +246,13 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.4 | Subtract: fewer tests, faster CI, conflicts surfaced (R48, R50, R51, R47; I5, I6) | 4/4 | done | - |
 | U20.5 | W35 left-overs (T200, T201, T202) | 3/3 | done | - |
 | U20.6 | The 12-08 blocking flip (D7, D20, D22; T146, T162, T166, T170) | 1/3 | in progress | - |
-| U20.7 | Team guide: fix hooks yourself (R45) | 1/2 | in progress | - |
+| U20.7 | Team guide: fix hooks yourself (R45) | 2/2 | done | - |
 
 ## Ledger
 
 | kind | open | done | dropped | superseded | decided | total |
 |---|---|---|---|---|---|---|
-| ruling | 6 | 40 | 9 | 1 | 0 | 56 |
+| ruling | 5 | 41 | 9 | 1 | 0 | 56 |
 | task | 58 | 130 | 11 | 3 | 0 | 202 |
 | idea | 20 | 0 | 4 | 0 | 0 | 24 |
 | decision | 14 | 0 | 0 | 4 | 397 | 415 |

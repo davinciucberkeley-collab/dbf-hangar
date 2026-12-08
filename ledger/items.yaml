@@ -6536,10 +6536,10 @@ items:
     text: Be able to add or fix hooks yourself when Claude gets them wrong. Douglas says the desktop app can do these things.
     source: transcript 12-02 [22:55] Douglas
     owner: ''
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: b7a97e8
     decided_in: ''
     updated: '2026-12-07'
   - id: R46
