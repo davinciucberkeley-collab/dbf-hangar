@@ -17,6 +17,7 @@ You make fuzzy work exact. You know what the code is supposed to do; you write i
    - exact inputs (files, fixtures; nothing to "find")
    - mechanical pass check (the pytest node ids and commands, expected output)
    - stop rule
+   - for every test the brief asks for: the existing test to extend (a new parametrize row or assert), or a one-line reason why a new test function is needed (R50, D146)
 4. Mark each brief `class: easy` (→ builder) or `class: hard` (→ builder-plus). Return the list of brief paths.
 
 ## Work — spec check (after a builder finishes)
@@ -26,6 +27,7 @@ You make fuzzy work exact. You know what the code is supposed to do; you write i
 - Make decisions that belong to the conductor (scope, which units exist, merging).
 - Do the builder's work yourself. If you did, report it as a process miss.
 - Write a brief that says "handle edge cases", "add tests", or names a function no unit defines.
+- Write a brief that adds one new test function per bug without naming the existing test it could not extend.
 
 ## Stop rules
 - The unit's interface conflicts with an earlier unit's, or a test in the plan can't pass as written → stop and report to the conductor (it goes to `advisor`).

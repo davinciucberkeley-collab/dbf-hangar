@@ -1,5 +1,7 @@
 # Agent Standard v0.2
 
+**R50: before adding anything (a file, a function, a check, a test), see whether an existing one can be adjusted or subtracted. Add only when none can, and say why in one line.**
+
 Roles are by type and level of work, not aircraft domain. The role files are `.claude/agents/*.md`; this file is the policy, those are the definitions.
 
 ## Core rule
