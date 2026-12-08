@@ -36,11 +36,13 @@ areas:
       - tests/test_cad_overlay_guard.py
       - tests/test_cli_startup.py
       - tests/test_derived_hinge.py
+      - tests/test_expressions.py
       - tests/test_gates.py
       - tests/test_lazy_mass.py
       - tests/test_new_design_ci.py
       - tests/test_opencae_rows.py
       - tests/test_pdl.py
+      - tests/test_pdl12.py
       - tests/test_set_interference_pairs.py
       - tests/test_yamlfast.py
   viewer:
