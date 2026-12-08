@@ -98,7 +98,7 @@ What you will see:
 ### Hooks: where they live, turn one off, fix one (R45)
 
 - Where they live: `.claude/settings.json` wires four hooks: `log_prompt` (UserPromptSubmit), `agent_gate` (PreToolUse), `reinject` (SessionStart) and `stop_gate` (Stop). Each runs `harness/hooks/run.sh <name>`, which starts `harness/hooks/<name>.py`. Their tests are in `tests/harness/`.
-- Turn all hooks off on your machine only: add `{"disableAllHooks": true}` to `.claude/settings.local.json`. That file is git-ignored; do not commit it. The setting turns off all four hooks for your sessions, because a local file cannot switch off one hook. Claude Code's hooks docs say `disableAllHooks` "temporarily disable[s] all hooks without removing them" (code.claude.com/docs/en/hooks.md). To skip only the Stop hook, set `HANGAR_ALLOW_STOP=1` (`harness/hooks/stop_gate.py:32`).
+- Turn all hooks off on your machine only: add `{"disableAllHooks": true}` to `.claude/settings.local.json`. That file is git-ignored; never commit it. The setting turns off all four hooks for your sessions, because a local file cannot switch off one hook. Claude Code's hooks docs say `disableAllHooks` "temporarily disable[s] all hooks without removing them" (code.claude.com/docs/en/hooks.md). To skip only the Stop hook, set `HANGAR_ALLOW_STOP=1` (`harness/hooks/stop_gate.py:32`).
 - Turn hooks back on after the fix: remove the line.
 - Tell Tristan when a hook is wrong, even if you turned it off.
 - Propose a fix:
@@ -461,7 +461,7 @@ Read this before your first branch. It is the core of the guide. In Setup A, "Op
 | hook fix branch `std/hook-<topic>` | `harness/hooks/`, `tests/harness/` |
 | harness, core, schema | Tristan's, and James for harness install work. Never `designs/`. |
 
-Nobody but Tristan edits `plans/`, `reviews/`, `ledger/`, `PROGRESS.md`, `.github/`, `.claude/`, `CLAUDE.md` or `ROADMAP.md` (except a hook fix on `std/hook-<topic>`, see O6).
+Nobody but Tristan edits `plans/`, `reviews/`, `ledger/`, `PROGRESS.md`, `.github/`, `.claude/`, `CLAUDE.md` or `ROADMAP.md`.
 
 4. Sync by merging `origin/main` into your branch. Never force push. Never rebase a branch you have pushed. If `PROGRESS.md` or `docs/cli.md` conflicts, do not hand-merge. Regenerate them.
 5. If you commit by hand instead of using `design_propose`, branch first (rule 2), then add and commit. Before you ask for review: validate the design (design branches), run the tests, run the separation check, push. CI must be green on both operating systems.
