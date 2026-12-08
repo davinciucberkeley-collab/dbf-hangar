@@ -220,6 +220,7 @@ def test_unknown_type_is_skip_naming_the_type():
 
 
 def test_no_blocks_no_t6_and_only_discipline_t7(report_only_table):
+    assert validate(load_design(EXAMPLE)).accepted is False  # the flip: the example is no longer accepted
     report_only_table("T7.electrical_rating")
     card = run(load_design(EXAMPLE), only_tiers={6, 7})
     assert not [t for t in card.tiers if t.tier == 6]

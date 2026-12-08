@@ -19,8 +19,7 @@ def _att(data: dict, aid: str) -> dict:
 
 
 def test_example_accepted(example, report_only_table):
-    from hangar.gates import load_discipline_table, load_gate_table
-    report_only_table(*[r["id"] for r in load_gate_table() + load_discipline_table()])
+    report_only_table("*")
     sc = validate(load_design(example))
     assert sc.accepted
     by_tier = {t.tier: t.status for t in sc.tiers}
