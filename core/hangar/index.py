@@ -6,6 +6,7 @@ so both show exactly the same data for a design.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -203,6 +204,37 @@ def bom_json(design) -> dict | None:
     return {"design": str(design.data.get("id", design.base_dir.name)), **summarize(items, cap)}
 
 
+_STAGE_HEAD = re.compile(r"^([A-Za-z][A-Za-z0-9]{0,5}): (.+)$", re.S)
+
+
+def build_json(design) -> dict | None:
+    """Build stages from assembly.sequence for Build mode: ordered by step; proxy-only steps (only point masses) are left out."""
+    seq = (design.data.get("assembly") or {}).get("sequence") or []
+    by_id = {c.get("id"): c for c in design.components or []}
+    stages = []
+    for item in sorted(seq, key=lambda i: int(i["step"])):
+        parts = [p for p in item.get("add") or [] if p in by_id]
+        if not parts or all(is_point_mass(by_id[p]) for p in parts):
+            continue
+        head, *rest = str(item.get("note") or "").split(" | ")
+        m = _STAGE_HEAD.match(head)
+        check = rest[1] if len(rest) > 1 else None
+        if check is not None and check.startswith("Check: "):
+            check = check[len("Check: "):]
+        stages.append({
+            "step": int(item["step"]),
+            "id": m.group(1) if m else None,
+            "title": m.group(2) if m else head,
+            "line": rest[0] if rest else None,
+            "check": check,
+            "tool": item.get("tool"),
+            "parts": parts,
+        })
+    if not stages:
+        return None
+    return {"design": str(design.data.get("id") or design.base_dir.name), "stages": stages}
+
+
 def claims_json(design) -> dict | None:
     """Claims that name parts, for the inspector (read only, nothing recomputed)."""
     from .claims.graph import load_claims, ClaimGraphError
@@ -241,7 +273,7 @@ def design_entry(design, out_dir: Path, file_id: str | None = None) -> dict:
     (out_dir / f"{fid}.mass.json").write_text(dumps(mp) + "\n")
     (out_dir / f"{fid}.parts.json").write_text(dumps(parts_json(design)) + "\n")
     extra = {}
-    for key, fn in (("mechanisms", mechanism_sweeps), ("fea", fea_rows), ("bom", bom_json), ("claims", claims_json)):
+    for key, fn in (("mechanisms", mechanism_sweeps), ("fea", fea_rows), ("bom", bom_json), ("claims", claims_json), ("build", build_json)):
         extra[key] = None
         try:
             data = fn(design)
@@ -294,5 +326,6 @@ def error_entry(did: str, message: str, meta: dict | None = None) -> dict:
         "fea": None,
         "bom": None,
         "claims": None,
+        "build": None,
         "error": message,
     }
