@@ -65,7 +65,7 @@ export function refreshInspector() {
 
 // Numeric nudge: the three inputs show the part's pending offset (mm); typing one moves the part to that offset.
 function nudge(vp, id, delta, lock) {
-  return h('div', { class: 'nudge', title: lock ? 'Set explode to 0 to move parts' : 'Move by (mm), 0.1 mm steps' }, h('span', { class: 'muted' }, 'move (mm)'),
+  return h('div', { class: 'nudge', 'data-edit': true, title: lock ?'Set explode to 0 to move parts' : 'Move by (mm), 0.1 mm steps' }, h('span', { class: 'muted' }, 'move (mm)'),
     ['x', 'y', 'z'].map((axis, k) => h('input', { type: 'number', step: '0.1', value: String(delta[k]), disabled: lock ? '' : null, 'aria-label': 'Move ' + axis, 'data-testid': 'nudge-' + axis,
       onchange: (e) => {
         const v = Math.round(Number(e.target.value) * 10) / 10;

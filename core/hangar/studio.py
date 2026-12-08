@@ -61,6 +61,7 @@ class Studio:
     def __init__(self):
         # The folders are fixed when the Studio is built: a worker thread that outlives its test or session must only ever touch its own folders (T84).
         self.designs_dir, self.data_dir, self.cache_file = DESIGNS_DIR, DATA_DIR, CACHE_FILE
+        self.repo_root, self.branch_work = REPO_ROOT, STUDIO_DIR / "branch-work"   # fixed at construction like the folders above (T84)
         self.data_dir.mkdir(parents=True, exist_ok=True)
         if not (self.data_dir / "branches.json").exists():   # the viewer always asks for it; a 404 would be a console error
             (self.data_dir / "branches.json").write_text('{"version": 1, "branches": []}\n')
@@ -223,6 +224,12 @@ class Studio:
         self.submit("check", design_id, f"Check {design_id}")
         return ", ".join(done)
 
+    def _job_branches(self, job, **_):
+        from . import branches
+        res = branches.build_branches(self.repo_root, self.data_dir, include_local=True, fetch=True, reuse=True,
+                                      work_dir=self.branch_work, log=lambda m: job["log"].append(str(m)))
+        return f"{len(res['branches'])} branch view(s)"
+
     def fea_state(self, did: str) -> dict:
         from . import fea
         design = load_design(self.designs_dir / _check_id(did) / "plane.yaml")
@@ -341,6 +348,18 @@ _REFUSED_PARAMS = {("ledger.ingest", "path"), ("claim.import-dbf", "dbf_root"), 
 _ID_PARAMS = {("design.new", "template"), ("bench.run", "agent"), ("bench.run", "task")}   # must be a bare id
 
 
+def _branch_ref(value: str) -> bool:
+    """A branch design is named `<branch-slug>:<design-id>`; a Windows drive path (C:/...) is not one."""
+    return ":" in value and not re.match(r"^[A-Za-z]:[/\\]", value)
+
+
+def _design_id(did) -> str:
+    """The design id of a check or export: a branch design is read-only, so Studio refuses it before any work."""
+    if isinstance(did, str) and ":" in did:
+        raise ValueError("branch designs are read-only")
+    return _check_id(did)
+
+
 def _inside(p: Path, roots: list[Path]) -> bool:
     r = p.resolve()
     return any(r == b.resolve() or b.resolve() in r.parents for b in roots)
@@ -356,6 +375,8 @@ def confine_op_params(name: str, params: dict) -> str | None:
             continue
         if key in _REFUSED_KEYS or (name, key) in _REFUSED_PARAMS:
             return f"{name}: {key} is not available from Studio"
+        if (key in _DESIGN_PARAMS or (name, key) in _ID_PARAMS) and _branch_ref(value):
+            return f"{name}: {key} {value!r}: branch designs are read-only"
         if (name, key) in _ID_PARAMS:
             if not ID_RE.fullmatch(value):
                 return f"{name}: {key} {value!r} must be a bare id (lowercase letters, digits, '-' and '_'); Studio takes no path for it"
@@ -463,7 +484,7 @@ def make_handler(studio: Studio):
                 if path == "/api/design":
                     return self._json(studio.read_design(qs.get("id", "")))
                 if path == "/api/export":
-                    body, name, ctype = studio.export(qs.get("id", ""), qs.get("format", "glb"))
+                    body, name, ctype = studio.export(_design_id(qs.get("id", "")), qs.get("format", "glb"))
                     return self._send(200, body, ctype, {"Content-Disposition": f'attachment; filename="{name}"'})
                 if path == "/data/index.json":
                     return self._json(studio.index())
@@ -496,7 +517,7 @@ def make_handler(studio: Studio):
                         studio.scan()
                     return self._json(json.loads(res.to_json()), 400 if res.exit_code == 2 else 200)
                 if path == "/api/check":
-                    did = _check_id(b.get("id"))
+                    did = _design_id(b.get("id"))
                     return self._json(studio.submit("check", did, f"Check {did}"))
                 if path == "/api/check-all":
                     for did in sorted(studio.entries):
@@ -526,6 +547,10 @@ def make_handler(studio: Studio):
                         raise ValueError(f"OpenCAE not found there (python {oc['python']}, folder {oc['root']})")
                     fea.save_config(oc["python"], oc["root"])
                     return self._json(oc)
+                if path == "/api/branches":
+                    with studio.lock:
+                        running = next((j for j in studio.jobs if j["kind"] == "branches" and j["state"] in ("queued", "running")), None)
+                    return self._json(running or studio.submit("branches", "", "Update branch views"))
                 if path == "/api/rescan":
                     studio.scan()
                     return self._json({"ok": True})

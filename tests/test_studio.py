@@ -253,6 +253,10 @@ def test_studio_op_refuses_out_and_non_id_templates(sandbox, tmp_path):  # T7 / 
         assert code == 400 and "not available from Studio" in " ".join(res["messages"]), res
         code, res = _call(base, "/api/op/fea.setup", {"opencae_python": str(tmp_path / "py.exe")})
         assert code == 400 and "not available from Studio" in " ".join(res["messages"]), res
+        code, res = _call(base, "/api/check", {"id": "feat-x:mech-good"})                  # review amendment 1
+        assert code == 400 and "branch designs are read-only" in res["error"], res
+        code, res = _call(base, "/api/export?id=feat-x:mech-good&format=glb")
+        assert code == 400 and "branch designs are read-only" in res["error"], res
     finally:
         _stop_studio(httpd)
 
@@ -261,8 +265,9 @@ def test_confine_op_params_refuses_unc_and_network_paths(sandbox, monkeypatch): 
     resolved = []
     real = Path.resolve
     monkeypatch.setattr(Path, "resolve", lambda self, *a, **k: (resolved.append(str(self)), real(self, *a, **k))[1])
-    for p in ("//host/share/designs/x", r"\\host\share\x","//127.0.0.1/c$/x"):
+    for p in ("//host/share/designs/x", r"\\host\share\x","//127.0.0.1/c$/x", "feat-x:mech-good"):
         assert studio.confine_op_params("design.get", {"path": p}) is not None, p
+    assert "branch designs are read-only" in studio.confine_op_params("design.get", {"path": "feat-x:mech-good"})   # review amendment 1
     assert resolved == [], resolved   # refused before resolving, so no network lookup
 
 

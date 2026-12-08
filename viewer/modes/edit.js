@@ -368,7 +368,8 @@ export default async function boot(viewer) {
   document.querySelector('.filters').before(h('div', { class: 'studio-top', 'data-edit': true },
     h('button', { class: 'btn primary', onclick: () => newDesignDialog() }, '+ New design'),
     h('button', { class: 'btn', onclick: importDialog }, 'Import'),
-    h('button', { class: 'btn', title: 'Re-run every check', onclick: async () => { await api('check-all', {}); toast('Checking every design…'); } }, 'Check all')));
+    h('button', { class: 'btn', title: 'Re-run every check', onclick: async () => { await api('check-all', {}); toast('Checking every design…'); } }, 'Check all'),
+    h('button', { class: 'btn', 'data-testid': 'update-branches', title: 'Fetch and rebuild the read-only views of teammates\' branches', onclick: async () => { await api('branches', {}); toast('Updating branch views…'); } }, 'Update branches')));
   document.querySelector('#sidebar footer').before(h('div', { id: 'jobs', class: 'jobs', hidden: true, 'aria-live': 'polite' }));
   document.body.append(h('div', { id: 'toasts', class: 'toasts' }));
   V.onScorecard = actionBar;
