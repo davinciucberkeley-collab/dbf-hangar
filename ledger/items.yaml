@@ -7686,3 +7686,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-07'
+  - id: T201
+    kind: task
+    text: 'U20.3-1 follow-ups (review W35-R 5): LFS smudge on worktree add (GIT_LFS_SKIP_SMUDGE + targeted lfs pull for changed designs) before U20.3-2 runs it in CI; output_allowed vs --repo; sort branches by committerdate:unix; Windows reserved slugs'
+    source: reviews/2026-12-07-w35.md section 5
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
