@@ -7,9 +7,9 @@ import { refreshInspector } from './ui/inspector.js';
 import { initApplyBar, bindApplyBar } from './ui/applybar.js';
 
 const DATA = 'data/';
-const MODES = ['designs', 'compare', 'stress', 'bom', 'ledger'];
+const MODES = ['designs', 'compare', 'stress', 'bom', 'build', 'ledger'];
 const TABS = MODES.filter((m) => m !== 'compare'); // compare is a view of Design, not a tab
-const LABELS = { designs: 'Design', stress: 'Analysis', bom: 'BOM/Budget', ledger: 'Ledger' };
+const LABELS = { designs: 'Design', stress: 'Analysis', bom: 'BOM/Budget', build: 'Build', ledger: 'Ledger' };
 const HINTS = { designs: 'Click a part, or a row in the list. Drag to orbit, scroll to zoom.', compare: 'Click designs in the list to fill slots A and B alternately.' };
 
 const state = { ref: 'main', branches: [], timelineOpen: false, index: null, selected: null, mode: 'designs', slotA: null, slotB: null, nextSlot: 'a', text: '', vtol: '' };
@@ -22,8 +22,8 @@ const byId = (id) => state.index?.designs.find((d) => d.id === id) ?? (id?.start
 // ---------- views ----------
 // Viewports are created lazily, one WebGL context per visible viewport; setMode() releases the unused ones.
 const vps = {};
-const VP_EL = { main: 'vp-main', a: 'vp-a', b: 'vp-b', bom: 'vp-bom' };
-const VP_NEEDED = { designs: ['main'], compare: ['a', 'b'], bom: ['bom'] };
+const VP_EL = { main: 'vp-main', a: 'vp-a', b: 'vp-b', bom: 'vp-bom', build: 'vp-build' };
+const VP_NEEDED = { designs: ['main'], compare: ['a', 'b'], bom: ['bom'], build: ['build'] };
 function getVp(name) {
   if (vps[name]) return vps[name];
   const v = (vps[name] = new Viewport($(VP_EL[name]), name === 'main' ? { onPick, onSelect: onViewportChange, onModel: (x) => syncExplodeControls(x), onDiscard: (m) => window.planeViewer?.studio?.toast?.(m, 'err') } : name === 'bom' ? { onPick, onSelect: (sel) => { highlightIds = new Set(sel); markBomRows(); } } : { onPick }));
@@ -44,7 +44,7 @@ class StaleMode extends Error {}
 let renderGen = 0;
 const vpAccessFor = (gen) => {
   const get = (n) => { if (gen !== renderGen) throw new StaleMode(); return getVp(n); };
-  return { get main() { return get('main'); }, get a() { return get('a'); }, get b() { return get('b'); }, get bom() { return get('bom'); } };
+  return { get main() { return get('main'); }, get a() { return get('a'); }, get b() { return get('b'); }, get bom() { return get('bom'); }, get build() { return get('build'); } };
 };
 let highlightIds = new Set();
 let syncExplodeControls = () => {};
@@ -304,5 +304,5 @@ async function reload(selectId) {
   const was = prev?.designs.find((d) => d.id === state.selected), now = byId(state.selected);
   if (state.mode === 'compare' || !was || JSON.stringify(was) !== JSON.stringify(now) || selectId) { syncHash(); renderMode(); }
 }
-window.planeViewer = { get vp() { return vps.main || vps.bom || null; }, reload, selected: () => state.selected, designs: () => state.index?.designs || [], refresh: () => state.mode === 'designs' && renderMode() };
+window.planeViewer = { get vp() { return vps.main || vps.bom || vps.build || null; }, reload, selected: () => state.selected, designs: () => state.index?.designs || [], refresh: () => state.mode === 'designs' && renderMode() };
 init();

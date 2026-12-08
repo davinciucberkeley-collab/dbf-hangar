@@ -296,8 +296,11 @@ table.bom tbody tr { cursor: pointer; }
 table.bom tbody tr:hover { background: var(--panel-2); }
 table.bom td.mono { font-family: var(--mono); }
 table.bom tfoot td { font-weight: 600; border-top: 2px solid var(--border); }
-#mode-bom .compare-views { grid-template-columns: 1fr; height: 40vh; }
-#bom-view { border-left: 0; border-top: 1px solid var(--border); overflow: visible; }
+#mode-bom .compare-views, #mode-build .compare-views { grid-template-columns: 1fr; height: 40vh; }
+#bom-view, #build-view { border-left: 0; border-top: 1px solid var(--border); overflow: visible; }
+ol.build-stages { list-style: none; padding: 0; margin: 8px 0 0; }
+ol.build-stages li { cursor: pointer; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+ol.build-stages li.active { background: var(--panel-2); outline: 2px solid var(--accent); }
 table.bom tr.active { background: var(--panel-2); outline: 2px solid var(--accent); }
 .bom-summary { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
 #mode-compare .compare-views { height: 46vh; }
