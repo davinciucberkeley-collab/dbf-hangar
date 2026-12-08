@@ -16,7 +16,7 @@ FIXTURE = REPO_ROOT / "tests/fixtures/dbf-xmount-comp.json"
 
 
 def _comp():
-    with open(REPO_ROOT / "tests/fixtures/dbf-xmount-comp.json") as fh:
+    with open(FIXTURE) as fh:
         return json.load(fh)
 
 
