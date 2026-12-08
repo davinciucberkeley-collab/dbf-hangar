@@ -28,8 +28,8 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | W17 Sourced gates (D88) | 1 | 1 |
 | W18 Physics checks (D89) | 4 | 4 |
 | W19 Studio UI and 3D viewer (D92) | 1 | 1 |
-| Other (no wave row) | 12 | 9 |
-| **all** | 86 | 81 |
+| Other (no wave row) | 13 | 9 |
+| **all** | 87 | 81 |
 
 ### Open ledger items by owner
 
@@ -248,6 +248,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.6 | The 12-08 blocking flip (D7, D20, D22; T146, T162, T166, T170) | 3/3 | done | - |
 | U20.7 | Team guide: fix hooks yourself (R45) | 2/2 | done | - |
 | U20.8 | Re-verify the concept-a BOMs before 2026-12-15 (T203, D157) | 1/3 | in progress | - |
+| U20.9 | Post-flip follow-ups (T205; W35-R 14 note) | 0/2 | not started | - |
 
 ## Ledger
 

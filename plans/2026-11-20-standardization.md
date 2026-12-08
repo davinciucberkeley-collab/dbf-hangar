@@ -951,6 +951,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-S2 | `scout` | Haiku | U20.8 Step 1: open the vendor URL of every verified BOM line of concept-a and concept-a-reborn; record item match, price, stock, date | `plans/2026-11-20-standardization/u20.8/bom-check.md` | one row per line; blocked pages say so; cite only opened pages |
 | W35-D1 | `design-engineer` | Sonnet | U20.8 Step 2: `plane bom verify` for confirmed lines, `plane design set` for moved prices, on a designs-only branch | branch `std/u20-8-bom-reverify` | only lines the check confirms; baselines via `plane baseline update` if changed |
 | W35-B18 | `builder-plus` | Sonnet | U20.8-1 `plane bom verify --reverify` per `briefs/U20.8-1-bom-reverify-flag.md` (hard; D159) | branch `std/u20-8-1-reverify` | brief pass check; CI green |
+| W35-T7 | `tactician` | Sonnet | U20.9 Step 1: diagnose T205 (CI logs of run 48011676445 and recent main runs; time of the Studio check job with aerosandbox) and brief T205 + COM0/LPT0 slugs | `briefs/U20.9-*.md` | builder-ready bar; root cause with evidence; no sleep-based fix |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1405,6 +1406,13 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 - [x] **Step 1: Vendor check** (scout): `u20.8/bom-check.md`, one row per line *(W35-S2 978d5b4: concept-a 14 confirmed, 6 price moved, 5 unconfirmed, 1 blocked; reborn 10, 3, 3, 1; D158)*
 - [ ] **Step 2: Record** (design-engineer), designs-only branch, baselines refreshed only if they change *(blocked on a CLI guard; U20.8-1 `bom verify --reverify` merged 18518bf (W35-B18, W35-R 18 ACCEPT, D159); W35-D1 resumes)*
 - [ ] **Step 3: Review** (reviewer); merge before 12-14
+
+### Unit U20.9: Post-flip follow-ups (T205; W35-R 14 note)
+
+**Scope:** T205: `tests/test_viewer_model.py::test_apply_flow_on_one_studio` timed out once on CI ubuntu (run 48011676445) after the flip and the aero extra, while main passed; diagnose (check-job time with aerosandbox vs the 30 s waits) and fix the wait or the job without sleeps. W35-R 14 non-blocking 1: add `COM0` and `LPT0` to the Windows reserved slugs in `core/hangar/branches.py`, extending the existing slug test. Tests flat or down.
+
+- [ ] **Step 1: Brief** (tactician, with the T205 diagnosis)
+- [ ] **Step 2: Build** (builder) and review; merge
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 
