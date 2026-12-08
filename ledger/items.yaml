@@ -7841,3 +7841,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-07'
+  - id: D159
+    kind: decision
+    text: 'D159: add --reverify to plane bom verify (core, own branch, old record named in CHANGELOG); no design set on verified fields'
+    source: W35-D1 report (U20.8)
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
