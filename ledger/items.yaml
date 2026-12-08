@@ -7875,3 +7875,14 @@ items:
     evidence: plan decision table (default, conductor 2026-12-08)
     decided_in: ''
     updated: '2026-12-08'
+  - id: I25
+    kind: idea
+    text: 'Viewer: on save, drop only the stale moves from a held snapshot (keepNext.edits = []) instead of the whole snapshot, so hidden/ghosted/selected parts survive the rare save-during-poll race (W35-R 20 suggestion 1)'
+    source: reviews/2026-12-07-w35.md section 20
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-08'
