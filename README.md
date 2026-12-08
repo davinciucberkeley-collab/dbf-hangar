@@ -15,7 +15,7 @@ Git Bash:
 ```bash
 python -m venv .venv
 source .venv/Scripts/activate
-python -m pip install -e ".[mcp,dev]"
+python -m pip install -e ".[mcp,dev,aero]"
 ```
 
 PowerShell:
@@ -23,7 +23,7 @@ PowerShell:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[mcp,dev]"
+python -m pip install -e ".[mcp,dev,aero]"
 ```
 
 Then check the install:

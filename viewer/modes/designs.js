@@ -65,7 +65,7 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
     const chips = text.parts.map((p) => h('span', { class: 'chip', onclick: has ? (ev) => { ev.stopPropagation(); go(); } : null }, p.label));
     return h('div', attrs,
       h('div', { class: 'top' }, badge(r.status), h('span', { class: 'title' }, text.title), chips,
-        text.report_only ? h('span', { class: 'rtag' }, 'report-only until 2026-12-08' + (text.would_be ? ` (would be ${text.would_be})` : '')) : null),
+        text.report_only ? h('span', { class: 'rtag' }, 'report-only' + (text.would_be ? ` (would be ${text.would_be})` : '')) : null),
       h('div', { class: 'sentence' }, text.sentence), text.hint ? h('div', { class: 'hint' }, 'Fix: ' + text.hint) : null,
       h('span', { class: 'cid' }, r.check_id),
       h('details', { class: 'raw', onclick: (ev) => ev.stopPropagation(), onkeydown: (ev) => ev.stopPropagation() }, h('summary', {}, 'details'),

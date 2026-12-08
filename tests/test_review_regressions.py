@@ -30,7 +30,8 @@ def test_skip_blocks_acceptance():
     assert not sc.accepted
 
 
-def test_cli_tier_all_is_accepted():
+def test_cli_tier_all_is_accepted(report_only_table):
+    report_only_table("*")  # the example is not accepted under blocking T7/T8/discipline rows (12-08 flip)
     res = CliRunner().invoke(cli, ["validate", str(DESIGNS_DIR / "example-tailsitter-wing"), "--tier", "all", "--format", "json"])
     out = json.loads(res.output)
     assert res.exit_code == 0 and out["accepted"] is True and out["partial"] is False and out["max_tier"] == 9
@@ -136,7 +137,8 @@ def test_n6_partial_run_never_accepted(example):
     assert "**Partial run (tiers 0–1):**" in sc.to_markdown()
 
 
-def test_n6_partial_cli_exit_follows_run_tiers(mutate, tmp_path, example):
+def test_n6_partial_cli_exit_follows_run_tiers(mutate, tmp_path, example, report_only_table):
+    report_only_table("*")  # tier 3 discipline rows block since the 12-08 flip; this test is about exit codes
     runner = CliRunner()
     ok = runner.invoke(cli, ["validate", str(example.parent), "--tier", "3"])
     assert ok.exit_code == 0, ok.output

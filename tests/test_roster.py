@@ -46,7 +46,7 @@ def test_agents_md_has_brief_template():
     for needle in [
         "## Brief template", "## Environment", "## Known failures", "## Plan coverage",
         "## Exact steps and outputs", "## Exact tests", "## Pass check", "## Commit", "## Stop rule",
-        'pip install -e ".[mcp,dev]"', "C:/Users/trist/wt/<unit>", "Windows 11 + Git Bash",
+        'pip install -e ".[mcp,dev,aero]"', "C:/Users/trist/wt/<unit>", "Windows 11 + Git Bash",
         "Where the brief and plan §7 differ, the brief governs; the tactician records the difference in Plan coverage",
     ]:
         assert needle in text, needle
