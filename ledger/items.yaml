@@ -4202,7 +4202,7 @@ items:
     updated: '2026-11-23'
   - id: T79
     kind: task
-    text: 'concept-a BOM: 16 lines not verified (b03 b04 g02-g05 r01 r05 r06 r09 r11-r14 w06 w09); run bom.verify against vendor pages (T8.bom.verified WARN) [U20.8 (D158): unconfirmed or blocked vendor pages in plans/2026-11-20-standardization/u20.8/bom-check.md: concept-a p01, v04, v05, w05, w07, w04 (blocked); reborn v04, v05, w05 (URL is a wire page, item is heat-shrink), w04 (blocked)]'
+    text: 'concept-a BOM: 16 lines not verified (b03 b04 g02-g05 r01 r05 r06 r09 r11-r14 w06 w09); run bom.verify against vendor pages (T8.bom.verified WARN) [U20.8 (D158): unconfirmed or blocked vendor pages in plans/2026-11-20-standardization/u20.8/bom-check.md: concept-a p01, v04, v05, w05, w07, w04 (blocked); reborn v04, v05, w05 (URL is a wire page, item is heat-shrink), w04 (blocked)] [concept-a-reborn lines outside U20.8 (p01, r03, r09, r10, r14, r15, t1-t12, v03, v06, v07, w01, w10, w11) go stale 2027-01-06 (W35-R 19)]'
     source: W4-G3c triage 2026-11-23 (U2.5d 3c, dbf8439)
     owner: Dillon
     status: open
@@ -4210,7 +4210,7 @@ items:
     units: []
     evidence: ''
     decided_in: ''
-    updated: '2026-12-07'
+    updated: '2026-12-08'
   - id: T80
     kind: task
     text: concept-a packed airframe OBB [438, 478, 900] mm exceeds transport box [1200, 500, 400] by 38 mm (T7.transport.packed-airframe WARN); repack or split
@@ -7850,5 +7850,16 @@ items:
     due: ''
     units: []
     evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T205
+    kind: task
+    text: 'Flaky: tests/test_viewer_model.py::test_apply_flow_on_one_studio timed out (Page.wait_for_function 30 s) on ubuntu shard 1 of integration W35-6 run 48011676445 while main c88dea2 passed the same test; likely the post-apply idle wait (U20.5 T202) is slower now that CI installs aerosandbox (D156); measure the check-job time and fix the wait or the job, not by sleeping'
+    source: gh run 48011676445
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
     decided_in: ''
     updated: '2026-12-07'
