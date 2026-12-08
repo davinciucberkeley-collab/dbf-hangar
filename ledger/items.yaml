@@ -7937,3 +7937,14 @@ items:
     evidence: ledger/prompts.jsonl
     decided_in: ''
     updated: '2026-12-08'
+  - id: D165
+    kind: decision
+    text: 'R47 is a guideline, not a gate: prefer subtraction and report net lines, but do not block a wanted feature on it (Tristan 2026-12-08, P380)'
+    source: ledger/prompts.jsonl P380
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: ledger/prompts.jsonl
+    decided_in: ''
+    updated: '2026-12-08'
