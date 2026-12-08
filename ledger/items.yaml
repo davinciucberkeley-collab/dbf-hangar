@@ -7675,3 +7675,14 @@ items:
     evidence: default, conductor 2026-12-07 (u20.3/recon.md)
     decided_in: ''
     updated: '2026-12-07'
+  - id: T200
+    kind: task
+    text: 'U20.4 S2-4 left-overs (review W35-R 2): fold test_bench replay refusals, redistribute renamed round files into topic files, group E (_HEAVY tests) once sharding uses measured durations, _comp() should use FIXTURE'
+    source: reviews/2026-12-07-w35.md section 2
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
