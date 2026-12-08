@@ -242,7 +242,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U19.2 | Human-readable scorecards (P315) | 2/3 | in progress | - |
 | U20.1 | One studio, from a couple to one (R54, R49, R47; T193; D138) [hard] | 1/4 | in progress | - |
 | U20.2 | BOM and budget mode (R54; I10, I11, I12) | 0/3 | not started | - |
-| U20.3 | Each person's design in the one tool (R56, R25; T197, I8, I17; D135) | 0/3 | not started | - |
+| U20.3 | Each person's design in the one tool (R56, R25; T197, I8, I17; D135) | 1/3 | in progress | - |
 | U20.4 | Subtract: fewer tests, faster CI, conflicts surfaced (R48, R50, R51, R47; I5, I6) | 2/4 | in progress | - |
 
 ## Ledger

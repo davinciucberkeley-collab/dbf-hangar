@@ -918,6 +918,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-B4 | `builder-plus` | Sonnet | U20.4 S2-4 R50 rule, D146 role rule, per-bug folds per `briefs/U20.4-S2-4-subtract-rule-and-folds.md` (hard) | branch `std/u20-4-s2-4` | brief pass check (collected count, no assert lost); CI green |
 | W35-X1 | `recon` | Sonnet | U20.3 Step 1: how other tools show each person's branch read-only and compare it with main (3-5 approaches) for Studio + Pages | `u20.3/recon.md` (saved by the conductor) | ranked recommendation fitting Studio (python server + static Pages) |
 | W35-T3 | `tactician` | Sonnet | U20.3 briefs from `u20.3/recon.md` and D148: 1 build-branches op, 2 Pages workflow, 3 viewer branch picker + ref compare, 4 local Studio branches route | `briefs/U20.3-*.md` | builder-ready bar; class marked; order and file overlaps with U20.2/U20.1-4 stated |
+| W35-B5 | `builder-plus` | Sonnet | U20.3-1 build-branches per `briefs/U20.3-1-build-branches.md` (f6bd6c0) | branch `std/u20-3-1-branches` | brief pass check; CI green |
 | W35-B2 | `builder` | Haiku | (held at P369, launched at P370) U20.4 S2-1 CI layout per `briefs/U20.4-S2-1-ci-layout.md` (2a59a2f) | branch `std/u20-4-s2-1` | brief pass check; CI green; critical path reported |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
@@ -1330,7 +1331,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 **Scope (Douglas 12-02 [34:47], [56:35]; Tristan [55:38]):** each teammate works on their own branch and role; Studio opens any teammate's branch read-only and compares it with main; one keeper per design merges (R25). The public Pages build (https://davinciucberkeley-collab.github.io/dbf-hangar/) shows the same read-only explorer so anyone can look at the plane without installing.
 
-- [ ] **Step 1: Recon and brief** (recon, then tactician) *(recon W35-X1: `u20.3/recon.md`, A + D ranked first (D148); briefs W35-T3)*
+- [x] **Step 1: Recon and brief** (recon, then tactician) *(recon W35-X1: `u20.3/recon.md`, A + D ranked first (D148); briefs W35-T3 f6bd6c0: 1 build-branches (hard, first), 2 Pages (hard, after 1; kick job dispatches pages on main), 3 viewer picker (hard, after U20.2 + U20.1-4), 4 Studio /api/branches (easy, after 1 + 3))*
 - [ ] **Step 2: Build** (builder-plus)
 - [ ] **Step 3: Review** (reviewer)
 
