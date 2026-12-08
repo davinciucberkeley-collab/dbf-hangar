@@ -245,8 +245,8 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.3 | Each person's design in the one tool (R56, R25; T197, I8, I17; D135) | 3/3 | done | - |
 | U20.4 | Subtract: fewer tests, faster CI, conflicts surfaced (R48, R50, R51, R47; I5, I6) | 4/4 | done | - |
 | U20.5 | W35 left-overs (T200, T201, T202) | 3/3 | done | - |
-| U20.6 | The 12-08 blocking flip (D7, D20, D22; T146, T162, T166, T170) | 0/3 | not started | - |
-| U20.7 | Team guide: fix hooks yourself (R45) | 0/2 | not started | - |
+| U20.6 | The 12-08 blocking flip (D7, D20, D22; T146, T162, T166, T170) | 1/3 | in progress | - |
+| U20.7 | Team guide: fix hooks yourself (R45) | 1/2 | in progress | - |
 
 ## Ledger
 
@@ -255,7 +255,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | ruling | 6 | 40 | 9 | 1 | 0 | 56 |
 | task | 58 | 130 | 11 | 3 | 0 | 202 |
 | idea | 20 | 0 | 4 | 0 | 0 | 24 |
-| decision | 14 | 0 | 0 | 4 | 395 | 413 |
+| decision | 14 | 0 | 0 | 4 | 397 | 415 |
 
 ## Overdue
 

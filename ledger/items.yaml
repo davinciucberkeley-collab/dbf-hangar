@@ -7763,3 +7763,25 @@ items:
     evidence: plan decision table (default, conductor 2026-12-08)
     decided_in: ''
     updated: '2026-12-07'
+  - id: D154
+    kind: decision
+    text: 'D154: U20.6 flip defaults: keep report-only wrapper (prefix without date), D22 SKIP-only wrapper on T8.program.budget, no-data SKIPs block, one branch two commits merged as migration'
+    source: briefs/U20.6-U20.7 (W35-T6)
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D155
+    kind: decision
+    text: "D155: R45 vs O6: hook fixes on std/hook-<topic> touching harness/hooks and tests/harness only, with a test, Tristan reviews; settings.json stays Tristan's; local disable via settings.local.json and HANGAR_ALLOW_STOP"
+    source: briefs/U20.6-U20.7 (W35-T6)
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
