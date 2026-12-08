@@ -16,7 +16,9 @@ export default async function render(ctx) {
   const usable = d && !d.pending && !d.error;
   const parts = usable && d.parts ? await ctx.getJSON(d.parts).catch(() => null) : null;
   const mass = usable && d.mass ? await ctx.getJSON(d.mass).catch(() => null) : null;
-  renderTree(ctx, d, parts); renderInspector(ctx, d, parts, mass);
+  const bom = usable && d.bom ? await ctx.getJSON(d.bom).catch(() => null) : null;
+  const claims = usable && d.claims ? await ctx.getJSON(d.claims).catch(() => null) : null;
+  renderTree(ctx, d, parts); renderInspector(ctx, d, parts, mass, { bom, claims });
   await renderScorecard(ctx, d, parts);
   await renderTimeline(ctx, d);
   el.dataset.ready = '1';

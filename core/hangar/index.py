@@ -203,6 +203,20 @@ def bom_json(design) -> dict | None:
     return {"design": str(design.data.get("id", design.base_dir.name)), **summarize(items, cap)}
 
 
+def claims_json(design) -> dict | None:
+    """Claims that name parts, for the inspector (read only, nothing recomputed)."""
+    from .claims.graph import load_claims, ClaimGraphError
+    try:
+        g = load_claims(design)
+    except ClaimGraphError:
+        return None
+    claims = [{"id": n["id"], "title": n.get("title", ""), "status": n.get("status"), "parts": list(n["parts"])}
+              for n in g.nodes.values() if n["type"] == "claim" and n.get("parts")]
+    if not claims:
+        return None
+    return {"design": str(design.data.get("id", design.base_dir.name)), "claims": claims}
+
+
 def design_entry(design, out_dir: Path, file_id: str | None = None) -> dict:
     """Write <file_id>.glb, .scorecard.json and .mass.json into out_dir and return the index entry.
 
@@ -227,7 +241,7 @@ def design_entry(design, out_dir: Path, file_id: str | None = None) -> dict:
     (out_dir / f"{fid}.mass.json").write_text(dumps(mp) + "\n")
     (out_dir / f"{fid}.parts.json").write_text(dumps(parts_json(design)) + "\n")
     extra = {}
-    for key, fn in (("mechanisms", mechanism_sweeps), ("fea", fea_rows), ("bom", bom_json)):
+    for key, fn in (("mechanisms", mechanism_sweeps), ("fea", fea_rows), ("bom", bom_json), ("claims", claims_json)):
         extra[key] = None
         try:
             data = fn(design)
@@ -279,5 +293,6 @@ def error_entry(did: str, message: str, meta: dict | None = None) -> dict:
         "mechanisms": None,
         "fea": None,
         "bom": None,
+        "claims": None,
         "error": message,
     }
