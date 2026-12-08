@@ -70,7 +70,7 @@ _HEAVY = (  # slowest tests, most expensive first (W20-T measurement); dealt one
     "tests/test_fea.py::test_hub_is_held_by_bridge_and_struts_not_by_wiring",
     "tests/test_discipline_gates.py::test_existing_gate_rows_fire_concept_a",
     "tests/test_gates.py::test_program_constraints_apply_to_every_active_design[concept-a]",
-    "tests/test_bench.py::test_grade_replay_passes_when_only_plane_changed_the_design",
+    "tests/test_applicability.py::test_design_verdicts_unchanged_against_main",  # 169 s serial; U20.4 S2-2 deletes it and restores the replay test here
 )
 
 
