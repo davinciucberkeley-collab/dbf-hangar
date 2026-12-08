@@ -192,6 +192,17 @@ def rows_json(card, design) -> dict:
     return {"version": 1, "design_id": card.design_id, "tiers": tiers}
 
 
+def bom_json(design) -> dict | None:
+    """Priced BOM with subsystem totals, cap and build attempts (nothing is priced in the viewer)."""
+    from .budget import summarize
+    from .gates.sourcing import load_program
+    items = (design.data.get("bom") or {}).get("items") or []
+    if not items:
+        return None
+    cap = (load_program().get("budget_usd") or {}).get("value")
+    return {"design": str(design.data.get("id", design.base_dir.name)), **summarize(items, cap)}
+
+
 def design_entry(design, out_dir: Path, file_id: str | None = None) -> dict:
     """Write <file_id>.glb, .scorecard.json and .mass.json into out_dir and return the index entry.
 
@@ -216,7 +227,7 @@ def design_entry(design, out_dir: Path, file_id: str | None = None) -> dict:
     (out_dir / f"{fid}.mass.json").write_text(dumps(mp) + "\n")
     (out_dir / f"{fid}.parts.json").write_text(dumps(parts_json(design)) + "\n")
     extra = {}
-    for key, fn in (("mechanisms", mechanism_sweeps), ("fea", fea_rows)):
+    for key, fn in (("mechanisms", mechanism_sweeps), ("fea", fea_rows), ("bom", bom_json)):
         extra[key] = None
         try:
             data = fn(design)
@@ -267,5 +278,6 @@ def error_entry(did: str, message: str, meta: dict | None = None) -> dict:
         "tiers": {},
         "mechanisms": None,
         "fea": None,
+        "bom": None,
         "error": message,
     }

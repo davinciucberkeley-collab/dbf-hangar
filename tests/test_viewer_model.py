@@ -1054,21 +1054,41 @@ def test_stacks_under_1100px(browser, pages_base):
     page.close()
 
 
-def test_tabs_switch_scorecard_and_bom(browser, pages_base):
-    page, errors = _open_sized(browser, pages_base, 1400, 900, f"#m=designs&d={TREE}")
-    page.click('[data-testid="tab-bom"]')
-    assert page.is_visible('[data-testid="bom-panel"]')
-    assert not page.is_visible("#scorecard")
-    n = page.evaluate("fetch('data/' + window.planeViewer.designs().find(d => d.id === 'example-tailsitter-wing').parts).then(r => r.json()).then(j => j.parts.length)")
-    assert page.locator('[data-testid="bom-row"]').count() == n
-    masses = page.evaluate("[...document.querySelectorAll('[data-testid=\"bom-row\"]')].map(r => parseFloat(r.children[2].textContent) || 0)")
-    total = page.inner_text('[data-testid="bom-total"]')
-    assert abs(float(total) - sum(masses)) <= 0.1
-    page.click('[data-testid="bom-row"][data-id="battery"]')
-    assert page.evaluate("window.planeViewer.vp.state().selection") == ["battery"]
-    page.click('[data-testid="tab-scorecard"]')
-    assert page.is_visible("#scorecard")
-    assert not page.is_visible('[data-testid="bom-panel"]')
+def test_bom_budget_mode_ties_rows_to_parts(browser, pages_base):
+    row = lambda i, s, q, u, re_, ids: {"id": i, "subsystem": s, "qty": q, "unit_cost_usd": u, "cost_usd": q * u, "reusable": re_,
+                                        "part_number": "x", "supplier": "Acme", "url": None, "component_ids": ids}
+    bom = {"design": "mech-good", "cap_usd": 2000.0, "total_usd": 30.0, "mvp_usd": 30.0, "reusable_usd": 10.0, "consumable_usd": 20.0,
+           "remaining_usd": 1970.0, "attempts": 99, "unpriced": [], "rule": "test rule",
+           "subsystems": [{"key": "p", "label": "Propulsion", "cost_usd": 10.0}, {"key": "r", "label": "Structure and materials", "cost_usd": 20.0}],
+           "rows": [row("p01", "p", 2, 5.0, True, ["wing"]), row("r01", "r", 1, 20.0, False, [])]}
+
+    def index(route):
+        r = route.fetch()
+        j = r.json()
+        for d in j["designs"]:
+            if d["id"] == "mech-good":
+                d["bom"] = "mech-good.bom.json"
+        route.fulfill(response=r, json=j)
+
+    page = browser.new_page()
+    errors = collect(page)
+    page.route("**/data/index.json", index)
+    page.route("**/data/mech-good.bom.json", lambda route: route.fulfill(json=bom))
+    page.goto(pages_base + "#m=bom&d=mech-good")
+    _ready(page, "bom")
+    assert page.locator("canvas").count() == 1 and page.locator("#vp-bom canvas").count() == 1
+    assert page.locator('[data-testid="bom-row"]').count() == 2
+    assert page.locator('[data-testid="bom-subsystem"]').count() == 2
+    assert page.inner_text('[data-testid="bom-total"]').strip() == "$30.00"
+    assert page.inner_text('[data-testid="bom-cap"]').strip() == "$2,000.00"
+    assert page.inner_text('[data-testid="bom-attempts"]').strip() == "99"
+    page.click('[data-testid="bom-row"][data-id="p01"]')
+    page.wait_for_function("window.planeViewer.vp.state().selection.join() === 'wing'")
+    page.evaluate("window.planeViewer.vp.select([])")
+    page.wait_for_selector('[data-testid="bom-row"].active', state="detached")
+    page.evaluate("window.planeViewer.vp.select(['wing'])")
+    page.wait_for_selector('[data-testid="bom-row"][data-id="p01"].active')
+    assert page.locator('[data-testid="bom-row"][data-id="r01"].active').count() == 0
     assert errors == []
     page.close()
 
@@ -1108,7 +1128,7 @@ def test_old_hashes_still_open_the_right_mode(browser, pages_base):
         page.wait_for_selector(f"#mode-{mode}[data-ready]", state="attached", timeout=60000)
         assert page.evaluate("document.body.dataset.mode") == mode, hash_
     names = page.locator("#modes button").all_inner_texts()
-    assert names == ["Design", "Analysis", "Ledger"]
+    assert names == ["Design", "Analysis", "BOM/Budget", "Ledger"]
     assert errors == []
     page.close()
 
