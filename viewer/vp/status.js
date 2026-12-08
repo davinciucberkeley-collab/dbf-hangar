@@ -29,7 +29,7 @@ export const DESIGN_LEVEL = new Set([
   'T3.mass', 'T3.stall', 'T3.static_margin', 'T3.lateral_cg', 'T3.hover_tw', 'T3.planform_matches_geometry',
   'T2.hover_moment', 'T2.sim_rest', 'T2.sim_stable',
   'T3.control_authority', 'T3.transition_margin', 'T3.endurance', 'T3.spar_bending', 'T3.tail_volume', 'T3.trim',
-  'T3.dynamic_modes', 'T5.part107_mass', 'T5.registration', 'T0.version',
+  'T3.dynamic_modes', 'T3.cruise_stall_ratio', 'T3.wing_loading', 'T5.part107_mass', 'T5.registration', 'T0.version',
 ]);
 // A design-level row (listed check, or one naming more than a third of the parts) does not paint parts.
 export function isDesignLevel(row, parts) {

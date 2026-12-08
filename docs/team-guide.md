@@ -516,7 +516,7 @@ python -m venv .venv
 Install, then check the version.
 
 ```
-python -m pip install -e ".[mcp,dev]"
+python -m pip install -e ".[mcp,dev,aero]"
 plane --version
 ```
 

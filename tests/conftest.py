@@ -109,13 +109,13 @@ def _no_cad_overlay(monkeypatch):
 
 @pytest.fixture
 def report_only_table(monkeypatch) -> Callable[..., None]:
-    """`report_only_table(*ids)`: make those gate or discipline rows `blocking: false` (every row is blocking since 2026-12-08)."""
+    """`report_only_table(*ids)`: make those gate or discipline rows `blocking: false` (every row is blocking since 2026-12-08); `"*"` means every row the flip made blocking (T7, T8, discipline checks)."""
     import hangar.gates as gates
     real_gates, real_disc = gates.load_gate_table, gates.load_discipline_table
 
     def apply(*ids: str) -> None:
-        def flip(rows):
-            return [{**r, "blocking": False} if r["id"] in ids else r for r in rows]
-        monkeypatch.setattr(gates, "load_gate_table", lambda: flip(real_gates()))
-        monkeypatch.setattr(gates, "load_discipline_table", lambda: flip(real_disc()))
+        def flip(rows, every):
+            return [{**r, "blocking": False} if r["id"] in ids or ("*" in ids and every(r)) else r for r in rows]
+        monkeypatch.setattr(gates, "load_gate_table", lambda: flip(real_gates(), lambda r: r["tier"] in (7, 8)))
+        monkeypatch.setattr(gates, "load_discipline_table", lambda: flip(real_disc(), lambda r: True))
     return apply
