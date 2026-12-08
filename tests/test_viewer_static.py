@@ -4,7 +4,6 @@ from __future__ import annotations
 import functools
 import json
 import os
-import re
 import shutil
 import threading
 import time
@@ -24,12 +23,12 @@ else:
 from playwright.sync_api import Error as PWError, expect, sync_playwright  # noqa: E402
 
 from hangar import cli, design as design_mod, studio  # noqa: E402
+from testutil import copy_live_example  # noqa: E402
 
 pytestmark = pytest.mark.slow
 
 REPO = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).parent / "fixtures"
-EXAMPLE = REPO / "designs" / "example-tailsitter-wing"
 CDN = "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
 MODES = ["designs", "compare", "stress", "bom", "ledger"]
 
@@ -44,16 +43,8 @@ def _serve(handler):
     return httpd
 
 
-def _copy_live_example(dst: Path):
-    """Copy the example as a live design. The repo copy is archived (status: retired, D133) and the viewer picker
-    hides archived designs; these tests drive the live example, so only the copy is un-retired."""
-    shutil.copytree(EXAMPLE, dst)
-    p = dst / "plane.yaml"
-    p.write_text(re.sub(r"(?m)^status: retired$", "status: concept", p.read_text(encoding="utf-8")), encoding="utf-8")
-
-
 def _seed(designs: Path):
-    _copy_live_example(designs / "example-tailsitter-wing")
+    copy_live_example(designs / "example-tailsitter-wing")
     shutil.copytree(FIXTURES / "four-bar", designs / "four-bar")
     (designs / "mech-good").mkdir()
     shutil.copy(FIXTURES / "mech-good.yaml", designs / "mech-good" / "plane.yaml")

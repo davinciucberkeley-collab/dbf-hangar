@@ -7,7 +7,7 @@ from typing import Literal
 
 from . import op, OpResult, OpInputError
 from ..design import FAIL, SKIP, list_designs, load_design
-from ..ids import ID_RE
+from ..ids import DEFAULT_TEMPLATE, ID_RE
 from ..checks import validate
 from ..mass import mass_properties
 from .. import pdledit
@@ -200,9 +200,9 @@ def export_op(path: str, *, format_: Literal["glb", "stl", "json", "mjcf", "mjcf
 
 @op(name="design.new", summary="Create a design from a template, or with blank=True a minimal valid blank design (no template data).",
     mutates=True, render=lambda r: r.data["path"])
-def new_op(new_id: str, *, template: str = "example-tailsitter-wing", blank: bool = False) -> OpResult:
+def new_op(new_id: str, *, template: str = DEFAULT_TEMPLATE, blank: bool = False) -> OpResult:
     from ..cli import new_blank_design, new_design
-    if blank and template != "example-tailsitter-wing":
+    if blank and template != DEFAULT_TEMPLATE:
         raise OpInputError("--blank and --template exclude each other")
     if not ID_RE.fullmatch(new_id):
         raise OpInputError(f"invalid id {new_id!r}: must match {ID_RE.pattern}")

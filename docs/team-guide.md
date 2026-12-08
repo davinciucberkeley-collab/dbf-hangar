@@ -222,7 +222,7 @@ Use this to make a design, change it, compare it and hand it over.
 - `concept-a` is the only active design (D9). Every other folder in `designs/` is a template, a reference or retired.
 - A new concept needs a ledger task with your name on it (O4). Ask Tristan for it first; it names the concept and the mission it targets.
 - The target mission is the VTOL demonstrator brief (D74): a 2 minute hover, 5 minutes of cruise (10 minutes is the goal), a 20 % reserve and a 0.25 kg growth allowance. It is in `knowledge/concepts/judging-mission-and-learning.md`. "DBF" in this repo means the DaVinci DBF capstone. UC Berkeley's separate DBF competition team and its rules are out of scope.
-- A new design starts blank or from a template. Blank: `plane design new <new-id> --blank` makes `designs/<new-id>/plane.yaml` with one placeholder component `datum` and nothing else. Template: `plane design new <new-id> --template <template-id>` copies the template with its meshes and files (use it for a variant of an existing concept).
+- A new design starts blank or from a template. Blank: `plane design new <new-id> --blank` makes `designs/<new-id>/plane.yaml` with one placeholder component `datum` and nothing else. Template: `plane design new <new-id> --template <template-id>` copies the template with its meshes and files, but not its `CHANGELOG.yaml` or `baseline.json` (the new design starts with its own history). The default template is `c172-rc`, a live design; `--template <template-id>` names another (use it for a variant of an existing concept).
 - Say it to Claude in plain words, for example: "Start a new design called X from a blank start: high wing, conventional tail, ~1.2 m span; use generators and library parts, validate, and propose a draft PR."
 - Build a blank design with ops only. `plane generators list` and `plane generators show <name>` give each generator's parameters with units. `plane design add <path> components --value '{id: wing, type: wing, geometry: {generator: wing_panel, params: {airfoil_file: naca2412, span: 1200, root_chord: 200, tip_chord: 140, inboard_span: 100}}, position: [200, 0, 0], mass_g: 250, manufacturing: {method: foamboard}}' --why "main wing"` appends one component; the same op appends to `attachments` and `bom.items`. Then `plane design set <path> root --value <id> --why "..."` and `plane design set <path> "components[datum]" --kind remove --why "drop placeholder"`.
 - Airfoils: `airfoil_file` takes a design-folder `.dat`, any NACA 4-digit name (`naca2412`, generated) or a name from `knowledge/airfoils/` (`s5010`). `wing_panel` takes `inboard_span` for a straight inboard section and a tapered outboard one. Real parts come from `plane parts list` (use them through the `library_part` generator and a BOM line).
@@ -583,7 +583,7 @@ claude mcp remove dbf-hangar
 Design work. Make, copy, validate:
 
 ```
-plane design new my-test --template example-tailsitter-wing
+plane design new my-test
 plane design new <new-id> --template <template-id>
 plane design copy designs/<src> <new-id>
 plane design validate designs/<id>
