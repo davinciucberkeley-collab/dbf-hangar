@@ -244,7 +244,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.2 | BOM and budget mode (R54; I10, I11, I12) | 3/3 | done | - |
 | U20.3 | Each person's design in the one tool (R56, R25; T197, I8, I17; D135) | 3/3 | done | - |
 | U20.4 | Subtract: fewer tests, faster CI, conflicts surfaced (R48, R50, R51, R47; I5, I6) | 2/4 | in progress | - |
-| U20.5 | W35 left-overs (T200, T201, T202) | 0/3 | not started | - |
+| U20.5 | W35 left-overs (T200, T201, T202) | 1/3 | in progress | - |
 
 ## Ledger
 
@@ -253,7 +253,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | ruling | 9 | 37 | 9 | 1 | 0 | 56 |
 | task | 61 | 127 | 11 | 3 | 0 | 202 |
 | idea | 20 | 0 | 4 | 0 | 0 | 24 |
-| decision | 14 | 0 | 0 | 4 | 393 | 411 |
+| decision | 14 | 0 | 0 | 4 | 395 | 413 |
 
 ## Overdue
 

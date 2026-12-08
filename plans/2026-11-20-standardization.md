@@ -434,6 +434,8 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D149 | U20.3-2 review W35-R 6: LFS pre-fetch and Pages robustness | no LFS pre-fetch (on-demand smudge, per-branch error); `build-branches` step is non-fatal with an empty `branches.json` fallback so main always deploys; Pages push trigger ignores plans/reviews/ledger/PROGRESS | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 | D150 | U20.4 S2-5 review W35-R 12: designs-only scoped runs skip tests that pin numbers on a named design | the selector adds every `tests/test_*.py` whose text contains a changed design id (`designs/<id>/`), computed at run time, not a hand list; scoped runs stay feedback only (T151) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D151 | U20.4 S2-5 review W35-R 12: a failed `scope` job skips the required checks, which branch protection counts as passing | `validate` and `baseline` run with `if: ${{ !cancelled() }}` (not `always()`, W35-R 12b) and fail at once when `scope` did not succeed | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
+| D152 | U20.5 T200 scope (W35-T5) | round-file redistribution deferred (no tests or CI time saved; needs its own brief with an AST assert check); group E dropped (main run 47985990305: best gain 128 s on one shard, 450 s single-test floor); only the off-allow-list replay refusal is folded | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
+| D153 | U20.5 T202 fix (W35-T5) | test-only: the hidden Revert is a test race with the post-apply reload, not an apply-bar bug; no viewer change | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -933,6 +935,9 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-T4 | `tactician` | Sonnet | U20.4 S2-5 change-scoped test selection (D143: std/** pushes and PRs run a scoped subset from `tests/areas.yaml`; main pushes, nightly and merge heads stay full) from `u20.4/test-audit.md` section 3 | `briefs/U20.4-S2-5-scoped-selection.md` | builder-ready bar; class marked; states how T151/D118 full-run-on-merge-head stays enforced |
 | W35-B12 | `builder-plus` | Sonnet | U20.4 S2-5 scoped selection per `briefs/U20.4-S2-5-scoped-selection.md` (hard) | branch `std/u20-4-s2-5` | brief pass check; selector test table; CI green (full run, touches .github) |
 | W35-T5 | `tactician` | Sonnet | U20.5 Step 1: briefs for T200, T201, T202 (one brief per task, class marked; T202 diagnose the apply-bar state first) | `briefs/U20.5-*.md` | builder-ready bar; each folded test names where its asserts go; D149 respected |
+| W35-B13 | `builder` | Haiku | U20.5 T200 per `briefs/U20.5-T200-test-leftovers.md` | branch `std/u20-5-t200` | brief pass check; CI green |
+| W35-B14 | `builder-plus` | Sonnet | U20.5 T201 per `briefs/U20.5-T201-branches-hardening.md` (hard) | branch `std/u20-5-t201` | brief pass check; CI green |
+| W35-B15 | `builder` | Haiku | U20.5 T202 per `briefs/U20.5-T202-revert-after-second-apply.md` | branch `std/u20-5-t202` | brief pass check; CI green |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1361,7 +1366,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 **Scope:** the items W35 reviews left open: T200 (S2-4 left-overs: fold test_bench replay refusals, redistribute renamed round files into topic files, `_comp()` uses FIXTURE; group E sharding by measured durations only if S2-1 durations show it pays); T201 (U20.3-1 hardening: `output_allowed` vs `--repo`, sort branches by committerdate:unix, Windows reserved slugs; LFS stays on-demand per D149); T202 (Studio Revert button missing after a second apply). Net test count flat or down (R48, R50); no threshold change.
 
-- [ ] **Step 1: Briefs** (tactician)
+- [x] **Step 1: Briefs** (tactician) *(W35-T5 3e802d9: T200 test left-overs (easy), T201 branches hardening (hard), T202 revert test race (easy, test-only); D152, D153)*
 - [ ] **Step 2: Build** (builder / builder-plus per class)
 - [ ] **Step 3: Review** (reviewer); merge
 

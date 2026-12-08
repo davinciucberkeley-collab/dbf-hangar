@@ -7741,3 +7741,25 @@ items:
     evidence: plan decision table (default, conductor 2026-12-08)
     decided_in: ''
     updated: '2026-12-07'
+  - id: D152
+    kind: decision
+    text: 'D152: U20.5 T200 round-file redistribution deferred, group E sharding dropped (best gain 128 s), only one replay refusal folded'
+    source: briefs/U20.5-T200-test-leftovers.md
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D153
+    kind: decision
+    text: 'D153: U20.5 T202 Revert-after-second-apply is a test race with the post-apply reload; fix is test-only'
+    source: briefs/U20.5-T202-revert-after-second-apply.md
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
