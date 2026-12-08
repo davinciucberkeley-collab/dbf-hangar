@@ -26,7 +26,7 @@ def _git(repo, *args) -> str:
                           check=True).stdout
 
 
-_WIN_RESERVED = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}  # device names: a folder of this name fails on Windows
+_WIN_RESERVED = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(0, 10)), *(f"LPT{i}" for i in range(0, 10))}  # device names: a folder of this name fails on Windows
 
 
 def slugify(ref: str, taken: set[str] | None = None) -> str:

@@ -66,7 +66,7 @@ def test_slugify_is_url_safe_and_unique():
     assert br.slugify("feat-x", {"feat-x"}) == "feat-x-2"
     assert br.slugify("feat-x", {"feat-x", "feat-x-2"}) == "feat-x-3"
     assert br.slugify("///") == "branch"
-    assert br.slugify("con") == "branch-con" and br.slugify("NUL.txt") == "branch-NUL.txt" and br.slugify("com1") == "branch-com1"   # Windows device names
+    assert br.slugify("con") == "branch-con" and br.slugify("NUL.txt") == "branch-NUL.txt" and br.slugify("com1") == "branch-com1" and br.slugify("com0") == "branch-com0" and br.slugify("LPT0.log") == "branch-LPT0.log"   # Windows device names
     assert br.slugify("console") == "console" and br.slugify("feat/con") == "feat-con"
 
 
