@@ -279,6 +279,42 @@
       "status": "SKIP"
     },
     {
+      "check_id": "T2.joint_rf",
+      "example": "fuselage-gear: CT-M3-SHCS-NYLOC has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|fuselage-gear: CT-M3-SHCS-NYLOC has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"fuselage-gear\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "fuselage-motor: CT-M3-SHCS-MOTOR has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|fuselage-motor: CT-M3-SHCS-MOTOR has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"fuselage-motor\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "tail-elevator-servo-arm: CT-SERVO-SPLINE has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|tail-elevator-servo-arm: CT-SERVO-SPLINE has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"tail-elevator-servo-arm\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "tail-rudder-servo-arm: CT-SERVO-SPLINE has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|tail-rudder-servo-arm: CT-SERVO-SPLINE has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"tail-rudder-servo-arm\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "wing-aileron-l-servo-arm: CT-SERVO-SPLINE has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|wing-aileron-l-servo-arm: CT-SERVO-SPLINE has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"wing-aileron-l-servo-arm\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "wing-aileron-r-servo-arm: CT-SERVO-SPLINE has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|wing-aileron-r-servo-arm: CT-SERVO-SPLINE has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"wing-aileron-r-servo-arm\"}",
+      "status": "SKIP"
+    },
+    {
       "check_id": "T2.sim_drop_loads",
       "example": "fuselage-battery: carries 35.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|fuselage-battery: carries # N; rating is a placeholder, not checked|{\"joint\":\"fuselage-battery\"}",
@@ -292,13 +328,13 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "fuselage-gear: carries 72.2 N; rating is a placeholder, not checked",
+      "example": "fuselage-gear: carries 72.3 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|fuselage-gear: carries # N; rating is a placeholder, not checked|{\"joint\":\"fuselage-gear\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "fuselage-motor: carries 18.9 N; rating is a placeholder, not checked",
+      "example": "fuselage-motor: carries 19.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|fuselage-motor: carries # N; rating is a placeholder, not checked|{\"joint\":\"fuselage-motor\"}",
       "status": "SKIP"
     },
@@ -316,7 +352,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "fuselage-servo-rud: carries 1.6 N; rating is a placeholder, not checked",
+      "example": "fuselage-servo-rud: carries 1.5 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|fuselage-servo-rud: carries # N; rating is a placeholder, not checked|{\"joint\":\"fuselage-servo-rud\"}",
       "status": "SKIP"
     },
@@ -328,7 +364,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "fuselage-strut-r: carries 1.0 N; rating is a placeholder, not checked",
+      "example": "fuselage-strut-r: carries 0.9 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|fuselage-strut-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"fuselage-strut-r\"}",
       "status": "SKIP"
     },
@@ -352,7 +388,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "gear-wheel-n: carries 25.5 N; rating is a placeholder, not checked",
+      "example": "gear-wheel-n: carries 25.6 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|gear-wheel-n: carries # N; rating is a placeholder, not checked|{\"joint\":\"gear-wheel-n\"}",
       "status": "SKIP"
     },
@@ -370,13 +406,13 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-elevator-arm-rod: carries 0.8 N; rating is a placeholder, not checked",
+      "example": "tail-elevator-arm-rod: carries 0.9 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-elevator-arm-rod: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-elevator-arm-rod\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-elevator-horn-mount: carries 0.4 N; rating is a placeholder, not checked",
+      "example": "tail-elevator-horn-mount: carries 0.3 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-elevator-horn-mount: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-elevator-horn-mount\"}",
       "status": "SKIP"
     },
@@ -400,7 +436,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tail-rudder-arm-rod: carries 0.1 N; rating is a placeholder, not checked",
+      "example": "tail-rudder-arm-rod: carries 0.2 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tail-rudder-arm-rod: carries # N; rating is a placeholder, not checked|{\"joint\":\"tail-rudder-arm-rod\"}",
       "status": "SKIP"
     },
@@ -502,7 +538,7 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "wing-strut-l: carries 0.6 N; rating is a placeholder, not checked",
+      "example": "wing-strut-l: carries 0.7 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|wing-strut-l: carries # N; rating is a placeholder, not checked|{\"joint\":\"wing-strut-l\"}",
       "status": "SKIP"
     },
@@ -511,6 +547,144 @@
       "example": "wing-strut-r: carries 0.7 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|wing-strut-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"wing-strut-r\"}",
       "status": "SKIP"
+    },
+    {
+      "check_id": "T3.cruise_stall_ratio",
+      "example": "requirements.cruise_speed_mps missing",
+      "key": "T3.cruise_stall_ratio|requirements.cruise_speed_mps missing",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T3.dynamic_modes",
+      "example": "no main wing found among declared lifting_surface components",
+      "key": "T3.dynamic_modes|no main wing found among declared lifting_surface components",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T3.endurance",
+      "example": "requirements.cruise_speed_mps missing",
+      "key": "T3.endurance|requirements.cruise_speed_mps missing",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T3.spar_bending",
+      "example": "no spar tube found (needs a type structure component with generator tube, axis y, length at least half the wing span)",
+      "key": "T3.spar_bending|no spar tube found (needs a type structure component with generator tube, axis y, length at least half the wing span)",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T3.trim",
+      "example": "cruise: requirements.cruise_speed_mps missing",
+      "key": "T3.trim|cruise: requirements.cruise_speed_mps missing|{\"condition\":\"cruise\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T7.electrical_rating",
+      "example": "motor motor: propulsion.max_current_a missing",
+      "key": "T7.electrical_rating|motor motor: propulsion.max_current_a missing|{\"parts\":[\"motor\"]}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T8.bom.verified.b-ailerons",
+      "example": "b-ailerons: not verified",
+      "key": "T8.bom.verified.b-ailerons|b-ailerons: not verified|{\"parts\":[\"aileron-r\",\"aileron-l\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-arms-horns",
+      "example": "b-arms-horns: not verified",
+      "key": "T8.bom.verified.b-arms-horns|b-arms-horns: not verified|{\"parts\":[\"tail-elevator-arm\",\"tail-elevator-horn\",\"tail-rudder-arm\",\"tail-rudder-horn\",\"wing-aileron-r-arm\",\"wing-aileron-r-horn\",\"wing-aileron-l-arm\",\"wing-aileron-l-horn\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-battery",
+      "example": "b-battery: not verified",
+      "key": "T8.bom.verified.b-battery|b-battery: not verified|{\"parts\":[\"battery\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-elevator",
+      "example": "b-elevator: not verified",
+      "key": "T8.bom.verified.b-elevator|b-elevator: not verified|{\"parts\":[\"elevator\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-esc",
+      "example": "b-esc: not verified",
+      "key": "T8.bom.verified.b-esc|b-esc: not verified|{\"parts\":[\"esc\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-fuselage",
+      "example": "b-fuselage: not verified",
+      "key": "T8.bom.verified.b-fuselage|b-fuselage: not verified|{\"parts\":[\"fuselage\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-gear",
+      "example": "b-gear: not verified",
+      "key": "T8.bom.verified.b-gear|b-gear: not verified|{\"parts\":[\"landing-gear\",\"wheel-r\",\"wheel-l\",\"wheel-n\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-motor",
+      "example": "b-motor: not verified",
+      "key": "T8.bom.verified.b-motor|b-motor: not verified|{\"parts\":[\"motor\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-pins",
+      "example": "b-pins: not verified",
+      "key": "T8.bom.verified.b-pins|b-pins: not verified|{\"parts\":[\"tail-elevator-pin\",\"tail-rudder-pin\",\"wing-aileron-r-pin\",\"wing-aileron-l-pin\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-prop",
+      "example": "b-prop: not verified",
+      "key": "T8.bom.verified.b-prop|b-prop: not verified|{\"parts\":[\"prop\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-pushrods",
+      "example": "b-pushrods: not verified",
+      "key": "T8.bom.verified.b-pushrods|b-pushrods: not verified|{\"parts\":[\"tail-elevator-rod\",\"tail-rudder-rod\",\"wing-aileron-r-rod\",\"wing-aileron-l-rod\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-receiver",
+      "example": "b-receiver: not verified",
+      "key": "T8.bom.verified.b-receiver|b-receiver: not verified|{\"parts\":[\"receiver\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-rudder",
+      "example": "b-rudder: not verified",
+      "key": "T8.bom.verified.b-rudder|b-rudder: not verified|{\"parts\":[\"rudder\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-servo",
+      "example": "b-servo: not verified",
+      "key": "T8.bom.verified.b-servo|b-servo: not verified|{\"parts\":[\"servo-ail-r\",\"servo-ail-l\",\"servo-elev\",\"servo-rud\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-struts",
+      "example": "b-struts: not verified",
+      "key": "T8.bom.verified.b-struts|b-struts: not verified|{\"parts\":[\"strut-r\",\"strut-l\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-tail",
+      "example": "b-tail: not verified",
+      "key": "T8.bom.verified.b-tail|b-tail: not verified|{\"parts\":[\"tail-fixed\"]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.b-wing",
+      "example": "b-wing: not verified",
+      "key": "T8.bom.verified.b-wing|b-wing: not verified|{\"parts\":[\"wing-core\"]}",
+      "status": "FAIL"
     }
   ],
   "schema": 1,
