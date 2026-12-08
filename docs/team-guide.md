@@ -423,7 +423,7 @@ Read this before your first branch. It is the core of the guide. In Setup A, "Op
 ### What the repo does for you
 
 - CI runs on every pull request, and on every push to `main` and to `std/**` only. It runs on Windows and Linux with Python 3.12.
-- CI runs the whole test suite, the separation check, `plane progress --check` and `plane baseline check --all` against the base.
+- CI runs a scoped subset of the tests on `std/**` pushes and PRs (picked from `tests/areas.yaml`; feedback only), and the whole suite on `main`, nightly, `std/integration-*` and manual dispatch. It also runs the separation check, `plane progress --check` and `plane baseline check --all` against the base.
 - The separation check is per commit, not per PR. No single commit may change both `designs/**` and `core/**`, unless its message has a line starting `migration:` or the PR has the `migration` label. A PR may hold a `designs/` commit and a `core/` commit if they are separate commits.
 - `design_propose` makes branches named `design/<id>/<slug>`. Git cannot hold both `design/<id>` and `design/<id>/<slug>`. Never make a branch called just `design/<id>`.
 - Each design has its own `baseline.json` and `CHANGELOG.yaml`. One design per branch means no overlap.

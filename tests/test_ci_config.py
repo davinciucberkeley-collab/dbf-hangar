@@ -75,3 +75,14 @@ def test_heavy_ids_are_dealt_four_per_shard_and_the_subprocess_ones_split():
     assert sorted(sizes) == [3, 3, 4]
     assert sorted(split) == [1, 1, 2]               # never three or four of the subprocess-heavy ids on one shard
     assert union == set(_HEAVY) | set(rest)
+
+
+def test_validate_workflow_scopes_only_std_and_prs_and_keeps_a_full_run_proof():
+    text = (Path(__file__).resolve().parents[1] / ".github/workflows/validate.yml").read_text(encoding="utf-8")
+    for needle in ("schedule:", "workflow_dispatch:", "cron: '17 3 * * *'", "needs: scope", "harness/ci/select_tests.py",
+                   "--event", "full-run", "scoped-run", "if: always()"):
+        assert needle in text, needle
+    # D151: validate and baseline always run and fail themselves when scope did not succeed
+    assert text.count("if: always()") == 1 and text.count("if: ${{ !cancelled() }}") == 2
+    assert text.count("needs.scope.result != 'success'") >= 2
+    assert "branches-ignore" not in text
