@@ -444,6 +444,7 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D159 | U20.8: `plane bom verify` refuses to overwrite an existing record (W35-D1 stopped, 8 price edits held uncommitted) | add `--reverify` to `bom.verify` (core, own branch, merged first; old record named in CHANGELOG); no `design set` on `verified` fields (that would route around the guard) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D160 | U20.9 T205 diagnosis (W35-T7) contradicts D153 (T202 "test-only") | D153 superseded for this race: fix the viewer (`clearMovesAfterSave` drops the held snapshot) and extend the apply-flow test with a pending-empty assert; the U20.8 price edits also need the two pinned BOM totals updated (`test_concept_a_bom_total`, `test_bom_json_concept_a_reborn_numbers`) on the U20.8 branch | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D161 | U20.10 brief defaults (W35-T8 dd3a5d2) | `plane design new` default template c172-rc (live, small, no meshes); template copies skip CHANGELOG.yaml and baseline.json; the T6.link WARN is reworded in code, not program.yaml; jam check uses the measured ratio only for non-four_bar links; T7 pack/disconnect rows cite electrical_rating_min_ratio (gates.yaml unchanged); team-guide template lines updated in T189 | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
+| D162 | U20.11: c172-rc T1 FAILs differ by machine (W35-S3 facts: identical in both local envs; caused by the local CAD overlay, not library versions) | the blocking verdict never depends on the local CAD overlay (D83, U13 scope "validation never depend on the overlay"): gates judge the committed part geometry; overlay-only geometry findings may be reported as non-blocking notes; overlay stays for display/export; c172-rc design unchanged | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -1437,7 +1438,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 **Scope:** since the flip, T1 blocks, but c172-rc gives 0 FAIL in a fresh venv (mujoco 4.1.0, trimesh 5.2.2) and 2 FAIL (T1.attachment_contact, T1.interference) in the miniforge env (mujoco 4.0.1, trimesh 5.2.1); `pyproject.toml` leaves trimesh unpinned and mujoco at `>=3`. Find which library and code path moves the verdict, then make CI, the venv and the CLI env agree (pin or fix the check), with a test that would catch it.
 
-- [ ] **Step 1: Facts** (scout): versions in each env and on CI, which rows differ and the first divergent value, the CAD overlay ruled in or out
+- [x] **Step 1: Facts** (scout): versions in each env and on CI, which rows differ and the first divergent value, the CAD overlay ruled in or out *(W35-S3 `u20.11/facts.md`: both local envs give identical rows; overlay off 0 FAIL, overlay on 2 FAIL (servo-rud contact gap 2.6 vs 2.0 mm, tail-fixed vs servo-elev overlap 2.4 vs 1.0 mm3); T188 version hypothesis not supported; D162)*
 - [ ] **Step 2: Brief** (tactician) from the facts; decision row if a pin is chosen
 - [ ] **Step 3: Build** (builder / builder-plus per class) and review; merge
 

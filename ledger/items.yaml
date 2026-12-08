@@ -7900,3 +7900,15 @@ items:
     evidence: plan decision table (default, conductor 2026-12-08)
     decided_in: ''
     updated: '2026-12-08'
+  - id: D162
+    kind: decision
+    text: 'U20.11: the blocking verdict never depends on the local CAD overlay; gates judge committed part geometry, overlay findings non-blocking notes (default, conductor 2026-12-08)'
+    source: plans/2026-11-20-standardization/u20.11/facts.md
+    owner: Tristan
+    status: decided
+    due: ''
+    units:
+      - U20.11
+    evidence: plans/2026-11-20-standardization/u20.11/facts.md
+    decided_in: ''
+    updated: '2026-12-08'
