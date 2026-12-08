@@ -349,17 +349,18 @@ def endurance(ctx, rep) -> list[CheckResult]:
             if _pending_why(design):
                 return [_skip(cid, f"hover energy not computed: {_pending_why(design)}", crit)]
             h = _hover(ctx)
-            if h is not None:
-                note += h["note"]
-                p_sum = 0.0
-                for m in _active(h):
-                    d = m["propulsion"].get("prop_diameter_mm")
-                    if d is None:
-                        return [_skip(cid, f"motor {m['id']}: propulsion.prop_diameter_mm missing", crit)]
-                    area = math.pi * (d / 2000) ** 2
-                    p_sum += h["T"] ** 1.5 / math.sqrt(2 * rho * area)
-                e_hover = p_sum / eta * t_hover * 60
-                phases.append(f"hover {e_hover / 3600:.2f} Wh")
+            if h is None:
+                return [CheckResult(cid, FAIL, "hover energy not computed: no lift motor has upward thrust at hover", crit)]
+            note += h["note"]
+            p_sum = 0.0
+            for m in _active(h):
+                d = m["propulsion"].get("prop_diameter_mm")
+                if d is None:
+                    return [_skip(cid, f"motor {m['id']}: propulsion.prop_diameter_mm missing", crit)]
+                area = math.pi * (d / 2000) ** 2
+                p_sum += h["T"] ** 1.5 / math.sqrt(2 * rho * area)
+            e_hover = p_sum / eta * t_hover * 60
+            phases.append(f"hover {e_hover / 3600:.2f} Wh")
         if design.data["morphology"]["lift"] != "multirotor":
             for path, ok in (("requirements.cruise_speed_mps", "cruise_speed_mps" in req),
                              ("flight.cruise_ld", "cruise_ld" in flight),
@@ -408,7 +409,7 @@ def electrical_rating(ctx, rep) -> list[CheckResult]:
             ok = rating >= peak * ratio
             msg = f"{label}: {what} {rating:.1f} A vs peak {peak:.1f} A x {ratio}"
             return _judge(cid, PASS if ok else FAIL, msg, f"{OPS}#electrical_rating_min_ratio", ratio_pending,
-                          {"parts": parts}, crit)
+                          {"parts": parts}, f"{OPS}#electrical_rating_min_ratio")
 
         for c in design.components:
             if c["type"] != "battery":
