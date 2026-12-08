@@ -126,6 +126,14 @@ def _run_discipline(ctx: GateContext, g: Gate, rep: "TierReport | None", dtable:
 
 def run_gates(design: Design, max_tier: int = 9, *, strict: bool = False,
               only_tiers: "set[int] | None" = None, today: "datetime.date | None" = None) -> Scorecard:
+    """Gates judge the committed part geometry on every machine: the local CAD overlay is display-only (D162)."""
+    from ..geom import overlay
+    with overlay.forced_off():
+        return _run_gates(design, max_tier, strict=strict, only_tiers=only_tiers, today=today)
+
+
+def _run_gates(design: Design, max_tier: int = 9, *, strict: bool = False,
+               only_tiers: "set[int] | None" = None, today: "datetime.date | None" = None) -> Scorecard:
     _import_gates()
     from ..mass import mass_properties
     from .fidelity import compute_fidelity

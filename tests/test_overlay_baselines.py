@@ -13,6 +13,7 @@ from click.testing import CliRunner
 
 import hangar.cli
 from hangar import fea, geometry
+from hangar.checks import validate
 from hangar.design import Design
 from hangar.geom import library, overlay
 
@@ -147,3 +148,18 @@ def test_doc_paragraph():
     text = (REPO / "docs" / "cad-overlay.md").read_text(encoding="utf-8")
     assert "## Baselines and FEA" in text
     assert NOTE in text
+    assert "## Validation and gates" in text
+
+
+def _t1_rows(card):
+    return sorted((r.check_id, r.status, r.message) for t in card.tiers for r in t.results if r.check_id.startswith("T1"))
+
+
+def test_validate_ignores_the_overlay(tmp_path, monkeypatch):
+    monkeypatch.setenv("PLANE_CAD_OVERLAY", "off")
+    off = _t1_rows(validate(servo_design(), max_tier=1))
+    ov(tmp_path, monkeypatch)
+    assert overlay.status(PART)["state"] == "present"          # the overlay is really on and really different
+    on = _t1_rows(validate(servo_design(), max_tier=1))
+    assert on == off
+    assert overlay.status(PART)["state"] == "present"          # still on outside the gate run (display/export keep it)
