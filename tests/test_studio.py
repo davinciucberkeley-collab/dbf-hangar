@@ -470,3 +470,8 @@ def test_a_studio_keeps_to_the_folders_it_was_built_with(sandbox, tmp_path, monk
     assert not (two / ".studio" / "cache.json").exists(), "studio A saved its cache in another sandbox"
     assert (tmp_path / ".studio" / "data" / a.entries[did]["glb"]).is_file()
     assert (tmp_path / ".studio" / "cache.json").is_file()
+
+
+def test_studio_serves_an_empty_branches_json_until_branches_are_built(sandbox):
+    studio.Studio()
+    assert json.loads((studio.DATA_DIR / "branches.json").read_text()) == {"version": 1, "branches": []}

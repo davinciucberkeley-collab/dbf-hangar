@@ -1418,3 +1418,65 @@ def test_inspector_jump_prefers_the_row_naming_the_part(browser, pages_base):
     assert page.locator('#scorecard [data-check-id="T9.same"]').first.get_attribute("data-parts") == "battery"
     assert errors == []
     page.close()
+
+
+def test_branch_designs_are_listed_compared_and_read_only(browser, pages_base):
+    import json
+    import urllib.request
+    main = json.load(urllib.request.urlopen(pages_base + "data/index.json"))
+    e = dict(next(d for d in main["designs"] if d["id"] == "mech-good"))
+    for k in ("glb", "scorecard", "rows", "mass", "parts", "mechanisms", "fea"):
+        if isinstance(e.get(k), str):
+            e[k] = "branches/feat-x/" + e[k]
+    e["ref"] = "feat-x"
+    sha = "0" * 40
+    branches = {"version": 1, "branches": [{"ref": "feat/x", "slug": "feat-x", "sha": sha, "author": "Ann", "date": "2026-12-01T00:00:00+00:00",
+                                            "changed_designs": ["mech-good"], "index": "branches/feat-x/index.json", "error": None}]}
+    index = {"version": 2, "ref": "feat/x", "slug": "feat-x", "sha": sha, "base_sha": "1" * 40, "designs": [e]}
+
+    def branch_file(route):
+        name = route.request.url.rsplit("/", 1)[1]
+        if name == "index.json":
+            route.fulfill(json=index)
+        else:
+            route.continue_(url=pages_base + "data/" + name)
+
+    def new_page():
+        page = browser.new_page()
+        errors = collect(page)
+        page.route("**/data/branches.json", lambda r: r.fulfill(json=branches))
+        page.route("**/data/branches/feat-x/*", branch_file)
+        return page, errors
+
+    page, errors = new_page()
+    page.goto(pages_base + "#m=designs&d=feat-x:mech-good")
+    _ready(page, "designs")
+    assert page.evaluate("document.body.classList.contains('readonly')")
+    assert not page.is_visible('[data-testid="tool-move"]')
+    assert page.locator("canvas").count() == 1
+    page.click('[data-testid="design-picker"]')
+    assert page.input_value("#filter-ref") == "feat-x"
+    assert page.locator("#design-list .design-item").count() == 1
+    page.select_option("#filter-ref", "main")
+    assert page.locator('#design-list .design-item[data-id="feat-x:mech-good"]').count() == 0
+    assert page.locator('#design-list .design-item[data-id="mech-good"]').count() == 1
+    assert errors == []
+    page.close()
+
+    page, errors = new_page()
+    page.goto(pages_base + "#m=compare&a=main:mech-good&b=feat-x:mech-good")
+    _ready(page, "compare")
+    assert page.locator("canvas").count() == 2
+    assert page.input_value("#sel-a") == "mech-good" and page.input_value("#sel-b") == "feat-x:mech-good"
+    assert page.evaluate("location.hash") == "#m=compare&a=mech-good&b=feat-x%3Amech-good"
+    assert errors == []
+    page.close()
+
+    page, errors = new_page()
+    page.goto(pages_base + "#m=compare&a=mech-good&b=example-tailsitter-wing")
+    _ready(page, "compare")
+    assert page.input_value("#sel-a") == "mech-good" and page.input_value("#sel-b") == "example-tailsitter-wing"
+    assert page.locator("canvas").count() == 2
+    assert not page.evaluate("document.body.classList.contains('readonly')")
+    assert errors == []
+    page.close()

@@ -62,6 +62,8 @@ class Studio:
         # The folders are fixed when the Studio is built: a worker thread that outlives its test or session must only ever touch its own folders (T84).
         self.designs_dir, self.data_dir, self.cache_file = DESIGNS_DIR, DATA_DIR, CACHE_FILE
         self.data_dir.mkdir(parents=True, exist_ok=True)
+        if not (self.data_dir / "branches.json").exists():   # the viewer always asks for it; a 404 would be a console error
+            (self.data_dir / "branches.json").write_text('{"version": 1, "branches": []}\n')
         self.lock = threading.RLock()
         self.entries: dict[str, dict] = {}
         self.jobs: list[dict] = []

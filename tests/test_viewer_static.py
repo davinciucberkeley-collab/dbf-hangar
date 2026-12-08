@@ -73,6 +73,7 @@ def pages_base(tmp_path_factory):
         mp.setattr(design_mod, "DESIGNS_DIR", root / "designs", raising=False)
         res = CliRunner().invoke(cli.cli, ["build-index", "--out", str(site / "data")])
     assert res.exit_code == 0, res.output
+    (site / "data" / "branches.json").write_text('{"version": 1, "branches": []}\n')
     httpd = _serve(functools.partial(SimpleHTTPRequestHandler, directory=str(site)))
     yield f"http://127.0.0.1:{httpd.server_port}/"
     httpd.shutdown()
