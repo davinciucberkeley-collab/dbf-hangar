@@ -180,10 +180,11 @@ def test_registry_matches_gates_yaml():
         if 1 <= g["tier"] <= 5:
             assert g["criterion"] == TIER_CRITERION[g["tier"]]
     blocking = {g["tier"]: g["blocking"] for g in table}
-    assert blocking[7] is False and blocking[8] is False and blocking[6] is True and blocking[9] is True
+    assert blocking[7] is True and blocking[8] is True and blocking[6] is True and blocking[9] is True
 
 
-def test_report_only_gates_warn_by_default():
+def test_report_only_gates_warn_by_default(report_only_table):
+    report_only_table("T7.integration", "T7.electrical_rating")
     wire_outside = base()
     wire_outside.data["wiring"]["harnesses"][0]["route"] = ["far_pod"]
     card = run(wire_outside, only_tiers={7})
@@ -218,7 +219,8 @@ def test_unknown_type_is_skip_naming_the_type():
     assert any(r.check_id == "T0.schema" and r.status == FAIL for r in run(bad, max_tier=0).tiers[0].results)
 
 
-def test_no_blocks_no_t6_and_only_discipline_t7():
+def test_no_blocks_no_t6_and_only_discipline_t7(report_only_table):
+    report_only_table("T7.electrical_rating")
     card = run(load_design(EXAMPLE), only_tiers={6, 7})
     assert not [t for t in card.tiers if t.tier == 6]
     t7 = [r for t in card.tiers if t.tier == 7 for r in t.results]
@@ -239,7 +241,7 @@ def test_gate_ops():
     r = call("gate.list")
     assert r.ok and r.data["count"] == 21
     r = call("gate.explain", check_id="T7.wiring.x")
-    assert r.ok and r.data["blocking"] is False and r.data["threshold"]["source"] == "pending"
+    assert r.ok and r.data["blocking"] is True and r.data["threshold"]["source"] == "pending"
     assert call("gate.explain", check_id="Q1.x").exit_code == 2
 
 
@@ -327,6 +329,7 @@ def test_program_budget_row_when_file_exists(monkeypatch, tmp_path):
                    encoding="utf-8")
     monkeypatch.setattr(hangar.gates.sourcing, "PROGRAM_PATH", tmp)
     assert result(run(base(), only_tiers={8}, strict=True), "T8.program.budget").status == FAIL
+    assert result(run(base(), only_tiers={8}), "T8.program.budget").status == FAIL  # D22: a real over-budget BOM blocks
     monkeypatch.undo()
     nobom = base()
     del nobom.data["bom"]

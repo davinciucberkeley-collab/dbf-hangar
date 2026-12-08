@@ -12,7 +12,8 @@ from ..design import (REPO_ROOT, FAIL, SKIP, WARN, CheckResult, Design, Scorecar
 
 GATES_PATH = REPO_ROOT / "standards" / "gates.yaml"
 THRESHOLDS_PATH = REPO_ROOT / "standards" / "gate-thresholds.yaml"
-REPORT_ONLY_PREFIX = "report-only until 2026-12-08: "
+REPORT_ONLY_PREFIX = "report-only: "
+REPORT_ONLY_ROWS = {"T8.program.budget"}
 
 
 @dataclass(frozen=True)
@@ -93,8 +94,12 @@ def _import_gates() -> None:
     from . import mechanisms, integration, sourcing, claims, discipline, fixedwing, spar, stability, dynamics  # noqa: F401
 
 
-def _report_only(rep: TierReport) -> None:
+def _report_only(rep: TierReport, only: "set[str] | None" = None, skip_only: bool = False) -> None:
     for r in rep.results:
+        if only is not None and r.check_id not in only:
+            continue
+        if skip_only and r.status != SKIP:
+            continue
         if r.status in (FAIL, SKIP) and not r.not_applicable:
             r.data = {**r.data, "report_only": True, "raw_status": r.status}
             r.message = REPORT_ONLY_PREFIX + r.message
@@ -153,6 +158,9 @@ def run_gates(design: Design, max_tier: int = 9, *, strict: bool = False,
                                                           table[g.id]["criterion"])])
         if rep is not None and not strict and not table[g.id]["blocking"]:
             _report_only(rep)
+        if rep is not None and not strict:
+            # D22: no BOM, so the program budget is not checked; it blocks only once a design has a bom block.
+            _report_only(rep, REPORT_ONLY_ROWS, skip_only=True)
         extra = _run_discipline(ctx, g, rep, dtable, strict)
         if extra:
             rep = rep or TierReport(g.tier, g.name, [])

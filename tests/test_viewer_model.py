@@ -1306,7 +1306,7 @@ def test_rows_show_plain_name_sentence_and_hint(browser, pages_base):
       (r.querySelector('.title')?.textContent || '') !== '' && r.querySelector('.sentence') && r.getAttribute('title') === r.dataset.checkId).length""")
     assert good > 0
     starts = page.evaluate("""() => [...document.querySelectorAll('[data-testid="check-row"]')].filter((r) =>
-      r.textContent.trim().startsWith('report-only until')).length""")
+      r.textContent.trim().startsWith('report-only')).length""")
     assert starts == 0
     # --- was test_fold_entry
     folds = page.locator('[data-testid="check-fold"]')
