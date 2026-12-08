@@ -6569,10 +6569,10 @@ items:
     text: Prune redundant tests. For each bug, edit the existing test instead of adding a new one that reruns every time.
     source: transcript 12-02 [26:44] Douglas
     owner: ''
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 2cb303b
     decided_in: ''
     updated: '2026-12-07'
   - id: I5
@@ -6613,10 +6613,10 @@ items:
     text: Before adding anything, check whether existing items can be adjusted or subtracted.
     source: transcript 12-02 [31:04] Douglas
     owner: ''
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 2cb303b
     decided_in: ''
     updated: '2026-12-07'
   - id: R51
@@ -6624,10 +6624,10 @@ items:
     text: Find and resolve hidden conflicts between requirements or goals as the work is merged.
     source: transcript 12-02 [57:33] Douglas
     owner: ''
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 2cb303b
     decided_in: ''
     updated: '2026-12-07'
   - id: T191
