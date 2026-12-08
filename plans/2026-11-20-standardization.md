@@ -438,6 +438,9 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D153 | U20.5 T202 fix (W35-T5) | test-only: the hidden Revert is a test race with the post-apply reload, not an apply-bar bug; no viewer change | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D154 | U20.6 flip defaults (W35-T6) | keep the report-only wrapper (O12 new gates start report-only; D22 needs it), prefix text without the date; D22 as a SKIP-only wrapper on `T8.program.budget`; "no data" SKIPs block after the flip (D7, D20); one branch with two commits (core/standards/tests/viewer, then designs baselines for c172-rc, concept-a, concept-a-reborn), merged as a `migration` change because the flip and baselines must land together | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D155 | U20.7 R45 vs team-guide O6 (W35-T6) | a hook fix goes on its own branch `std/hook-<topic>`, touching only `harness/hooks/` and `tests/harness/`, with a failing-then-passing test, reviewed by Tristan; `.claude/settings.json` stays Tristan's; local disable through the git-ignored `.claude/settings.local.json` and `HANGAR_ALLOW_STOP=1` | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
+| D156 | U20.6 review W35-R 17: after the flip, "aerosandbox not installed" (T3.dynamic_modes) blocks every design on CI | add an `aero` extra (`aerosandbox==4.2.10`, the version the baselines were built with) to pyproject.toml; CI validate and baseline jobs install `.[mcp,dev,aero]`; install lines in README/docs updated; a missing analysis tool stays a blocking "did not run" (D7, D20) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
+| D157 | U20.6 review W35-R 17: concept-a and concept-a-reborn BOM verifications (11-14/15) pass the 30-day limit on 2026-12-15 UTC and turn main red without a commit | merge the flip; re-verify those BOM lines with `plane` in a designs-only change and refresh the baselines before 12-15 (T203, due 12-14); the limit is not changed | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
+| D158 | U20.8 vendor check (W35-S2 978d5b4): 24 CONFIRMED, 9 PRICE-MOVED, 8 UNCONFIRMED, 2 BLOCKED lines over concept-a and concept-a-reborn | record `plane bom verify` for CONFIRMED and PRICE-MOVED lines, update the moved unit costs with `plane design set` (b05 keeps its deliberate 0.0); UNCONFIRMED and BLOCKED lines are not re-verified (no faking): they go to Dillon (T79) and, if still stale on 12-15, the stale rows are recorded as known findings by a designs-only baseline refresh that day (T204) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -944,6 +947,8 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-S1 | `scout` | Haiku | T162: opened sources for rated_load_n of CT-SERVO-SPLINE, CT-M3-SHCS-MOTOR, CT-M3-SHCS-NYLOC | `knowledge/sources/` notes via template; report to conductor | cite only opened sources; none found = say so |
 | W35-B16 | `builder-plus` | Sonnet | U20.6 flip per `briefs/U20.6-blocking-flip.md` (hard; D154) | branch `std/flip-12-08` (two commits) | brief pass check; verdict table matches the preview; CI full-run green |
 | W35-B17 | `builder` | Haiku | U20.7 hooks guide section per `briefs/U20.7-hooks-guide.md` (D155) | branch `std/u20-7-hooks-guide` | brief pass check; commands verified; CI green |
+| W35-S2 | `scout` | Haiku | U20.8 Step 1: open the vendor URL of every verified BOM line of concept-a and concept-a-reborn; record item match, price, stock, date | `plans/2026-11-20-standardization/u20.8/bom-check.md` | one row per line; blocked pages say so; cite only opened pages |
+| W35-D1 | `design-engineer` | Sonnet | U20.8 Step 2: `plane bom verify` for confirmed lines, `plane design set` for moved prices, on a designs-only branch | branch `std/u20-8-bom-reverify` | only lines the check confirms; baselines via `plane baseline update` if changed |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1389,7 +1394,15 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope (Douglas 12-02 [22:55]):** the team guide says nobody edits `.claude/` or `harness/` on a topic branch (O6), which conflicts with R45 (a teammate can add or fix a hook when Claude gets it wrong; Douglas: the desktop app can do this). Resolve the conflict (R51) and add a short guide section: where hooks live, how to disable one locally, how to propose a fix (branch, test, review), with the commands verified.
 
 - [x] **Step 1: Brief** (tactician) *(W35-T6 6c75761; D155)*
-- [ ] **Step 2: Write** (builder) and review; merge
+- [x] **Step 2: Write** (builder) and review; merge *(W35-B17; one REOPEN (exception wording, .gitignore line); W35-R 16b ACCEPT; merged b7a97e8)*
+
+### Unit U20.8: Re-verify the concept-a BOMs before 2026-12-15 (T203, D157)
+
+**Scope:** concept-a and concept-a-reborn BOM lines were verified 2026-11-14/15 (imported from DBF-Combined BOM-A.csv); the 30-day limit (`bom_verified_max_age_days`) makes them blocking FAILs on 2026-12-15 UTC after the U20.6 flip, turning main red without a commit. A scout opens each line's vendor URL and records what the page shows (item matches `part_number`, price, in stock); a design-engineer records `plane bom verify` only for lines the page confirms, and changes a unit cost with `plane design set` where the price moved. Lines a page cannot confirm stay as they are and are listed for Dillon (T79). Designs-only; the limit is not changed; concept-a's keeper (Dillon) is told in the ledger.
+
+- [x] **Step 1: Vendor check** (scout): `u20.8/bom-check.md`, one row per line *(W35-S2 978d5b4: concept-a 14 confirmed, 6 price moved, 5 unconfirmed, 1 blocked; reborn 10, 3, 3, 1; D158)*
+- [ ] **Step 2: Record** (design-engineer), designs-only branch, baselines refreshed only if they change
+- [ ] **Step 3: Review** (reviewer); merge before 12-14
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 

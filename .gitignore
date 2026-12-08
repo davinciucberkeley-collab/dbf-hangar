@@ -14,6 +14,7 @@ viewer/updates/
 .pw-browsers/
 .logs/
 cad-overlay.local.json
+.claude/settings.local.json
 
 # secrets (DaVinci API key etc.)
 .env

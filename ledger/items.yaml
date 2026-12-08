@@ -4202,7 +4202,7 @@ items:
     updated: '2026-11-23'
   - id: T79
     kind: task
-    text: 'concept-a BOM: 16 lines not verified (b03 b04 g02-g05 r01 r05 r06 r09 r11-r14 w06 w09); run bom.verify against vendor pages (T8.bom.verified WARN)'
+    text: 'concept-a BOM: 16 lines not verified (b03 b04 g02-g05 r01 r05 r06 r09 r11-r14 w06 w09); run bom.verify against vendor pages (T8.bom.verified WARN) [U20.8 (D158): unconfirmed or blocked vendor pages in plans/2026-11-20-standardization/u20.8/bom-check.md: concept-a p01, v04, v05, w05, w07, w04 (blocked); reborn v04, v05, w05 (URL is a wire page, item is heat-shrink), w04 (blocked)]'
     source: W4-G3c triage 2026-11-23 (U2.5d 3c, dbf8439)
     owner: Dillon
     status: open
@@ -4210,7 +4210,7 @@ items:
     units: []
     evidence: ''
     decided_in: ''
-    updated: '2026-11-23'
+    updated: '2026-12-07'
   - id: T80
     kind: task
     text: concept-a packed airframe OBB [438, 478, 900] mm exceeds transport box [1200, 500, 400] by 38 mm (T7.transport.packed-airframe WARN); repack or split
@@ -6536,10 +6536,10 @@ items:
     text: Be able to add or fix hooks yourself when Claude gets them wrong. Douglas says the desktop app can do these things.
     source: transcript 12-02 [22:55] Douglas
     owner: ''
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: b7a97e8
     decided_in: ''
     updated: '2026-12-07'
   - id: R46
@@ -7783,5 +7783,61 @@ items:
     due: ''
     units: []
     evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D156
+    kind: decision
+    text: 'D156: aero extra aerosandbox==4.2.10, CI installs .[mcp,dev,aero]; a missing analysis tool stays a blocking did-not-run'
+    source: reviews/2026-12-07-w35.md section 17
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D157
+    kind: decision
+    text: 'D157: merge the flip; re-verify concept-a and concept-a-reborn BOM lines with plane in a designs-only change before 12-15 (T203); limit unchanged'
+    source: reviews/2026-12-07-w35.md section 17
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T203
+    kind: task
+    text: 'Before 2026-12-15 UTC: re-verify concept-a and concept-a-reborn BOM lines (verified 11-14/15, 30-day limit) with plane bom verify in a designs-only change and refresh their baselines; otherwise main CI goes red on 12-15 (D157)'
+    source: reviews/2026-12-07-w35.md section 17
+    owner: conductor
+    status: open
+    due: '2026-12-14'
+    units:
+      - U20.8
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D158
+    kind: decision
+    text: 'D158: U20.8 re-verify only CONFIRMED and PRICE-MOVED BOM lines (costs updated, b05 stays 0.0); UNCONFIRMED/BLOCKED go to Dillon (T79); if still stale on 12-15 a designs-only baseline refresh records them (T204)'
+    source: plans/2026-11-20-standardization/u20.8/bom-check.md
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T204
+    kind: task
+    text: 'On 2026-12-15 UTC: if concept-a / concept-a-reborn BOM lines left UNCONFIRMED or BLOCKED in u20.8/bom-check.md are still unverified, run plane baseline check --all; record the new stale T8.bom.verified rows with plane baseline update in a designs-only commit so main CI stays green (D158)'
+    source: plans/2026-11-20-standardization/u20.8/bom-check.md
+    owner: conductor
+    status: open
+    due: '2026-12-15'
+    units: []
+    evidence: ''
     decided_in: ''
     updated: '2026-12-07'
