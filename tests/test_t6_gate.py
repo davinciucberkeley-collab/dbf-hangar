@@ -90,7 +90,7 @@ def test_declared_link_pair_is_not_counted_and_is_named(monkeypatch):
     assert row.status == PASS
     assert row.data["link_pairs"] == [["horn", "rod"]]
     warn = rows["T6.link.flap_l"]
-    assert warn.status == WARN and "not checked (pinned by declared link)" in warn.message and "horn & rod" in warn.message
+    assert warn.status == WARN and "modelled as pinned by the declared link" in warn.message and "not an exemption" in warn.message and "horn & rod" in warn.message
 
 
 @pytest.mark.parametrize("other", ["blocker", "flap"])
@@ -126,6 +126,10 @@ def test_ratio_measured(monkeypatch):
     _, _, rows = run_t6(monkeypatch, make_design(ratio=1.43), lambda pair, drv: 0.0)
     r = rows["T6.ratio.flap_l"]
     assert r.status == PASS and r.data["ratios"]["flap_hinge"]["geometric"] == 1.4286
+    row, _, _ = run_t6(monkeypatch, make_design(ratio=1.0, input_range=(0, 30)), lambda pair, drv: 0.0)
+    assert row.status == FAIL and "link geometry's ratio 1.429" in row.message and "beyond its range [0, 40]" in row.message
+    row, _, _ = run_t6(monkeypatch, make_design(ratio=1.43), lambda pair, drv: 0.0)
+    assert row.status == PASS
 
 
 def test_ratio_skips_without_link(monkeypatch):
