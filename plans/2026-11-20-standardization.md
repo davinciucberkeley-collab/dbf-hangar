@@ -913,7 +913,10 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-T2 | `tactician` | Sonnet | U20.4 Step 2: briefs S2-1 (CI layout), S2-2 (fold verdict guards), S2-3 (viewer fixture sharing), S2-4 (R50 rule, D146, per-bug folds) from `u20.4/test-audit.md`; S2-5 later | `briefs/U20.4-S2-1..4-*.md` | builder-ready bar; each removed test names the test that keeps its coverage |
 | W35-B1 | `builder` | Haiku | U20.1-1 shell subtract per `briefs/U20.1-1-shell-subtract.md` (c0b0840) | branch `std/u20-1-shell` | brief pass check; net lines down; CI green |
 | W35-R | `reviewer` | Opus | review every W35 branch against its brief, the plan and `standards/review-scorecard.md`; reused for re-reviews | `reviews/2026-12-07-w35.md` | one `### Verdict:` per branch |
-| W35-B2 | `builder` | Haiku | (not launched: Tristan P369 stop after U20.1-1) U20.4 S2-1 CI layout per `briefs/U20.4-S2-1-ci-layout.md` (2a59a2f) | branch `std/u20-4-s2-1` | brief pass check; CI green; critical path reported |
+| W35-B3 | `builder-plus` | Sonnet | U20.2 BOM/Budget per `briefs/U20.2-bom-budget.md` (hard) | branch `std/u20-2-bom` | brief pass check; CI green |
+| W35-B4 | `builder-plus` | Sonnet | U20.4 S2-4 R50 rule, D146 role rule, per-bug folds per `briefs/U20.4-S2-4-subtract-rule-and-folds.md` (hard) | branch `std/u20-4-s2-4` | brief pass check (collected count, no assert lost); CI green |
+| W35-X1 | `recon` | Sonnet | U20.3 Step 1: how other tools show each person's branch read-only and compare it with main (3-5 approaches) for Studio + Pages | `u20.3/recon.md` (saved by the conductor) | ranked recommendation fitting Studio (python server + static Pages) |
+| W35-B2 | `builder` | Haiku | (held at P369, launched at P370) U20.4 S2-1 CI layout per `briefs/U20.4-S2-1-ci-layout.md` (2a59a2f) | branch `std/u20-4-s2-1` | brief pass check; CI green; critical path reported |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
