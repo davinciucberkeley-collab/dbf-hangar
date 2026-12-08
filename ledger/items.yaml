@@ -7864,3 +7864,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-08'
+  - id: D160
+    kind: decision
+    text: 'D160: T205 is a viewer race (stale keepNext); D153 test-only superseded for it: fix clearMovesAfterSave and extend the apply-flow test; U20.8 also updates the two pinned BOM totals'
+    source: briefs/U20.9-followups.md
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-08'

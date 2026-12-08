@@ -442,6 +442,7 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D157 | U20.6 review W35-R 17: concept-a and concept-a-reborn BOM verifications (11-14/15) pass the 30-day limit on 2026-12-15 UTC and turn main red without a commit | merge the flip; re-verify those BOM lines with `plane` in a designs-only change and refresh the baselines before 12-15 (T203, due 12-14); the limit is not changed | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D158 | U20.8 vendor check (W35-S2 978d5b4): 24 CONFIRMED, 9 PRICE-MOVED, 8 UNCONFIRMED, 2 BLOCKED lines over concept-a and concept-a-reborn | record `plane bom verify` for CONFIRMED and PRICE-MOVED lines, update the moved unit costs with `plane design set` (b05 keeps its deliberate 0.0); UNCONFIRMED and BLOCKED lines are not re-verified (no faking): they go to Dillon (T79) and, if still stale on 12-15, the stale rows are recorded as known findings by a designs-only baseline refresh that day (T204) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D159 | U20.8: `plane bom verify` refuses to overwrite an existing record (W35-D1 stopped, 8 price edits held uncommitted) | add `--reverify` to `bom.verify` (core, own branch, merged first; old record named in CHANGELOG); no `design set` on `verified` fields (that would route around the guard) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
+| D160 | U20.9 T205 diagnosis (W35-T7) contradicts D153 (T202 "test-only") | D153 superseded for this race: fix the viewer (`clearMovesAfterSave` drops the held snapshot) and extend the apply-flow test with a pending-empty assert; the U20.8 price edits also need the two pinned BOM totals updated (`test_concept_a_bom_total`, `test_bom_json_concept_a_reborn_numbers`) on the U20.8 branch | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -952,6 +953,9 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-D1 | `design-engineer` | Sonnet | U20.8 Step 2: `plane bom verify` for confirmed lines, `plane design set` for moved prices, on a designs-only branch | branch `std/u20-8-bom-reverify` | only lines the check confirms; baselines via `plane baseline update` if changed |
 | W35-B18 | `builder-plus` | Sonnet | U20.8-1 `plane bom verify --reverify` per `briefs/U20.8-1-bom-reverify-flag.md` (hard; D159) | branch `std/u20-8-1-reverify` | brief pass check; CI green |
 | W35-T7 | `tactician` | Sonnet | U20.9 Step 1: diagnose T205 (CI logs of run 48011676445 and recent main runs; time of the Studio check job with aerosandbox) and brief T205 + COM0/LPT0 slugs | `briefs/U20.9-*.md` | builder-ready bar; root cause with evidence; no sleep-based fix |
+| W35-B19 | `builder-plus` | Sonnet | U20.9 Part A (T205 viewer race) per `briefs/U20.9-followups.md` | branch `std/u20-9-t205` | brief pass check; CI green |
+| W35-B20 | `builder` | Haiku | U20.9 Part B (COM0/LPT0 slugs) per `briefs/U20.9-followups.md` | branch `std/u20-9-slugs` | brief pass check; CI green |
+| W35-B21 | `builder` | Haiku | U20.8: update the two pinned BOM totals to the re-verified prices (D160) on `std/u20-8-bom-reverify` | one tests-only commit | both tests pass; values read from `plane bom cost` |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1411,7 +1415,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 **Scope:** T205: `tests/test_viewer_model.py::test_apply_flow_on_one_studio` timed out once on CI ubuntu (run 48011676445) after the flip and the aero extra, while main passed; diagnose (check-job time with aerosandbox vs the 30 s waits) and fix the wait or the job without sleeps. W35-R 14 non-blocking 1: add `COM0` and `LPT0` to the Windows reserved slugs in `core/hangar/branches.py`, extending the existing slug test. Tests flat or down.
 
-- [ ] **Step 1: Brief** (tactician, with the T205 diagnosis)
+- [x] **Step 1: Brief** (tactician, with the T205 diagnosis) *(W35-T7 ec05275: T205 is a real viewer race (stale keepNext snapshot brings applied moves back as pending), aerosandbox only widened the window; Part A hard, Part B easy; D160)*
 - [ ] **Step 2: Build** (builder) and review; merge
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
