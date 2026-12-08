@@ -39,7 +39,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | James | 1 | 2026-12-08 |
 | Tristan | 13 | 2026-12-15 |
 | Vaibhav | 2 | - |
-| conductor | 29 | 2026-12-08 |
+| conductor | 30 | 2026-12-08 |
 | (unassigned) | 22 | - |
 
 ### Open items for teammates
@@ -247,16 +247,16 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.5 | W35 left-overs (T200, T201, T202) | 3/3 | done | - |
 | U20.6 | The 12-08 blocking flip (D7, D20, D22; T146, T162, T166, T170) | 1/3 | in progress | - |
 | U20.7 | Team guide: fix hooks yourself (R45) | 2/2 | done | - |
-| U20.8 | Re-verify the concept-a BOMs before 2026-12-15 (T203, D157) | 0/3 | not started | - |
+| U20.8 | Re-verify the concept-a BOMs before 2026-12-15 (T203, D157) | 1/3 | in progress | - |
 
 ## Ledger
 
 | kind | open | done | dropped | superseded | decided | total |
 |---|---|---|---|---|---|---|
 | ruling | 5 | 41 | 9 | 1 | 0 | 56 |
-| task | 59 | 130 | 11 | 3 | 0 | 203 |
+| task | 60 | 130 | 11 | 3 | 0 | 204 |
 | idea | 20 | 0 | 4 | 0 | 0 | 24 |
-| decision | 14 | 0 | 0 | 4 | 399 | 417 |
+| decision | 14 | 0 | 0 | 4 | 400 | 418 |
 
 ## Overdue
 

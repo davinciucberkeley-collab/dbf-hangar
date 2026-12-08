@@ -440,6 +440,7 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D155 | U20.7 R45 vs team-guide O6 (W35-T6) | a hook fix goes on its own branch `std/hook-<topic>`, touching only `harness/hooks/` and `tests/harness/`, with a failing-then-passing test, reviewed by Tristan; `.claude/settings.json` stays Tristan's; local disable through the git-ignored `.claude/settings.local.json` and `HANGAR_ALLOW_STOP=1` | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D156 | U20.6 review W35-R 17: after the flip, "aerosandbox not installed" (T3.dynamic_modes) blocks every design on CI | add an `aero` extra (`aerosandbox==4.2.10`, the version the baselines were built with) to pyproject.toml; CI validate and baseline jobs install `.[mcp,dev,aero]`; install lines in README/docs updated; a missing analysis tool stays a blocking "did not run" (D7, D20) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D157 | U20.6 review W35-R 17: concept-a and concept-a-reborn BOM verifications (11-14/15) pass the 30-day limit on 2026-12-15 UTC and turn main red without a commit | merge the flip; re-verify those BOM lines with `plane` in a designs-only change and refresh the baselines before 12-15 (T203, due 12-14); the limit is not changed | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
+| D158 | U20.8 vendor check (W35-S2 978d5b4): 24 CONFIRMED, 9 PRICE-MOVED, 8 UNCONFIRMED, 2 BLOCKED lines over concept-a and concept-a-reborn | record `plane bom verify` for CONFIRMED and PRICE-MOVED lines, update the moved unit costs with `plane design set` (b05 keeps its deliberate 0.0); UNCONFIRMED and BLOCKED lines are not re-verified (no faking): they go to Dillon (T79) and, if still stale on 12-15, the stale rows are recorded as known findings by a designs-only baseline refresh that day (T204) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -1399,7 +1400,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 **Scope:** concept-a and concept-a-reborn BOM lines were verified 2026-11-14/15 (imported from DBF-Combined BOM-A.csv); the 30-day limit (`bom_verified_max_age_days`) makes them blocking FAILs on 2026-12-15 UTC after the U20.6 flip, turning main red without a commit. A scout opens each line's vendor URL and records what the page shows (item matches `part_number`, price, in stock); a design-engineer records `plane bom verify` only for lines the page confirms, and changes a unit cost with `plane design set` where the price moved. Lines a page cannot confirm stay as they are and are listed for Dillon (T79). Designs-only; the limit is not changed; concept-a's keeper (Dillon) is told in the ledger.
 
-- [ ] **Step 1: Vendor check** (scout): `u20.8/bom-check.md`, one row per line
+- [x] **Step 1: Vendor check** (scout): `u20.8/bom-check.md`, one row per line *(W35-S2 978d5b4: concept-a 14 confirmed, 6 price moved, 5 unconfirmed, 1 blocked; reborn 10, 3, 3, 1; D158)*
 - [ ] **Step 2: Record** (design-engineer), designs-only branch, baselines refreshed only if they change
 - [ ] **Step 3: Review** (reviewer); merge before 12-14
 
