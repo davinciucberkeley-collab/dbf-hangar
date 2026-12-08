@@ -7925,3 +7925,15 @@ items:
     evidence: plans/2026-11-20-standardization/briefs/U20.11-validate-overlay-off.md
     decided_in: ''
     updated: '2026-12-08'
+  - id: D164
+    kind: decision
+    text: 'U20.1 Q-D3: build stages become PDL data imported from DBF-Combined a_build_steps.py; brief 5 Build mode goes ahead (Tristan 2026-12-08, P379)'
+    source: ledger/prompts.jsonl P379
+    owner: Tristan
+    status: decided
+    due: ''
+    units:
+      - U20.1
+    evidence: ledger/prompts.jsonl
+    decided_in: ''
+    updated: '2026-12-08'
