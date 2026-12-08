@@ -291,14 +291,15 @@ div.warn p { margin: 2px 0; font-size: 12px; }
 #apply-bar { top: auto; right: auto; left: 50%; bottom: 10px; transform: translateX(-50%); }
 .vp-legend { top: auto; bottom: 10px; }
 .vp-legend2 { top: auto; bottom: 40px; }
-#side-tabs { margin: 8px 12px; align-self: flex-start; flex: none; }
-#side-right > #bom-panel { flex: 1; }
-#side-right > #scorecard, #side-right > #bom-panel { border-top: 0; }
 table.bom { max-width: none; }
 table.bom tbody tr { cursor: pointer; }
 table.bom tbody tr:hover { background: var(--panel-2); }
 table.bom td.mono { font-family: var(--mono); }
 table.bom tfoot td { font-weight: 600; border-top: 2px solid var(--border); }
+#mode-bom .compare-views { grid-template-columns: 1fr; height: 40vh; }
+#bom-view { border-left: 0; border-top: 1px solid var(--border); overflow: visible; }
+table.bom tr.active { background: var(--panel-2); outline: 2px solid var(--accent); }
+.bom-summary { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
 #mode-compare .compare-views { height: 46vh; }
 #compare-table { max-height: 38vh; overflow: auto; }
 table.cmp thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }

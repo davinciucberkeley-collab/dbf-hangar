@@ -152,3 +152,59 @@ def test_build_index_archived_entries_are_tagged(tmp_path, monkeypatch):
             assert entry.get("archived") is True, entry["id"]
         else:
             assert "archived" not in entry, entry["id"]
+
+
+def test_bom_json_concept_a_reborn_numbers():
+    import hangar.index as index_mod
+    from hangar.design import load_design, DESIGNS_DIR
+    from hangar.ops.bom import cost_op
+    path = DESIGNS_DIR / "concept-a-reborn" / "plane.yaml"
+    d = load_design(path)
+    b = index_mod.bom_json(d)
+    assert b["design"] == "concept-a-reborn"
+    assert b["cap_usd"] == 2000
+    assert len(b["rows"]) == 55
+    assert b["unpriced"] == []
+    assert b["total_usd"] == 1418.74
+    assert b["mvp_usd"] == 1418.74
+    assert b["reusable_usd"] == 900.70
+    assert b["consumable_usd"] == 518.04
+    assert b["remaining_usd"] == 581.26
+    assert b["attempts"] == 2
+    assert {s["key"]: s["cost_usd"] for s in b["subsystems"]} == {
+        "p": 147.02, "w": 247.15, "v": 358.77, "m": 36.97, "r": 253.46, "t": 224.92, "g": 118.45, "b": 32.0}
+    assert round(sum(s["cost_usd"] for s in b["subsystems"]), 2) == b["total_usd"]
+    by = {r["id"]: r for r in b["rows"]}
+    for i in ("p01", "w01", "t9"):
+        assert by[i]["reusable"] is True, i
+    for i in ("p02", "r03", "t1"):
+        assert by[i]["reusable"] is False, i
+    p01 = by["p01"]
+    assert p01["qty"] == 4 and p01["unit_cost_usd"] == 22.99 and p01["cost_usd"] == 91.96
+    assert p01["component_ids"][0] == "prp-001-ll"
+    assert p01["url"].startswith("https://")
+    assert b["total_usd"] == cost_op(str(path)).data["total_usd"]
+
+
+def test_summarize_edges():
+    from hangar.budget import summarize, is_reusable, subsystem_of
+    a = summarize([{"id": "r01", "qty": 1, "unit_cost_usd": 30.0}], 20)
+    assert a["attempts"] == 0 and a["remaining_usd"] == -10.0
+    b = summarize([{"id": "p01", "qty": 1, "unit_cost_usd": 5.0}], 100)
+    assert b["attempts"] is None
+    c = summarize([{"id": "r01", "qty": 2}], 100)
+    assert c["unpriced"] == ["r01"] and c["total_usd"] == 0
+    assert c["rows"][0]["unit_cost_usd"] is None and c["rows"][0]["cost_usd"] == 0
+    e = summarize([{"id": "r01", "qty": 1, "unit_cost_usd": 30.0}], None)
+    assert e["attempts"] is None and e["remaining_usd"] is None
+    assert subsystem_of("zz9") == "other"
+    assert is_reusable("zz9") is False
+    assert is_reusable("p02") is False
+    assert is_reusable("w04") is True
+
+
+def test_bom_json_none_without_bom_and_entry_key(tmp_path):
+    import hangar.index as index_mod
+    assert index_mod.bom_json(_tailsitter()) is None
+    assert index_mod.design_entry(_tailsitter(), tmp_path)["bom"] is None
+    assert index_mod.error_entry("x", "boom")["bom"] is None
