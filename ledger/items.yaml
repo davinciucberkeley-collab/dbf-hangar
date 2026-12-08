@@ -6395,10 +6395,11 @@ items:
     owner: conductor
     status: open
     due: ''
-    units: []
+    units:
+      - U20.11
     evidence: ''
     decided_in: ''
-    updated: '2026-12-01'
+    updated: '2026-12-08'
   - id: T185
     kind: task
     text: 'concept-a-test-refactor: ES3054HV servos stand upright and protrude 7.7 mm below / 2.5 mm above the wing skin (T167/D131 placement); lay them on their side (13 mm vertical, shaft spanwise, fits 16.5 mm local thickness), regenerate the linkages with add-linkage and re-measure throws'
@@ -6461,10 +6462,11 @@ items:
     owner: conductor
     status: open
     due: ''
-    units: []
+    units:
+      - U20.11
     evidence: ''
     decided_in: ''
-    updated: '2026-12-01'
+    updated: '2026-12-08'
   - id: T189
     kind: task
     text: 'design new: default template is the archived example-tailsitter-wing and copies inherit its CHANGELOG (only entry: retired); default to a live template and do not copy the source CHANGELOG; dedupe _copy_live_example in tests and assert its substitution'

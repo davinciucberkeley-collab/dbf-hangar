@@ -962,6 +962,8 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-B23 | `builder` | Haiku | U20.10 `briefs/U20.10-T38-test-assertions.md` | branch `std/u20-10-t38-tests` | brief pass check; CI green |
 | W35-B24 | `builder-plus` | Sonnet | U20.10 `briefs/U20.10-T49-t6-jam.md` (hard) | branch `std/u20-10-t49` | brief pass check; CI green |
 | W35-B25 | `builder` | Haiku | U20.10 `briefs/U20.10-T189-design-new.md` (+ conductor amendment) | branch `std/u20-10-t189` | brief pass check; CI green |
+| W35-S3 | `scout` | Haiku | U20.11 Step 1: env parity facts for c172-rc T1 (T184, T188) | `u20.11/facts.md` | every claim has a command + output; no edits outside u20.11/ |
+| W35-T9 | `tactician` | Sonnet | U20.11 Step 2: brief from the facts | `briefs/U20.11-*.md` | builder-ready bar; class marked; test fails first |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1430,6 +1432,14 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Briefs** (tactician), with a per-design verdict preview *(W35-T8 dd3a5d2: T38 gates (easy), T38 test assertions (easy), T49 T6 jam (hard), T189 design new (easy); no status change on any active design, no baseline refresh; D161)*
 - [x] **Step 2: Build** (builder / builder-plus per class) and review; merge *(W35-B22 T38 gates 7960c42, W35-B23 T38 test assertions 83ff630, W35-B24 T49 T6 jam bfe02da, W35-B25 T189 design new 64d1bf1; W35-R 22-25 ACCEPT, no reopens; integration W35-9 2452b97 full-run green; merged a483813)*
+
+### Unit U20.11: Same verdict everywhere: environment parity for T1 (T184, T188)
+
+**Scope:** since the flip, T1 blocks, but c172-rc gives 0 FAIL in a fresh venv (mujoco 4.1.0, trimesh 5.2.2) and 2 FAIL (T1.attachment_contact, T1.interference) in the miniforge env (mujoco 4.0.1, trimesh 5.2.1); `pyproject.toml` leaves trimesh unpinned and mujoco at `>=3`. Find which library and code path moves the verdict, then make CI, the venv and the CLI env agree (pin or fix the check), with a test that would catch it.
+
+- [ ] **Step 1: Facts** (scout): versions in each env and on CI, which rows differ and the first divergent value, the CAD overlay ruled in or out
+- [ ] **Step 2: Brief** (tactician) from the facts; decision row if a pin is chosen
+- [ ] **Step 3: Build** (builder / builder-plus per class) and review; merge
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 
