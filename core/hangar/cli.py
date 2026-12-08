@@ -21,8 +21,7 @@ from .export import export_glb, export_stl, export_json
 from .mass import mass_properties
 from . import ops
 
-from .ids import ID_RE
-DEFAULT_TEMPLATE = "example-tailsitter-wing"
+from .ids import DEFAULT_TEMPLATE, ID_RE
 
 
 def _jsonable(o):
@@ -159,8 +158,8 @@ def new_design(new_id: str, template: str = DEFAULT_TEMPLATE) -> Path:
     lineage = data.setdefault("lineage", {})
     if isinstance(lineage, dict):
         lineage["derived_from"] = [template]
-    # Mesh files and other per-design data travel with the copy; README and reviews don't.
-    shutil.copytree(src_dir, target_dir, ignore=shutil.ignore_patterns("plane.yaml", "README.md", "*.md", "__pycache__"))
+    # Mesh files and other per-design data travel with the copy; README, reviews, CHANGELOG and baseline don't.
+    shutil.copytree(src_dir, target_dir, ignore=shutil.ignore_patterns("plane.yaml", "README.md", "*.md", "__pycache__", "CHANGELOG.yaml", "baseline.json"))
     text = dump(data)
     lines = text.splitlines(keepends=True)
     while lines and lines[0].startswith("#"):  # drop the template's file header (e.g. "GENERATED: edit the importer")

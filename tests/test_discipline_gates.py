@@ -350,6 +350,12 @@ def test_endurance_pass():
 def test_endurance_fail():
     rs = rows(run(vtol(cap=200), tiers={3}), "T3.endurance")
     assert [r.status for r in rs] == [FAIL] and "Wh" in rs[0].message
+    d = vtol()
+    for c in d.data["components"]:
+        if c["type"] == "motor":
+            c["propulsion"]["role"] = "cruise"
+    rs = rows(run(d, tiers={3}), "T3.endurance")
+    assert [r.status for r in rs] == [FAIL] and "no lift motor has upward thrust" in rs[0].message
 
 
 def test_endurance_skip_without_battery_block():
@@ -382,6 +388,7 @@ def test_electrical_rating_pass():
 def test_electrical_rating_fail():
     rs = rows(run(vtol(max_current=40), tiers={7}), "T7.electrical_rating")  # 160 A > 125 A
     assert [r.status for r in rs] == [FAIL]
+    assert rs[0].criterion == "operations.yaml#electrical_rating_min_ratio"
 
 
 def _harness(d: Design, gauge) -> Design:
@@ -408,6 +415,8 @@ def test_electrical_rating_skips():
     rs = _wire_rows(_harness(vtol(), 13))
     assert [r.status for r in rs] == [SKIP] and "13 AWG" in rs[0].message
     assert [r.status for r in _wire_rows(_harness(vtol(max_current=5), 12))] == [PASS]   # 20 A <= 55 x 0.8 A
+    assert _disconnect_rows(vtol(max_current=5))[0].criterion == "operations.yaml#electrical_rating_min_ratio"
+    assert _wire_rows(_harness(vtol(max_current=5), 12))[0].criterion == "connection-types.yaml#wire_ampacity_a"
     assert [r.status for r in _wire_rows(_harness(vtol(max_current=15), 14))] == [FAIL]  # 60 A > 45 x 0.8 A
     assert [r.status for r in _disconnect_rows(vtol(max_current=5))] == [PASS]           # 20 A <= 30 A
     assert [r.status for r in _disconnect_rows(vtol(max_current=10))] == [FAIL]          # 40 A > 30 A

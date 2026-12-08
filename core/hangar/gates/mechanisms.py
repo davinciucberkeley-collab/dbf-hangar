@@ -1,4 +1,4 @@
-"""Gate T6: mechanisms. Each mechanism is driven through its input range; a follower must not stall at its own range limit (jam), and parts that no attachment or declared link joins must not collide on the way (D15: analytic, no physics engine). The follower angle is the declared ratio x input; T6.ratio checks the ratio against the geometry of mechanisms[].link."""
+"""Gate T6: mechanisms. Each mechanism is driven through its input range; a follower must not stall at its own range limit (jam), and parts that no attachment or declared link joins must not collide on the way (D15: analytic, no physics engine). The follower angle is the declared ratio x input; T6.ratio checks the ratio against the geometry of mechanisms[].link. With a link, the jam check also uses the measured ratio."""
 from __future__ import annotations
 
 import math
@@ -380,6 +380,25 @@ def _ratio_row(design: Design, mech: dict, atts: dict, th: dict) -> CheckResult 
     return CheckResult(cid, PASS, f"mechanism {mid}: ratio matches the link geometry (small angle): " + "; ".join(notes), CRIT, data)
 
 
+def _measured_jam(design: Design, mech: dict) -> str | None:
+    """With a link, the follower angle the link geometry gives (measured ratio x input, small angle) must stay inside the follower's range."""
+    if not mech.get("link"):
+        return None
+    atts = _atts(design)
+    lo, hi = _input_range(design, mech)
+    drv_rng = atts[mech["driver"]]["articulation"]["range_deg"]
+    for att, geo in link_ratios(design, mech).items():
+        if math.isinf(geo):
+            continue
+        rng = atts[att]["articulation"]["range_deg"]
+        for inp in sorted(_steps(lo, hi), key=abs):
+            ang = geo * _clamp(inp, drv_rng)
+            if ang < min(rng) - 1e-9 or ang > max(rng) + 1e-9:
+                return (f"mechanism {mech['id']}: with the link geometry's ratio {geo:.3f} follower {att} would reach {ang:.1f} deg "
+                        f"at input {inp:.0f} deg, beyond its range [{min(rng):g}, {max(rng):g}] (small angle)")
+    return None
+
+
 def _four_bar_needs(design: Design, mech: dict, atts: dict) -> str | None:
     """What a four_bar mechanism lacks (text after "four_bar needs "), or None."""
     from ..geometry import articulated_attachments, att_label, downstream_ids
@@ -440,6 +459,9 @@ def _mechanism_row(design: Design, mech: dict, th: dict, limit: float) -> CheckR
                                    f"mechanism {mid}: follower {att} at {ang:.1f} deg when input is {s['input_deg']:.0f} deg "
                                    f"(expected {exp:.1f} deg, tolerance {allowed:.1f} deg); first stalls at input "
                                    f"{s['input_deg']:.0f} deg", CRIT, data)
+    jam = _measured_jam(design, mech) if not four_bar else None
+    if jam:
+        return CheckResult(f"T6.mechanism.{mid}", FAIL, jam, CRIT, data)
     msg = _collision(design, mech, sim, limit, th["mechanism_contact_step_deg"]["value"],
                      set() if four_bar else {frozenset(p) for p in data["link_pairs"]})
     if msg:
@@ -496,7 +518,7 @@ def tier6_mechanisms(ctx) -> TierReport | None:
                 res.append(CheckResult(f"T6.link.{m['id']}", PASS, f"mechanism {m['id']}: four_bar link checked with the rod "
                                        f"posed on the horn pin: " + pairs, CRIT, {"link_pairs": row.data["link_pairs"], "parts": sorted({i for p in row.data["link_pairs"] for i in p})}))
         elif row.data.get("link_pairs"):
-            res.append(CheckResult(f"T6.link.{m['id']}", WARN, f"mechanism {m['id']}: not checked (pinned by declared link): "
+            res.append(CheckResult(f"T6.link.{m['id']}", WARN, f"mechanism {m['id']}: modelled as pinned by the declared link (not an exemption), collision not checked: "
                                    + ", ".join(f"{a} & {b}" for a, b in row.data["link_pairs"]), CRIT, {"link_pairs": row.data["link_pairs"], "parts": sorted({i for p in row.data["link_pairs"] for i in p})}))
         if row.data.get("link_pairs") or not m.get("link"):
             ratio = _ratio_row(design, m, atts, th)

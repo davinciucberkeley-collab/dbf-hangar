@@ -10,6 +10,7 @@ from click.testing import CliRunner
 
 from hangar import cli, design as design_mod, studio
 from hangar.design import DESIGNS_DIR, REPO_ROOT, SCHEMA_PATH, archived_designs, list_designs
+from hangar.ids import DEFAULT_TEMPLATE
 
 ARCHIVED = {"c0-a1", "c0-a2", "c0-a3", "c0-lift-cruise", "tiltwing-cakir",
             "concept-a-param", "concept-a-test-refactor", "example-tailsitter-wing"}  # + D133 (Tristan P348)
@@ -18,6 +19,7 @@ ARCHIVED = {"c0-a1", "c0-a2", "c0-a3", "c0-lift-cruise", "tiltwing-cakir",
 def test_list_designs_hides_archived():
     shown = {p.parent.name for p in list_designs()}
     assert not shown & ARCHIVED
+    assert DEFAULT_TEMPLATE in shown and DEFAULT_TEMPLATE not in ARCHIVED   # the default template must be a live design
     assert {p.parent.name for p in archived_designs()} == ARCHIVED
     assert {p.parent.name for p in list_designs(include_archived=True)} >= ARCHIVED
 
