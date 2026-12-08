@@ -7604,7 +7604,7 @@ items:
     updated: '2026-12-07'
   - id: T199
     kind: task
-    text: Answer U20.1 merge-map questions Q-V1..Q-V4 (opencae run structure equals old fea route?, thermal/modal for drones, console in Studio?, results.json stable to read)
+    text: Answer U20.1 merge-map questions Q-V1..Q-V4 (opencae run structure equals old fea route?, thermal/modal for drones, console in Studio?, results.json stable to read) [Q-V1..Q-V4 answered from the OpenCAE repo by W35-S4 (u20.1/q-v1.md); Vaibhav to confirm or correct]
     source: W35-A1 merge map
     owner: Vaibhav
     status: open
@@ -7612,7 +7612,7 @@ items:
     units: []
     evidence: ''
     decided_in: ''
-    updated: '2026-12-07'
+    updated: '2026-12-08'
   - id: D143
     kind: decision
     text: 'U20.4 audit conflict 1: R48/R50 change-scoped tests vs D65 (full run on every PR)'
@@ -7946,5 +7946,28 @@ items:
     due: ''
     units: []
     evidence: ledger/prompts.jsonl
+    decided_in: ''
+    updated: '2026-12-08'
+  - id: D166
+    kind: decision
+    text: 'U20.1 brief 2 not built after Q-V1 = NO: old fea.py route stays the per-part stress source; revisit when OpenCAE structure covers printed parts with landing + thrust (default, conductor 2026-12-08)'
+    source: plans/2026-11-20-standardization/u20.1/q-v1.md
+    owner: Tristan
+    status: decided
+    due: ''
+    units:
+      - U20.1
+    evidence: plans/2026-11-20-standardization/u20.1/q-v1.md
+    decided_in: ''
+    updated: '2026-12-08'
+  - id: T206
+    kind: task
+    text: 'opencae.run crashes on concept-a: opencae_export.py:82 treats bom as a list, but the PDL bom is a mapping with items (W35-S4 q-v1.md)'
+    source: plans/2026-11-20-standardization/u20.1/q-v1.md
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
     decided_in: ''
     updated: '2026-12-08'
