@@ -5,3 +5,6 @@ from __future__ import annotations
 import re
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+
+# `plane design new` copies this live design unless --template names another (T189)
+DEFAULT_TEMPLATE = "c172-rc"
