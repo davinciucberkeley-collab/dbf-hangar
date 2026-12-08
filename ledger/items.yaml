@@ -7785,3 +7785,36 @@ items:
     evidence: plan decision table (default, conductor 2026-12-08)
     decided_in: ''
     updated: '2026-12-07'
+  - id: D156
+    kind: decision
+    text: 'D156: aero extra aerosandbox==4.2.10, CI installs .[mcp,dev,aero]; a missing analysis tool stays a blocking did-not-run'
+    source: reviews/2026-12-07-w35.md section 17
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D157
+    kind: decision
+    text: 'D157: merge the flip; re-verify concept-a and concept-a-reborn BOM lines with plane in a designs-only change before 12-15 (T203); limit unchanged'
+    source: reviews/2026-12-07-w35.md section 17
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: T203
+    kind: task
+    text: 'Before 2026-12-15 UTC: re-verify concept-a and concept-a-reborn BOM lines (verified 11-14/15, 30-day limit) with plane bom verify in a designs-only change and refresh their baselines; otherwise main CI goes red on 12-15 (D157)'
+    source: reviews/2026-12-07-w35.md section 17
+    owner: conductor
+    status: open
+    due: '2026-12-14'
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
