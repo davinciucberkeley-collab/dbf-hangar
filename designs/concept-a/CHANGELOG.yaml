@@ -947,3 +947,325 @@
       kept 0.0 by design, priced inside G02'
   kind: modify
   why: re-verified; replaces the record by DBF-Combined BOM-A.csv @ a93f14da on 2026-11-15
+- date: '2026-12-08T08:06:34Z'
+  key: bom.items[p02].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings
+      read 2026-12-08: 9.40 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings
+      read 2026-12-08: 9.40 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:06:36Z'
+  key: bom.items[p04].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc
+      read 2026-12-08: 46.11 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc
+      read 2026-12-08: 46.11 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:06:38Z'
+  key: bom.items[w01].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/tattu-2300-75c-4s1p-xt60
+      read 2026-12-08: 37.09 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/tattu-2300-75c-4s1p-xt60
+      read 2026-12-08: 37.09 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:06:41Z'
+  key: bom.items[w02].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger
+      read 2026-12-08: 63.34 USD, backorder Dec 2026'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger
+      read 2026-12-08: 63.34 USD, backorder Dec 2026'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:06:43Z'
+  key: bom.items[w03].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/tbs-lipo-battery-bag read
+      2026-12-08: 7.61 USD, backorder Dec 2026'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/tbs-lipo-battery-bag read
+      2026-12-08: 7.61 USD, backorder Dec 2026'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:06:45Z'
+  key: bom.items[w08].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs
+      read 2026-12-08: 1.99 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs
+      read 2026-12-08: 1.99 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:06:47Z'
+  key: bom.items[v01].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2
+      read 2026-12-08: 76.99 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2
+      read 2026-12-08: 76.99 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:06:49Z'
+  key: bom.items[v02].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2
+      read 2026-12-08: 22.83 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2
+      read 2026-12-08: 22.83 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:06:52Z'
+  key: bom.items[v03].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/87184-holybro-kakute-f405-wing-mini-flight-controller
+      read 2026-12-08: 95.98 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/87184-holybro-kakute-f405-wing-mini-flight-controller
+      read 2026-12-08: 95.98 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:06:54Z'
+  key: bom.items[m01].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo
+      read 2026-12-08: 13.99 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo
+      read 2026-12-08: 13.99 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:06:56Z'
+  key: bom.items[m02].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn
+      read 2026-12-08: 8.99 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn
+      read 2026-12-08: 8.99 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:06:58Z'
+  key: bom.items[r02].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long
+      read 2026-12-08: 27.46 USD, in stock (1 left)'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long
+      read 2026-12-08: 27.46 USD, in stock (1 left)'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:07:00Z'
+  key: bom.items[r08].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long
+      read 2026-12-08: 12.26 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long
+      read 2026-12-08: 12.26 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:07:02Z'
+  key: bom.items[r10].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/carbon-fiber-tube-6mm-x-4-5mm-1m-long
+      read 2026-12-08: 4.40 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/carbon-fiber-tube-6mm-x-4-5mm-1m-long
+      read 2026-12-08: 4.40 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:07:05Z'
+  key: bom.items[r03].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.prusa3d.com/product/prusament-petg-jet-black-1kg-nfc/ read
+      2026-12-08: 25.49 USD, in stock (4-7 business day prep)'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.prusa3d.com/product/prusament-petg-jet-black-1kg-nfc/ read
+      2026-12-08: 25.49 USD, in stock (4-7 business day prep)'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:07:07Z'
+  key: bom.items[r07].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy
+      read 2026-12-08: 13.98 USD, in stock (M5T 8.49 + M1100G 5.49)'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy
+      read 2026-12-08: 13.98 USD, in stock (M5T 8.49 + M1100G 5.49)'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:07:09Z'
+  key: bom.items[g01].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter
+      read 2026-12-08: 35.31 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter
+      read 2026-12-08: 35.31 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:07:11Z'
+  key: bom.items[b01].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/sunnysky-x2212-kv980-multirotor-cw
+      read 2026-12-08: 15.99 USD, in stock'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/sunnysky-x2212-kv980-multirotor-cw
+      read 2026-12-08: 15.99 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:07:13Z'
+  key: bom.items[b02].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.readymaderc.com/products/details/87244-holybro-1045-propeller-set-2cw-2ccw-x500-s500-spare-parts
+      read 2026-12-08: 12.29 USD, backorder Dec 2026'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/87244-holybro-1045-propeller-set-2cw-2ccw-x500-s500-spare-parts
+      read 2026-12-08: 12.29 USD, backorder Dec 2026'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T08:07:15Z'
+  key: bom.items[b05].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-07'
+    method: browser
+    evidence: 'https://www.sparkfun.com/load-cell-10kg-straight-bar-tal220.html read
+      2026-12-08: 12.95 USD, stock unclear (In stock and Backorder both shown); cost
+      kept 0.0 by design, priced inside G02'
+  new:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.sparkfun.com/load-cell-10kg-straight-bar-tal220.html read
+      2026-12-08: 12.95 USD, stock unclear (In stock and Backorder both shown); cost
+      kept 0.0 by design, priced inside G02'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07

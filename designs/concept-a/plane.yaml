@@ -2254,7 +2254,7 @@ bom:
     - prp-002-lr
     - prp-002-ul
     - prp-002-ur
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings read 2026-12-08: 9.40 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings read 2026-12-08: 9.40 USD, in stock"}
     library_part: apc-9x4-5mr-prop
   - id: p04
     qty: 1
@@ -2264,7 +2264,7 @@ bom:
     url: https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc
     component_ids:
     - prp-003
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc read 2026-12-08: 46.11 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc read 2026-12-08: 46.11 USD, in stock"}
     library_part: speedybee-bls-35a-mini-v2-esc
   - id: w01
     qty: 2
@@ -2274,7 +2274,7 @@ bom:
     url: https://www.readymaderc.com/products/details/tattu-2300-75c-4s1p-xt60
     component_ids:
     - pwr-001
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/tattu-2300-75c-4s1p-xt60 read 2026-12-08: 37.09 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/tattu-2300-75c-4s1p-xt60 read 2026-12-08: 37.09 USD, in stock"}
     library_part: tattu-2300mah-4s-75c
   - id: w02
     qty: 1
@@ -2282,14 +2282,14 @@ bom:
     part_number: ToolkitRC M6AC charger
     unit_cost_usd: 63.34
     url: https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger read 2026-12-08: 63.34 USD, backorder Dec 2026"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger read 2026-12-08: 63.34 USD, backorder Dec 2026"}
   - id: w03
     qty: 2
     supplier: RMRC
     part_number: TBS LiPo bag
     unit_cost_usd: 7.61
     url: https://www.readymaderc.com/products/details/tbs-lipo-battery-bag
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/tbs-lipo-battery-bag read 2026-12-08: 7.61 USD, backorder Dec 2026"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/tbs-lipo-battery-bag read 2026-12-08: 7.61 USD, backorder Dec 2026"}
   - id: w04
     qty: 1
     supplier: Local
@@ -2337,7 +2337,7 @@ bom:
     url: https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs
     component_ids:
     - pwr-002
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs read 2026-12-08: 1.99 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs read 2026-12-08: 1.99 USD, in stock"}
   - id: w09
     qty: 1
     supplier: Amazon
@@ -2351,7 +2351,7 @@ bom:
     part_number: Radiomaster Pocket ELRS TX
     unit_cost_usd: 76.99
     url: https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2 read 2026-12-08: 76.99 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2 read 2026-12-08: 76.99 USD, in stock"}
   - id: v02
     qty: 1
     supplier: RMRC
@@ -2360,7 +2360,7 @@ bom:
     url: https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2
     component_ids:
     - avn-003
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2 read 2026-12-08: 22.83 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2 read 2026-12-08: 22.83 USD, in stock"}
     library_part: radiomaster-rp3-v2-elrs-rx
   - id: v03
     qty: 1
@@ -2370,7 +2370,7 @@ bom:
     url: https://www.readymaderc.com/products/details/87184-holybro-kakute-f405-wing-mini-flight-controller
     component_ids:
     - avn-002
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/87184-holybro-kakute-f405-wing-mini-flight-controller read 2026-12-08: 95.98 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/87184-holybro-kakute-f405-wing-mini-flight-controller read 2026-12-08: 95.98 USD, in stock"}
     library_part: holybro-kakute-f405-wing-mini
   - id: v04
     qty: 1
@@ -2412,7 +2412,7 @@ bom:
     - mec-001-r
     - mec-002-l
     - mec-002-r
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo read 2026-12-08: 13.99 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo read 2026-12-08: 13.99 USD, in stock"}
     library_part: emax-es3054hv-servo
   - id: m02
     qty: 1
@@ -2427,7 +2427,7 @@ bom:
     - mec-004-r
     - mec-005-l
     - mec-005-r
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn read 2026-12-08: 8.99 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn read 2026-12-08: 8.99 USD, in stock"}
   - id: r01
     qty: 1
     supplier: Local
@@ -2451,7 +2451,7 @@ bom:
     - cge-004
     - fin-001-l
     - fin-001-r
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long read 2026-12-08: 27.46 USD, in stock (1 left)"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long read 2026-12-08: 27.46 USD, in stock (1 left)"}
   - id: r08
     qty: 3
     supplier: RMRC
@@ -2462,7 +2462,7 @@ bom:
     - cge-002-a
     - cge-002-b
     - wng-002
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long read 2026-12-08: 12.26 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long read 2026-12-08: 12.26 USD, in stock"}
   - id: r09
     qty: 1
     supplier: RMRC
@@ -2497,7 +2497,7 @@ bom:
     component_ids:
     - cge-005-l
     - cge-005-r
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/carbon-fiber-tube-6mm-x-4-5mm-1m-long read 2026-12-08: 4.40 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/carbon-fiber-tube-6mm-x-4-5mm-1m-long read 2026-12-08: 4.40 USD, in stock"}
   - id: r03
     qty: 1
     supplier: Prusa
@@ -2547,7 +2547,7 @@ bom:
     - wng-009-r
     - wng-010-l
     - wng-010-r
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.prusa3d.com/product/prusament-petg-jet-black-1kg-nfc/ read 2026-12-08: 25.49 USD, in stock (4-7 business day prep)"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.prusa3d.com/product/prusament-petg-jet-black-1kg-nfc/ read 2026-12-08: 25.49 USD, in stock (4-7 business day prep)"}
   - id: r05
     qty: 1
     supplier: Amazon
@@ -2566,7 +2566,7 @@ bom:
     part_number: Mercury thin CA M5T 1 oz + gap-filling CA M1100G 1 oz
     unit_cost_usd: 13.98
     url: https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy read 2026-12-08: 13.98 USD, in stock (M5T 8.49 + M1100G 5.49)"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy read 2026-12-08: 13.98 USD, in stock (M5T 8.49 + M1100G 5.49)"}
   - id: r06
     qty: 1
     supplier: Amazon
@@ -2578,7 +2578,7 @@ bom:
     part_number: ToolkitRC WM150 watt meter
     unit_cost_usd: 35.31
     url: https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter read 2026-12-08: 35.31 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter read 2026-12-08: 35.31 USD, in stock"}
   - id: g02
     qty: 1
     supplier: Amazon
@@ -2605,14 +2605,14 @@ bom:
     part_number: SunnySky X2212 KV980 CW (R1 bench motor)
     unit_cost_usd: 15.99
     url: https://www.readymaderc.com/products/details/sunnysky-x2212-kv980-multirotor-cw
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/sunnysky-x2212-kv980-multirotor-cw read 2026-12-08: 15.99 USD, in stock"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/sunnysky-x2212-kv980-multirotor-cw read 2026-12-08: 15.99 USD, in stock"}
   - id: b02
     qty: 1
     supplier: RMRC
     part_number: Holybro 1045 prop set (bench / C7 spare props)
     unit_cost_usd: 12.29
     url: https://www.readymaderc.com/products/details/87244-holybro-1045-propeller-set-2cw-2ccw-x500-s500-spare-parts
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.readymaderc.com/products/details/87244-holybro-1045-propeller-set-2cw-2ccw-x500-s500-spare-parts read 2026-12-08: 12.29 USD, backorder Dec 2026"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.readymaderc.com/products/details/87244-holybro-1045-propeller-set-2cw-2ccw-x500-s500-spare-parts read 2026-12-08: 12.29 USD, backorder Dec 2026"}
   - id: b03
     qty: 1
     supplier: Amazon
@@ -2630,7 +2630,7 @@ bom:
     part_number: SparkFun TAL220 10 kg cell + HX711 (priced inside G02; $0 here so the SparkFun shipment is counted)
     unit_cost_usd: 0.0
     url: https://www.sparkfun.com/load-cell-10kg-straight-bar-tal220.html
-    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-07", method: browser, evidence: "https://www.sparkfun.com/load-cell-10kg-straight-bar-tal220.html read 2026-12-08: 12.95 USD, stock unclear (In stock and Backorder both shown); cost kept 0.0 by design, priced inside G02"}
+    verified: {by: "W35-S2 web check (U20.8)", date: "2026-12-08", method: webfetch, evidence: "https://www.sparkfun.com/load-cell-10kg-straight-bar-tal220.html read 2026-12-08: 12.95 USD, stock unclear (In stock and Backorder both shown); cost kept 0.0 by design, priced inside G02"}
   - id: r11
     qty: 1
     supplier: Local
