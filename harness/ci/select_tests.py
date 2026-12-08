@@ -47,6 +47,16 @@ def _full(reason: str) -> dict:
     return {"full": True, "reason": reason, "files": [], "baseline": "all"}
 
 
+def tests_naming(design_id: str) -> set[str]:
+    """D150: every tests/test_*.py whose text names the design id (whole word, so `c172-rc` never matches `c172-rc2`)."""
+    pat = re.compile(r"(?<![\w-])" + re.escape(design_id) + r"(?![\w-])")
+    out = set()
+    for f in sorted((ROOT / "tests").glob("test_*.py")):
+        if pat.search(f.read_text(encoding="utf-8", errors="replace")):
+            out.add(f"tests/{f.name}")
+    return out
+
+
 def select(changed: list[str], areas: dict, exists=None) -> dict:
     exists = exists or (lambda p: (ROOT / p).is_file())
     added: set[str] = set()
@@ -69,6 +79,7 @@ def select(changed: list[str], areas: dict, exists=None) -> dict:
                 added.update(area["tests"])
                 if name == "designs":
                     ids.add(path.split("/")[1])
+                    added |= tests_naming(path.split("/")[1])
         if not matched:
             return _full(f"{path} matches no area")
     if not ids:
@@ -111,7 +122,7 @@ def main(argv=None) -> int:
         if a.changed_file:
             changed = Path(a.changed_file).read_text(encoding="utf-8").splitlines()
         else:
-            p = subprocess.run(["git", "diff", "--name-only", f"{a.base}...HEAD"], cwd=ROOT, capture_output=True, text=True)
+            p = subprocess.run(["git", "diff", "--name-only", "--no-renames", f"{a.base}...HEAD"], cwd=ROOT, capture_output=True, text=True)
             if p.returncode == 0:
                 changed = p.stdout.splitlines()
         if changed is None:

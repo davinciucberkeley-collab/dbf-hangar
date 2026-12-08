@@ -47,6 +47,7 @@ jobs:
 
   validate:
     needs: scope
+    if: always()
     strategy:
       fail-fast: false
       matrix:
@@ -54,6 +55,10 @@ jobs:
         shard: [1, 2, 3]
     runs-on: ${{ matrix.os }}
     steps:
+      - name: Scope must have succeeded
+        if: needs.scope.result != 'success'
+        shell: bash
+        run: echo "scope job result is ${{ needs.scope.result }}" && exit 1
       - uses: actions/checkout@v4
         with:
           lfs: true
@@ -104,12 +109,17 @@ jobs:
 
   baseline:
     needs: scope
+    if: always()
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
+      - name: Scope must have succeeded
+        if: needs.scope.result != 'success'
+        shell: bash
+        run: echo "scope job result is ${{ needs.scope.result }}" && exit 1
       - uses: actions/checkout@v4
         with:
           lfs: true

@@ -82,4 +82,7 @@ def test_validate_workflow_scopes_only_std_and_prs_and_keeps_a_full_run_proof():
     for needle in ("schedule:", "workflow_dispatch:", "cron: '17 3 * * *'", "needs: scope", "harness/ci/select_tests.py",
                    "--event", "full-run", "scoped-run", "if: always()"):
         assert needle in text, needle
+    # D151: validate and baseline always run and fail themselves when scope did not succeed
+    assert text.count("if: always()") >= 3
+    assert text.count("needs.scope.result != 'success'") >= 2
     assert "branches-ignore" not in text

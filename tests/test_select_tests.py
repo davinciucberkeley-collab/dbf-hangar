@@ -65,6 +65,10 @@ def test_select_table(areas, changed, full, files_from, baseline):
             want |= set(areas["areas"][item]["tests"])
         else:
             want.add(item)
+    for c in changed:  # D150: tests naming a changed design id ride along
+        parts = c.replace("\\", "/").split("/")
+        if parts[0] == "designs" and len(parts) > 2:
+            want |= st.tests_naming(parts[1])
     assert got["files"] == sorted(want)
     assert got["baseline"] == baseline
 
@@ -123,3 +127,26 @@ def test_cli_reads_changed_file_and_prints_four_lines(tmp_path, monkeypatch, cap
     assert lines[3] == "baseline=designs/c172-rc"
     assert st.main(["--event", "push", "--ref-name", "main", "--changed-file", str(f)]) == 0
     assert capsys.readouterr().out.splitlines()[0] == "full=true"
+
+
+def test_design_id_selects_the_tests_that_name_it(areas):
+    # D150: a changed designs/<id>/ path adds every tests/test_*.py whose text names <id>
+    got = st.select(["designs/concept-a/plane.yaml"], areas)["files"]
+    assert "tests/test_calcs_concept_a.py" in got
+    assert "tests/test_concept_a_param.py" in got
+    assert "tests/test_viewer_model.py" not in got
+
+
+def test_diff_uses_no_renames_so_a_rename_out_of_a_full_glob_forces_full(monkeypatch, capsys):
+    seen = {}
+
+    def fake_run(cmd, **kw):
+        seen["cmd"] = cmd
+        return st.subprocess.CompletedProcess(cmd, 0, stdout="core/a.py\ndocs/a.py\n", stderr="")
+
+    monkeypatch.setattr(st.subprocess, "run", fake_run)
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    assert st.main(["--event", "push", "--ref-name", "std/x"]) == 0
+    assert "--no-renames" in seen["cmd"]
+    out = capsys.readouterr().out.splitlines()
+    assert out[0] == "full=true" and "core/a.py" in out[1]

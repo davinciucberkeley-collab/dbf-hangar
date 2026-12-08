@@ -52,6 +52,7 @@ areas:
       - tests/test_pages_workflow.py
       - tests/test_seed.py
       - tests/test_studio.py
+      - tests/test_surfaces_in_sync.py
       - tests/test_team_guide_studio.py
       - tests/test_team_ops.py
       - tests/test_viewer_model.py
@@ -60,29 +61,45 @@ areas:
     paths: ['docs/**']
     baseline: none
     tests:
+      - tests/test_add_linkage.py
+      - tests/test_bom_webfetch.py
+      - tests/test_clevis.py
       - tests/test_cli_doc.py
+      - tests/test_derived_hinge.py
       - tests/test_design_engineer_role.py
+      - tests/test_design_seat.py
       - tests/test_docs_apply_propulsion.py
       - tests/test_four_bar.py
       - tests/test_knowledge.py
       - tests/test_mechanism_recipe.py
       - tests/test_mjcf_kinematic.py
+      - tests/test_overlay_baselines.py
       - tests/test_pdl.py
+      - tests/test_pending_thrust.py
       - tests/test_quickstart_doc.py
       - tests/test_roster.py
+      - tests/test_screws.py
       - tests/test_seed.py
       - tests/test_servo_undriven.py
       - tests/test_team_guide_authoring.py
       - tests/test_team_guide_mechanisms.py
       - tests/test_team_guide_studio.py
+      - tests/test_wheels.py
+      - tests/test_wing_area_complete.py
+      - tests/test_wing_core_fill.py
+      - tests/test_wires.py
   knowledge:
     paths: ['knowledge/**']
     baseline: none
     tests:
       - tests/test_airfoil_names.py
       - tests/test_bays.py
+      - tests/test_es3054hv_orientation.py
+      - tests/test_ids.py
       - tests/test_knowledge.py
+      - tests/test_parts_meshes_centred.py
       - tests/test_seed.py
+      - tests/test_standards.py
       - tests/test_team_ops.py
       - tests/test_team_ops_b.py
       - tests/test_team_tasks.py
