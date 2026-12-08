@@ -83,7 +83,7 @@ plane studio
 It serves the app at http://127.0.0.1:8765 and opens your browser (`--no-browser` keeps it closed, `--port` changes the port). It caches results in `.studio/`.
 
 First clicks, on the Design tab (the default):
-
+1. In the Designs list on the left, click `c172-rc`. The model loads.
 2. The scorecard (FAIL rows first) is in the right column, under the inspector, and always visible on the Design tab.
 2. The side tab `Scorecard` shows the same rows as step 3.
 3. Click a part, or a row in the list, to open it in the inspector. Drag to orbit, scroll to zoom.
