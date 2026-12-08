@@ -2,10 +2,10 @@
 import { h, fmt } from '../lib.js';
 import { partChecks } from '../vp/status.js';
 
-const cur = { ctx: null, parts: null, mass: null, vp: null, scorecard: null };
+const cur = { ctx: null, parts: null, mass: null, vp: null, scorecard: null, bom: null, claims: null };
 
-export function renderInspector(ctx, d, parts, mass) {
-  Object.assign(cur, { ctx, parts, mass, vp: ctx.vp.main, scorecard: null });
+export function renderInspector(ctx, d, parts, mass, extras = {}) {
+  Object.assign(cur, { ctx, parts, mass, vp: ctx.vp.main, scorecard: null, bom: extras.bom ?? null, claims: extras.claims ?? null });
   refreshInspector();
 }
 
@@ -39,6 +39,8 @@ export function refreshInspector() {
   if (sel.length > 1) { box.append(h('h3', {}, `${sel.length} parts selected`), h('p', { class: 'small' }, sel.join(', '))); return; }
   const id = sel[0], p = parts?.parts?.find((x) => x.id === id);
   const m = (mass?.per_component || []).find((c) => c.id === id);
+  const item = (cur.bom?.rows || []).find((r) => (r.component_ids || []).includes(id) && /^https?:\/\//.test(r.url || ''));
+  const cl = (cur.claims?.claims || []).filter((c) => (c.parts || []).includes(id));
   box.append(h('h3', {}, id));
   if (!p) return;
   const parent = p.parent
@@ -52,11 +54,13 @@ export function refreshInspector() {
     h('dt', {}, 'parent'), h('dd', {}, parent),
     h('dt', {}, 'attachment'), h('dd', {}, p.attachment ?? '-'),
     h('dt', {}, 'depth'), h('dd', {}, String(p.depth)),
-    h('dt', {}, 'articulated'), h('dd', {}, p.articulated ? 'yes' : 'no')),
+    h('dt', {}, 'articulated'), h('dd', {}, p.articulated ? 'yes' : 'no'),
+    ...(item ? [h('dt', {}, 'vendor'), h('dd', {}, h('a', { href: item.url, target: '_blank', rel: 'noopener', 'data-testid': 'inspector-vendor' }, item.supplier || 'vendor page'))] : [])),
   ...(p.local_only ? [h('span', { class: 'tag', 'data-testid': 'tag-local-cad' }, 'local CAD')] : []),
   ...(pend ? [h('span', { class: 'tag', 'data-testid': 'tag-moved' }, 'moved')] : []),
   ...(p.visual_only ? [] : [nudge(vp, id, pend?.delta_mm ?? [0, 0, 0], lock)]),
-  ...(cur.scorecard ? [checksList(ctx, cur.scorecard, parts, id)] : []));
+  ...(cur.scorecard ? [checksList(ctx, cur.scorecard, parts, id)] : []),
+  ...(cl.length ? [h('section', { class: 'part-claims' }, h('h4', {}, `Claims (${cl.length})`), h('ul', { 'data-testid': 'part-claims' }, cl.map((c) => h('li', { 'data-testid': 'part-claim', title: c.id }, h('span', { class: 'cid' }, c.id), ' ', c.title, c.status ? ` (${c.status})` : ''))))] : []));
 }
 
 // Numeric nudge: the three inputs show the part's pending offset (mm); typing one moves the part to that offset.

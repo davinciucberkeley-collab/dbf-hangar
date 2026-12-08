@@ -1093,6 +1093,39 @@ def test_bom_budget_mode_ties_rows_to_parts(browser, pages_base):
     page.close()
 
 
+def test_inspector_shows_vendor_link_and_claims(browser, pages_base):
+    bom = {"design": "mech-good", "rows": [{"id": "p01", "supplier": "Acme", "url": "https://example.com/wing", "component_ids": ["wing"]}]}
+    claims = {"design": "mech-good", "claims": [{"id": "CL-1", "title": "Wing holds", "status": None, "parts": ["wing"]}]}
+
+    def index(route):
+        r = route.fetch()
+        j = r.json()
+        for d in j["designs"]:
+            if d["id"] == "mech-good":
+                d["bom"], d["claims"] = "mech-good.bom.json", "mech-good.claims.json"
+        route.fulfill(response=r, json=j)
+
+    page = browser.new_page()
+    errors = collect(page)
+    page.route("**/data/index.json", index)
+    page.route("**/data/mech-good.bom.json", lambda route: route.fulfill(json=bom))
+    page.route("**/data/mech-good.claims.json", lambda route: route.fulfill(json=claims))
+    page.goto(pages_base + "#m=designs&d=mech-good")
+    _ready(page, "designs")
+    page.evaluate("window.planeViewer.vp.select(['wing'])")
+    link = page.locator('[data-testid="inspector-vendor"]')
+    link.wait_for()
+    assert link.get_attribute("href") == "https://example.com/wing" and link.inner_text() == "Acme"
+    assert link.get_attribute("target") == "_blank"
+    assert page.locator('[data-testid="part-claim"]').count() == 1
+    assert "CL-1" in page.inner_text('[data-testid="part-claim"]') and "Wing holds" in page.inner_text('[data-testid="part-claim"]')
+    page.evaluate("window.planeViewer.vp.select(['body'])")
+    page.wait_for_selector('[data-testid="inspector-vendor"]', state="detached")
+    assert page.locator('[data-testid="part-claim"]').count() == 0
+    assert errors == []
+    page.close()
+
+
 def test_toolbar_groups_are_in_one_bar(browser, pages_base):
     page, errors = _open_sized(browser, pages_base, 1400, 900)
     order = ["tool-select", "tool-move", "explode-slider", "btn-xray", "section-axis", "view-iso", "colour-by"]
