@@ -7708,3 +7708,14 @@ items:
     evidence: default, conductor 2026-12-07 (reviews/2026-12-07-w35.md section 6)
     decided_in: ''
     updated: '2026-12-07'
+  - id: T202
+    kind: task
+    text: 'Studio: Revert button not visible after a second apply on the same Studio session (found when folding viewer tests, review W35-R 10); check apply-bar state after two applies'
+    source: reviews/2026-12-07-w35.md section 10
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
