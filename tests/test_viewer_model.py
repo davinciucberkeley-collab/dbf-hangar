@@ -687,8 +687,10 @@ def _changelog(ddir):
     return yaml.safe_load(f.read_text()) if f.exists() else []
 
 
-def test_apply_writes_one_position_and_one_changelog_entry(browser, studio_base):
+def test_apply_flow_on_one_studio(browser, studio_base):
+    """One Studio, one page: apply one part, then apply two parts (U20.4 S2-3; was two tests and two Studio starts)."""
     page, errors, ddir = _studio_open(browser, studio_base)
+    # --- apply one position: one changelog entry (was test_apply_writes_one_position_and_one_changelog_entry)
     plane_bytes, before, log0 = (ddir / "plane.yaml").read_bytes(), _positions(ddir), _changelog(ddir)
     page.evaluate(f'{VPJ}.select(["battery"])')
     page.evaluate(f'{VPJ}.move("battery", [10, 0, 0])')
@@ -721,12 +723,7 @@ def test_apply_writes_one_position_and_one_changelog_entry(browser, studio_base)
     assert page.evaluate(f"{VPJ}.state().selection") == ["battery"]
     now = page.evaluate(f"{VPJ}.camera.position.toArray()")
     assert all(abs(a - b) < 1e-6 for a, b in zip(cam, now)), (cam, now)
-    assert errors == []
-    page.close()
-
-
-def test_apply_two_parts_use_also_one_changelog_each(browser, studio_base):
-    page, errors, ddir = _studio_open(browser, studio_base)
+    # --- apply two parts, one changelog entry each (was test_apply_two_parts_use_also_one_changelog_each)
     before, log0 = _positions(ddir), _changelog(ddir)
     page.uncheck('[data-testid="move-with-attached"]')
     assert page.evaluate(f'{VPJ}.move("fin_l", [0, 0, 3])') is True
@@ -877,6 +874,10 @@ def test_tree_dots_show_status(browser, pages_base):
     assert page.locator('.part-row[data-id="battery"]').get_attribute("data-status") == "FAIL"
     assert page.locator('.part-row[data-id="flight_controller"]').get_attribute("data-status") == "FAIL"
     assert page.locator(".part-row .status-dot").count() == page.locator(".part-row").count()
+    # --- was test_no_row_without_ids_is_clickable
+    for cid in ("T9.f", "T9.g"):
+        assert "has-parts" not in page.locator(f'[data-check-id="{cid}"]').get_attribute("class")
+    assert "has-parts" in page.locator('[data-check-id="T9.d"]').get_attribute("class")
     assert errors == []
     page.close()
 
@@ -930,15 +931,6 @@ def test_colour_by_mass(browser, pages_base):
     page.evaluate(f'{VPJ}.colourBy("mass")')
     assert len(page.evaluate(f"{VPJ}.state().coloured")) >= 10
     assert " g" in page.locator('[data-testid="legend"]').inner_text()
-    assert errors == []
-    page.close()
-
-
-def test_no_row_without_ids_is_clickable(browser, pages_base):
-    page, errors = _open9(browser, pages_base)
-    for cid in ("T9.f", "T9.g"):
-        assert "has-parts" not in page.locator(f'[data-check-id="{cid}"]').get_attribute("class")
-    assert "has-parts" in page.locator('[data-check-id="T9.d"]').get_attribute("class")
     assert errors == []
     page.close()
 
@@ -1316,6 +1308,12 @@ def test_rows_show_plain_name_sentence_and_hint(browser, pages_base):
     starts = page.evaluate("""() => [...document.querySelectorAll('[data-testid="check-row"]')].filter((r) =>
       r.textContent.trim().startsWith('report-only until')).length""")
     assert starts == 0
+    # --- was test_fold_entry
+    folds = page.locator('[data-testid="check-fold"]')
+    texts = folds.evaluate_all("(els) => els.map((e) => e.querySelector('summary').textContent)")
+    mine = [i for i, t in enumerate(texts) if "11 joints" in t]
+    assert len(mine) == 2  # joint_load and sim_drop_loads each fold their 11 joints
+    assert folds.nth(mine[0]).locator('[data-testid="check-row"]').count() == 11
     assert errors == []
     page.close()
 
@@ -1360,17 +1358,6 @@ def test_inspector_part_checks_show_plain_text(browser, pages_base):
     assert title and title != "T7.electrical_rating"
     li.click()
     assert page.locator('#scorecard [data-check-id="T7.electrical_rating"].active').count() == 1
-    assert errors == []
-    page.close()
-
-
-def test_fold_entry(browser, pages_base):
-    page, errors = _open_ex(browser, pages_base)
-    folds = page.locator('[data-testid="check-fold"]')
-    texts = folds.evaluate_all("(els) => els.map((e) => e.querySelector('summary').textContent)")
-    mine = [i for i, t in enumerate(texts) if "11 joints" in t]
-    assert len(mine) == 2  # joint_load and sim_drop_loads each fold their 11 joints
-    assert folds.nth(mine[0]).locator('[data-testid="check-row"]').count() == 11
     assert errors == []
     page.close()
 
