@@ -2594,7 +2594,7 @@ bom:
     qty: 1
     supplier: RMRC
     part_number: SpeedyBee BLS 35A Mini V2 4-in-1 ESC 20x20 (DShot300/600; 7.2 g board)
-    unit_cost_usd: 45.66
+    unit_cost_usd: 46.11
     url: https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc
     component_ids:
     - prp-003
@@ -2618,7 +2618,7 @@ bom:
     qty: 1
     supplier: RMRC
     part_number: ToolkitRC M6AC charger
-    unit_cost_usd: 63.71
+    unit_cost_usd: 63.34
     url: https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger
     verified:
       by: 'DBF-Combined BOM-A.csv @ '
@@ -2702,7 +2702,7 @@ bom:
     qty: 1
     supplier: RMRC
     part_number: Radiomaster RP3 V2 ELRS RX
-    unit_cost_usd: 23.08
+    unit_cost_usd: 22.83
     url: https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2
     component_ids:
     - avn-003

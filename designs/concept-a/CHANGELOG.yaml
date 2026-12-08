@@ -636,3 +636,33 @@
   new: emax-es3054hv-servo
   why: 'U4.31: BOM line carries its library part'
   kind: add
+- date: '2026-12-08T07:13:12Z'
+  key: bom.items[p04].unit_cost_usd
+  old: 45.66
+  new: 46.11
+  why: 'Vendor page price read 2026-12-08 (W35-S2, U20.8): 46.11 USD'
+  kind: modify
+- date: '2026-12-08T07:13:27Z'
+  key: bom.items[w02].unit_cost_usd
+  old: 63.71
+  new: 63.34
+  why: 'Vendor page price read 2026-12-08 (W35-S2, U20.8): 63.34 USD'
+  kind: modify
+- date: '2026-12-08T07:13:29Z'
+  key: bom.items[v02].unit_cost_usd
+  old: 23.08
+  new: 22.83
+  why: 'Vendor page price read 2026-12-08 (W35-S2, U20.8): 22.83 USD'
+  kind: modify
+- date: '2026-12-08T07:13:32Z'
+  key: bom.items[r03].unit_cost_usd
+  old: 23.99
+  new: 25.49
+  why: 'Vendor page price read 2026-12-08 (W35-S2, U20.8): 25.49 USD'
+  kind: modify
+- date: '2026-12-08T07:13:34Z'
+  key: bom.items[b02].unit_cost_usd
+  old: 12.99
+  new: 12.29
+  why: 'Vendor page price read 2026-12-08 (W35-S2, U20.8): 12.29 USD'
+  kind: modify

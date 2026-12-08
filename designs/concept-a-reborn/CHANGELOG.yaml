@@ -64,3 +64,21 @@
   why: D-262 rating 11.70 N; the imported 8.81 N was the MN2212-era / 0.90-cap figure
     that made the hover pitch-control row read 1.37
   kind: modify
+- date: '2026-12-08T07:13:37Z'
+  key: bom.items[p04].unit_cost_usd
+  old: 45.66
+  new: 46.11
+  why: 'Vendor page price read 2026-12-08 (W35-S2, U20.8): 46.11 USD'
+  kind: modify
+- date: '2026-12-08T07:13:39Z'
+  key: bom.items[w02].unit_cost_usd
+  old: 63.71
+  new: 63.34
+  why: 'Vendor page price read 2026-12-08 (W35-S2, U20.8): 63.34 USD'
+  kind: modify
+- date: '2026-12-08T07:13:42Z'
+  key: bom.items[v02].unit_cost_usd
+  old: 23.08
+  new: 22.83
+  why: 'Vendor page price read 2026-12-08 (W35-S2, U20.8): 22.83 USD'
+  kind: modify
