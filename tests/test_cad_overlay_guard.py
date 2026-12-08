@@ -73,6 +73,8 @@ def test_output_allowed_cases(tmp_path, monkeypatch):
     assert overlay.output_allowed(r / "designs" / "x" / "a.glb")[0] is False
     assert overlay.output_allowed(r / "designs" / "x" / "f.txt")[0] is False
     assert overlay.output_allowed(r / "other" / "a.glb")[0] is False
+    assert overlay.output_allowed(r / "designs" / "x" / "a.glb", root=tmp_path / "elsewhere")[0] is True  # judged against the given root, not REPO_ROOT
+    assert overlay.output_allowed(r / "designs" / "x" / "a.glb", root=r)[0] is False
 
 
 def test_no_git_refuses_inside_repo(tmp_path, monkeypatch):
