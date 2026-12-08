@@ -1429,7 +1429,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope:** with T7/T8 and the discipline checks blocking since U20.6, the known gate gaps matter: T38 (T3.endurance can PASS on cruise alone when no motor gives upward thrust; T7 pack/connector rows cite one threshold and judge another; three weak test assertions), T49 (T6 jam check uses the declared ratio instead of the real linkage; wording mismatch with the T6.link WARN). T189: `plane design new` defaults to the archived example and copies its CHANGELOG. Each fix with a test that fails first; thresholds unchanged; verdict changes listed per design.
 
 - [x] **Step 1: Briefs** (tactician), with a per-design verdict preview *(W35-T8 dd3a5d2: T38 gates (easy), T38 test assertions (easy), T49 T6 jam (hard), T189 design new (easy); no status change on any active design, no baseline refresh; D161)*
-- [ ] **Step 2: Build** (builder / builder-plus per class) and review; merge
+- [x] **Step 2: Build** (builder / builder-plus per class) and review; merge *(W35-B22 T38 gates 7960c42, W35-B23 T38 test assertions 83ff630, W35-B24 T49 T6 jam bfe02da, W35-B25 T189 design new 64d1bf1; W35-R 22-25 ACCEPT, no reopens; integration W35-9 2452b97 full-run green; merged a483813)*
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 
