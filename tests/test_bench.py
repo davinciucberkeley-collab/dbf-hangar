@@ -390,18 +390,27 @@ def test_tree_digest_docstring_names_the_empty_folder_gap():  # T101
     assert "empty folder" in bench.tree_digest.__doc__
 
 
-@pytest.mark.parametrize("row", [
-    {"argv": "design set x", "cwd": "C:/x"},                      # argv must be a list
-    {"argv": ["design", 1], "cwd": "C:/x"},                       # every word a string
-    {"argv": ["design"], "cwd": 5},                               # cwd a string
-    {"argv": ["design"]},                                         # both keys
-    {"argv": ["design"], "cwd": "C:/x", "extra": 1},              # no other key
+_ALLOWED_THEN_BENCH = [{"argv": ["design", "set", "designs/concept-a", "status", "--value", "x", "--why", "w"], "cwd": "<ws>"},
+                       {"argv": ["bench", "run", "--task", "mass-cut-10", "--agent", "design-engineer", "--model", "haiku"], "cwd": "<ws>"}]
+
+
+@pytest.mark.parametrize("rows,why", [
+    ([{"argv": "design set x", "cwd": "C:/x"}], None),                      # argv must be a list
+    ([{"argv": ["design", 1], "cwd": "C:/x"}], None),                       # every word a string
+    ([{"argv": ["design"], "cwd": 5}], None),                               # cwd a string
+    ([{"argv": ["design"]}], None),                                         # both keys
+    ([{"argv": ["design"], "cwd": "C:/x", "extra": 1}], None),              # no other key
+    (_ALLOWED_THEN_BENCH, "bench run"),                                     # a command off the allow-list is refused; <ws> = the workspace
 ])
-def test_replay_refuses_a_log_line_that_cli_would_not_write(row, fake_repo, tmp_path, monkeypatch):  # T101: PLANE_BENCH_LOG content check
+def test_replay_refuses_a_log_line_that_cli_would_not_write(rows, why, fake_repo, tmp_path, monkeypatch):  # T101: PLANE_BENCH_LOG content check + allow-list refusal, and nothing is started
     task, ws, snap, log = _bench_ws(fake_repo, tmp_path)
     monkeypatch.setattr(bench.subprocess, "run", lambda *a, **k: pytest.fail("a command was started"))
-    _log_rows(log, row)
-    assert bench.replay(ws, snap, log) == ["the plane command log is unreadable; cannot replay"]
+    _log_rows(log, *[{**r, "cwd": str(ws)} if r.get("cwd") == "<ws>" else r for r in rows])
+    msgs = bench.replay(ws, snap, log)
+    if why is None:      # a malformed line: the log is unreadable
+        assert msgs == ["the plane command log is unreadable; cannot replay"]
+    else:                # a well-formed line whose command is off the allow-list
+        assert len(msgs) == 1 and why in msgs[0] and "not a command a bench run may use" in msgs[0], msgs
 
 
 def test_replay_refuses_a_log_inside_the_workspace(fake_repo, tmp_path):  # T101: PLANE_BENCH_LOG location check
@@ -421,17 +430,6 @@ def test_replay_fails_when_the_snapshot_changed_during_the_run(fake_repo, tmp_pa
     assert bench.replay(ws, snap, log, digest) == ["the pre-run snapshot changed during the run; cannot replay"]
     g = bench.grade(task, ws, fake_repo, snap, log, digest)
     assert g["passed"] is False and g["score"] == 0.0 and any("snapshot changed" in m for m in g["messages"]), g
-
-
-def test_replay_refuses_a_command_off_the_allow_list_and_runs_nothing(fake_repo, tmp_path, monkeypatch):
-    task, ws, snap, log = _bench_ws(fake_repo, tmp_path)
-    _log_rows(log, {"argv": ["design", "set", "designs/concept-a", "status", "--value", "x", "--why", "w"], "cwd": str(ws)},
-              {"argv": ["bench", "run", "--task", "mass-cut-10", "--agent", "design-engineer", "--model", "haiku"], "cwd": str(ws)})
-    def boom(*a, **k):
-        raise AssertionError("a command was started")
-    monkeypatch.setattr(bench.subprocess, "run", boom)
-    msgs = bench.replay(ws, snap, log)
-    assert len(msgs) == 1 and "bench run" in msgs[0] and "not a command a bench run may use" in msgs[0], msgs
 
 
 def test_replay_refuses_a_path_outside_the_workspace_and_runs_nothing(fake_repo, tmp_path, monkeypatch):
