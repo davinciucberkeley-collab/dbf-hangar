@@ -924,6 +924,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-B6 | `builder` | Haiku | U20.1-4 inspector (vendor link + claims) per `briefs/U20.1-4-inspector.md` | branch `std/u20-1-inspector` | brief pass check; CI green |
 | W35-B7 | `builder-plus` | Sonnet | U20.4 S2-2 fold verdict guards per `briefs/U20.4-S2-2-fold-verdict-guards.md` (D144) | branch `std/u20-4-s2-2` | brief pass check (count, no assert lost); CI minutes reported |
 | W35-B8 | `builder-plus` | Sonnet | U20.3-2 Pages builds branch views per `briefs/U20.3-2-pages-branches.md` | branch `std/u20-3-2-pages` | brief pass check; CI green |
+| W35-B9 | `builder-plus` | Sonnet | U20.3-3 viewer branch picker per `briefs/U20.3-3-viewer-branch-picker.md`, based on integration W35-2 (contains U20.2 + U20.1-4) | branch `std/u20-3-3-picker` | brief pass check; viewer net growth <= 35; CI green |
 | W35-B2 | `builder` | Haiku | (held at P369, launched at P370) U20.4 S2-1 CI layout per `briefs/U20.4-S2-1-ci-layout.md` (2a59a2f) | branch `std/u20-4-s2-1` | brief pass check; CI green; critical path reported |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
