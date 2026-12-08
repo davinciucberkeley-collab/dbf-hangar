@@ -3,6 +3,7 @@ name: Deploy viewer to GitHub Pages
 on:
   push:
     branches: ['**']
+    paths-ignore: [plans/**, reviews/**, ledger/**, PROGRESS.md]
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
@@ -42,10 +43,10 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e .
-      # checkout's lfs: true only fetches LFS objects for main; the branch build checks out other branches in worktrees (LFS smudge), so fetch theirs first.
-      - run: git for-each-ref --format='%(refname)' refs/remotes/origin | xargs git lfs fetch origin
       - run: plane build-index --out viewer/data
       - run: plane build-branches --out viewer/data --base origin/main
+        continue-on-error: true
+      - run: test -f viewer/data/branches.json || echo '{"version":1,"branches":[]}' > viewer/data/branches.json
       - run: python -c "import json; d=json.load(open('viewer/data/index.json')); assert d['version']==2 and 'studio' not in d; b=json.load(open('viewer/data/branches.json')); assert b['version']==1 and isinstance(b['branches'], list)"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

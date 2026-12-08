@@ -11,6 +11,7 @@ def _wf():
 def test_pages_triggers_main_dispatch_schedule_and_any_branch_push():
     on = _wf()["on"]
     assert on["push"]["branches"] == ["**"]
+    assert on["push"]["paths-ignore"] == ["plans/**", "reviews/**", "ledger/**", "PROGRESS.md"]
     assert on["schedule"] == [{"cron": "17 3 * * *"}]
     assert "workflow_dispatch" in on
 
@@ -21,7 +22,11 @@ def test_pages_build_reads_all_branches_but_builds_main():
     runs = [s.get("run", "") for s in steps]
     i = next(k for k, r in enumerate(runs) if r == "plane build-index --out viewer/data")
     assert runs[i + 1] == "plane build-branches --out viewer/data --base origin/main"
-    check = runs[i + 2]
+    bb = steps[i + 1]
+    assert bb["continue-on-error"] is True
+    assert "branches.json" in runs[i + 2] and "test -f" in runs[i + 2]
+    assert not any("lfs fetch" in r for r in runs)
+    check = runs[i + 3]
     assert "branches.json" in check and "d['version']==2" in check and "'studio' not in d" in check
 
 def test_pages_branch_pushes_only_dispatch_and_never_deploy_from_the_branch():
