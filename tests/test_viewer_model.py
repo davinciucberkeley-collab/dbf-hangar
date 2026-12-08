@@ -688,7 +688,7 @@ def _changelog(ddir):
 
 
 def test_apply_flow_on_one_studio(browser, studio_base):
-    """One Studio, one page: apply one part, then apply two parts (U20.4 S2-3; was two tests and two Studio starts)."""
+    """One Studio, one page: apply one part, apply two parts, then revert (U20.4 S2-3, U20.5 T202; was three tests and three Studio starts)."""
     page, errors, ddir = _studio_open(browser, studio_base)
     # --- apply one position: one changelog entry (was test_apply_writes_one_position_and_one_changelog_entry)
     plane_bytes, before, log0 = (ddir / "plane.yaml").read_bytes(), _positions(ddir), _changelog(ddir)
@@ -741,12 +741,12 @@ def test_apply_flow_on_one_studio(browser, studio_base):
     assert len(log) == len(log0) + 2
     assert {e["key"] for e in log[-2:]} == {"components[fin_l].position", "components[fin_r].position"}
     assert all(e["why"] == "fins 3 mm up" for e in log[-2:])
-    assert errors == []
-    page.close()
-
-
-def test_revert_leaves_the_file_byte_identical(browser, studio_base):
-    page, errors, ddir = _studio_open(browser, studio_base)
+    # --- revert leaves the file byte-identical (was test_revert_leaves_the_file_byte_identical).
+    # T202: after an apply the Studio re-checks the design and the viewer shows no model for a moment, so a move made now is
+    # refused or wiped and the apply bar (with Revert) stays hidden; wait for the reload first, as after the first apply.
+    _wait_studio_idle(studio_base)
+    page.wait_for_function(f"{VPJ}.state().pending === 0")
+    page.wait_for_function(f"{VPJ}.parts && Math.abs({VPJ}.parts.parts.find((p) => p.id === 'fin_l').position_mm[2] - {after['fin_l'][2]}) < 1e-3", timeout=60000)
     log_file = ddir / "CHANGELOG.yaml"
     plane_bytes = (ddir / "plane.yaml").read_bytes()
     log_bytes = log_file.read_bytes() if log_file.exists() else None
