@@ -1408,15 +1408,15 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope:** concept-a and concept-a-reborn BOM lines were verified 2026-11-14/15 (imported from DBF-Combined BOM-A.csv); the 30-day limit (`bom_verified_max_age_days`) makes them blocking FAILs on 2026-12-15 UTC after the U20.6 flip, turning main red without a commit. A scout opens each line's vendor URL and records what the page shows (item matches `part_number`, price, in stock); a design-engineer records `plane bom verify` only for lines the page confirms, and changes a unit cost with `plane design set` where the price moved. Lines a page cannot confirm stay as they are and are listed for Dillon (T79). Designs-only; the limit is not changed; concept-a's keeper (Dillon) is told in the ledger.
 
 - [x] **Step 1: Vendor check** (scout): `u20.8/bom-check.md`, one row per line *(W35-S2 978d5b4: concept-a 14 confirmed, 6 price moved, 5 unconfirmed, 1 blocked; reborn 10, 3, 3, 1; D158)*
-- [ ] **Step 2: Record** (design-engineer), designs-only branch, baselines refreshed only if they change *(blocked on a CLI guard; U20.8-1 `bom verify --reverify` merged 18518bf (W35-B18, W35-R 18 ACCEPT, D159); W35-D1 resumes)*
-- [ ] **Step 3: Review** (reviewer); merge before 12-14
+- [x] **Step 2: Record** (design-engineer), designs-only branch, baselines refreshed only if they change *(W35-D1: 33 lines re-verified (webfetch), 8 prices updated, baselines unchanged; W35-B21 two pinned totals; merged ede9019; earlier blocked on a CLI guard: U20.8-1 `bom verify --reverify` merged 18518bf (W35-B18, W35-R 18 ACCEPT, D159); W35-D1 resumes)*
+- [x] **Step 3: Review** (reviewer); merge before 12-14 *(W35-R 19 REOPEN (method), 19b, 19c ACCEPT; merged ede9019 on 12-08; 10 unconfirmed/blocked lines stay with Dillon (T79), T204 on 12-15)*
 
 ### Unit U20.9: Post-flip follow-ups (T205; W35-R 14 note)
 
 **Scope:** T205: `tests/test_viewer_model.py::test_apply_flow_on_one_studio` timed out once on CI ubuntu (run 48011676445) after the flip and the aero extra, while main passed; diagnose (check-job time with aerosandbox vs the 30 s waits) and fix the wait or the job without sleeps. W35-R 14 non-blocking 1: add `COM0` and `LPT0` to the Windows reserved slugs in `core/hangar/branches.py`, extending the existing slug test. Tests flat or down.
 
 - [x] **Step 1: Brief** (tactician, with the T205 diagnosis) *(W35-T7 ec05275: T205 is a real viewer race (stale keepNext snapshot brings applied moves back as pending), aerosandbox only widened the window; Part A hard, Part B easy; D160)*
-- [ ] **Step 2: Build** (builder) and review; merge
+- [x] **Step 2: Build** (builder) and review; merge *(Part A T205 viewer race W35-B19, W35-R 20 ACCEPT; Part B slugs W35-B20, W35-R 21 ACCEPT; merged ede9019)*
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 

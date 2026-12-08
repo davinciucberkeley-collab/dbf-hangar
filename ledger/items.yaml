@@ -7812,13 +7812,13 @@ items:
     text: 'Before 2026-12-15 UTC: re-verify concept-a and concept-a-reborn BOM lines (verified 11-14/15, 30-day limit) with plane bom verify in a designs-only change and refresh their baselines; otherwise main CI goes red on 12-15 (D157)'
     source: reviews/2026-12-07-w35.md section 17
     owner: conductor
-    status: open
+    status: done
     due: '2026-12-14'
     units:
       - U20.8
-    evidence: ''
+    evidence: ede9019
     decided_in: ''
-    updated: '2026-12-07'
+    updated: '2026-12-08'
   - id: D158
     kind: decision
     text: 'D158: U20.8 re-verify only CONFIRMED and PRICE-MOVED BOM lines (costs updated, b05 stays 0.0); UNCONFIRMED/BLOCKED go to Dillon (T79); if still stale on 12-15 a designs-only baseline refresh records them (T204)'
@@ -7857,11 +7857,11 @@ items:
     text: 'Flaky: tests/test_viewer_model.py::test_apply_flow_on_one_studio timed out (Page.wait_for_function 30 s) on ubuntu shard 1 of integration W35-6 run 48011676445 while main c88dea2 passed the same test; likely the post-apply idle wait (U20.5 T202) is slower now that CI installs aerosandbox (D156); measure the check-job time and fix the wait or the job, not by sleeping'
     source: gh run 48011676445
     owner: conductor
-    status: open
+    status: done
     due: ''
     units:
       - U20.9
-    evidence: ''
+    evidence: ede9019
     decided_in: ''
     updated: '2026-12-08'
   - id: D160
