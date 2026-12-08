@@ -18,7 +18,7 @@ from .geom import overlay
 from .ids import ID_RE
 from .index import design_entry, error_entry, dumps
 
-FILE_KEYS = ("glb", "scorecard", "rows", "mass", "parts", "mechanisms", "fea", "bom", "claims")
+FILE_KEYS = ("glb", "scorecard", "rows", "mass", "parts", "mechanisms", "fea", "bom", "claims", "build")
 
 
 def _git(repo, *args) -> str:

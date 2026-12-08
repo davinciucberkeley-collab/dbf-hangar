@@ -1086,6 +1086,43 @@ def test_bom_budget_mode_ties_rows_to_parts(browser, pages_base):
     page.close()
 
 
+def test_build_mode_shows_parts_up_to_the_stage(browser, pages_base):
+    build = {"design": "mech-good", "stages": [
+        {"step": 1, "id": "A1", "title": "Body", "line": "Fit the body.", "check": "Level", "tool": "epoxy", "parts": ["body"]},
+        {"step": 2, "id": "A2", "title": "Wing", "line": None, "check": None, "tool": None, "parts": ["wing"]}]}
+
+    def index(route):
+        r = route.fetch()
+        j = r.json()
+        for d in j["designs"]:
+            if d["id"] == "mech-good":
+                d["build"] = "mech-good.build.json"
+        route.fulfill(response=r, json=j)
+
+    page = browser.new_page()
+    errors = collect(page)
+    page.route("**/data/index.json", index)
+    page.route("**/data/mech-good.build.json", lambda route: route.fulfill(json=build))
+    page.goto(pages_base + "#m=build&d=mech-good")
+    _ready(page, "build")
+    assert page.locator("canvas").count() == 1 and page.locator("#vp-build canvas").count() == 1
+    assert page.locator('[data-testid="build-stage"]').count() == 2
+    assert "Fit the body." in page.inner_text('[data-testid="build-stage"][data-step="1"]')
+    assert "Level" in page.inner_text('[data-testid="build-stage"][data-step="1"]')
+    assert "Stage 1 of 2" in page.inner_text('[data-testid="build-current"]')
+    page.wait_for_function("(() => { const s = window.planeViewer.vp.state(); return s.hidden.join() === 'wing' && s.selection.join() === 'body'; })()")
+    page.click('[data-testid="build-stage"][data-step="2"]')
+    page.wait_for_function("(() => { const s = window.planeViewer.vp.state(); return s.hidden.length === 0 && s.selection.join() === 'wing'; })()")
+    assert "Stage 2 of 2" in page.inner_text('[data-testid="build-current"]')
+    assert page.locator('[data-testid="build-stage"].active').get_attribute("data-step") == "2"
+    page.click('[data-testid="build-prev"]')
+    page.wait_for_function("window.planeViewer.vp.state().hidden.join() === 'wing'")
+    page.fill('[data-testid="build-slider"]', "1")
+    page.wait_for_function("window.planeViewer.vp.state().hidden.length === 0")
+    assert errors == []
+    page.close()
+
+
 def test_inspector_shows_vendor_link_and_claims(browser, pages_base):
     bom = {"design": "mech-good", "rows": [{"id": "p01", "supplier": "Acme", "url": "https://example.com/wing", "component_ids": ["wing"]}]}
     claims = {"design": "mech-good", "claims": [{"id": "CL-1", "title": "Wing holds", "status": None, "parts": ["wing"]}]}
@@ -1154,7 +1191,7 @@ def test_old_hashes_still_open_the_right_mode(browser, pages_base):
         page.wait_for_selector(f"#mode-{mode}[data-ready]", state="attached", timeout=60000)
         assert page.evaluate("document.body.dataset.mode") == mode, hash_
     names = page.locator("#modes button").all_inner_texts()
-    assert names == ["Design", "Analysis", "BOM/Budget", "Ledger"]
+    assert names == ["Design", "Analysis", "BOM/Budget", "Build", "Ledger"]
     assert errors == []
     page.close()
 

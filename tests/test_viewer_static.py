@@ -30,7 +30,7 @@ pytestmark = pytest.mark.slow
 REPO = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).parent / "fixtures"
 CDN = "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
-MODES = ["designs", "compare", "stress", "bom", "ledger"]
+MODES = ["designs", "compare", "stress", "bom", "build", "ledger"]
 
 
 class _Server(ThreadingHTTPServer):
@@ -155,7 +155,7 @@ def test_pages_build_has_no_edit_controls(browser, pages_base, studio_base):
     page.goto(pages_base)
     page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
     assert page.locator("[data-edit]").count() == 0
-    assert page.locator("#modes button").count() == 4
+    assert page.locator("#modes button").count() == 5
     assert "studio" not in page.evaluate("fetch('data/index.json').then(r => r.json())")
     assert not any("modes/edit.js" in u for u in requests)
     assert page.locator('[data-testid="btn-edit"], [data-testid="btn-validate"], [data-testid="btn-propose"], [data-testid="save"]').count() == 0

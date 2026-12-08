@@ -229,3 +229,35 @@ def test_claims_key_in_entries(tmp_path):
     import hangar.index as index_mod
     assert index_mod.design_entry(_tailsitter(), tmp_path)["claims"] is None
     assert index_mod.error_entry("x", "boom")["claims"] is None
+    assert index_mod.design_entry(_tailsitter(), tmp_path)["build"] is None
+    assert index_mod.error_entry("x", "boom")["build"] is None
+
+
+# U20.1-5-1: <id>.build.json, the build stages read from assembly.sequence (Build mode)
+
+def test_build_json_stages():
+    from types import SimpleNamespace as NS
+    import hangar.index as index_mod
+    comps = [{"id": "wing", "geometry": {"box": [1, 1, 1]}}, {"id": "bolt", "geometry": {"point_mass": {"distributed": True, "reason": "x"}}}]
+    d = NS(data={"id": "t", "assembly": {"sequence": [{"step": 2, "add": ["bolt"], "note": "proxies"}, {"step": 1, "add": ["wing", "gone"], "tool": "epoxy", "note": "A1: Wing core | ShopBot the core. | Check: straight"}]}}, components=comps)
+    assert index_mod.build_json(d) == {"design": "t", "stages": [{"step": 1, "id": "A1", "title": "Wing core", "line": "ShopBot the core.", "check": "straight", "tool": "epoxy", "parts": ["wing"]}]}
+    d.data["assembly"]["sequence"][1]["note"] = "A2: Spar through the core"
+    s = index_mod.build_json(d)["stages"][0]
+    assert s["id"] == "A2" and s["title"] == "Spar through the core" and s["line"] is None and s["check"] is None
+    d.data["assembly"]["sequence"][1]["note"] = "mass proxies stuff"
+    s = index_mod.build_json(d)["stages"][0]
+    assert s["id"] is None and s["title"] == "mass proxies stuff"
+    assert index_mod.build_json(NS(data={"id": "t"}, components=comps)) is None
+    from hangar.design import load_design, DESIGNS_DIR
+    r = index_mod.build_json(load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml"))
+    assert len(r["stages"]) == 43
+    assert r["stages"][0]["id"] == "A1"
+    assert r["stages"][0]["parts"][0] == "wng-001"
+    assert r["stages"][2]["id"] == "A2" and r["stages"][2]["parts"] == ["wng-002"]
+    assert all(s["parts"] for s in r["stages"])
+    # U20.1-5-3: concept-a-reborn stage text from DBF-Combined a_build_steps.py e7170de (D164)
+    assert r["stages"][0]["title"] == "Wing core on the bench"
+    assert r["stages"][0]["line"].startswith("ShopBot the S5010 core")
+    assert r["stages"][0]["check"].startswith("Core straight within 1 mm")
+    assert r["stages"][0]["tool"].startswith("ShopBot CNC")
+    assert all(s["line"] and s["check"] and s["tool"] for s in r["stages"])
