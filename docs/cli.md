@@ -922,6 +922,7 @@ Writes files.
 Commands that are not registry operations (old forms and CLI-only commands):
 
 - `plane baseline`: Known-failure baselines: CI fails only on regressions.
+- `plane build-branches`: Build a read-only view of every branch that changes designs/ (branches.json + branches/<slug>/index.json).
 - `plane build-index`: Export glb, scorecard and mass for every design (or only the --design ones), then write index.json.
 - `plane export`: Export PATH to glb, stl, json, mjcf or mjcf-kinematic.
 - `plane import`: Import a design from another project.
