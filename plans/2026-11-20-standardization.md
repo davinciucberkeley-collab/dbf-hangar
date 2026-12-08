@@ -1317,23 +1317,23 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Merge map** (advisor): `u20.1/merge-map.md`, one row per feature of the three tools: where it lives, what it becomes, what is deleted; questions for Dillon and Vaibhav marked. *(W35-A1: 32 rows; 5 modes Design, Analysis, BOM/Budget, Build, Ledger (D140); Updates mode deleted (D141); 5 briefs, 2 and 5 blocked on Dillon/Vaibhav (D142, T198, T199); Q-D2 note: hangar already has concept-a-reborn at D-264 (PR 15), the Explorer is at D-267)*
 - [ ] **Step 2: Briefs** (tactician) from the map, one per mode. *(W35-T1 c0b0840: brief 1 shell subtract (easy), 3 = U20.2 BOM/Budget (hard), 4 inspector (easy); briefs 2 stress route and 5 Build wait on T199/T198 (D142))*
-- [ ] **Step 3: Build** (builder / builder-plus), one brief at a time. *(brief 1 shell subtract merged ef76952 (W35-B1, one REOPEN: two doc lines))*
+- [ ] **Step 3: Build** (builder / builder-plus), one brief at a time. *(brief 1 shell subtract merged ef76952 (W35-B1, one REOPEN: two doc lines)); brief 3 = U20.2 BOM/Budget merged 7fc88bb (W35-B3)*
 - [ ] **Step 4: Review** (reviewer); Tristan, Dillon and Vaibhav try it.
 
 ### Unit U20.2: BOM and budget mode (R54; I10, I11, I12)
 
 **Scope (Douglas 12-02 [36:41]-[38:14]):** the BOM tied to the 3D parts (click a row and the part highlights; click a part and its row and cost show); a budget view that colours the plane by cost; totals per subsystem against the $2,000 cap; the cost of one minimum build (MVP) and how many build attempts the budget allows when printed parts are re-made and motors and electronics re-used.
 
-- [ ] **Step 1: Brief** (tactician)
-- [ ] **Step 2: Build** (builder)
-- [ ] **Step 3: Review** (reviewer)
+- [x] **Step 1: Brief** (tactician) *(W35-T1 c0b0840; colour-by-cost later, D147)*
+- [x] **Step 2: Build** (builder) *(W35-B3 builder-plus, merged 7fc88bb via integration W35-1; concept-a-reborn $1,418.74, 2 attempts)*
+- [x] **Step 3: Review** (reviewer) *(W35-R 3 ACCEPT)*
 
 ### Unit U20.3: Each person's design in the one tool (R56, R25; T197, I8, I17; D135)
 
 **Scope (Douglas 12-02 [34:47], [56:35]; Tristan [55:38]):** each teammate works on their own branch and role; Studio opens any teammate's branch read-only and compares it with main; one keeper per design merges (R25). The public Pages build (https://davinciucberkeley-collab.github.io/dbf-hangar/) shows the same read-only explorer so anyone can look at the plane without installing.
 
 - [x] **Step 1: Recon and brief** (recon, then tactician) *(recon W35-X1: `u20.3/recon.md`, A + D ranked first (D148); briefs W35-T3 f6bd6c0: 1 build-branches (hard, first), 2 Pages (hard, after 1; kick job dispatches pages on main), 3 viewer picker (hard, after U20.2 + U20.1-4), 4 Studio /api/branches (easy, after 1 + 3))*
-- [ ] **Step 2: Build** (builder-plus)
+- [ ] **Step 2: Build** (builder-plus) *(U20.3-1 build-branches merged 7fc88bb (W35-B5, one REOPEN: slug guard))*
 - [ ] **Step 3: Review** (reviewer)
 
 ### Unit U20.4: Subtract: fewer tests, faster CI, conflicts surfaced (R48, R50, R51, R47; I5, I6)
@@ -1342,7 +1342,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Audit** (advisor): `u20.4/test-audit.md`: overlapping tests, slowest jobs, what a change-scoped run would skip, conflicts found in the ledger. *(W35-A2: critical path 20-25 min = windows shard 1 + serial baseline step; time is duplicated whole-design validation and per-test Studio/browser setup, not per-bug tests; 2,057 items; briefs S2-1 CI layout, S2-2 fold verdict guards, S2-3 viewer fixture sharing, S2-4 R50 rule + per-bug folds, S2-5 scoped selection last; D143-D146)*
 - [x] **Step 2: Briefs** (tactician) *(W35-T2 2a59a2f: S2-1 CI layout (easy, first), S2-2 fold verdict guards (hard, after S2-1), S2-3 viewer fixtures (hard, after S2-1, U20.1-1, U20.1-4; page sharing not viable, folds only), S2-4 R50 rule + folds (hard, any time); S2-5 deferred (D143))*
-- [ ] **Step 3: Build** (builder) *(S2-4 merged 3e27e48 (W35-B4))*
+- [ ] **Step 3: Build** (builder) *(S2-4 merged 3e27e48 (W35-B4); S2-1 merged 7fc88bb (W35-B2))*
 - [ ] **Step 4: Review** (reviewer)
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
