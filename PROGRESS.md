@@ -35,17 +35,15 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 
 | owner | open | next due |
 |---|---|---|
-| Dillon | 32 | 2026-11-28 |
-| James | 2 | 2026-11-29 |
-| Tristan | 14 | 2026-11-27 |
+| Dillon | 31 | 2026-12-08 |
+| James | 1 | 2026-12-08 |
+| Tristan | 13 | 2026-11-28 |
 | Vaibhav | 2 | - |
 | conductor | 30 | 2026-12-08 |
-| (unassigned) | 28 | 2026-11-25 |
+| (unassigned) | 27 | - |
 
 ### Open items for teammates
 
-- T139 (Dillon, due 2026-11-28): Import concept-a from DBF-Combined origin/redesign/v1 as designs/concept-a-reborn via a PR, plus...
-- T2 (James, due 2026-11-29): James: harness install test (plan 6b) [triage 2026-11-21: James runs the harness install by 11-29;...
 - T63 (Dillon, due 2026-12-08): concept-a: 38 PETG parts assigned to jacobs-fdm, whose standard lists PLA only; confirm PETG at...
 - T64 (Dillon, due 2026-12-08): concept-a: CA (including foam-safe CA) declared on XPS fin fairings E-FIN-05..08 and 13..16;...
 - T65 (Dillon, due 2026-12-08): concept-a: torsion-mode damping behind CL-A-VIB-GM and VIB-GM-SHIFT is unstated and unsourced (zeta...
@@ -54,7 +52,9 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 - T73 (Dillon, due 2026-12-08): concept-a drop test: E-MEC-05 1.2 N and E-MEC-10 1.3 N peak vs 0.7 N rating (T2.sim_drop_loads...
 - T74 (Dillon, due 2026-12-08): concept-a drop test: E-WNG-20 1.8 N and E-WNG-21 1.8 N vs 1.4 N rating (T2.sim_drop_loads FAIL,...
 - T75 (Dillon, due 2026-12-08): concept-a T2.sim_rest FAIL: tailsitter tips 81 deg on its gear; widen the gear footprint or lower...
-- and 26 more in `ledger/items.yaml`
+- T76 (Dillon, due 2026-12-08): concept-a T3.static_margin FAIL 16.4% MAC (CG x=21 mm); move CG or confirm the target band
+- T77 (Dillon, due 2026-12-08): concept-a harnesses e-hrn-01 and e-hrn-14 have no gauge_awg (T7.electrical_rating WARN); set gauge...
+- and 24 more in `ledger/items.yaml`
 
 ## Units by wave
 
@@ -250,9 +250,9 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | kind | open | done | dropped | superseded | decided | total |
 |---|---|---|---|---|---|---|
 | ruling | 10 | 36 | 9 | 1 | 0 | 56 |
-| task | 63 | 126 | 9 | 3 | 0 | 201 |
+| task | 60 | 127 | 11 | 3 | 0 | 201 |
 | idea | 20 | 0 | 4 | 0 | 0 | 24 |
-| decision | 15 | 0 | 0 | 4 | 389 | 408 |
+| decision | 14 | 0 | 0 | 4 | 390 | 408 |
 
 ## Overdue
 

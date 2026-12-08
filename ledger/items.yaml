@@ -630,13 +630,13 @@ items:
     text: 'James: harness install test (plan 6b) [triage 2026-11-21: James runs the harness install by 11-29; else CI install test is the evidence, tester run moves to v1.1 (D31)]'
     source: plan 6b
     owner: James
-    status: open
+    status: dropped
     due: '2026-11-29'
     units:
       - U4.1
     evidence: ''
-    decided_in: ''
-    updated: '2026-11-21'
+    decided_in: D31 (tester run moved to v1.1; CI install test is the evidence)
+    updated: '2026-12-07'
   - id: D11
     kind: decision
     text: 'Who turns an unknown component type into a SKIP instead of a T0.schema FAIL (Review Focus #1)?'
@@ -5195,12 +5195,12 @@ items:
     text: "DaVinci hookup prep (R29, D3): get API access details (who, which account, endpoint/docs, Claude connector?) and a pointer to DaVinci's test suite; then a scout documents the API and the test list in knowledge/ so a plan unit (adapter push/pull + call DaVinci tests as hangar check rows) can be written. May start before Dec 2"
     source: Tristan, P253, 2026-11-24
     owner: Tristan
-    status: open
+    status: dropped
     due: '2026-11-27'
     units: []
     evidence: ''
-    decided_in: ''
-    updated: '2026-11-24'
+    decided_in: 'D139 (Tristan P367: DaVinci work out of hangar scope)'
+    updated: '2026-12-07'
   - id: T138
     kind: task
     text: 'Split conventional tail: the rudder passes through the elevator (T1.interference FAIL 171 mm3); add an elevator cut-out (or rudder notch) option in tail_surfaces before a design uses both pieces'
@@ -5228,12 +5228,12 @@ items:
     text: Import concept-a from DBF-Combined origin/redesign/v1 as designs/concept-a-reborn via a PR, plus decisions D-212..D-261 and the DaVinci reconnect record (D84); follow the guide the conductor sends
     source: D84, 2026-11-24
     owner: Dillon
-    status: open
+    status: done
     due: '2026-11-28'
     units: []
-    evidence: ''
+    evidence: bf2237d
     decided_in: ''
-    updated: '2026-11-24'
+    updated: '2026-12-07'
   - id: T140
     kind: task
     text: Add a sourced or pending criterion for 'every servo drives a mechanism' to standards/ and point T6.servo_undriven at it (it cites mechanism_ratio_tol today)
@@ -7108,10 +7108,10 @@ items:
     text: How many agents at once?
     source: plan §3
     owner: ''
-    status: open
+    status: decided
     due: '2026-11-25'
     units: []
-    evidence: ''
+    evidence: 'Tristan P370: launch several agents (was 2 at P368)'
     decided_in: ''
     updated: '2026-12-07'
   - id: D100
