@@ -3441,11 +3441,11 @@ items:
     text: 'U3.6 follow-ups (non-blocking): T3.endurance drops hover phase when no motor gives upward thrust and can PASS on cruise alone; test_standards_referenced passes deadline and transport_box_mm on name collisions; T7 pack/connector rows cite wire_ampacity_a but judge electrical_rating_min_ratio; test_validate tolerance accepts any report-only row; U3.6c test_collection_pairs_are_atomic passes on base code (add schema-message assertion) [triage 2026-11-21: Non-blocking bundle of six U3.6/U3.6c follow-ups]'
     source: reviews/2026-11-21-w3.md U3.6, U3.6c
     owner: conductor
-    status: open
+    status: done
     due: '2026-12-15'
     units:
       - U20.10
-    evidence: ''
+    evidence: a483813
     decided_in: ''
     updated: '2026-12-08'
   - id: T39
@@ -3571,11 +3571,11 @@ items:
     text: "U3.6e follow-ups (non-blocking): T6 jam check still uses the declared ratio (a design can pass T6.mechanism at +-35 while the real linkage hits the elevon stop at about +-16; T6.ratio catches it); reconcile program.yaml#physics_pass wording with the T6.link 'not checked (pinned by declared link)' WARN; ratio check is small-angle only [triage 2026-11-21: Non-blocking]"
     source: reviews/2026-11-21-w3.md U3.6e (W3-R2)
     owner: conductor
-    status: open
+    status: done
     due: '2026-12-15'
     units:
       - U20.10
-    evidence: ''
+    evidence: a483813
     decided_in: ''
     updated: '2026-12-08'
   - id: D26
@@ -6470,11 +6470,11 @@ items:
     text: 'design new: default template is the archived example-tailsitter-wing and copies inherit its CHANGELOG (only entry: retired); default to a live template and do not copy the source CHANGELOG; dedupe _copy_live_example in tests and assert its substitution'
     source: reviews/2026-11-25-w34b.md 40
     owner: conductor
-    status: open
+    status: done
     due: ''
     units:
       - U20.10
-    evidence: ''
+    evidence: a483813
     decided_in: ''
     updated: '2026-12-08'
   - id: R41
