@@ -6402,15 +6402,15 @@ items:
     updated: '2026-12-08'
   - id: T185
     kind: task
-    text: 'concept-a-test-refactor: ES3054HV servos stand upright and protrude 7.7 mm below / 2.5 mm above the wing skin (T167/D131 placement); lay them on their side (13 mm vertical, shaft spanwise, fits 16.5 mm local thickness), regenerate the linkages with add-linkage and re-measure throws'
+    text: 'concept-a-test-refactor: ES3054HV servos stand upright and protrude 7.7 mm below / 2.5 mm above the wing skin (T167/D131 placement); lay them on their side (13 mm vertical, shaft spanwise, fits 16.5 mm local thickness), regenerate the linkages with add-linkage and re-measure throws [design is status: retired; no active design to change (conductor 2026-12-08)]'
     source: reviews/2026-11-25-w34b.md 39
     owner: conductor
-    status: open
+    status: dropped
     due: ''
     units: []
     evidence: ''
-    decided_in: ''
-    updated: '2026-12-01'
+    decided_in: designs/concept-a-test-refactor/plane.yaml
+    updated: '2026-12-08'
   - id: I3
     kind: idea
     text: "Gate proposal: WARN when an internal part (servo, battery, avionics) stands proud of its host's skin; no standards criterion covers it today"
