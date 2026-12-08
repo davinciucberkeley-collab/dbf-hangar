@@ -6855,10 +6855,10 @@ items:
     text: A build console is needed that can sync each person's login.
     source: transcript 12-02 [56:35] Douglas
     owner: ''
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 19c8cd7
     decided_in: ''
     updated: '2026-12-07'
   - id: I17
@@ -7717,5 +7717,27 @@ items:
     due: ''
     units: []
     evidence: ''
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D150
+    kind: decision
+    text: 'D150: designs-only scoped runs add every test file whose text names a changed design id (selector, run time); scoped runs feedback only (T151)'
+    source: reviews/2026-12-07-w35.md section 12
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-07'
+  - id: D151
+    kind: decision
+    text: 'D151: validate and baseline run with if: always() and fail when the scope job did not succeed, so a failed scope never counts as passing required checks'
+    source: reviews/2026-12-07-w35.md section 12
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
     decided_in: ''
     updated: '2026-12-07'

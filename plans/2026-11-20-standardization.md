@@ -432,6 +432,8 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D147 | U20.2 brief (W35-T1) leaves out the colour-by-cost view in the unit scope | build the priced BOM/Budget mode first; colour-by-cost becomes a later step reusing colour-by-status (U19.1 B6b), only if Tristan asks | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 | D148 | U20.3 approach (recon W35-X1) | A + D: `plane build-branches` writes `branches.json` + per-branch `index.json` (reusing `design_entry`); Pages builds it on every push and nightly; local Studio serves the same shape from git; branch views are read-only; GLBs only for designs a branch changes; no keeper enforcement yet (branch protection stays deferred, I4) | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
 | D149 | U20.3-2 review W35-R 6: LFS pre-fetch and Pages robustness | no LFS pre-fetch (on-demand smudge, per-branch error); `build-branches` step is non-fatal with an empty `branches.json` fallback so main always deploys; Pages push trigger ignores plans/reviews/ledger/PROGRESS | Tristan | 12-07 | decided (default, conductor 2026-12-07) |
+| D150 | U20.4 S2-5 review W35-R 12: designs-only scoped runs skip tests that pin numbers on a named design | the selector adds every `tests/test_*.py` whose text contains a changed design id (`designs/<id>/`), computed at run time, not a hand list; scoped runs stay feedback only (T151) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
+| D151 | U20.4 S2-5 review W35-R 12: a failed `scope` job skips the required checks, which branch protection counts as passing | `validate` and `baseline` run with `if: ${{ !cancelled() }}` (not `always()`, W35-R 12b) and fail at once when `scope` did not succeed | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -1342,8 +1344,8 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope (Douglas 12-02 [34:47], [56:35]; Tristan [55:38]):** each teammate works on their own branch and role; Studio opens any teammate's branch read-only and compares it with main; one keeper per design merges (R25). The public Pages build (https://davinciucberkeley-collab.github.io/dbf-hangar/) shows the same read-only explorer so anyone can look at the plane without installing.
 
 - [x] **Step 1: Recon and brief** (recon, then tactician) *(recon W35-X1: `u20.3/recon.md`, A + D ranked first (D148); briefs W35-T3 f6bd6c0: 1 build-branches (hard, first), 2 Pages (hard, after 1; kick job dispatches pages on main), 3 viewer picker (hard, after U20.2 + U20.1-4), 4 Studio /api/branches (easy, after 1 + 3))*
-- [ ] **Step 2: Build** (builder-plus) *(U20.3-1 build-branches merged 7fc88bb (W35-B5, one REOPEN: slug guard); U20.3-2 Pages merged 0c14201 (W35-B8, one REOPEN: LFS step); U20.3-3 viewer picker merged 79cf6ba (W35-B9); U20.3-4 Studio route ACCEPT W35-R 11b, merging via integration W35-3)*
-- [ ] **Step 3: Review** (reviewer)
+- [x] **Step 2: Build** (builder-plus) *(U20.3-1 build-branches merged 7fc88bb (W35-B5, one REOPEN: slug guard); U20.3-2 Pages merged 0c14201 (W35-B8, one REOPEN: LFS step); U20.3-3 viewer picker merged 79cf6ba (W35-B9); U20.3-4 Studio route merged 19c8cd7 (W35-B10, one REOPEN + one CI fix: route list))*
+- [x] **Step 3: Review** (reviewer) *(W35-R 5b, 6b, 9, 11b ACCEPT; merged 7fc88bb, 0c14201, 79cf6ba, 19c8cd7; R25 stays open: needs a live propose round with Dillon)*
 
 ### Unit U20.4: Subtract: fewer tests, faster CI, conflicts surfaced (R48, R50, R51, R47; I5, I6)
 
@@ -1351,7 +1353,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Audit** (advisor): `u20.4/test-audit.md`: overlapping tests, slowest jobs, what a change-scoped run would skip, conflicts found in the ledger. *(W35-A2: critical path 20-25 min = windows shard 1 + serial baseline step; time is duplicated whole-design validation and per-test Studio/browser setup, not per-bug tests; 2,057 items; briefs S2-1 CI layout, S2-2 fold verdict guards, S2-3 viewer fixture sharing, S2-4 R50 rule + per-bug folds, S2-5 scoped selection last; D143-D146)*
 - [x] **Step 2: Briefs** (tactician) *(W35-T2 2a59a2f: S2-1 CI layout (easy, first), S2-2 fold verdict guards (hard, after S2-1), S2-3 viewer fixtures (hard, after S2-1, U20.1-1, U20.1-4; page sharing not viable, folds only), S2-4 R50 rule + folds (hard, any time); S2-5 deferred (D143))*
-- [ ] **Step 3: Build** (builder) *(S2-4 merged 3e27e48 (W35-B4); S2-1 merged 7fc88bb (W35-B2); S2-2 merged 0c14201 (W35-B7); S2-3 ACCEPT W35-R 10, merging via integration W35-3; S2-5 brief W35-T4 18e27c3)*
+- [ ] **Step 3: Build** (builder) *(S2-4 merged 3e27e48 (W35-B4); S2-1 merged 7fc88bb (W35-B2); S2-2 merged 0c14201 (W35-B7); S2-3 merged 19c8cd7 (W35-B11); S2-5 brief W35-T4 18e27c3, build W35-B12 REOPEN W35-R 12 (D150, D151))*
 - [ ] **Step 4: Review** (reviewer)
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)

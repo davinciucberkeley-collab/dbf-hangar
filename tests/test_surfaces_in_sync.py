@@ -22,7 +22,7 @@ EXAMPLE = design_mod.DESIGNS_DIR / "example-tailsitter-wing"
 HANDWRITTEN_TOOLS = {"save_design", "get_schema", "get_standards", "list_structural_parts"}
 STUDIO_ONLY_ROUTES = {"/api/ping", "/api/state", "/api/fea", "/api/fea-file", "/api/design", "/api/export",
                       "/api/check", "/api/check-all", "/api/import-dbf",
-                      "/api/fea-setup", "/api/rescan"}
+                      "/api/fea-setup", "/api/rescan", "/api/branches"}
 
 
 def _mcp():

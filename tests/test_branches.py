@@ -1,9 +1,11 @@
-import json, subprocess, types
+import json, subprocess, threading, time, types, urllib.request
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 import pytest, yaml
 from click.testing import CliRunner
 import hangar.branches as br
 import hangar.cli as cli_mod
+from hangar import studio
 
 
 def _git(cwd, *args):
@@ -183,3 +185,59 @@ def test_build_branches_cli(repo, tmp_path, stubs):
     assert [b["ref"] for b in json.loads((out / "branches.json").read_text())["branches"]] == ["feat/x"]
     result = CliRunner().invoke(cli_mod.cli, ["build-branches", "--out", str(out), "--repo", str(repo), "--base", "nope"])
     assert result.exit_code != 0 and "nope" in result.output
+
+
+@pytest.fixture
+def studio_env(clone, tmp_path, monkeypatch):
+    (tmp_path / "designs").mkdir()
+    monkeypatch.setattr(studio, "DESIGNS_DIR", tmp_path / "designs")
+    monkeypatch.setattr(studio, "STUDIO_DIR", tmp_path / ".studio")
+    monkeypatch.setattr(studio, "DATA_DIR", tmp_path / ".studio" / "data")
+    monkeypatch.setattr(studio, "CACHE_FILE", tmp_path / ".studio" / "cache.json")
+    monkeypatch.setattr(studio, "REPO_ROOT", clone)
+    return clone
+
+
+def _wait(st, job, secs=60):
+    t0 = time.time()
+    while time.time() - t0 < secs:
+        j = next(x for x in st.jobs if x["id"] == job["id"])
+        if j["state"] in ("done", "error"):
+            return j
+        time.sleep(0.05)
+    raise AssertionError("branches job did not finish")
+
+
+def test_studio_branches_job_builds_into_the_data_dir_and_cleans_up(studio_env, tmp_path, stubs):
+    st = studio.Studio()
+    j = _wait(st, st.submit("branches", "", "Update branch views"))
+    assert j["state"] == "done", j
+    assert j["message"] == "1 branch view(s)"
+    data = json.loads((studio.DATA_DIR / "branches.json").read_text())
+    assert [b["ref"] for b in data["branches"]] == ["feat/x"]
+    assert (studio.DATA_DIR / "branches" / "feat-x" / "index.json").is_file()
+    assert list((tmp_path / ".studio" / "branch-work").iterdir()) == []
+    assert _git(studio_env, "worktree", "list").strip().count("\n") == 0
+    stubs.clear()
+    j = _wait(st, st.submit("branches", "", "Update branch views"))
+    assert j["state"] == "done" and stubs == []          # tip and base unchanged: nothing rebuilt
+
+
+def test_studio_branches_route_queues_a_job(studio_env, stubs):
+    st = studio.Studio()
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), studio.make_handler(st))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def post():
+        req = urllib.request.Request(f"http://127.0.0.1:{httpd.server_port}/api/branches", data=b"{}", method="POST",
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read())
+    try:
+        a = post()
+        assert a["kind"] == "branches" and a["label"] == "Update branch views"
+        assert _wait(st, a)["state"] == "done"
+        assert post()["id"] != a["id"]                    # a finished job does not block a new one
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
