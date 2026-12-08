@@ -257,6 +257,27 @@ def build_index_cmd(out_dir, wanted, with_archived):
     click.echo(str(out / "index.json"))
 
 
+@cli.command("build-branches")
+@click.option("--out", "out_dir", type=click.Path(file_okay=False), required=True,
+              help="Directory to write branches.json and branches/<slug>/ into.")
+@click.option("--repo", "repo_dir", type=click.Path(file_okay=False, exists=True), default=None,
+              help="Git repository to read (default: this checkout).")
+@click.option("--base", default=None, help="Base branch (default: origin/main, else main).")
+@click.option("--local", "include_local", is_flag=True, help="Also list local branches.")
+@click.option("--fetch", is_flag=True, help="Run git fetch --prune origin first.")
+@click.option("--max-branches", default=20, show_default=True, type=int)
+def build_branches_cmd(out_dir, repo_dir, base, include_local, fetch, max_branches):
+    """Build a read-only view of every branch that changes designs/ (branches.json + branches/<slug>/index.json)."""
+    from .branches import build_branches
+    from .design import REPO_ROOT
+    try:
+        build_branches(Path(repo_dir) if repo_dir else REPO_ROOT, Path(out_dir), base=base, include_local=include_local,
+                       fetch=fetch, max_branches=max_branches, log=lambda m: click.echo(m, err=True))
+    except ValueError as e:
+        _fail(str(e))
+    click.echo(str(Path(out_dir) / "branches.json"))
+
+
 @cli.command("fea")
 @click.argument("path", required=False)
 @click.option("--part", "parts", multiple=True, help="Component id to check (repeatable).")
