@@ -85,3 +85,7 @@ Allowed outputs get a `LOCAL-ONLY-cad-overlay.txt` marker, and the index entry c
 ## Baselines and FEA
 
 Shared numbers never depend on one machine's licensed files. `plane baseline update`, `plane baseline check`, FEA runs and FEA hashes force the overlay off, so they give exactly the numbers CI gets. When an overlay is configured, the baseline commands print one line to stderr: `note: CAD overlay ignored here (baselines and FEA results never use licensed files)`.
+
+## Validation and gates
+
+The overlay is display and export only. `plane validate`, `plane gates`, Studio scorecards and the CI gates judge the committed part geometry (the part.yaml envelope or generator), never the licensed mesh, so a design gets the same verdict on every machine (D162). If a licensed mesh would clip or sit further away than the envelope does, fix the committed envelope or the design; the gate will not show it.
