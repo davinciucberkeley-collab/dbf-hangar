@@ -255,3 +255,9 @@ def test_build_json_stages():
     assert r["stages"][0]["parts"][0] == "wng-001"
     assert r["stages"][2]["id"] == "A2" and r["stages"][2]["parts"] == ["wng-002"]
     assert all(s["parts"] for s in r["stages"])
+    # U20.1-5-3: concept-a-reborn stage text from DBF-Combined a_build_steps.py e7170de (D164)
+    assert r["stages"][0]["title"] == "Wing core on the bench"
+    assert r["stages"][0]["line"].startswith("ShopBot the S5010 core")
+    assert r["stages"][0]["check"].startswith("Core straight within 1 mm")
+    assert r["stages"][0]["tool"].startswith("ShopBot CNC")
+    assert all(s["line"] and s["check"] and s["tool"] for s in r["stages"])

@@ -472,3 +472,734 @@
       read 2026-12-08: 35.31 USD, in stock'
   kind: modify
   why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-07
+- date: '2026-12-08T22:27:07Z'
+  key: assembly.sequence[0].tool
+  old: null
+  new: ShopBot CNC + end mills, S5010 gauge, glass cloth, epoxy, nitrile gloves, squeegee
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:07Z'
+  key: assembly.sequence[1].tool
+  old: null
+  new: hex key, threadlocker, caliper, epoxy (clamps), tape to mark prop direction
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:07Z'
+  key: assembly.sequence[2].tool
+  old: null
+  new: tube cutter or saw, sandpaper, epoxy, mixing cups, gloves
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:07Z'
+  key: assembly.sequence[3].tool
+  old: null
+  new: printer (PETG), caliper, epoxy, a stick or dowel for the depth
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:07Z'
+  key: assembly.sequence[4].tool
+  old: null
+  new: dowel marked with both depths, epoxy
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:07Z'
+  key: assembly.sequence[5].tool
+  old: null
+  new: dowel marked with both depths, epoxy
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:07Z'
+  key: assembly.sequence[6].tool
+  old: null
+  new: printer (PETG), bench dry-fit, no glue yet
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:07Z'
+  key: assembly.sequence[7].tool
+  old: null
+  new: printer (PETG), caliper
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:07Z'
+  key: assembly.sequence[8].tool
+  old: null
+  new: printer (PETG), caliper
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:07Z'
+  key: assembly.sequence[9].tool
+  old: null
+  new: printer (PETG), caliper
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:07Z'
+  key: assembly.sequence[10].tool
+  old: null
+  new: printer (PETG), caliper
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:29Z'
+  key: assembly.sequence[0].note
+  old: 'A1: Wing core on the bench (lower surface up), built in segments round the
+    four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the
+    fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass
+    skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226;
+    the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)'
+  new: 'A1: Wing core on the bench | ShopBot the S5010 core (245 x 900 mm) in two
+    halves; bond; CF bulkheads in; wet-lay the glass skin. | Check: Core straight
+    within 1 mm, no twist (EST); weigh: CAD 100.1 g with skin tape'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:27:29Z'
+  key: assembly.sequence[1].note
+  old: 'B1: Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006
+    bonded on it, struts, strut clamps, motors, props) built on the bench, docked
+    from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed
+    bore): sleeve, socket boss and end flanges rise into their open-below core channels,
+    the flanges beside the centre bulkheads; before this step, B0a: Bench: cut the
+    two arm tubes (552.4 mm of 12x10), the bridge (117.5 mm, D-206 / T-077 p8, from
+    the 16x14 fin-tube offcut) and the two struts (291.2 mm of 8x6) from the carbon
+    stock; sand the ends square; before this step, B0k: THREAD (bench, before the
+    motors go on the cups): feed the three 20 AWG leads of each motor (100 mm X2216
+    stock + extension, EST) from the cup side through the 4.8 mm lead hole, the collar
+    and the tube bore to the 4.8 mm exit hole at s +-18 mm; the free ends are laid
+    flat along the tube until the hub conduits are on (B2b1-B2b4); then screw the
+    motors on (B1)'
+  new: 'B1: Cage unit: motors, props, dock | Screw each motor to its X-mount, bolt
+    the mounts to the cups; fit the props; dock the cage unit on the spar from below.
+    | Check: Props: UR + LL = MRP clockwise; UL + LR = MR counter-clockwise (seen
+    from thrust side)'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:27:29Z'
+  key: assembly.sequence[2].note
+  old: 'A2: Spar through the core bore from the right tip (T-077 p8: after the cage
+    dock, through the fin-node and centre bulkhead holes, the strut clamps and the
+    centre node sleeve)'
+  new: 'A2: Spar into the core | T-077 p8: AFTER the cage dock (B1). Cut the 12x10
+    carbon spar to 900 mm; push it from the right tip through the core bore, the bulkhead
+    holes, the strut clamps and the centre-node sleeve; bond it. | Check: Spar flush
+    with both core tips; weigh the spar: CAD 49.8 g (900 mm)'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:27:29Z'
+  key: assembly.sequence[3].note
+  old: 'A3: Centre plug up the bore'
+  new: 'A3: Centre plug in the spar | Print the centre plug (PETG) and push it up
+    the bore to y 0; bond it. It sits under the bridge saddle. | Check: Plug centre
+    at y 0 +- 1 mm (EST); plug OD 9.8 mm, 20 mm long; CAD 1.2 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:27:29Z'
+  key: assembly.sequence[4].note
+  old: 'A4: Right plugs up the bore'
+  new: 'A4: Right plugs in the spar | Push the two right plugs up the bore to y +300
+    (strut clamp) and y +380 (rib saddle); bond them. | Check: Plugs centred at y
+    300 and 380 mm +-1 mm; CAD 1.2 g each'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:27:29Z'
+  key: assembly.sequence[5].note
+  old: 'A5: Left plugs up the bore from the left tip'
+  new: 'A5: Left plugs in the spar | Push the two left plugs in from the left tip
+    to y -300 and y -380; bond them. Let the epoxy cure. | Check: Plugs at y -300
+    and -380 mm +-1 mm; spar still straight; weigh the wing: CAD 155.9 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:27:29Z'
+  key: assembly.sequence[6].note
+  old: 'B2a: D-199: phase-lead raceways R and L lowered from above into their foam
+    grooves (through the slots in the hub pad flange), before the tray'
+  new: 'B2a: Phase-lead raceways | Print both raceways; lower each into its foam groove
+    from above (before the tray). | Check: Raceway seats in the groove without force;
+    weigh: CAD 1.8 g each'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:27:29Z'
+  key: assembly.sequence[7].note
+  old: 'B2b1: D-202: hub conduit UR lowered onto its sleeve and the raceway window
+    (along the tube t axis, toward the tube)'
+  new: 'B2b1: Hub conduit UR | Print conduit UR; lower from above onto its sleeve
+    and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on
+    the raceway window; CAD 0.8-1.3 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:27:29Z'
+  key: assembly.sequence[8].note
+  old: 'B2b2: D-202: hub conduit UL lowered onto its sleeve and the raceway window'
+  new: 'B2b2: Hub conduit UL | Print conduit UL; lower from above onto its sleeve
+    and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on
+    the raceway window; CAD 0.8-1.3 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:27:29Z'
+  key: assembly.sequence[9].note
+  old: 'B2b3: D-202: hub conduit LR raised onto its sleeve and the raceway window
+    (from below)'
+  new: 'B2b3: Hub conduit LR | Print conduit LR; raise from below onto its sleeve
+    and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on
+    the raceway window; CAD 0.8-1.3 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:27:29Z'
+  key: assembly.sequence[10].note
+  old: 'B2b4: D-202: hub conduit LL raised onto its sleeve and the raceway window
+    (from below)'
+  new: 'B2b4: Hub conduit LL | Print conduit LL; raise from below onto its sleeve
+    and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on
+    the raceway window; CAD 0.8-1.3 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:27:50Z'
+  key: assembly.sequence[11].tool
+  old: null
+  new: epoxy, clamps or tape, caliper
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:50Z'
+  key: assembly.sequence[12].tool
+  old: null
+  new: printer, syringe, 12,500 cSt silicone, silicone O-ring / cord, wipes
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:50Z'
+  key: assembly.sequence[13].tool
+  old: null
+  new: tube cutter, sandpaper, epoxy, calipers
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:50Z'
+  key: assembly.sequence[14].tool
+  old: null
+  new: knife and sanding block (or the ShopBot with the core job), sandpaper, foam-safe
+    CA or epoxy, tape
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:50Z'
+  key: assembly.sequence[15].tool
+  old: null
+  new: knife and sanding block, foam-safe CA, tape
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:50Z'
+  key: assembly.sequence[16].tool
+  old: null
+  new: lead sheet 1.3 mm, snips, knife, epoxy, hinge tape, 0.1 g scale
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:50Z'
+  key: assembly.sequence[17].tool
+  old: null
+  new: printer (vase mode), epoxy, tape
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:50Z'
+  key: assembly.sequence[18].tool
+  old: null
+  new: printer (vase mode), epoxy, tape
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:50Z'
+  key: assembly.sequence[19].tool
+  old: null
+  new: 'ShopBot (face an XPS slab to 3 mm, then profile; backup: hot wire), tape,
+    sandpaper, foam-safe CA'
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:50Z'
+  key: assembly.sequence[20].tool
+  old: null
+  new: as C3
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:27:50Z'
+  key: assembly.sequence[21].tool
+  old: null
+  new: Tormach 440 (Jacobs metal shop) or knee mill, 1/8 in and 1/4 in end mills,
+    boring head, epoxy, caliper, Scotch-Brite + acetone
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:11Z'
+  key: assembly.sequence[11].note
+  old: 'B3: Pack tray lowered from above into the core tray slot, bonded to the hub
+    aft face; before this step, B2c: THREAD: feed the free ends of the 12 phase strands
+    (B0) through their hub conduit, the raceway and the foam ditch (fish thread from
+    the ditch end); the free ends stay out at x 29 mm for the ESC pads'
+  new: 'B3: Pack tray | Lower the printed tray into the core slot; bond it to the
+    hub aft face. | Check: Tray sits flat on the hub pad, raceways not pinched; CAD
+    3.8 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:11Z'
+  key: assembly.sequence[12].note
+  old: 'B4: Hinge damper units (stator with rotor in its annulus, silicone fluid filled)
+    into the core notches at the elevon tips from aft, before the ribs; the notch
+    is open aft'
+  new: 'B4: Hinge damper units | Assemble each damper, fill it with 12,500 cSt silicone,
+    set it in its core notch at the elevon tip. | Check: Rotor turns with a slow,
+    even drag; no fluid leaks after 10 min; CAD 2.0 g + 0.5 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:11Z'
+  key: assembly.sequence[13].note
+  old: 'C1: Ribs (25x23, T-077 p8) in from aft between the fin-node bulkheads, through
+    the plate notches; flox fillets, then the 4-ply rib straps over the rib top and
+    bottom (straps not drawn)'
+  new: 'C1: Fin ribs | Cut two 25x23 carbon ribs to 215.5 mm (T-077 p8, D-226); push
+    each in from aft between its two fin bulkheads; flox; strap. | Check: Rib length
+    215.5 mm (CAD); CAD mass 26.0 g each (25x23 x 215.5 mm x 1.6 g/cm3)'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:11Z'
+  key: assembly.sequence[14].note
+  old: 'C1a: Upper rib fairings (half-round blisters over the rib and strap) lowered
+    onto the skin from above, bonded'
+  new: 'C1a: Rib fairings | Cut two XPS half-round blisters (x 70.5 to 176.25 mm,
+    R 13.9 mm); bond each over the rib and its strap on the upper skin. | Check: Half-round
+    R 13.9 mm about the rib axis (rib 12.5 + strap 0.2 + 1.2 mm wall), blends to the
+    skin; CAD 0.6 g (EST)'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:11Z'
+  key: assembly.sequence[15].note
+  old: 'C1b: Lower rib fairings (half-round blisters under the rib, T-077 p8) raised
+    onto the lower skin from below, bonded'
+  new: 'C1b: Lower rib fairings | Cut two XPS half-round blisters for the underside
+    of the 25 mm rib; bond each on the lower skin from below (T-077 p8). | Check:
+    Same section as C1a, mirrored; CAD 0.4 g (EST)'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:11Z'
+  key: assembly.sequence[16].note
+  old: 'C2: Elevons with their balance horns on from aft (horn and lead enter the
+    core pocket; tape hinge after)'
+  new: 'C2: Elevons with balance strips | Cut the elevons; bond a 10.0 g lead strip
+    + 2 tabs on each nose (T-077 p8); tape-hinge; push them in. | Check: Lead strip
+    10 x 0.83 x 106 mm = 10.0 g each (T-077 p8 flutter re-run, T077p8_data/flutter_p8.md);
+    elevon 6.7 g; both strips within 0.3 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:11Z'
+  key: assembly.sequence[17].note
+  old: 'C2a: Upper lens caps (with stop bosses) lowered onto the skin over the strip
+    windows, bonded'
+  new: 'C2a: Upper lens caps | Print the two upper caps; lower each over the strip
+    window on the upper skin; bond the flange. | Check: Cap wall 0.6 mm; clearance
+    to the lead at the stop 0.5 mm or more; CAD 3.8 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:11Z'
+  key: assembly.sequence[18].note
+  old: 'C2b: Lower lens caps (with stop bosses) raised onto the skin, bonded'
+  new: 'C2b: Lower lens caps | Print the two lower caps; raise each onto the lower
+    skin; bond; check the stops both ways. | Check: Elevon stops at +-21 deg; CAD
+    3.8 g each'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:11Z'
+  key: assembly.sequence[19].note
+  old: 'C3: Fairing, right, from outboard'
+  new: 'C3: Fin fairing, right | Machine a 3 mm XPS fairing 387 mm long on the ShopBot
+    (hot wire as the backup); tape it; slide it on from outboard; bond with foam-safe
+    CA. | Check: Fairing 3 mm thick, 387 mm tall (T-084), 4 mm elliptical leading
+    edge; CAD 9.0 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:11Z'
+  key: assembly.sequence[20].note
+  old: 'C4: Fairing, left, from outboard'
+  new: 'C4: Fin fairing, left | Same as C3 for the left fin: slide the fairing on
+    from outboard. | Check: Fairings match: both 8.4 g within 0.3 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:11Z'
+  key: assembly.sequence[21].note
+  old: 'C5: Root blocks onto the rib ends from aft'
+  new: 'C5: Fin root fittings | Machine two 6061 root fittings; bond each plug into
+    its rib end from aft; it takes the fin tube in C6. | Check: Ring bore 16.2 mm,
+    ring OD 18.2 x 38 mm; plug OD 22.8 / ID 20.8 x 31 mm slides into the 25x23 rib
+    with about 0.1 mm per side; end plate 2.0 mm; CAD 12.0 g each (drawn volume x
+    2.70 g/cm3; weigh, record)'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:32Z'
+  key: assembly.sequence[22].tool
+  old: null
+  new: tube cutter, epoxy, square / plumb, calipers
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:32Z'
+  key: assembly.sequence[23].tool
+  old: null
+  new: printer (PETG), epoxy
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:32Z'
+  key: assembly.sequence[24].tool
+  old: null
+  new: epoxy
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:32Z'
+  key: assembly.sequence[25].tool
+  old: null
+  new: 'knife, double-sided tape (CAD: pad PSA)'
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:32Z'
+  key: assembly.sequence[26].tool
+  old: null
+  new: servo tester, screwdriver, foam-safe CA or epoxy dab
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:32Z'
+  key: assembly.sequence[27].tool
+  old: null
+  new: servo tester, 1.3 mm drill, calipers
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:32Z'
+  key: assembly.sequence[28].tool
+  old: null
+  new: slot guide, 2 mm saw / hot wire, 1.1 mm drill, epoxy, 0.1 g scale
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:32Z'
+  key: assembly.sequence[29].tool
+  old: null
+  new: Z-bend pliers, small pliers, calipers, 7.9 kg weight or spring scale
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:32Z'
+  key: assembly.sequence[30].tool
+  old: null
+  new: small screwdriver, threadlocker
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:32Z'
+  key: assembly.sequence[31].tool
+  old: null
+  new: tweezers, small pliers
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:32Z'
+  key: assembly.sequence[32].tool
+  old: null
+  new: tweezers, servo tester
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:28:53Z'
+  key: assembly.sequence[22].note
+  old: 'C6: Fin tubes down through the blocks'
+  new: 'C6: Fin tubes | Cut two 16x14 fin tubes to 387.4 mm; drop each through its
+    block; bond; keep them vertical. | Check: Tube 387.4 mm (T-084), centre at x 294
+    mm, y +-380 mm; vertical within 1 degree; CAD 29.2 g each'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:53Z'
+  key: assembly.sequence[23].note
+  old: 'C7: Upper shoes on the tube ends'
+  new: 'C7: Upper shoes | Print four foot shoes; slide the two upper ones on the top
+    tube ends from above and bond. | Check: Shoe plate faces aft; ring on the tube;
+    CAD 4.3 g (Onyx, printed_mass.json)'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:53Z'
+  key: assembly.sequence[24].note
+  old: 'C8: Lower shoes on the tube ends'
+  new: 'C8: Lower shoes | Raise the two lower shoes onto the bottom tube ends from
+    below and bond. | Check: All four plates coplanar within 1 mm (EST)'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:53Z'
+  key: assembly.sequence[25].note
+  old: 'C9: Foot pads on the shoe plates'
+  new: 'C9: Foot pads | Cut four EVA/PE pads 12 x 15 x 30 mm; slide each on from aft
+    onto its shoe plate and press on. | Check: Pad 12 x 15 x 30 mm, flat; weigh: CAD
+    0.7 g each'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:53Z'
+  key: assembly.sequence[26].note
+  old: 'D1: Servos into their pockets'
+  new: 'D1: Servos in their pockets | Drop the two EMAX ES3054HV servos into the core
+    pockets from above; fix them. | Check: Servo 28.4 x 26.7 x 13.0 mm (servodatabase);
+    weigh: 20.5 g each'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:53Z'
+  key: assembly.sequence[27].note
+  old: 'D2: Servo arms on the splines'
+  new: 'D2: Servo arms | Drill the arm hole 1.3 mm at 8.5 mm; centre each servo with
+    the tester; press the arm on the spline so it sits level. | Check: Arm hole 1.3
+    mm, 8.5 mm from the shaft (CAD D-212 rev 3; window 7.8-8.97 mm); arm 1.0 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:53Z'
+  key: assembly.sequence[28].note
+  old: 'D3: Horns on the elevons: each printed horn rib pushed down into its slot
+    through the elevon, bonded (D-212 rev 3)'
+  new: 'D3: Horns on the elevons | Cut a 2.2 mm slot through each elevon, push the
+    printed horn rib down into it and bond it; tape over the slot. | Check: Horn hole
+    directly above the hinge line (x 183.75 mm), 9.155 mm up from the hinge axis (CAD
+    D-212 rev 3); printed horn 0.95 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:53Z'
+  key: assembly.sequence[29].note
+  old: 'D4: Pushrods into arm hole (Z-bend) and over the horn blade (clevis cheeks
+    straddle it; pin follows in D5)'
+  new: 'D4: Pushrods | Bend-test one rod; Z-bend the 1.2 mm rod into the 1.3 mm arm
+    hole; set the clevis cheeks over the horn blade. | Check: Pushrod 0.97 g; rod
+    test at 91 N passed; clevis cheeks straddle the horn blade'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:53Z'
+  key: assembly.sequence[30].note
+  old: 'D2a: Z-bend keepers over the Z-bends, then the M2x8 arm screws through keeper
+    and arm into the output shafts (D-212 rev 3; was M2x6 before D4)'
+  new: 'D2a: Z-bend keepers and arm screws | Lay the printed keeper on the arm over
+    the Z-bend; fit the M2 x 8 screw through keeper and arm into the output shaft;
+    snug, threadlocker. | Check: Rod free to swing under the keeper bridge; it cannot
+    lift more than 0.3 mm; arm cannot be pulled off'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:53Z'
+  key: assembly.sequence[31].note
+  old: 'D5: Clevis pin R pressed in along y through the cheeks and the horn hole (from
+    outboard)'
+  new: 'D5: Clevis pin, right | Press the 1.0 x 4.4 mm clevis pin through the cheeks
+    and the horn hole from outboard. | Check: Pin flush, free to pivot; CAD 0.03 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:28:53Z'
+  key: assembly.sequence[32].note
+  old: 'D5b: Clevis pin L pressed in along y (from outboard)'
+  new: 'D5b: Clevis pin, left | Press the left clevis pin in along y from outboard;
+    run each elevon through its full travel. | Check: Both elevons move +-20 deg smoothly,
+    equal throw'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:29:14Z'
+  key: assembly.sequence[33].tool
+  old: null
+  new: caliper
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:29:14Z'
+  key: assembly.sequence[34].tool
+  old: null
+  new: printer (PETG), M2 thin nuts (DIN 439), tweezers, flush cutters, fine file
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:29:14Z'
+  key: assembly.sequence[35].tool
+  old: null
+  new: foam tape (VHB-class), tweezers, 0.1 g scale
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:29:14Z'
+  key: assembly.sequence[36].tool
+  old: null
+  new: small screwdriver
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:29:14Z'
+  key: assembly.sequence[37].tool
+  old: null
+  new: scissors, hinge tape
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:29:14Z'
+  key: assembly.sequence[38].tool
+  old: null
+  new: knife, scissors
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:29:14Z'
+  key: assembly.sequence[39].tool
+  old: null
+  new: 0.1 g scale, TBS LiPo bag
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:29:14Z'
+  key: assembly.sequence[40].tool
+  old: null
+  new: multimeter, foam tape, cable ties
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:29:14Z'
+  key: assembly.sequence[41].tool
+  old: null
+  new: two pack straps (W08), hands only
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:29:14Z'
+  key: assembly.sequence[42].tool
+  old: null
+  new: printer, foam tape, ties
+  why: 'U20.1-5: build stage tools from DBF-Combined a_build_steps.py e7170de (D164)'
+  kind: add
+- date: '2026-12-08T22:29:33Z'
+  key: assembly.sequence[33].note
+  old: 'E1: Pitot into its groove from the front (left wing, y -420; its attachment
+    block runs in the nose channel)'
+  new: 'E1: Pitot probe | Slide the pitot (EST 160 mm) into its groove in the left
+    leading edge from the front; bond it. | Check: Pitot EST 160 x 3 mm with its plastic
+    block (RMRC publishes no size); weigh: CAD 5.0 g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:29:33Z'
+  key: assembly.sequence[34].note
+  old: 'E2: R2 bosses and pads on the skin with the four M2 thin nuts already seated
+    in the FC boss hex pockets (no plate, T-073 R2); before this step, D0: THREAD:
+    each servo 3-wire lead is fed from the servo pocket along its foam groove (3 mm
+    under the skin, aft of the spar) to the slit at x 64 mm (right lead |y| 24 mm,
+    left lead y -80 mm, T-092 / D-239) with a fish wire; the free end stays out of
+    the slit for the FC pads'
+  new: 'E2: FC / ESC / GPS / RX bosses (R2) | Print the pads on their 4 breakaway
+    carriers; seat four M2 thin nuts; bond one carrier at a time on the skin; snip
+    the rails (no plate). | Check: FC bosses on the 25 x 25 mm pattern, ESC bosses
+    on 20 x 20, nuts seated flush; CAD mass in printed_mass.json'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:29:33Z'
+  key: assembly.sequence[35].note
+  old: 'E3: ESC, foam-tape pads (hard mount), FC on the pads, RX, GPS on their pads;
+    airspeed board into its pocket in the left wing tip'
+  new: 'E3: ESC, FC, RX, GPS, airspeed | Stick the FC on four 3 mm foam-tape pads
+    on its bosses; put the ESC, RX and GPS on their bosses and pads and the airspeed
+    board in its left-wing-tip pocket. | Check: FC on 4 pads (hard mount, 25 x 25
+    mm); weigh: FC 28 g (vendor, with USB extender), ESC 20.0 g, RX 4.6 g, GPS 13.5
+    g'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:29:33Z'
+  key: assembly.sequence[36].note
+  old: 'E3a: Four M2 x 25 screws down through the FC stack into the nuts'
+  new: 'E3a: FC screws | Four M2 screws (stock 8 or 10 mm, per hole) down through
+    the FC board into the boss nuts. | Check: Screws snug; FC does not rock'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:29:33Z'
+  key: assembly.sequence[37].note
+  old: 'E3d: Pitot lines (FLEXIBLE silicone: no rigid insertion path, travel 0, so
+    a_assembly runs no sweep and no pair check for this step; the fitted position
+    is covered only by the static collide_a check of the finished model): each 39
+    mm line pushed on its probe barb, laid in the pocket over the spar and pushed
+    on its board port; pocket taped'
+  new: 'E3d: Pitot lines | Push the two short silicone lines on the pitot barbs and
+    on the airspeed board ports; tape the pockets closed. | Check: Blow gently into
+    the pitot tip: the airspeed reading rises; no kink in either line'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:29:33Z'
+  key: assembly.sequence[38].note
+  old: 'E3c: Anti-slip pad stuck on the tray floor; before this step, E3b: LAY: solder
+    the ESC signal ribbon to the FC (at y -75 mm, T-092 / D-239; every lead stays
+    under the cover or in a groove), the servo leads to the FC pads S5 / S6, the RX
+    CRSF lead, the GPS and airspeed leads (JST plugs on the sensor boards); the I2C
+    and RX leads run inside the cover lane, then the RX antennas are taped in a 90
+    deg V on the plate and skin (T-022 Q1, Q4)'
+  new: 'E3c: Anti-slip pad | Stick the 100 x 30 x 1 mm silicone pad on the tray floor.
+    | Check: Pad 100 x 30 x 1.0 mm; CAD 3.5 g (EST)'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:29:33Z'
+  key: assembly.sequence[39].note
+  old: 'E4: Pack into the tray; before this step, E4p: Bench (AM-071): re-terminate
+    both RDQ packs from XT60 to XT90 male (W10 pigtail lap-spliced), one lead at a
+    time, polarity checked'
+  new: 'E4: Flight pack in the tray | Lay the RDQ 2800 mAh 4S pack in the tray against
+    the lip; the strap goes on next. | Check: Pack 105 x 35 x 29 mm, 270 g; no swelling
+    or dents; resting near 15.2 V (4 x 3.8 V, EST)'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:29:33Z'
+  key: assembly.sequence[40].note
+  old: 'E4a: XT90 female with its 12 AWG tail dry-fitted to the pack lead XT90 male,
+    then unplugged until the first power-up after E7 with the props off (AM-078 C-2;
+    the CAD draws the mated flight position) (AM-071; plugs on from aft, taped on
+    the skin; tail soldered to the FC BAT-IN / GND pads after)'
+  new: 'E4a: XT90 female | Dry-fit the XT90 female on the pack XT90 male to set the
+    tail route; tape it; UNPLUG it again. | Check: Polarity: red to +, black to -;
+    pack unplugged when done'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:29:33Z'
+  key: assembly.sequence[41].note
+  old: 'E5: Two pack straps (y +-35 mm), each passed round the tray plate front edge
+    and aft end and closed over the pack (FLEXIBLE: no rigid insertion path exists,
+    travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted
+    position is covered only by the static collide_a check of the finished model;
+    the threading is by hand; D-224 rung 3a: the bridge tube and the hub collar are
+    not enclosed); before this step, E4b: LAY: mate the pack XT90 male (re-terminated
+    in E4p, AM-071) to the XT90 female (E4a) (dry-fit in E4a, unplugged again); the
+    vendor pack power leads (E-HRN-13) and balance lead (E-HRN-14) come on the pack
+    and are taped to the skin along their route, the balance plug on the pack top'
+  new: 'E5: Pack straps | Pass each of the two straps round the tray plate and over
+    the pack and close the buckle. | Check: Pack does not move when you shake the
+    aircraft; XT90 still unplugged'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
+- date: '2026-12-08T22:29:33Z'
+  key: assembly.sequence[42].note
+  old: 'E7: Bay cover (with the T-092 FC annex over the FC at y -75 mm) lowered over
+    the FC and ESC onto the skin (the GPS lead and the battery tail drop into the
+    bottom-open slots, the two antennas into the slots of the RX hood aft wall; the
+    RX UART and I2C leads and the phase bundles are already inside), foam tape + two
+    ties; before this step, E6: LAY: solder the battery tail to the FC BAT-IN / GND
+    pads (E-HRN-12), the FC BAT-OUT / GND pads to the ESC BAT pads with the 12 AWG
+    pair (E-HRN-15; AM-071 C-1: the pack current passes the FC sensor), and the 4
+    x 3 phase leads (free ends from B0 / B2c: out of the foam ditch at x 29, straight
+    up to z 36, aft over the FC, down to z 28 behind it under the cover roof) to the
+    ESC motor pads; heat-shrink'
+  new: 'E7: Bay cover | Print the bay cover; lower it over the FC (annex on the left)
+    and the ESC; foam tape and two ties. | Check: Cover, FC annex and RX hood fit;
+    leads and antennas drop into the bottom-open slots; CAD AVN-008 mass in printed_mass.json
+    (14.6 g with the T-092 annex)'
+  why: 'U20.1-5: build stage text (title | line | check) from DBF-Combined a_build_steps.py
+    e7170de (D164)'
+  kind: modify
