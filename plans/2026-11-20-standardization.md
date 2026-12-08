@@ -956,6 +956,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-B19 | `builder-plus` | Sonnet | U20.9 Part A (T205 viewer race) per `briefs/U20.9-followups.md` | branch `std/u20-9-t205` | brief pass check; CI green |
 | W35-B20 | `builder` | Haiku | U20.9 Part B (COM0/LPT0 slugs) per `briefs/U20.9-followups.md` | branch `std/u20-9-slugs` | brief pass check; CI green |
 | W35-B21 | `builder` | Haiku | U20.8: update the two pinned BOM totals to the re-verified prices (D160) on `std/u20-8-bom-reverify` | one tests-only commit | both tests pass; values read from `plane bom cost` |
+| W35-T8 | `tactician` | Sonnet | U20.10 Step 1: briefs for T38, T49, T189 with per-design verdict preview | `briefs/U20.10-*.md` | builder-ready bar; class marked; tests fail first |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1417,6 +1418,13 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Brief** (tactician, with the T205 diagnosis) *(W35-T7 ec05275: T205 is a real viewer race (stale keepNext snapshot brings applied moves back as pending), aerosandbox only widened the window; Part A hard, Part B easy; D160)*
 - [x] **Step 2: Build** (builder) and review; merge *(Part A T205 viewer race W35-B19, W35-R 20 ACCEPT; Part B slugs W35-B20, W35-R 21 ACCEPT; merged ede9019)*
+
+### Unit U20.10: Gate correctness after the flip, and the design-new template (T38, T49, T189)
+
+**Scope:** with T7/T8 and the discipline checks blocking since U20.6, the known gate gaps matter: T38 (T3.endurance can PASS on cruise alone when no motor gives upward thrust; T7 pack/connector rows cite one threshold and judge another; three weak test assertions), T49 (T6 jam check uses the declared ratio instead of the real linkage; wording mismatch with the T6.link WARN). T189: `plane design new` defaults to the archived example and copies its CHANGELOG. Each fix with a test that fails first; thresholds unchanged; verdict changes listed per design.
+
+- [ ] **Step 1: Briefs** (tactician), with a per-design verdict preview
+- [ ] **Step 2: Build** (builder / builder-plus per class) and review; merge
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 

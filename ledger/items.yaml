@@ -3444,10 +3444,10 @@ items:
     status: open
     due: '2026-12-15'
     units:
-      - v1.1
+      - U20.10
     evidence: ''
     decided_in: ''
-    updated: '2026-11-23'
+    updated: '2026-12-08'
   - id: T39
     kind: task
     text: 'Studio follow-ups (U3.1b r2 review): PR panel renders below the 599-row validation list (put PR panel first or collapse validation); add a Validate click before Propose in test_propose_link_survives_real_git_side_effects; style the toast dismiss .icon outside dialogs [triage 2026-11-21: Three sub-items left: panel order (edit.js renderResults), Validate click in the propose test, .toast .icon style]'
@@ -3574,10 +3574,10 @@ items:
     status: open
     due: '2026-12-15'
     units:
-      - v1.1
+      - U20.10
     evidence: ''
     decided_in: ''
-    updated: '2026-11-23'
+    updated: '2026-12-08'
   - id: D26
     kind: decision
     text: 'D25 amended: T6.link WARN rows (declared-link exemption reports, U3.6e) do not count toward the U3.4 FAIL+WARN total; run 6 traded 2 T6.undriven WARN for 2 T6.link WARN plus 4 T6 PASS'
@@ -5427,12 +5427,12 @@ items:
     text: 'Later (D105 option 2): add AeroSandbox to CI (pyproject extra and validate.yml install) so T3.dynamic_modes and AeroSandbox-based checks run on every PR; measure CI install time first and decide once the local numbers on c172-rc and concept-a look trustworthy.'
     source: plans/2026-11-20-standardization.md
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 8d32dfe
     decided_in: ''
-    updated: '2026-11-25'
+    updated: '2026-12-08'
   - id: T156
     kind: task
     text: 'tiltwing-cakir: Dutch roll is unstable (omega 0.27 rad/s, damping -0.01) per T3.dynamic_modes with AeroSandbox (W34-R2 review section 12); a design-engineer task to check the vertical tail and dihedral. [Tristan 2026-11-26: tiltwing is not a concept we will pursue]'
@@ -6472,10 +6472,11 @@ items:
     owner: conductor
     status: open
     due: ''
-    units: []
+    units:
+      - U20.10
     evidence: ''
     decided_in: ''
-    updated: '2026-12-02'
+    updated: '2026-12-08'
   - id: R41
     kind: ruling
     text: Each person should edit or update their own block in the weekly artifact to simplify it or fix what Claude got wrong.
