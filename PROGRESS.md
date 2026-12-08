@@ -28,8 +28,8 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | W17 Sourced gates (D88) | 1 | 1 |
 | W18 Physics checks (D89) | 4 | 4 |
 | W19 Studio UI and 3D viewer (D92) | 1 | 1 |
-| Other (no wave row) | 15 | 12 |
-| **all** | 89 | 84 |
+| Other (no wave row) | 15 | 13 |
+| **all** | 89 | 85 |
 
 ### Open ledger items by owner
 
@@ -39,7 +39,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | James | 1 | 2026-12-08 |
 | Tristan | 13 | 2026-12-15 |
 | Vaibhav | 2 | - |
-| conductor | 22 | 2026-12-15 |
+| conductor | 20 | 2026-12-15 |
 | (unassigned) | 22 | - |
 
 ### Open items for teammates
@@ -250,14 +250,14 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.8 | Re-verify the concept-a BOMs before 2026-12-15 (T203, D157) | 3/3 | done | - |
 | U20.9 | Post-flip follow-ups (T205; W35-R 14 note) | 2/2 | done | - |
 | U20.10 | Gate correctness after the flip, and the design-new template (T38, T49, T189) | 2/2 | done | - |
-| U20.11 | Same verdict everywhere: environment parity for T1 (T184, T188) | 2/3 | in progress | - |
+| U20.11 | Same verdict everywhere: environment parity for T1 (T184, T188) | 3/3 | done | - |
 
 ## Ledger
 
 | kind | open | done | dropped | superseded | decided | total |
 |---|---|---|---|---|---|---|
 | ruling | 5 | 41 | 9 | 1 | 0 | 56 |
-| task | 51 | 140 | 11 | 3 | 0 | 205 |
+| task | 49 | 142 | 11 | 3 | 0 | 205 |
 | idea | 21 | 0 | 4 | 0 | 0 | 25 |
 | decision | 14 | 0 | 0 | 4 | 405 | 423 |
 

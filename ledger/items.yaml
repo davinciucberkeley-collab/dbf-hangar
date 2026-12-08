@@ -6393,11 +6393,11 @@ items:
     text: 'c172-rc shows 2 tier-1 FAILs (servo overlap, contact) in local Studio/validate with the local CAD overlay (C:/Users/trist/parts-cad), 0 FAIL with PLANE_CAD_OVERLAY=off; probable cause: overlay servo meshes differ from library frames (unverified)'
     source: W34-T17 walkthrough f14e718
     owner: conductor
-    status: open
+    status: done
     due: ''
     units:
       - U20.11
-    evidence: ''
+    evidence: a5c1426
     decided_in: ''
     updated: '2026-12-08'
   - id: T185
@@ -6460,11 +6460,11 @@ items:
     text: 'T184 new evidence: c172-rc full validate gives 0 FAIL in a fresh venv (mujoco 4.1.0, trimesh 5.2.2) but 2 FAIL (T1.attachment_contact, T1.interference) in the miniforge env (mujoco 4.0.1, trimesh 5.2.1); cause may be library versions, not the CAD overlay; pin versions or align envs'
     source: W34-B9 T187 report
     owner: conductor
-    status: open
+    status: done
     due: ''
     units:
       - U20.11
-    evidence: ''
+    evidence: a5c1426
     decided_in: ''
     updated: '2026-12-08'
   - id: T189

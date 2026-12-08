@@ -1442,7 +1442,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Facts** (scout): versions in each env and on CI, which rows differ and the first divergent value, the CAD overlay ruled in or out *(W35-S3 `u20.11/facts.md`: both local envs give identical rows; overlay off 0 FAIL, overlay on 2 FAIL (servo-rud contact gap 2.6 vs 2.0 mm, tail-fixed vs servo-elev overlap 2.4 vs 1.0 mm3); T188 version hypothesis not supported; D162)*
 - [x] **Step 2: Brief** (tactician) from the facts; decision row if a pin is chosen *(W35-T9 1b084de: `briefs/U20.11-validate-overlay-off.md` (easy): run_gates wraps the run in overlay.forced_off(); no pin (facts do not support it); no overlay note (subtract); c172-rc overlay-on T1 2 FAIL -> 0, overlay-off unchanged)*
-- [ ] **Step 3: Build** (builder / builder-plus per class) and review; merge
+- [x] **Step 3: Build** (builder / builder-plus per class) and review; merge *(W35-B26 287fb6d run_gates under overlay.forced_off; one reopen in place (D163 thread-local counter, e58f156); W35-R 26/26b ACCEPT; integration W35-10 13cd122 full-run green; merged a5c1426)*
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 
