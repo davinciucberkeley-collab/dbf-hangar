@@ -265,7 +265,7 @@ def test_confine_op_params_refuses_unc_and_network_paths(sandbox, monkeypatch): 
     resolved = []
     real = Path.resolve
     monkeypatch.setattr(Path, "resolve", lambda self, *a, **k: (resolved.append(str(self)), real(self, *a, **k))[1])
-    for p in ("//host/share/designs/x", r"\\host\share\x","//127.0.0.1/c$/x", "feat-x:mech-good"):
+    for p in ("//host/share/designs/x", r"\\host\share\x","//127.0.0.1/c$/x", "feat-x:mech-good", str(studio.DESIGNS_DIR) + "/feat-x:mech-good"):
         assert studio.confine_op_params("design.get", {"path": p}) is not None, p
     assert "branch designs are read-only" in studio.confine_op_params("design.get", {"path": "feat-x:mech-good"})   # review amendment 1
     assert resolved == [], resolved   # refused before resolving, so no network lookup

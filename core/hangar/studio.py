@@ -350,7 +350,7 @@ _ID_PARAMS = {("design.new", "template"), ("bench.run", "agent"), ("bench.run", 
 
 def _branch_ref(value: str) -> bool:
     """A branch design is named `<branch-slug>:<design-id>`; a Windows drive path (C:/...) is not one."""
-    return ":" in value and not re.match(r"^[A-Za-z]:[/\\]", value)
+    return ":" in re.sub(r"^[A-Za-z]:(?=[/\\])", "", value)
 
 
 def _design_id(did) -> str:
