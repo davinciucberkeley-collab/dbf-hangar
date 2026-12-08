@@ -747,6 +747,7 @@ def test_apply_flow_on_one_studio(browser, studio_base):
     _wait_studio_idle(studio_base)
     page.wait_for_function(f"{VPJ}.state().pending === 0")
     page.wait_for_function(f"{VPJ}.parts && Math.abs({VPJ}.parts.parts.find((p) => p.id === 'fin_l').position_mm[2] - {after['fin_l'][2]}) < 1e-3", timeout=60000)
+    assert page.evaluate(f"{VPJ}.pending()") == [], "applied moves came back as pending after the reload"
     log_file = ddir / "CHANGELOG.yaml"
     plane_bytes = (ddir / "plane.yaml").read_bytes()
     log_bytes = log_file.read_bytes() if log_file.exists() else None
