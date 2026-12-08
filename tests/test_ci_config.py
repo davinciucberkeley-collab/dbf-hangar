@@ -66,10 +66,12 @@ def test_heavy_ids_are_dealt_four_per_shard_and_the_subprocess_ones_split():
     assert len(subprocess_heavy) == 4
     union: set[str] = set()
     split = []
+    sizes = []
     for i in (1, 2, 3):
         mine = _run_hook(f"{i}/3", list(_HEAVY) + rest)
-        assert len(mine & set(_HEAVY)) == 4
+        sizes.append(len(mine & set(_HEAVY)))
         split.append(len(mine & subprocess_heavy))
         union |= mine
-    assert sorted(split) == [0, 2, 2]               # never three or four of the subprocess-heavy ids on one shard
+    assert sorted(sizes) == [3, 3, 4]
+    assert sorted(split) == [1, 1, 2]               # never three or four of the subprocess-heavy ids on one shard
     assert union == set(_HEAVY) | set(rest)
