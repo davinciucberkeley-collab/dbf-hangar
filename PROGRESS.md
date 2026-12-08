@@ -250,7 +250,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.8 | Re-verify the concept-a BOMs before 2026-12-15 (T203, D157) | 3/3 | done | - |
 | U20.9 | Post-flip follow-ups (T205; W35-R 14 note) | 2/2 | done | - |
 | U20.10 | Gate correctness after the flip, and the design-new template (T38, T49, T189) | 2/2 | done | - |
-| U20.11 | Same verdict everywhere: environment parity for T1 (T184, T188) | 1/3 | in progress | - |
+| U20.11 | Same verdict everywhere: environment parity for T1 (T184, T188) | 2/3 | in progress | - |
 
 ## Ledger
 

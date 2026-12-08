@@ -965,6 +965,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-B25 | `builder` | Haiku | U20.10 `briefs/U20.10-T189-design-new.md` (+ conductor amendment) | branch `std/u20-10-t189` | brief pass check; CI green |
 | W35-S3 | `scout` | Haiku | U20.11 Step 1: env parity facts for c172-rc T1 (T184, T188) | `u20.11/facts.md` | every claim has a command + output; no edits outside u20.11/ |
 | W35-T9 | `tactician` | Sonnet | U20.11 Step 2: brief from the facts | `briefs/U20.11-*.md` | builder-ready bar; class marked; test fails first |
+| W35-B26 | `builder` | Haiku | U20.11 `briefs/U20.11-validate-overlay-off.md` | branch `std/u20-11-overlay-off` | brief pass check; CI green |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1439,7 +1440,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope:** since the flip, T1 blocks, but c172-rc gives 0 FAIL in a fresh venv (mujoco 4.1.0, trimesh 5.2.2) and 2 FAIL (T1.attachment_contact, T1.interference) in the miniforge env (mujoco 4.0.1, trimesh 5.2.1); `pyproject.toml` leaves trimesh unpinned and mujoco at `>=3`. Find which library and code path moves the verdict, then make CI, the venv and the CLI env agree (pin or fix the check), with a test that would catch it.
 
 - [x] **Step 1: Facts** (scout): versions in each env and on CI, which rows differ and the first divergent value, the CAD overlay ruled in or out *(W35-S3 `u20.11/facts.md`: both local envs give identical rows; overlay off 0 FAIL, overlay on 2 FAIL (servo-rud contact gap 2.6 vs 2.0 mm, tail-fixed vs servo-elev overlap 2.4 vs 1.0 mm3); T188 version hypothesis not supported; D162)*
-- [ ] **Step 2: Brief** (tactician) from the facts; decision row if a pin is chosen
+- [x] **Step 2: Brief** (tactician) from the facts; decision row if a pin is chosen *(W35-T9 1b084de: `briefs/U20.11-validate-overlay-off.md` (easy): run_gates wraps the run in overlay.forced_off(); no pin (facts do not support it); no overlay note (subtract); c172-rc overlay-on T1 2 FAIL -> 0, overlay-off unchanged)*
 - [ ] **Step 3: Build** (builder / builder-plus per class) and review; merge
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
