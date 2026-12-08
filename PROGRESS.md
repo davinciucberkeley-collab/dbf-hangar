@@ -249,7 +249,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.7 | Team guide: fix hooks yourself (R45) | 2/2 | done | - |
 | U20.8 | Re-verify the concept-a BOMs before 2026-12-15 (T203, D157) | 3/3 | done | - |
 | U20.9 | Post-flip follow-ups (T205; W35-R 14 note) | 2/2 | done | - |
-| U20.10 | Gate correctness after the flip, and the design-new template (T38, T49, T189) | 0/2 | not started | - |
+| U20.10 | Gate correctness after the flip, and the design-new template (T38, T49, T189) | 1/2 | in progress | - |
 
 ## Ledger
 
@@ -258,7 +258,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | ruling | 5 | 41 | 9 | 1 | 0 | 56 |
 | task | 54 | 137 | 11 | 3 | 0 | 205 |
 | idea | 21 | 0 | 4 | 0 | 0 | 25 |
-| decision | 14 | 0 | 0 | 4 | 402 | 420 |
+| decision | 14 | 0 | 0 | 4 | 403 | 421 |
 
 ## Overdue
 

@@ -7887,3 +7887,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-08'
+  - id: D161
+    kind: decision
+    text: 'D161: U20.10 defaults: design new template c172-rc, copies skip CHANGELOG and baseline; T6.link WARN reworded in code; measured-ratio jam check for non-four_bar links; T7 pack rows cite electrical_rating_min_ratio; team-guide template lines updated'
+    source: briefs/U20.10-* (W35-T8)
+    owner: Tristan
+    status: decided
+    due: ''
+    units: []
+    evidence: plan decision table (default, conductor 2026-12-08)
+    decided_in: ''
+    updated: '2026-12-08'

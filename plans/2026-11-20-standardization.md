@@ -443,6 +443,7 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D158 | U20.8 vendor check (W35-S2 978d5b4): 24 CONFIRMED, 9 PRICE-MOVED, 8 UNCONFIRMED, 2 BLOCKED lines over concept-a and concept-a-reborn | record `plane bom verify` for CONFIRMED and PRICE-MOVED lines, update the moved unit costs with `plane design set` (b05 keeps its deliberate 0.0); UNCONFIRMED and BLOCKED lines are not re-verified (no faking): they go to Dillon (T79) and, if still stale on 12-15, the stale rows are recorded as known findings by a designs-only baseline refresh that day (T204) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D159 | U20.8: `plane bom verify` refuses to overwrite an existing record (W35-D1 stopped, 8 price edits held uncommitted) | add `--reverify` to `bom.verify` (core, own branch, merged first; old record named in CHANGELOG); no `design set` on `verified` fields (that would route around the guard) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D160 | U20.9 T205 diagnosis (W35-T7) contradicts D153 (T202 "test-only") | D153 superseded for this race: fix the viewer (`clearMovesAfterSave` drops the held snapshot) and extend the apply-flow test with a pending-empty assert; the U20.8 price edits also need the two pinned BOM totals updated (`test_concept_a_bom_total`, `test_bom_json_concept_a_reborn_numbers`) on the U20.8 branch | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
+| D161 | U20.10 brief defaults (W35-T8 dd3a5d2) | `plane design new` default template c172-rc (live, small, no meshes); template copies skip CHANGELOG.yaml and baseline.json; the T6.link WARN is reworded in code, not program.yaml; jam check uses the measured ratio only for non-four_bar links; T7 pack/disconnect rows cite electrical_rating_min_ratio (gates.yaml unchanged); team-guide template lines updated in T189 | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -957,6 +958,10 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-B20 | `builder` | Haiku | U20.9 Part B (COM0/LPT0 slugs) per `briefs/U20.9-followups.md` | branch `std/u20-9-slugs` | brief pass check; CI green |
 | W35-B21 | `builder` | Haiku | U20.8: update the two pinned BOM totals to the re-verified prices (D160) on `std/u20-8-bom-reverify` | one tests-only commit | both tests pass; values read from `plane bom cost` |
 | W35-T8 | `tactician` | Sonnet | U20.10 Step 1: briefs for T38, T49, T189 with per-design verdict preview | `briefs/U20.10-*.md` | builder-ready bar; class marked; tests fail first |
+| W35-B22 | `builder` | Haiku | U20.10 `briefs/U20.10-T38-gates.md` | branch `std/u20-10-t38-gates` | brief pass check; CI green |
+| W35-B23 | `builder` | Haiku | U20.10 `briefs/U20.10-T38-test-assertions.md` | branch `std/u20-10-t38-tests` | brief pass check; CI green |
+| W35-B24 | `builder-plus` | Sonnet | U20.10 `briefs/U20.10-T49-t6-jam.md` (hard) | branch `std/u20-10-t49` | brief pass check; CI green |
+| W35-B25 | `builder` | Haiku | U20.10 `briefs/U20.10-T189-design-new.md` (+ conductor amendment) | branch `std/u20-10-t189` | brief pass check; CI green |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1423,7 +1428,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 **Scope:** with T7/T8 and the discipline checks blocking since U20.6, the known gate gaps matter: T38 (T3.endurance can PASS on cruise alone when no motor gives upward thrust; T7 pack/connector rows cite one threshold and judge another; three weak test assertions), T49 (T6 jam check uses the declared ratio instead of the real linkage; wording mismatch with the T6.link WARN). T189: `plane design new` defaults to the archived example and copies its CHANGELOG. Each fix with a test that fails first; thresholds unchanged; verdict changes listed per design.
 
-- [ ] **Step 1: Briefs** (tactician), with a per-design verdict preview
+- [x] **Step 1: Briefs** (tactician), with a per-design verdict preview *(W35-T8 dd3a5d2: T38 gates (easy), T38 test assertions (easy), T49 T6 jam (hard), T189 design new (easy); no status change on any active design, no baseline refresh; D161)*
 - [ ] **Step 2: Build** (builder / builder-plus per class) and review; merge
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
