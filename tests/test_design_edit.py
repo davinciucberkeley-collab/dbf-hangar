@@ -506,6 +506,7 @@ def test_collection_pairs_are_atomic(tmp_concept_a):
              value="E-MEC-02", also=["mechanisms[elevon-r].driven=[E-MEC-03]",
                                      "attachments[E-MEC-02].articulation={type: bogus}"])
     assert r.ok is False
+    assert "is a required property" in " ".join(r.messages)
     assert _bytes(tmp_concept_a) == before
 
 
