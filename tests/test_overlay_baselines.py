@@ -163,3 +163,19 @@ def test_validate_ignores_the_overlay(tmp_path, monkeypatch):
     on = _t1_rows(validate(servo_design(), max_tier=1))
     assert on == off
     assert overlay.status(PART)["state"] == "present"          # still on outside the gate run (display/export keep it)
+    import threading
+    entered, release = threading.Event(), threading.Event()
+
+    def hold():
+        with overlay.forced_off():
+            entered.set()
+            release.wait(10)
+
+    worker = threading.Thread(target=hold)
+    worker.start()
+    try:
+        assert entered.wait(10)
+        assert overlay.overlay_root() is not None   # forced_off is per thread: another thread's gate run does not strip this one
+    finally:
+        release.set()
+        worker.join()

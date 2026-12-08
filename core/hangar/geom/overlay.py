@@ -8,6 +8,7 @@ import importlib.util
 import json
 import os
 import subprocess
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -25,7 +26,7 @@ _UNITS = {"mm": 1.0, "m": 1000.0, "in": 25.4}
 OUTPUT_END_TOL_MM = 2.0   # drawing/placement tolerance, not a gate threshold
 SPLINE_SPAN_MM = 5.0      # the output end is a spline, narrower than this; a case face is wider
 _CACHE: dict = {}
-_FORCED = 0
+_LOCAL = threading.local()   # forced_off depth, per thread (D163)
 
 
 def _configured_root() -> Path | None:
@@ -44,7 +45,7 @@ def _configured_root() -> Path | None:
 
 
 def overlay_root() -> Path | None:
-    return None if _FORCED else _configured_root()
+    return None if getattr(_LOCAL, "forced", 0) else _configured_root()
 
 
 def overlay_configured() -> bool:
@@ -71,13 +72,12 @@ def ignored_note() -> str | None:
 
 @contextlib.contextmanager
 def forced_off():
-    """Ignore the overlay inside the block (nesting allowed; restored on exceptions)."""
-    global _FORCED
-    _FORCED += 1
+    """Ignore the overlay inside the block, on this thread only (nesting allowed; restored on exceptions)."""
+    _LOCAL.forced = getattr(_LOCAL, "forced", 0) + 1
     try:
         yield
     finally:
-        _FORCED -= 1
+        _LOCAL.forced -= 1
 
 
 def _empty(state: str, **kw) -> dict:
