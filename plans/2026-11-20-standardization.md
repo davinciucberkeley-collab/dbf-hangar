@@ -932,6 +932,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-B2 | `builder` | Haiku | (held at P369, launched at P370) U20.4 S2-1 CI layout per `briefs/U20.4-S2-1-ci-layout.md` (2a59a2f) | branch `std/u20-4-s2-1` | brief pass check; CI green; critical path reported |
 | W35-T4 | `tactician` | Sonnet | U20.4 S2-5 change-scoped test selection (D143: std/** pushes and PRs run a scoped subset from `tests/areas.yaml`; main pushes, nightly and merge heads stay full) from `u20.4/test-audit.md` section 3 | `briefs/U20.4-S2-5-scoped-selection.md` | builder-ready bar; class marked; states how T151/D118 full-run-on-merge-head stays enforced |
 | W35-B12 | `builder-plus` | Sonnet | U20.4 S2-5 scoped selection per `briefs/U20.4-S2-5-scoped-selection.md` (hard) | branch `std/u20-4-s2-5` | brief pass check; selector test table; CI green (full run, touches .github) |
+| W35-T5 | `tactician` | Sonnet | U20.5 Step 1: briefs for T200, T201, T202 (one brief per task, class marked; T202 diagnose the apply-bar state first) | `briefs/U20.5-*.md` | builder-ready bar; each folded test names where its asserts go; D149 respected |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
 
@@ -1355,6 +1356,14 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 - [x] **Step 2: Briefs** (tactician) *(W35-T2 2a59a2f: S2-1 CI layout (easy, first), S2-2 fold verdict guards (hard, after S2-1), S2-3 viewer fixtures (hard, after S2-1, U20.1-1, U20.1-4; page sharing not viable, folds only), S2-4 R50 rule + folds (hard, any time); S2-5 deferred (D143))*
 - [ ] **Step 3: Build** (builder) *(S2-4 merged 3e27e48 (W35-B4); S2-1 merged 7fc88bb (W35-B2); S2-2 merged 0c14201 (W35-B7); S2-3 merged 19c8cd7 (W35-B11); S2-5 brief W35-T4 18e27c3, build W35-B12 REOPEN W35-R 12 (D150, D151))*
 - [ ] **Step 4: Review** (reviewer)
+
+### Unit U20.5: W35 left-overs (T200, T201, T202)
+
+**Scope:** the items W35 reviews left open: T200 (S2-4 left-overs: fold test_bench replay refusals, redistribute renamed round files into topic files, `_comp()` uses FIXTURE; group E sharding by measured durations only if S2-1 durations show it pays); T201 (U20.3-1 hardening: `output_allowed` vs `--repo`, sort branches by committerdate:unix, Windows reserved slugs; LFS stays on-demand per D149); T202 (Studio Revert button missing after a second apply). Net test count flat or down (R48, R50); no threshold change.
+
+- [ ] **Step 1: Briefs** (tactician)
+- [ ] **Step 2: Build** (builder / builder-plus per class)
+- [ ] **Step 3: Review** (reviewer); merge
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 

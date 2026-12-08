@@ -28,8 +28,8 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | W17 Sourced gates (D88) | 1 | 0 |
 | W18 Physics checks (D89) | 4 | 4 |
 | W19 Studio UI and 3D viewer (D92) | 1 | 0 |
-| Other (no wave row) | 8 | 2 |
-| **all** | 82 | 71 |
+| Other (no wave row) | 9 | 2 |
+| **all** | 83 | 71 |
 
 ### Open ledger items by owner
 
@@ -244,6 +244,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.2 | BOM and budget mode (R54; I10, I11, I12) | 3/3 | done | - |
 | U20.3 | Each person's design in the one tool (R56, R25; T197, I8, I17; D135) | 3/3 | done | - |
 | U20.4 | Subtract: fewer tests, faster CI, conflicts surfaced (R48, R50, R51, R47; I5, I6) | 2/4 | in progress | - |
+| U20.5 | W35 left-overs (T200, T201, T202) | 0/3 | not started | - |
 
 ## Ledger
 
