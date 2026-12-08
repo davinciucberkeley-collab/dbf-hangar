@@ -1449,8 +1449,8 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 **Scope:** T182 profiled `plane design set` at ~17.7 s on the now-retired concept-a-param (`importers/dbf_geometry.py` `_from_manifold` ~4.5 s per call, `_min_distance` sampling). Measure it on the active designs (concept-a, concept-a-reborn, c172-rc) first; build only if a set takes long enough to hurt Studio edits, otherwise drop T182 with the numbers.
 
-- [ ] **Step 1: Profile and brief** (tactician): timings per design with cProfile top entries; a builder-ready brief only if worth it, with a speed test that does not flake on CI
-- [ ] **Step 2: Build** (builder / builder-plus per class) and review; merge
+- [x] **Step 1: Profile and brief** (tactician): timings per design with cProfile top entries; a builder-ready brief only if worth it, with a speed test that does not flake on CI *(W35-T10 9ff0e2b `u20.12/profile.md`: design set 2.4-2.7 s on concept-a and concept-a-reborn, 5.7 s on c172-rc, no single hotspot; T182 targets not in the top entries; DROP)*
+- [x] **Step 2: Build** (builder / builder-plus per class) and review; merge *(not needed: Step 1 measured DROP; T182 dropped)*
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 
