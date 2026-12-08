@@ -25,7 +25,7 @@ These rules are not final. Tristan confirms or edits them (decisions D63 and D64
 - O3 Merging: Tristan merges everything, with a plain merge commit. Dillon must approve design PRs. James's review on test and standards PRs is advice only. Tristan is asked to turn on branch protection (CI must pass, one review) so nobody can push `main` by accident. The checks to require are the six `validate` jobs, `validate (ubuntu-latest, 1)` to `validate (ubuntu-latest, 3)` and `validate (windows-latest, 1)` to `validate (windows-latest, 3)`; do not require `progress`, which runs only when a PR changes `plans/`, `reviews/`, `ledger/` or `PROGRESS.md` (teammate PRs never do, rule O4), so a required check that never runs would block the merge. Keep the admin bypass on for Tristan and the conductor, whose direct pushes to `main` (D30) would otherwise be rejected.
 - O4 Work comes from ledger tasks: Tristan gives you a task with your name on it. Put its id in your branch and PR text. You do not edit `plans/`, `ledger/`, `reviews/` or `PROGRESS.md`. Tristan closes the task. Your task is your unit of work: you never need a plan unit.
 - O5 Agents: you do not run the `conductor`. Use `design-engineer`, `recon`, `scout` and plain Claude. For a builder, give it exact output, exact inputs, a pass check and a stop rule, or ask Tristan for a brief. `tactician` and `reviewer` are Tristan's; he may allow them for James if he confirms it.
-- O6 Hooks: keep them on. If the Stop hook gets in the way, tell Claude to set `HANGAR_ALLOW_STOP=1`. Nobody edits `.claude/` or `harness/` on a topic branch (James may on a harness branch).
+- O6 Hooks: keep them on. If the Stop hook gets in the way, tell Claude to set `HANGAR_ALLOW_STOP=1`. A hook fix is its own branch `std/hook-<topic>`; it may touch only `harness/hooks/` and `tests/harness/`; it carries a test that fails before the fix and passes after; Tristan reviews it (fresh reviewer agent) and merges (O3). It never rides on a design, gate or standards branch. Changes to `.claude/settings.json` (adding, removing or re-wiring a hook) stay Tristan's: describe the change in the PR and he edits it.
 - O7 Branch names: `std/<topic>` for tests, standards, knowledge, harness and gates; `design/<id>/<slug>` for design changes. You may use `std/<person>-<topic>`.
 - O8 Commit trailer: your commits keep your own git author. They also end with Tristan's `Co-authored-by` trailer (as `CLAUDE.md` says) plus the line Claude adds. Tristan may drop it for you.
 - O9 `concept-a`: every change goes through `design_set` (or `plane design set`) and a PR. Dillon owns it. Tristan does not re-run the importer on it without telling Dillon. New concepts start from a template and belong to their author.
@@ -94,6 +94,20 @@ What you will see:
 - Claude cannot stop while a prompt is open. You see `Open prompts in this session: P1`. Claude closes the prompt itself. If it keeps blocking, answer or defer the prompt. After 3 blocks in a row the stop is forced.
 - Agent launches are checked by the agent gate (see "Agents").
 - Answers are short: results, decisions, blockers. No narration.
+
+### Hooks: where they live, turn one off, fix one (R45)
+
+- Where they live: `.claude/settings.json` wires four hooks: `log_prompt` (UserPromptSubmit), `agent_gate` (PreToolUse), `reinject` (SessionStart) and `stop_gate` (Stop). Each runs `harness/hooks/run.sh <name>`, which starts `harness/hooks/<name>.py`. Their tests are in `tests/harness/`.
+- Turn all hooks off on your machine only: add `{"disableAllHooks": true}` to `.claude/settings.local.json`. That file is git-ignored; do not commit it. The setting turns off all four hooks for your sessions, because a local file cannot switch off one hook. Claude Code's hooks docs say `disableAllHooks` "temporarily disable[s] all hooks without removing them" (code.claude.com/docs/en/hooks.md). To skip only the Stop hook, set `HANGAR_ALLOW_STOP=1` (`harness/hooks/stop_gate.py:32`).
+- Turn hooks back on after the fix: remove the line.
+- Tell Tristan when a hook is wrong, even if you turned it off.
+- Propose a fix:
+  1. Ask Claude to reproduce the wrong behaviour as a test in `tests/harness/`, using `run_hook` from `tests/harness/hookutil.py`. The test must fail before the fix.
+  2. Branch `std/hook-<topic>` from the latest `origin/main`.
+  3. Fix `harness/hooks/<name>.py`. Change nothing else except `tests/harness/`.
+  4. Run `python -m pytest -q tests/harness` and `python -m pytest -q -m "not slow" -n auto`.
+  5. Open the PR. Name the ledger task id (O4) and say what the hook did wrong. Tristan reviews and merges (O3).
+- The Desktop app's Code tab does the same (it is Setup A).
 
 ### MCP in Claude Code (optional)
 
@@ -444,9 +458,10 @@ Read this before your first branch. It is the core of the guide. In Setup A, "Op
 | knowledge branch | `knowledge/` (and `PROVENANCE.md` for imports) |
 | gate branch `std/gate-<name>` (O12) | `core/hangar/gates/`, `core/hangar/checks.py`, `standards/`, `knowledge/`, `tests/`; then a second commit with `designs/*/baseline.json` only |
 | weekly-update branch `std/<person>-update-<week>` | only `updates/<week>/` |
+| hook fix branch `std/hook-<topic>` | `harness/hooks/`, `tests/harness/` |
 | harness, core, schema | Tristan's, and James for harness install work. Never `designs/`. |
 
-Nobody but Tristan edits `plans/`, `reviews/`, `ledger/`, `PROGRESS.md`, `.github/`, `.claude/`, `CLAUDE.md` or `ROADMAP.md`.
+Nobody but Tristan edits `plans/`, `reviews/`, `ledger/`, `PROGRESS.md`, `.github/`, `.claude/`, `CLAUDE.md` or `ROADMAP.md` (except a hook fix on `std/hook-<topic>`, see O6).
 
 4. Sync by merging `origin/main` into your branch. Never force push. Never rebase a branch you have pushed. If `PROGRESS.md` or `docs/cli.md` conflicts, do not hand-merge. Regenerate them.
 5. If you commit by hand instead of using `design_propose`, branch first (rule 2), then add and commit. Before you ask for review: validate the design (design branches), run the tests, run the separation check, push. CI must be green on both operating systems.
@@ -739,6 +754,7 @@ plane ledger add task "Run drop test on my-test" --source "team guide check" --o
 | `plane progress --check` fails | Run `plane progress --write` and commit. |
 | `plane tools doctor` says OpenCAE is missing | Install OpenCAE (FEA person only). Everyone else can ignore it. |
 | The Stop hook blocks the session | Answer or defer the open prompt. |
+| A hook blocks or misfires | Turn it off for you (`.claude/settings.local.json`, see "Hooks: where they live"), then propose the fix on `std/hook-<topic>`. |
 | The agent gate blocks a launch | Use a role from the plan's agent table, and give a builder a builder-ready brief. For `Agent "<role>" is not in the active plan's agent table (plans/2026-11-20-standardization.md). Add it to the table first.`, ask Tristan. The read-only built-ins `Explore`, `Plan` and `claude-code-guide` are allowed by exact name, and Write, Edit and NotebookEdit are refused inside them (D69); every other built-in, such as `general-purpose` or `claude`, is refused. |
 | `git push` is denied | You are not a collaborator yet (O1). Ask Tristan. |
 | Desktop shows no `dbf-hangar` tools | Fully quit and reopen Desktop. Check the config path and the doubled backslashes. Read the logs below. Tell Tristan which tools are missing. |
