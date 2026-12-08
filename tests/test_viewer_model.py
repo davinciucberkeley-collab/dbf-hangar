@@ -1440,6 +1440,8 @@ def test_branch_designs_are_listed_compared_and_read_only(browser, pages_base):
     _ready(page, "designs")
     assert page.evaluate("document.body.classList.contains('readonly')")
     assert not page.is_visible('[data-testid="tool-move"]')
+    page.evaluate('window.planeViewer.vp.select(["wing"])')
+    assert page.locator('[data-testid="nudge-x"]').count() == 1 and not page.is_visible('[data-testid="nudge-x"]')   # review amendment 2
     assert page.locator("canvas").count() == 1
     page.click('[data-testid="design-picker"]')
     assert page.input_value("#filter-ref") == "feat-x"
@@ -1465,5 +1467,24 @@ def test_branch_designs_are_listed_compared_and_read_only(browser, pages_base):
     assert page.input_value("#sel-a") == "mech-good" and page.input_value("#sel-b") == "example-tailsitter-wing"
     assert page.locator("canvas").count() == 2
     assert not page.evaluate("document.body.classList.contains('readonly')")
+    assert errors == []
+    page.close()
+
+
+def test_studio_has_an_update_branches_button_that_posts_to_the_route(browser, studio_base):
+    page = browser.new_page()
+    errors = collect(page)
+    hits = []
+
+    def fake(route):
+        hits.append(route.request.method)
+        route.fulfill(json={"id": "j1", "kind": "branches", "state": "queued"})
+    page.route("**/api/branches", fake)
+    page.goto(studio_base)
+    page.wait_for_selector('[data-testid="update-branches"]', state="attached", timeout=30000)
+    page.click('[data-testid="design-picker"]')
+    page.click('[data-testid="update-branches"]')
+    page.wait_for_selector("#toasts .toast")
+    assert hits == ["POST"] and "branch" in page.inner_text("#toasts").lower()
     assert errors == []
     page.close()
