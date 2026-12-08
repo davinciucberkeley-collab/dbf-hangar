@@ -26,8 +26,13 @@ def _git(repo, *args) -> str:
                           check=True).stdout
 
 
+_WIN_RESERVED = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}  # device names: a folder of this name fails on Windows
+
+
 def slugify(ref: str, taken: set[str] | None = None) -> str:
     base = re.sub(r"[^A-Za-z0-9._-]+", "-", ref).strip("-.") or "branch"
+    if base.split(".")[0].upper() in _WIN_RESERVED:
+        base = f"branch-{base}"
     slug, n = base, 2
     while taken and slug in taken:
         slug = f"{base}-{n}"
@@ -49,18 +54,20 @@ def list_branches(repo: Path, base: str | None = None, include_local: bool = Fal
         _git(repo, "rev-parse", "--verify", "-q", base)
     except subprocess.CalledProcessError:
         raise ValueError(f"base {base} not found") from None
-    fmt = "--format=%(refname)%1f%(objectname)%1f%(authorname)%1f%(committerdate:iso-strict)"
+    fmt = "--format=%(refname)%1f%(objectname)%1f%(authorname)%1f%(committerdate:iso-strict)%1f%(committerdate:unix)"
     prefixes = ["refs/remotes/origin/"] + (["refs/heads/"] if include_local else [])
+    stamp: dict[str, int] = {}
     found: dict[str, dict] = {}
     for prefix in prefixes:  # local last, so a name present in both takes the local one
         for line in _git(repo, "for-each-ref", "--sort=-committerdate", fmt, prefix.rstrip("/")).splitlines():
             parts = line.split("\x1f")
-            if len(parts) != 4 or not parts[0].startswith(prefix):
+            if len(parts) != 5 or not parts[0].startswith(prefix):
                 continue
             ref = parts[0][len(prefix):]
             if ref in ("main", "HEAD"):
                 continue
             found[ref] = {"ref": ref, "sha": parts[1], "author": parts[2], "date": parts[3]}
+            stamp[ref] = int(parts[4])
     out = []
     for info in found.values():
         names = set()
@@ -70,7 +77,7 @@ def list_branches(repo: Path, base: str | None = None, include_local: bool = Fal
                 names.add(segs[1])
         if names:
             out.append({**info, "changed": sorted(names)})
-    out.sort(key=lambda i: i["date"], reverse=True)
+    out.sort(key=lambda i: stamp[i["ref"]], reverse=True)
     return out
 
 
@@ -132,7 +139,8 @@ def build_branches(repo: Path, out: Path, *, base: str | None = None, include_lo
                 _git(repo, "worktree", "add", "--detach", str(wt), sha)
                 bout = bdir / slug
                 bout.mkdir(parents=True, exist_ok=True)
-                allowed, _why = overlay.output_allowed(bout)
+                checks = [overlay.output_allowed(bout), overlay.output_allowed(bout, root=repo)]  # the running checkout and the --repo clone: either may track bout
+                allowed = all(ok for ok, _why in checks)
                 entries = []
                 for name in info["changed"]:
                     plane = wt / "designs" / name / "plane.yaml"
