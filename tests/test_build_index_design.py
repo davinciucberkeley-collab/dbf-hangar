@@ -208,3 +208,24 @@ def test_bom_json_none_without_bom_and_entry_key(tmp_path):
     assert index_mod.bom_json(_tailsitter()) is None
     assert index_mod.design_entry(_tailsitter(), tmp_path)["bom"] is None
     assert index_mod.error_entry("x", "boom")["bom"] is None
+
+
+# U20.1-4: <id>.claims.json lists the claims that name parts (the inspector's claims list)
+
+def test_claims_json_lists_claims_with_parts():
+    from test_claims import MINI  # importing it registers the mini calcs
+    from hangar.design import load_design, DESIGNS_DIR
+    import hangar.index as index_mod
+    r = index_mod.claims_json(load_design(MINI))
+    assert r == {"design": "claims-mini", "claims": [{"id": "CL-MASS-GATE", "title": "Primary mass within cap", "status": None, "parts": ["center_body", "wing", "battery"]}]}
+    assert index_mod.claims_json(_tailsitter()) is None
+    r = index_mod.claims_json(load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml"))
+    assert r is not None
+    assert all(c["parts"] for c in r["claims"])
+    assert any("wng-001" in c["parts"] for c in r["claims"])
+
+
+def test_claims_key_in_entries(tmp_path):
+    import hangar.index as index_mod
+    assert index_mod.design_entry(_tailsitter(), tmp_path)["claims"] is None
+    assert index_mod.error_entry("x", "boom")["claims"] is None

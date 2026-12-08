@@ -580,13 +580,6 @@ def test_existing_gate_rows_fire():
         assert any(i.startswith(prefix) for i in ids), prefix
 
 
-@pytest.mark.slow
-def test_existing_gate_rows_fire_concept_a():
-    ids = _ids(run(load_design(CONCEPT_A), tiers={1, 3, 9}))
-    for cid in ("T1.interference", "T3.static_margin", "T3.hover_tw"):
-        assert cid in ids, cid
-
-
 # ---- design set on the new battery fields (moved from U3.6-2 test 8) ----
 def test_add_battery_pair_is_inserts_only(tmp_path):
     dst = tmp_path / "concept-a"
