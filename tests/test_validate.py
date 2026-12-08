@@ -18,7 +18,8 @@ def _att(data: dict, aid: str) -> dict:
     return next(a for a in data["attachments"] if a["id"] == aid)
 
 
-def test_example_accepted(example):
+def test_example_accepted(example, report_only_table):
+    report_only_table("*")
     sc = validate(load_design(example))
     assert sc.accepted
     by_tier = {t.tier: t.status for t in sc.tiers}

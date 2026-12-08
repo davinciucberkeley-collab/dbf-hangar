@@ -62,7 +62,7 @@ You need Git, Git LFS (meshes are LFS files), Python 3.12 (see O10), Claude Code
 
 1. Clone the repo.
 2. Make a virtual environment in it and turn it on.
-3. Install the package with `".[mcp,dev]"`. It takes a few minutes.
+3. Install the package with `".[mcp,dev,aero]"`. It takes a few minutes.
 4. Check `plane --version`. It must print `plane, version 1.0.0.dev0`. If not, an older `plane` is earlier on your PATH.
 5. Tell git your name and email, before your first commit.
 6. Run `plane tools doctor`. Only OpenCAE matters to the FEA person. `missing` is not an error for everyone else.
@@ -119,7 +119,7 @@ Read this only if you want design work in the Desktop chat. Do it with Tristan, 
 
 Order of steps:
 
-1. Install the package first: Setup A steps 1 to 4 (clone, venv, `".[mcp,dev]"`). The server is the `plane-mcp.exe` in that venv.
+1. Install the package first: Setup A steps 1 to 4 (clone, venv, `".[mcp,dev,aero]"`). The server is the `plane-mcp.exe` in that venv.
 2. Open the config file. On Windows it is `%APPDATA%\Claude\claude_desktop_config.json`. On macOS it is `~/Library/Application Support/Claude/claude_desktop_config.json`. Open it from Settings > Developer > Edit Config. The newer layout is Settings > Desktop app > Extensions. If there is no Edit Config button, open the file by its path.
 3. Add the server. On Windows, double every backslash. Replace `<you>` with your Windows user name. The `env` entry is only needed to open PRs: Desktop passes servers a limited environment, and `design_propose` needs `gh`. The path must match where `gh` is installed.
 
@@ -531,7 +531,7 @@ python -m venv .venv
 Install, then check the version.
 
 ```
-python -m pip install -e ".[mcp,dev]"
+python -m pip install -e ".[mcp,dev,aero]"
 plane --version
 ```
 

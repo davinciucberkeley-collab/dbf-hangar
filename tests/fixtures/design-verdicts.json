@@ -1,7 +1,7 @@
 {
  "_recorded": {
-  "today": "2026-11-24",
-  "how": "run_gates(load_design(designs/<id>), 9, today=<today>) on origin/main; regenerate with the snippet in tests/test_applicability.py after the 2026-12-08 report-only flip"
+  "today": "2026-12-08",
+  "how": "run_gates(load_design(designs/<id>), 9, today=<today>); regenerated at the 2026-12-08 blocking flip (T146) by a script; no test compares it any more (D144)"
  },
  "c0-a1": {
   "accepted": false,
@@ -12,7 +12,7 @@
    "3": "FAIL",
    "4": "PASS",
    "5": "PASS",
-   "7": "WARN",
+   "7": "SKIP",
    "8": "WARN"
   }
  },
@@ -22,10 +22,10 @@
    "0": "PASS",
    "1": "FAIL",
    "2": "FAIL",
-   "3": "WARN",
+   "3": "FAIL",
    "4": "PASS",
    "5": "PASS",
-   "7": "WARN",
+   "7": "SKIP",
    "8": "WARN"
   }
  },
@@ -38,7 +38,7 @@
    "3": "FAIL",
    "4": "PASS",
    "5": "PASS",
-   "7": "WARN",
+   "7": "SKIP",
    "8": "WARN"
   }
  },
@@ -51,7 +51,7 @@
    "3": "FAIL",
    "4": "PASS",
    "5": "PASS",
-   "7": "WARN",
+   "7": "SKIP",
    "8": "WARN"
   }
  },
@@ -65,8 +65,8 @@
    "4": "PASS",
    "5": "PASS",
    "6": "WARN",
-   "7": "WARN",
-   "8": "WARN",
+   "7": "FAIL",
+   "8": "FAIL",
    "9": "PASS"
   }
  },
@@ -80,21 +80,21 @@
    "4": "PASS",
    "5": "PASS",
    "6": "WARN",
-   "7": "WARN",
-   "8": "WARN",
+   "7": "FAIL",
+   "8": "FAIL",
    "9": "PASS"
   }
  },
  "example-tailsitter-wing": {
-  "accepted": true,
+  "accepted": false,
   "tiers": {
    "0": "PASS",
    "1": "PASS",
-   "2": "WARN",
-   "3": "WARN",
+   "2": "SKIP",
+   "3": "FAIL",
    "4": "PASS",
    "5": "PASS",
-   "7": "WARN",
+   "7": "SKIP",
    "8": "WARN"
   }
  },
@@ -108,7 +108,7 @@
    "4": "FAIL",
    "5": "PASS",
    "6": "WARN",
-   "7": "WARN",
+   "7": "SKIP",
    "8": "WARN"
   }
  }

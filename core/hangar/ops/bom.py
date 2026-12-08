@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Literal
 
@@ -12,6 +12,7 @@ from ruamel.yaml import YAML
 from .. import pdledit
 from . import op, OpResult, OpInputError
 from ._paths import repo_root, rel
+from .edit import _write_with_log
 
 
 def _load(path: str):
@@ -34,11 +35,41 @@ def _load(path: str):
     return p, text, data, items
 
 
+def _replace_record(text, node, flow, want, by, method, evidence, today, item):
+    """Text with the item's existing `verified` mapping replaced by `want`; every other byte stays. Returns (text, line)."""
+    lines = text.splitlines(keepends=True)
+    row, col = node.lc.key("verified")
+    vrow, vcol = node.lc.value("verified")
+    hand = f"{item}: cannot replace the verified record without rewriting other text; edit the file by hand"
+    if flow:
+        line = pdledit.render_flow(want)
+    else:
+        line = f"{{by: {json.dumps(by)}, date: \"{today}\", method: {method}, evidence: {json.dumps(evidence)}}}"
+    if vrow == row:                                     # the old mapping is one inline {..} on the key's line
+        end = pdledit._close_brace(lines[row], vcol) if lines[row][vcol:vcol + 1] == "{" else -1
+        if end < 0:
+            raise OpInputError(hand)
+        lines[row] = lines[row][:vcol] + line + lines[row][end + 1:]
+    else:                                               # a block mapping on the lines below the key
+        last = row
+        for n in range(row + 1, len(lines)):
+            stripped = lines[n].strip()
+            if not stripped:
+                continue
+            if len(lines[n]) - len(lines[n].lstrip()) <= col:
+                break
+            if not stripped.startswith("#"):
+                last = n
+        eol = "\r\n" if lines[row].endswith("\r\n") else "\n"
+        lines[row:last + 1] = [" " * col + f"verified: {line}" + eol]
+    return "".join(lines), line
+
+
 @op(name="bom.verify", summary="Record that someone verified a BOM line (browser, datasheet, in-hand or webfetch). "
                                "Records only; the CLI never scrapes a shop.",
     mutates=True, render=lambda r: r.data["line"])
 def verify_op(path: str, item: str, method: Literal["browser", "datasheet", "in-hand", "webfetch"], evidence: str,
-              by: str) -> OpResult:
+              by: str, reverify: bool = False) -> OpResult:
     if not evidence.strip() or not by.strip():
         raise OpInputError("evidence and by must not be empty")
     p, _, data, items = _load(path)
@@ -49,7 +80,7 @@ def verify_op(path: str, item: str, method: Literal["browser", "datasheet", "in-
     existing = items[index].get("verified")
     if existing is not None and not isinstance(existing, dict):
         raise OpInputError(f"{item}: verified must be a mapping (by, date, method, evidence); edit by hand")
-    if existing is not None:
+    if existing is not None and not reverify:
         raise OpInputError(f"{item} already verified by {existing.get('by')} on {existing.get('date')}; edit by hand")
 
     ruamel_root = YAML().load(text)
@@ -57,7 +88,9 @@ def verify_op(path: str, item: str, method: Literal["browser", "datasheet", "in-
     flow = bool(items_node.fa.flow_style() or items_node[index].fa.flow_style())
     today = date.today().isoformat()
     want = {"by": by, "date": today, "method": method, "evidence": evidence}
-    if flow:
+    if existing is not None:
+        patched, line = _replace_record(text, items_node[index], flow, want, by, method, evidence, today, item)
+    elif flow:
         patched = pdledit.add_value(text, f"bom.items[{item}].verified", want)
         line = pdledit.render_flow(want)
     else:
@@ -88,9 +121,17 @@ def verify_op(path: str, item: str, method: Literal["browser", "datasheet", "in-
     if after["bom"]["items"][index].get("verified") != want:
         raise OpInputError("verification stamp did not round-trip as written")
     pdledit.check_schema(data, after, f"bom[{item}].verified")
-    p.write_bytes(patched.encode("utf-8"))
+    if existing is not None:
+        entry = {"date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "key": f"bom.items[{item}].verified",
+                 "old": existing, "new": want, "kind": "modify",
+                 "why": f"re-verified; replaces the record by {existing.get('by')} on {existing.get('date')}"}
+        log = _write_with_log(p, text, patched, [entry])
+    else:
+        p.write_bytes(patched.encode("utf-8"))
+        log = None
     shown = rel(repo_root().resolve(), p.resolve()) if p.resolve().is_relative_to(repo_root().resolve()) else str(path)
-    return OpResult(True, {"path": shown, "item": item, "line": line}, changed_files=[shown])
+    return OpResult(True, {"path": shown, "item": item, "line": line}, changed_files=[shown] + ([rel(repo_root().resolve(), log.resolve())] if log is not None
+                                                                  and log.resolve().is_relative_to(repo_root().resolve()) else []))
 
 
 @op(name="bom.cost", summary="Total cost of a design's BOM and which lines lack a cost or a verification.",

@@ -210,7 +210,8 @@ def _set_rating(folder: Path, joint: str, rated_load_n: float) -> None:
     (folder / "plane.yaml").write_text(yaml.safe_dump(data, sort_keys=False))
 
 
-def test_check_accepted_example_without_baseline_exits_0(example):
+def test_check_accepted_example_without_baseline_exits_0(example, report_only_table):
+    report_only_table("*")  # example is accepted only with the pre-flip report-only rows (12-08 flip)
     assert not (example.parent / "baseline.json").exists()
     result = CliRunner().invoke(cli, ["baseline", "check", str(example.parent)])
     assert result.exit_code == 0, result.output
@@ -238,7 +239,8 @@ def test_update_then_check_then_regression_names_joint(tmp_path):
     assert "motor-l" not in regressions_part
 
 
-def test_update_on_accepted_design_deletes_stale_baseline(tmp_path):
+def test_update_on_accepted_design_deletes_stale_baseline(tmp_path, report_only_table):
+    report_only_table("*")  # example is accepted only with the pre-flip report-only rows (12-08 flip)
     folder = _copy_example(tmp_path)
     (folder / "baseline.json").write_text("{}\n")
     result = CliRunner().invoke(cli, ["baseline", "update", str(folder)])

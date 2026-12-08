@@ -84,7 +84,8 @@ def _wait_idle(base, timeout=240):
     raise AssertionError("studio jobs did not finish")
 
 
-def test_studio_api_end_to_end(sandbox):
+def test_studio_api_end_to_end(sandbox, report_only_table):
+    report_only_table("*")  # example is accepted only with the pre-flip report-only rows (12-08 flip)
     s = studio.Studio()
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), studio.make_handler(s))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()

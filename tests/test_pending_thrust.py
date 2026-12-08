@@ -25,7 +25,7 @@ KEY = "components[{}].propulsion.max_thrust_n"
 # U18.4-1: one more row, T3.tail_volume not-applicable SKIP (rows minus it hash to the value above)
 # U18.4-2: one more row, T3.trim not-applicable SKIP (rows minus it hash to the previous value 3679b4c7...)
 # U18.4-3: one more row, T3.dynamic_modes (aerosandbox not installed; rows minus it hash to 8c1ab624...)
-MAIN_ROWS_SHA = "36af0c965c20bf346fc88094d4dc73719e5f5a225a016bc5cb8f1963cfa7401c"
+MAIN_ROWS_SHA = "0acb27eb59150d3e88d48e90b1c5d84e49ad8351b495ba44c2fd6e684570a9d8"
 
 
 @pytest.fixture

@@ -58,7 +58,7 @@ def test_example_lines():
     assert ("  Fix: Make the part thicker where the load enters it, or change material, then run `plane fea stub --all`."
             in md)
     assert ("- **WARN** **Wire runs outside the airframe**: Pack Tattu 2300 mAh 4S 75C (pwr-001), "
-            "XT60 female + 14 AWG tail to the ESC (hrn-002) _[report-only until 2026-12-08, would be FAIL today]_" in md)
+            "XT60 female + 14 AWG tail to the ESC (hrn-002) _[report-only, would be FAIL today]_" in md)
     assert "  Check: `T2.fea_strength`" in md
 
 

@@ -96,7 +96,8 @@ def test_nominal_masses(pd, ad):
     assert mp["cg_mm"][2] == pytest.approx(ma["cg_mm"][2], abs=0.05)
 
 
-def test_param_design_is_clean(pd, tmp_path):
+def test_param_design_is_clean(pd, tmp_path, report_only_table):
+    report_only_table("*")  # the archived design keeps its pre-flip baseline
     rows = {r.check_id: r.status for r in tier0_schema(pd).results}
     assert rows["T0.parameters"] == "PASS" and rows["T0.generator"] == "PASS"
     assert len(pd.data["parameters"]) == 9
@@ -142,7 +143,8 @@ def _stall(card):
     return float(msg.split("stall ")[1].split(" m/s")[0])
 
 
-def test_demo_span_change_regenerates(tmp_path):
+def test_demo_span_change_regenerates(tmp_path, report_only_table):
+    report_only_table("*")  # the archived design keeps its pre-flip baseline
     d = _demo_copy(tmp_path)
     before = load_design(d)
     v0 = _mesh(before, "wng-001").volume

@@ -138,7 +138,6 @@ class Scorecard:
         from .gates.describe import describe_card, fold
         texts = describe_card(self, design)
         flat = [t for tier in texts for t in tier]
-        until = REPORT_ONLY_PREFIX.removeprefix("report-only until ").rstrip(": ")
         F = sum(1 for t in flat if t.status == FAIL)
         W = sum(1 for t in flat if t.status == WARN)
         P = sum(1 for t in flat if t.status == PASS)
@@ -153,7 +152,7 @@ class Scorecard:
                 head += ": " + ", ".join(p.label for p in rows[0].parts)
             if rows and all(r.report_only for r in rows):
                 wb = {r.would_be for r in rows}
-                tag = f"report-only until {until}"
+                tag = "report-only"
                 if len(wb) == 1 and next(iter(wb)):
                     tag += f", would be {next(iter(wb))} today"
                 head += f" _[{tag}]_"

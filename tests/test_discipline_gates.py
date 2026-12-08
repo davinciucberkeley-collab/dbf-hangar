@@ -100,7 +100,7 @@ def test_registry_matches_gates_yaml_discipline():
     table = load_discipline_table()
     assert {r["id"] for r in table} == set(DISCIPLINE)
     for r in table:
-        assert DISCIPLINE[r["id"]].tier == r["tier"] and r["blocking"] is False
+        assert DISCIPLINE[r["id"]].tier == r["tier"] and r["blocking"] is True
 
 
 def test_duplicate_discipline_id_rejected():
@@ -414,12 +414,13 @@ def test_electrical_rating_skips():
 
 
 # ---- report-only, pending, no data ----
-def test_discipline_rows_are_report_only():
+def test_discipline_rows_are_report_only(report_only_table):
+    report_only_table("T3.control_authority")
     d = vtol(thrust=3.0)
     soft = rows(run(d, tiers={3}, strict=False), "T3.control_authority")
     assert soft and all(r.status == WARN and r.data["report_only"] is True for r in soft)
     assert any(r.data["raw_status"] == "FAIL" for r in soft)
-    assert all(r.message.startswith("report-only until 2026-12-08: ") for r in soft)
+    assert all(r.message.startswith("report-only: ") for r in soft)
     assert FAIL in statuses(run(d, tiers={3}, strict=True), "T3.control_authority")
 
 
@@ -442,7 +443,8 @@ def test_no_gate_passes_without_data():
         assert PASS not in statuses(card, cid), cid
 
 
-def test_fidelity_ignores_report_only_discipline_rows(monkeypatch):
+def test_fidelity_ignores_report_only_discipline_rows(monkeypatch, report_only_table):
+    report_only_table(*[r["id"] for r in load_discipline_table()])
     d = vtol()
     strict = run(d, tiers={3}, strict=True).fidelity["blocking"]
     assert run(d, tiers={3}, strict=False).fidelity["blocking"] == strict
@@ -452,7 +454,7 @@ def test_fidelity_ignores_report_only_discipline_rows(monkeypatch):
 
 def test_explain_discipline_id():
     r = call("gate.explain", check_id="T3.control_authority")
-    assert r.ok and r.data["blocking"] is False and r.data["criterion"] == "operations.yaml#hover_ctrl_factor"
+    assert r.ok and r.data["blocking"] is True and r.data["criterion"] == "operations.yaml#hover_ctrl_factor"
 
 
 def test_gate_list_has_15_rows():

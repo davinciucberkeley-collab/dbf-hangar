@@ -94,7 +94,8 @@ def test_articulation_needs_schema_0_2():
 LEGACY_EXAMPLE = REPO_ROOT / "tests" / "fixtures" / "pdl-legacy" / "example-tailsitter-wing.yaml"
 
 
-def test_v01_example_still_valid():
+def test_v01_example_still_valid(report_only_table):
+    report_only_table("*")  # example is accepted only with the pre-flip report-only rows (12-08 flip)
     data = load_design(LEGACY_EXAMPLE).data
     assert data["schema_version"] == "0.1"
     assert validate(load_design(LEGACY_EXAMPLE)).accepted

@@ -9,7 +9,7 @@ git clone https://github.com/davinciucberkeley-collab/dbf-hangar.git
 cd dbf-hangar
 python -m venv .venv
 source .venv/Scripts/activate
-python -m pip install -e ".[mcp,dev]"
+python -m pip install -e ".[mcp,dev,aero]"
 plane --version
 ```
 
