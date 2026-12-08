@@ -47,9 +47,8 @@
         <div id="view-cube" class="view-cube" data-testid="view-cube"><div class="cube-inner" id="view-cube-inner"><button type="button" class="cube-face" data-testid="cube-front" data-view="front">Front</button><button type="button" class="cube-face" data-testid="cube-back" data-view="back">Back</button><button type="button" class="cube-face" data-testid="cube-top" data-view="top">Top</button><button type="button" class="cube-face" data-testid="cube-bottom" data-view="bottom">Bottom</button><button type="button" class="cube-face" data-testid="cube-left" data-view="left">Left</button><button type="button" class="cube-face" data-testid="cube-right" data-view="right">Right</button></div></div></div>
         <div id="timeline" class="timeline" data-testid="timeline" hidden></div></div>
       <div id="side-right"><div id="inspector" class="panel" data-testid="inspector"></div>
-        <nav class="seg" role="tablist" id="side-tabs"><button type="button" data-testid="tab-scorecard" class="active">Scorecard</button><button type="button" data-testid="tab-bom">BOM</button></nav>
         <aside id="scorecard" class="panel"></aside>
-        <div id="bom-panel" class="panel" hidden data-testid="bom-panel"></div></div>
+        </div>
     </section>
 
     <section id="mode-compare" class="mode compare" hidden>
@@ -58,6 +57,11 @@
         <div class="vp-wrap"><div class="vp-head"><span class="slot">B</span><select id="sel-b"></select></div><div id="vp-b" class="viewport"></div></div>
       </div>
       <div id="compare-table" class="panel"></div>
+    </section>
+
+    <section id="mode-bom" class="mode compare" hidden>
+      <div class="compare-views"><div class="vp-wrap"><div id="vp-bom" class="viewport"></div></div></div>
+      <div id="bom-view" class="panel"></div>
     </section>
 
     <section id="mode-stress" class="mode" hidden><div class="panel"></div></section>

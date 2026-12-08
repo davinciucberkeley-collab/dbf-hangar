@@ -4,7 +4,6 @@ import { renderTree } from '../ui/tree.js';
 import { renderInspector, setInspectorScorecard } from '../ui/inspector.js';
 import { rowParts, partStatus } from '../vp/status.js';
 import { renderTimeline } from '../ui/timeline.js';
-import { renderBom } from '../ui/bom.js';
 import { alignTexts, groupRows } from '../ui/scorecard_rows.js';
 
 const view = { mode: 'problem' }; // the group switch survives a design change
@@ -19,7 +18,6 @@ export default async function render(ctx) {
   const mass = usable && d.mass ? await ctx.getJSON(d.mass).catch(() => null) : null;
   renderTree(ctx, d, parts); renderInspector(ctx, d, parts, mass);
   await renderScorecard(ctx, d, parts);
-  renderBom(ctx, d, parts, mass);
   await renderTimeline(ctx, d);
   el.dataset.ready = '1';
 }

@@ -7,9 +7,9 @@ import { refreshInspector } from './ui/inspector.js';
 import { initApplyBar, bindApplyBar } from './ui/applybar.js';
 
 const DATA = 'data/';
-const MODES = ['designs', 'compare', 'stress', 'ledger'];
+const MODES = ['designs', 'compare', 'stress', 'bom', 'ledger'];
 const TABS = MODES.filter((m) => m !== 'compare'); // compare is a view of Design, not a tab
-const LABELS = { designs: 'Design', stress: 'Analysis', ledger: 'Ledger' };
+const LABELS = { designs: 'Design', stress: 'Analysis', bom: 'BOM/Budget', ledger: 'Ledger' };
 const HINTS = { designs: 'Click a part, or a row in the list. Drag to orbit, scroll to zoom.', compare: 'Click designs in the list to fill slots A and B alternately.' };
 
 const state = { timelineOpen: false, index: null, selected: null, mode: 'designs', slotA: null, slotB: null, nextSlot: 'a', text: '', vtol: '' };
@@ -21,11 +21,11 @@ const byId = (id) => state.index?.designs.find((d) => d.id === id);
 // ---------- views ----------
 // Viewports are created lazily, one WebGL context per visible viewport; setMode() releases the unused ones.
 const vps = {};
-const VP_EL = { main: 'vp-main', a: 'vp-a', b: 'vp-b' };
-const VP_NEEDED = { designs: ['main'], compare: ['a', 'b'] };
+const VP_EL = { main: 'vp-main', a: 'vp-a', b: 'vp-b', bom: 'vp-bom' };
+const VP_NEEDED = { designs: ['main'], compare: ['a', 'b'], bom: ['bom'] };
 function getVp(name) {
   if (vps[name]) return vps[name];
-  const v = (vps[name] = new Viewport($(VP_EL[name]), name === 'main' ? { onPick, onSelect: onViewportChange, onModel: (x) => syncExplodeControls(x), onDiscard: (m) => window.planeViewer?.studio?.toast?.(m, 'err') } : { onPick }));
+  const v = (vps[name] = new Viewport($(VP_EL[name]), name === 'main' ? { onPick, onSelect: onViewportChange, onModel: (x) => syncExplodeControls(x), onDiscard: (m) => window.planeViewer?.studio?.toast?.(m, 'err') } : name === 'bom' ? { onPick, onSelect: (sel) => { highlightIds = new Set(sel); markBomRows(); } } : { onPick }));
   if (name === 'main') { v.setAttached(attachedOn()); bindApplyBar(v); v.subscribe(() => { syncTool(); syncTree(); refreshInspector(); }); }
   return v;
 }
@@ -43,7 +43,7 @@ class StaleMode extends Error {}
 let renderGen = 0;
 const vpAccessFor = (gen) => {
   const get = (n) => { if (gen !== renderGen) throw new StaleMode(); return getVp(n); };
-  return { get main() { return get('main'); }, get a() { return get('a'); }, get b() { return get('b'); } };
+  return { get main() { return get('main'); }, get a() { return get('a'); }, get b() { return get('b'); }, get bom() { return get('bom'); } };
 };
 let highlightIds = new Set();
 let syncExplodeControls = () => {};
@@ -52,6 +52,7 @@ let syncExplodeControls = () => {};
 function setHighlight(ids) {
   highlightIds = new Set(ids);
   if (state.mode === 'designs') vps.main?.select([...highlightIds]);
+  else if (state.mode === 'bom') vps.bom?.select([...highlightIds]);
   else if (state.mode === 'compare') [vps.a, vps.b].forEach((v) => v?.highlight(highlightIds));
   markActiveRows();
 }
@@ -60,6 +61,7 @@ function markActiveRows() {
   const f = vps.main?.focusKey ?? null;
   document.querySelectorAll('.result[data-parts]').forEach((r) => r.classList.toggle('active', f != null && r.dataset.parts === f));
 }
+function markBomRows() { document.querySelectorAll('#bom-view tr[data-parts]').forEach((r) => { const on = r.dataset.parts.split('|').some((p) => highlightIds.has(p)); r.classList.toggle('active', on); if (on) r.scrollIntoView({ block: 'nearest' }); }); }
 // The main viewport reports every selection or visibility change here.
 function onViewportChange(selection) {
   highlightIds = new Set(selection);
@@ -234,8 +236,6 @@ async function init() {
   $('design-picker').onclick = () => setPicker($('sidebar').hidden);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sidebar').hidden) { setPicker(false); $('design-picker').focus(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener('click', (e) => { if (!$('sidebar').hidden && !e.composedPath().some((n) => n.classList?.contains('picker-wrap'))) setPicker(false); });
-  const tabs = document.querySelectorAll('#side-tabs button');
-  tabs.forEach((b) => { b.onclick = () => { const bom = b.dataset.testid === 'tab-bom'; $('scorecard').hidden = bom; $('bom-panel').hidden = !bom; tabs.forEach((x) => x.classList.toggle('active', x === b)); }; });
   $('filter-text').oninput = (e) => { state.text = e.target.value.trim(); renderSidebar(); };
   $('filter-vtol').onchange = (e) => { state.vtol = e.target.value; renderSidebar(); };
   $('sel-a').onchange = (e) => assign('a', e.target.value); $('sel-b').onchange = (e) => assign('b', e.target.value);
@@ -278,5 +278,5 @@ async function reload(selectId) {
   const was = prev?.designs.find((d) => d.id === state.selected), now = byId(state.selected);
   if (state.mode === 'compare' || !was || JSON.stringify(was) !== JSON.stringify(now) || selectId) { syncHash(); renderMode(); }
 }
-window.planeViewer = { get vp() { return vps.main || null; }, reload, selected: () => state.selected, designs: () => state.index?.designs || [], refresh: () => state.mode === 'designs' && renderMode() };
+window.planeViewer = { get vp() { return vps.main || vps.bom || null; }, reload, selected: () => state.selected, designs: () => state.index?.designs || [], refresh: () => state.mode === 'designs' && renderMode() };
 init();
