@@ -7697,3 +7697,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-07'
+  - id: D149
+    kind: decision
+    text: 'U20.3-2 review W35-R 6: LFS pre-fetch and Pages robustness'
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-07'
+    units: []
+    evidence: default, conductor 2026-12-07 (reviews/2026-12-07-w35.md section 6)
+    decided_in: ''
+    updated: '2026-12-07'
