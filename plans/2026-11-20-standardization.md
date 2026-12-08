@@ -1367,8 +1367,8 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope:** the items W35 reviews left open: T200 (S2-4 left-overs: fold test_bench replay refusals, redistribute renamed round files into topic files, `_comp()` uses FIXTURE; group E sharding by measured durations only if S2-1 durations show it pays); T201 (U20.3-1 hardening: `output_allowed` vs `--repo`, sort branches by committerdate:unix, Windows reserved slugs; LFS stays on-demand per D149); T202 (Studio Revert button missing after a second apply). Net test count flat or down (R48, R50); no threshold change.
 
 - [x] **Step 1: Briefs** (tactician) *(W35-T5 3e802d9: T200 test left-overs (easy), T201 branches hardening (hard), T202 revert test race (easy, test-only); D152, D153)*
-- [ ] **Step 2: Build** (builder / builder-plus per class)
-- [ ] **Step 3: Review** (reviewer); merge
+- [x] **Step 2: Build** (builder / builder-plus per class) *(T200 W35-B13, T201 W35-B14, T202 W35-B15; merged 6ee1bff via integration W35-4)*
+- [x] **Step 3: Review** (reviewer); merge *(W35-R 13, 14, 15 ACCEPT; merged 6ee1bff)*
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 

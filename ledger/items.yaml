@@ -7680,10 +7680,10 @@ items:
     text: 'U20.4 S2-4 left-overs (review W35-R 2): fold test_bench replay refusals, redistribute renamed round files into topic files, group E (_HEAVY tests) once sharding uses measured durations, _comp() should use FIXTURE'
     source: reviews/2026-12-07-w35.md section 2
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 6ee1bff
     decided_in: ''
     updated: '2026-12-07'
   - id: T201
@@ -7691,10 +7691,10 @@ items:
     text: 'U20.3-1 follow-ups (review W35-R 5): LFS smudge on worktree add (GIT_LFS_SKIP_SMUDGE + targeted lfs pull for changed designs) before U20.3-2 runs it in CI; output_allowed vs --repo; sort branches by committerdate:unix; Windows reserved slugs'
     source: reviews/2026-12-07-w35.md section 5
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 6ee1bff
     decided_in: ''
     updated: '2026-12-07'
   - id: D149
@@ -7713,10 +7713,10 @@ items:
     text: 'Studio: Revert button not visible after a second apply on the same Studio session (found when folding viewer tests, review W35-R 10); check apply-bar state after two applies'
     source: reviews/2026-12-07-w35.md section 10
     owner: conductor
-    status: open
+    status: done
     due: ''
     units: []
-    evidence: ''
+    evidence: 6ee1bff
     decided_in: ''
     updated: '2026-12-07'
   - id: D150
