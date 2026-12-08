@@ -7664,3 +7664,14 @@ items:
     evidence: default, conductor 2026-12-07
     decided_in: ''
     updated: '2026-12-07'
+  - id: D148
+    kind: decision
+    text: U20.3 approach (recon W35-X1)
+    source: plan §3
+    owner: ''
+    status: decided
+    due: '2026-12-07'
+    units: []
+    evidence: default, conductor 2026-12-07 (u20.3/recon.md)
+    decided_in: ''
+    updated: '2026-12-07'
