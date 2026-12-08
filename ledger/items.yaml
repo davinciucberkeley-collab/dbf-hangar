@@ -7912,3 +7912,15 @@ items:
     evidence: plans/2026-11-20-standardization/u20.11/facts.md
     decided_in: ''
     updated: '2026-12-08'
+  - id: D163
+    kind: decision
+    text: 'U20.11: overlay forced_off counter becomes thread-local so a Studio validate cannot strip the overlay from a concurrent GLB export (W35-R 26; default, conductor 2026-12-08)'
+    source: reviews/2026-12-07-w35.md
+    owner: Tristan
+    status: decided
+    due: ''
+    units:
+      - U20.11
+    evidence: plans/2026-11-20-standardization/briefs/U20.11-validate-overlay-off.md
+    decided_in: ''
+    updated: '2026-12-08'
