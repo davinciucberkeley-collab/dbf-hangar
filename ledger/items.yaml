@@ -7814,7 +7814,8 @@ items:
     owner: conductor
     status: open
     due: '2026-12-14'
-    units: []
+    units:
+      - U20.8
     evidence: ''
     decided_in: ''
     updated: '2026-12-07'
