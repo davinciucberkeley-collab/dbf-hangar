@@ -163,16 +163,16 @@ def test_bom_json_concept_a_reborn_numbers():
     b = index_mod.bom_json(d)
     assert b["design"] == "concept-a-reborn"
     assert b["cap_usd"] == 2000
-    assert len(b["rows"]) == 55
+    assert len(b["rows"]) == 57
     assert b["unpriced"] == []
-    assert b["total_usd"] == 1418.57  # U20.8 re-verified prices 2026-12-08
-    assert b["mvp_usd"] == 1418.57  # U20.8 re-verified prices 2026-12-08
-    assert b["reusable_usd"] == 900.53  # U20.8 re-verified prices 2026-12-08
-    assert b["consumable_usd"] == 518.04
-    assert b["remaining_usd"] == 581.43  # U20.8 re-verified prices 2026-12-08
+    assert b["total_usd"] == 1408.12  # U20.13: PR #16 re-import prices (D167)
+    assert b["mvp_usd"] == 1408.12  # U20.13: PR #16 re-import prices (D167)
+    assert b["reusable_usd"] == 877.15  # U20.13: PR #16 re-import prices (D167)
+    assert b["consumable_usd"] == 530.97
+    assert b["remaining_usd"] == 591.88  # U20.13: PR #16 re-import prices (D167)
     assert b["attempts"] == 2
     assert {s["key"]: s["cost_usd"] for s in b["subsystems"]} == {
-        "p": 147.47, "w": 246.78, "v": 358.52, "m": 36.97, "r": 253.46, "t": 224.92, "g": 118.45, "b": 32.0}  # U20.8 re-verified prices 2026-12-08
+        "p": 147.02, "w": 246.78, "v": 347.81, "m": 31.76, "r": 250.83, "t": 224.92, "g": 118.45, "b": 24.99, "other": 15.56}  # U20.13: PR #16 re-import prices (D167)
     assert round(sum(s["cost_usd"] for s in b["subsystems"]), 2) == b["total_usd"]
     by = {r["id"]: r for r in b["rows"]}
     for i in ("p01", "w01", "t9"):
@@ -250,12 +250,13 @@ def test_build_json_stages():
     assert index_mod.build_json(NS(data={"id": "t"}, components=comps)) is None
     from hangar.design import load_design, DESIGNS_DIR
     r = index_mod.build_json(load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml"))
-    assert len(r["stages"]) == 43
+    assert len(r["stages"]) == 48
     assert r["stages"][0]["id"] == "A1"
     assert r["stages"][0]["parts"][0] == "wng-001"
-    assert r["stages"][2]["id"] == "A2" and r["stages"][2]["parts"] == ["wng-002"]
+    assert r["stages"][2]["id"] == "A2b" and r["stages"][2]["parts"] == ["wng-002"]
+    assert r["stages"][6]["id"] == "A2"
     assert all(s["parts"] for s in r["stages"])
-    # U20.1-5-3: concept-a-reborn stage text from DBF-Combined a_build_steps.py e7170de (D164)
+    # U20.13: stage text by step id from DBF-Combined a77e7de4 (D164, D167)
     assert r["stages"][0]["title"] == "Wing core on the bench"
     assert r["stages"][0]["line"].startswith("ShopBot the S5010 core")
     assert r["stages"][0]["check"].startswith("Core straight within 1 mm")
