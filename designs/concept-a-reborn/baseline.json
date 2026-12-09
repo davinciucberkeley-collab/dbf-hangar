@@ -3,80 +3,74 @@
   "design_id": "concept-a-reborn",
   "known": [
     {
-      "check_id": "T1.attachment_contact",
-      "example": "E-PWR-04: parts are 3.0 mm apart (tolerance 2.0 mm)",
-      "key": "T1.attachment_contact|E-PWR-04: parts are # mm apart (tolerance # mm)|{\"joint\":\"E-PWR-04\"}",
-      "status": "FAIL"
-    },
-    {
       "check_id": "T1.kinematic_link",
-      "example": "pose down (-21\u00b0): 4 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, wng-009-l, wng-009-r, \u2026",
-      "key": "T1.kinematic_link|pose down (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, wng-009-l, wng-009-r, \u2026|{\"parts\":[\"mec-003-l\",\"mec-003-r\",\"mec-004-l\",\"mec-004-r\",\"wng-009-l\",\"wng-009-r\",\"wng-010-l\",\"wng-010-r\"],\"pose\":\"pose down (-21\u00b0)\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"wng-009-r & wng-010-r\",\"mec-003-l & mec-004-l\",\"mec-003-r & mec-004-r\"]}",
+      "example": "pose down (-21\u00b0): 6 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, mec-009-l, mec-009-r, \u2026",
+      "key": "T1.kinematic_link|pose down (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, mec-009-l, mec-009-r, \u2026|{\"parts\":[\"mec-003-l\",\"mec-003-r\",\"mec-004-l\",\"mec-004-r\",\"mec-009-l\",\"mec-009-r\",\"wng-009-l\",\"wng-009-r\",\"wng-010-l\",\"wng-010-r\"],\"pose\":\"pose down (-21\u00b0)\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"wng-009-r & wng-010-r\",\"mec-003-l & mec-004-l\",\"mec-003-r & mec-004-r\",\"mec-003-l & mec-009-l\",\"mec-003-r & mec-009-r\"]}",
       "status": "SKIP"
     },
     {
       "check_id": "T1.kinematic_link",
-      "example": "pose up (21\u00b0): 8 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, mec-005-l, mec-005-r, \u2026",
-      "key": "T1.kinematic_link|pose up (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, mec-005-l, mec-005-r, \u2026|{\"parts\":[\"mec-003-l\",\"mec-003-r\",\"mec-004-l\",\"mec-004-r\",\"mec-005-l\",\"mec-005-r\",\"wng-006-l\",\"wng-006-r\",\"wng-009-l\",\"wng-009-r\",\"wng-010-l\",\"wng-010-r\"],\"pose\":\"pose up (21\u00b0)\",\"unchecked_pairs\":[\"mec-003-l & mec-004-l\",\"mec-003-r & mec-004-r\",\"wng-009-l & wng-010-l\",\"wng-009-r & wng-010-r\",\"mec-003-l & mec-005-l\",\"mec-003-r & mec-005-r\",\"mec-003-l & wng-006-l\",\"mec-003-r & wng-006-r\"]}",
+      "example": "pose up (21\u00b0): 10 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, mec-005-l, mec-005-r, \u2026",
+      "key": "T1.kinematic_link|pose up (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, mec-005-l, mec-005-r, \u2026|{\"parts\":[\"mec-003-l\",\"mec-003-r\",\"mec-004-l\",\"mec-004-r\",\"mec-005-l\",\"mec-005-r\",\"mec-009-l\",\"mec-009-r\",\"wng-006-l\",\"wng-006-r\",\"wng-009-l\",\"wng-009-r\",\"wng-010-l\",\"wng-010-r\"],\"pose\":\"pose up (21\u00b0)\",\"unchecked_pairs\":[\"mec-003-l & mec-004-l\",\"mec-003-r & mec-004-r\",\"mec-003-l & mec-009-l\",\"mec-003-r & mec-009-r\",\"wng-009-l & wng-010-l\",\"wng-009-r & wng-010-r\",\"mec-003-l & mec-005-l\",\"mec-003-r & mec-005-r\",\"mec-003-l & wng-006-l\",\"mec-003-r & wng-006-r\"]}",
       "status": "SKIP"
     },
     {
       "check_id": "T1.kinematic_link",
-      "example": "range max of E-WNG-10 (21\u00b0): 4 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-006-r, wng-009-r, wng-010-r",
-      "key": "T1.kinematic_link|range max of E-WNG-10 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-006-r, wng-009-r, wng-010-r|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"mec-005-r\",\"wng-006-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"range max of E-WNG-10 (21\u00b0)\",\"unchecked_pairs\":[\"mec-003-r & mec-004-r\",\"wng-009-r & wng-010-r\",\"mec-003-r & mec-005-r\",\"mec-003-r & wng-006-r\"]}",
+      "example": "range max of E-WNG-10 (21\u00b0): 5 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, mec-009-r, wng-006-r, wng-009-r, \u2026",
+      "key": "T1.kinematic_link|range max of E-WNG-10 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, mec-009-r, wng-006-r, wng-009-r, \u2026|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"mec-005-r\",\"mec-009-r\",\"wng-006-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"range max of E-WNG-10 (21\u00b0)\",\"unchecked_pairs\":[\"mec-003-r & mec-004-r\",\"mec-003-r & mec-009-r\",\"wng-009-r & wng-010-r\",\"mec-003-r & mec-005-r\",\"mec-003-r & wng-006-r\"]}",
       "status": "SKIP"
     },
     {
       "check_id": "T1.kinematic_link",
-      "example": "range max of E-WNG-11 (21\u00b0): 4 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-006-l, wng-009-l, wng-010-l",
-      "key": "T1.kinematic_link|range max of E-WNG-11 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-006-l, wng-009-l, wng-010-l|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"mec-005-l\",\"wng-006-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"range max of E-WNG-11 (21\u00b0)\",\"unchecked_pairs\":[\"mec-003-l & mec-004-l\",\"wng-009-l & wng-010-l\",\"mec-003-l & mec-005-l\",\"mec-003-l & wng-006-l\"]}",
+      "example": "range max of E-WNG-11 (21\u00b0): 5 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, mec-009-l, wng-006-l, wng-009-l, \u2026",
+      "key": "T1.kinematic_link|range max of E-WNG-11 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, mec-009-l, wng-006-l, wng-009-l, \u2026|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"mec-005-l\",\"mec-009-l\",\"wng-006-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"range max of E-WNG-11 (21\u00b0)\",\"unchecked_pairs\":[\"mec-003-l & mec-004-l\",\"mec-003-l & mec-009-l\",\"wng-009-l & wng-010-l\",\"mec-003-l & mec-005-l\",\"mec-003-l & wng-006-l\"]}",
       "status": "SKIP"
     },
     {
       "check_id": "T1.kinematic_link",
-      "example": "range min of E-WNG-10 (-21\u00b0): 2 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, wng-009-r, wng-010-r",
-      "key": "T1.kinematic_link|range min of E-WNG-10 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, wng-009-r, wng-010-r|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"range min of E-WNG-10 (-21\u00b0)\",\"unchecked_pairs\":[\"wng-009-r & wng-010-r\",\"mec-003-r & mec-004-r\"]}",
+      "example": "range min of E-WNG-10 (-21\u00b0): 3 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-009-r, wng-009-r, wng-010-r",
+      "key": "T1.kinematic_link|range min of E-WNG-10 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-009-r, wng-009-r, wng-010-r|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"mec-009-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"range min of E-WNG-10 (-21\u00b0)\",\"unchecked_pairs\":[\"wng-009-r & wng-010-r\",\"mec-003-r & mec-004-r\",\"mec-003-r & mec-009-r\"]}",
       "status": "SKIP"
     },
     {
       "check_id": "T1.kinematic_link",
-      "example": "range min of E-WNG-11 (-21\u00b0): 2 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, wng-009-l, wng-010-l",
-      "key": "T1.kinematic_link|range min of E-WNG-11 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, wng-009-l, wng-010-l|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"range min of E-WNG-11 (-21\u00b0)\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"mec-003-l & mec-004-l\"]}",
+      "example": "range min of E-WNG-11 (-21\u00b0): 3 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-009-l, wng-009-l, wng-010-l",
+      "key": "T1.kinematic_link|range min of E-WNG-11 (#\u00b0): # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-009-l, wng-009-l, wng-010-l|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"mec-009-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"range min of E-WNG-11 (-21\u00b0)\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"mec-003-l & mec-004-l\",\"mec-003-l & mec-009-l\"]}",
       "status": "SKIP"
     },
     {
       "check_id": "T1.kinematic_link",
-      "example": "sweep E-WNG-10 -6\u00b0: 3 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-009-r, wng-010-r",
-      "key": "T1.kinematic_link|sweep E-WNG-10 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-009-r, wng-010-r|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"mec-005-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"sweep E-WNG-10 -6\u00b0\",\"unchecked_pairs\":[\"wng-009-r & wng-010-r\",\"mec-003-r & mec-004-r\",\"mec-003-r & mec-005-r\"]}",
+      "example": "sweep E-WNG-10 -6\u00b0: 4 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, mec-009-r, wng-009-r, wng-010-r",
+      "key": "T1.kinematic_link|sweep E-WNG-10 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, mec-009-r, wng-009-r, wng-010-r|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"mec-005-r\",\"mec-009-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"sweep E-WNG-10 -6\u00b0\",\"unchecked_pairs\":[\"wng-009-r & wng-010-r\",\"mec-003-r & mec-004-r\",\"mec-003-r & mec-009-r\",\"mec-003-r & mec-005-r\"]}",
       "status": "SKIP"
     },
     {
       "check_id": "T1.kinematic_link",
-      "example": "sweep E-WNG-10 9\u00b0: 3 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-009-r, wng-010-r",
-      "key": "T1.kinematic_link|sweep E-WNG-10 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-009-r, wng-010-r|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"mec-005-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"sweep E-WNG-10 9\u00b0\",\"unchecked_pairs\":[\"wng-009-r & wng-010-r\",\"mec-003-r & mec-004-r\",\"mec-003-r & mec-005-r\"]}",
+      "example": "sweep E-WNG-10 9\u00b0: 4 pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, mec-009-r, wng-009-r, wng-010-r",
+      "key": "T1.kinematic_link|sweep E-WNG-10 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, mec-009-r, wng-009-r, wng-010-r|{\"parts\":[\"mec-003-r\",\"mec-004-r\",\"mec-005-r\",\"mec-009-r\",\"wng-009-r\",\"wng-010-r\"],\"pose\":\"sweep E-WNG-10 9\u00b0\",\"unchecked_pairs\":[\"wng-009-r & wng-010-r\",\"mec-003-r & mec-004-r\",\"mec-003-r & mec-009-r\",\"mec-003-r & mec-005-r\"]}",
       "status": "SKIP"
     },
     {
       "check_id": "T1.kinematic_link",
-      "example": "sweep E-WNG-11 -6\u00b0: 3 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l",
-      "key": "T1.kinematic_link|sweep E-WNG-11 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"mec-005-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"sweep E-WNG-11 -6\u00b0\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"mec-003-l & mec-004-l\",\"mec-003-l & mec-005-l\"]}",
+      "example": "sweep E-WNG-11 -6\u00b0: 4 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, mec-009-l, wng-009-l, wng-010-l",
+      "key": "T1.kinematic_link|sweep E-WNG-11 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, mec-009-l, wng-009-l, wng-010-l|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"mec-005-l\",\"mec-009-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"sweep E-WNG-11 -6\u00b0\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"mec-003-l & mec-004-l\",\"mec-003-l & mec-009-l\",\"mec-003-l & mec-005-l\"]}",
       "status": "SKIP"
     },
     {
       "check_id": "T1.kinematic_link",
-      "example": "sweep E-WNG-11 9\u00b0: 3 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l",
-      "key": "T1.kinematic_link|sweep E-WNG-11 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"mec-005-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"sweep E-WNG-11 9\u00b0\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"mec-003-l & mec-004-l\",\"mec-003-l & mec-005-l\"]}",
+      "example": "sweep E-WNG-11 9\u00b0: 4 pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, mec-009-l, wng-009-l, wng-010-l",
+      "key": "T1.kinematic_link|sweep E-WNG-11 #\u00b0: # pair(s) not checked \u2014 linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, mec-009-l, wng-009-l, wng-010-l|{\"parts\":[\"mec-003-l\",\"mec-004-l\",\"mec-005-l\",\"mec-009-l\",\"wng-009-l\",\"wng-010-l\"],\"pose\":\"sweep E-WNG-11 9\u00b0\",\"unchecked_pairs\":[\"wng-009-l & wng-010-l\",\"mec-003-l & mec-004-l\",\"mec-003-l & mec-009-l\",\"mec-003-l & mec-005-l\"]}",
       "status": "SKIP"
     },
     {
       "check_id": "T1.point_mass_location",
-      "example": "distributed point masses together carry 115.6 g (6.9% of the 1675 g aircraft); the limit is 5%",
+      "example": "distributed point masses together carry 115.0 g (6.7% of the 1714 g aircraft); the limit is 5%",
       "key": "T1.point_mass_location|distributed point masses together carry # g (#% of the # g aircraft); the limit is #%|{\"parts\":[\"hrd-001\",\"hrn-001\"]}",
       "status": "FAIL"
     },
     {
       "check_id": "T1.point_mass_location",
-      "example": "hrn-001: 87.8 g is 5.2% of the 1675 g aircraft; a distributed point mass may carry at most 3%",
+      "example": "hrn-001: 87.1 g is 5.1% of the 1714 g aircraft; a distributed point mass may carry at most 3%",
       "key": "T1.point_mass_location|hrn-001: # g is #% of the # g aircraft; a distributed point mass may carry at most #%|{\"component\":\"hrn-001\"}",
       "status": "FAIL"
     },
@@ -100,68 +94,92 @@
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-AVN-03: carries 1.2 N; rating is a placeholder, not checked",
+      "example": "E-AVN-03: carries 0.1 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-AVN-03: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-03\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-AVN-04: carries 0.1 N; rating is a placeholder, not checked",
+      "example": "E-AVN-04: carries 0.0 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-AVN-04: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-04\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-AVN-05: carries 0.2 N; rating is a placeholder, not checked",
+      "example": "E-AVN-05: carries 0.1 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-AVN-05: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-05\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-AVN-06: carries 0.6 N; rating is a placeholder, not checked",
+      "example": "E-AVN-06: carries 0.0 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-AVN-06: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-06\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-AVN-08: carries 0.2 N; rating is a placeholder, not checked",
+      "example": "E-AVN-07: carries 1.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-07: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-07\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-08: carries 0.1 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-AVN-08: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-08\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-AVN-09: carries 0.1 N; rating is a placeholder, not checked",
+      "example": "E-AVN-09: carries 0.2 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-AVN-09: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-09\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-AVN-10: carries 0.0 N; rating is a placeholder, not checked",
+      "example": "E-AVN-10: carries 0.6 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-AVN-10: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-10\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-AVN-11: carries 0.2 N; rating is a placeholder, not checked",
-      "key": "T2.joint_load|E-AVN-11: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-11\"}",
-      "status": "SKIP"
-    },
-    {
-      "check_id": "T2.joint_load",
-      "example": "E-AVN-12: carries 0.1 N; rating is a placeholder, not checked",
+      "example": "E-AVN-12: carries 0.2 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-AVN-12: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-12\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-AVN-13: carries 0.0 N; rating is a placeholder, not checked",
+      "example": "E-AVN-13: carries 0.1 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-AVN-13: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-13\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-AVN-14: carries 0.6 N; rating is a placeholder, not checked",
+      "example": "E-AVN-14: carries 0.0 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-AVN-14: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-14\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-15: carries 0.2 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-15: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-15\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-16: carries 0.1 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-16: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-16\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-17: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-17: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-17\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "E-AVN-18: carries 0.6 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-AVN-18: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-18\"}",
       "status": "SKIP"
     },
     {
@@ -190,7 +208,7 @@
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-HRN-20: carries 3.9 N; rating is a placeholder, not checked",
+      "example": "E-HRN-20: carries 3.8 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-HRN-20: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-20\"}",
       "status": "SKIP"
     },
@@ -214,8 +232,8 @@
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-MEC-09: carries 0.0 N; rating is a placeholder, not checked",
-      "key": "T2.joint_load|E-MEC-09: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-MEC-09\"}",
+      "example": "E-MEC-10: carries 0.1 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|E-MEC-10: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-MEC-10\"}",
       "status": "SKIP"
     },
     {
@@ -250,13 +268,13 @@
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-WNG-10: carries 0.8 N; rating is a placeholder, not checked",
+      "example": "E-WNG-10: carries 1.1 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-WNG-10: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-10\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "E-WNG-11: carries 0.8 N; rating is a placeholder, not checked",
+      "example": "E-WNG-11: carries 1.1 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|E-WNG-11: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-11\"}",
       "status": "SKIP"
     },
@@ -286,7 +304,7 @@
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-AVN-01: RF 11.50 (rating 35.7 N, joint value / load 3.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-AVN-01: RF 10.12 (rating 32.4 N, joint value / load 3.2 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-AVN-01: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-AVN-01\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
@@ -304,26 +322,38 @@
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-AVN-04: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
-      "key": "T2.joint_rf|E-AVN-04: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-04\"}",
+      "example": "E-AVN-04: CT-GEL-PAD has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|E-AVN-04: CT-GEL-PAD has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-04\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-AVN-05: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
-      "key": "T2.joint_rf|E-AVN-05: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-05\"}",
+      "example": "E-AVN-05: CT-GEL-PAD has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|E-AVN-05: CT-GEL-PAD has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-05\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-AVN-06: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
-      "key": "T2.joint_rf|E-AVN-06: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-06\"}",
+      "example": "E-AVN-06: CT-GEL-PAD has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|E-AVN-06: CT-GEL-PAD has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-06\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-AVN-07: RF 32.18 (rating 7.1 N, joint value / load 0.2 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
-      "key": "T2.joint_rf|E-AVN-07: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-AVN-07\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "example": "E-AVN-07: CT-GEL-PAD has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|E-AVN-07: CT-GEL-PAD has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-07\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "E-AVN-08: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|E-AVN-08: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-08\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "E-AVN-09: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|E-AVN-09: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-09\"}",
       "status": "SKIP"
     },
     {
@@ -334,8 +364,8 @@
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-AVN-13: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
-      "key": "T2.joint_rf|E-AVN-13: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-13\"}",
+      "example": "E-AVN-11: RF 32.18 (rating 7.1 N, joint value / load 0.2 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "key": "T2.joint_rf|E-AVN-11: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-AVN-11\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
@@ -346,109 +376,121 @@
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-AVN-15: RF 3015.45 (rating 3726 N, joint value / load 1.2 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
-      "key": "T2.joint_rf|E-AVN-15: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-AVN-15\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "example": "E-AVN-17: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|E-AVN-17: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-17\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-AVN-16: RF 71552.97 (rating 3726 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
-      "key": "T2.joint_rf|E-AVN-16: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-AVN-16\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "example": "E-AVN-18: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|E-AVN-18: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-AVN-18\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-AVN-17: RF 205932.93 (rating 3726 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
-      "key": "T2.joint_rf|E-AVN-17: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-AVN-17\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "example": "E-AVN-19: RF 3015.45 (rating 3726 N, joint value / load 1.2 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "key": "T2.joint_rf|E-AVN-19: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-AVN-19\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-02: RF 1171.16 (rating 1581.5 N, joint value / load 1.4 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-AVN-20: RF 78178.24 (rating 3726 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "key": "T2.joint_rf|E-AVN-20: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-AVN-20\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "E-AVN-21: RF 205932.93 (rating 3726 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "key": "T2.joint_rf|E-AVN-21: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-AVN-21\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "E-CGE-02: RF 1187.67 (rating 1310.3 N, joint value / load 1.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-02: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-02\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-04: RF 2049.06 (rating 2767 N, joint value / load 1.4 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-04: RF 2097.53 (rating 2314.1 N, joint value / load 1.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-04: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-04\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-06: RF 33.10 (rating 44.7 N, joint value / load 1.4 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-06: RF 41.60 (rating 45.9 N, joint value / load 1.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-06: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-06\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-08: RF 435.25 (rating 1953.8 N, joint value / load 4.5 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-08: RF 332.27 (rating 1579.5 N, joint value / load 4.8 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-08: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-08\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-10: RF 20766.36 (rating 1842 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-10: RF 20753.44 (rating 1566.1 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-10: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-10\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-11: RF 32.88 (rating 44.4 N, joint value / load 1.4 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-11: RF 41.33 (rating 45.6 N, joint value / load 1.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-11: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-11\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-12: RF 10041.37 (rating 70.9 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-12: RF 11572.97 (rating 71.5 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-12: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-12\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-15: RF 20920.81 (rating 1855.7 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-15: RF 20783.92 (rating 1568.4 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-15: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-15\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-19: RF 2047.06 (rating 2764.3 N, joint value / load 1.4 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-19: RF 2094.09 (rating 2310.3 N, joint value / load 1.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-19: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-19\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-20: RF 20752.83 (rating 1840.8 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-20: RF 20909.81 (rating 1577.9 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-20: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-20\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-21: RF 33.10 (rating 44.7 N, joint value / load 1.4 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-21: RF 41.60 (rating 45.9 N, joint value / load 1.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-21: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-21\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-22: RF 10810.32 (rating 81.1 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-22: RF 12281.92 (rating 81.3 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-22: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-22\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-23: RF 32.95 (rating 44.5 N, joint value / load 1.4 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-23: RF 41.15 (rating 45.4 N, joint value / load 1.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-23: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-23\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-24: RF 32.58 (rating 44 N, joint value / load 1.4 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-24: RF 42.87 (rating 47.3 N, joint value / load 1.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-24: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-24\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-25: RF 6241.90 (rating 121.2 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-25: RF 9706.19 (rating 179.9 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-25: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-25\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
@@ -508,13 +550,13 @@
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-35: RF 3195.68 (rating 894.1 N, joint value / load 0.3 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-35: RF 3194.25 (rating 893.7 N, joint value / load 0.3 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-35: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-35\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-CGE-36: RF 236.86 (rating 452.6 N, joint value / load 1.9 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-CGE-36: RF 224.77 (rating 429.5 N, joint value / load 1.9 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-CGE-36: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-CGE-36\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
@@ -580,13 +622,13 @@
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-FIN-19: RF 46.87 (rating 103 N, joint value / load 2.2 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-FIN-19: RF 44.98 (rating 104.2 N, joint value / load 2.3 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-FIN-19: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-FIN-19\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-FIN-20: RF 2409.48 (rating 1063.3 N, joint value / load 0.4 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-FIN-20: RF 2409.93 (rating 1063.5 N, joint value / load 0.4 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-FIN-20: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-FIN-20\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
@@ -706,55 +748,55 @@
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-HRN-40: RF 24.18 (rating 46.2 N, joint value / load 1.9 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-HRN-40: RF 23.18 (rating 44.3 N, joint value / load 1.9 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-HRN-40: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-HRN-40\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-HRN-41: RF 24.70 (rating 47.2 N, joint value / load 1.9 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-HRN-41: RF 31.71 (rating 60.6 N, joint value / load 1.9 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-HRN-41: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-HRN-41\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-HRN-42: RF 21.82 (rating 41.7 N, joint value / load 1.9 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-HRN-42: RF 31.14 (rating 59.5 N, joint value / load 1.9 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-HRN-42: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-HRN-42\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-HRN-43: RF 26.74 (rating 51.1 N, joint value / load 1.9 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-HRN-43: RF 24.49 (rating 46.8 N, joint value / load 1.9 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-HRN-43: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-HRN-43\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-HRN-50: RF 598.88 (rating 25.9 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-HRN-50: RF 587.32 (rating 25.4 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-HRN-50: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-HRN-50\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-HRN-51: RF 890.68 (rating 28.3 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-HRN-51: RF 736.46 (rating 23.4 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-HRN-51: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-HRN-51\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-HRN-52: RF 725.13 (rating 28.8 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-HRN-52: RF 652.11 (rating 25.9 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-HRN-52: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-HRN-52\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-HRN-53: RF 579.51 (rating 31.2 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-HRN-53: RF 566.51 (rating 30.5 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-HRN-53: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-HRN-53\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-MEC-01: RF 178.92 (rating 180.5 N, joint value / load 1.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-MEC-01: RF 171.74 (rating 180.6 N, joint value / load 1.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-MEC-01: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-MEC-01\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
@@ -766,38 +808,50 @@
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-MEC-05: RF 887.92 (rating 38.4 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-MEC-05: RF 62917.66 (rating 805.2 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-MEC-05: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-MEC-05\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-MEC-06: RF 301544.65 (rating 931.5 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-MEC-06: RF 824.41 (rating 38.2 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-MEC-06: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-MEC-06\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-MEC-07: RF 178.92 (rating 180.5 N, joint value / load 1.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-MEC-07: RF 301544.65 (rating 931.5 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-MEC-07: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-MEC-07\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-MEC-09: CT-CLEVIS has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
-      "key": "T2.joint_rf|E-MEC-09: CT-CLEVIS has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-MEC-09\"}",
+      "example": "E-MEC-09: RF 21108.13 (rating 931.5 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "key": "T2.joint_rf|E-MEC-09: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-MEC-09\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-MEC-11: RF 887.92 (rating 38.4 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
-      "key": "T2.joint_rf|E-MEC-11: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-MEC-11\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "example": "E-MEC-10: CT-CLEVIS has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)",
+      "key": "T2.joint_rf|E-MEC-10: CT-CLEVIS has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating)|{\"joint\":\"E-MEC-10\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-MEC-12: RF 301544.65 (rating 931.5 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-MEC-12: RF 62917.66 (rating 805.2 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-MEC-12: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-MEC-12\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "E-MEC-13: RF 824.41 (rating 38.2 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "key": "T2.joint_rf|E-MEC-13: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-MEC-13\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "E-MEC-14: RF 301544.65 (rating 931.5 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "key": "T2.joint_rf|E-MEC-14: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-MEC-14\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
     {
@@ -1114,7 +1168,7 @@
     },
     {
       "check_id": "T2.joint_rf",
-      "example": "E-WNG-90: RF 2618.50 (rating 3085.3 N, joint value / load 1.2 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "example": "E-WNG-90: RF 2645.58 (rating 3117.2 N, joint value / load 1.2 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
       "key": "T2.joint_rf|E-WNG-90: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-WNG-90\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
       "status": "SKIP"
     },
@@ -1131,63 +1185,81 @@
       "status": "SKIP"
     },
     {
+      "check_id": "T2.joint_rf",
+      "example": "E-WNG-93L: RF 1221.69 (rating 62 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "key": "T2.joint_rf|E-WNG-93L: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-WNG-93L\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "E-WNG-93R: RF 1231.54 (rating 62.5 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "key": "T2.joint_rf|E-WNG-93R: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-WNG-93R\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_rf",
+      "example": "E-WNG-94: RF 1220.45 (rating 68.4 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value",
+      "key": "T2.joint_rf|E-WNG-94: RF # (rating # N, joint value / load # N at 4.5g) vs min #; not judged: the joint's rating is derived, pending a sourced value|{\"joint\":\"E-WNG-94\",\"rating_source\":\"joint\",\"would_be\":\"PASS\"}",
+      "status": "SKIP"
+    },
+    {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-ASM-01: carries 3.3 N; rating is a placeholder, not checked",
+      "example": "E-ASM-01: carries 3.2 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-ASM-01: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-ASM-01\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-02: carries 2.4 N; rating is a placeholder, not checked",
+      "example": "E-AVN-02: carries 1.5 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-AVN-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-02\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-03: carries 2.4 N; rating is a placeholder, not checked",
+      "example": "E-AVN-03: carries 1.5 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-AVN-03: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-03\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-04: carries 0.3 N; rating is a placeholder, not checked",
+      "example": "E-AVN-04: carries 2.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-AVN-04: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-04\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-05: carries 0.5 N; rating is a placeholder, not checked",
+      "example": "E-AVN-05: carries 2.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-AVN-05: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-05\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-06: carries 2.0 N; rating is a placeholder, not checked",
+      "example": "E-AVN-06: carries 0.7 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-AVN-06: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-06\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-08: carries 0.0 N; rating is a placeholder, not checked",
+      "example": "E-AVN-07: carries 0.7 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-07: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-07\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-08: carries 0.3 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-AVN-08: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-08\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-09: carries 0.0 N; rating is a placeholder, not checked",
+      "example": "E-AVN-09: carries 0.5 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-AVN-09: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-09\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-10: carries 0.0 N; rating is a placeholder, not checked",
+      "example": "E-AVN-10: carries 1.8 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-AVN-10: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-10\"}",
-      "status": "SKIP"
-    },
-    {
-      "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-11: carries 0.0 N; rating is a placeholder, not checked",
-      "key": "T2.sim_drop_loads|E-AVN-11: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-11\"}",
       "status": "SKIP"
     },
     {
@@ -1204,37 +1276,61 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-AVN-14: carries 1.7 N; rating is a placeholder, not checked",
+      "example": "E-AVN-14: carries 0.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-AVN-14: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-14\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-GER-02: carries 9.9 N; rating is a placeholder, not checked",
+      "example": "E-AVN-15: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-15: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-15\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-16: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-16: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-16\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-17: carries 0.0 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-17: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-17\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-AVN-18: carries 1.6 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-AVN-18: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-AVN-18\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "E-GER-02: carries 11.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-GER-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-02\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-GER-04: carries 9.6 N; rating is a placeholder, not checked",
+      "example": "E-GER-04: carries 11.1 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-GER-04: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-04\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-GER-06: carries 9.9 N; rating is a placeholder, not checked",
+      "example": "E-GER-06: carries 11.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-GER-06: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-06\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-GER-08: carries 9.6 N; rating is a placeholder, not checked",
+      "example": "E-GER-08: carries 11.1 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-GER-08: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-GER-08\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-HRN-20: carries 10.4 N; rating is a placeholder, not checked",
+      "example": "E-HRN-20: carries 10.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-HRN-20: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-20\"}",
       "status": "SKIP"
     },
@@ -1246,37 +1342,37 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-HRN-32: carries 16.6 N; rating is a placeholder, not checked",
+      "example": "E-HRN-32: carries 20.6 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-HRN-32: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-32\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-HRN-33: carries 16.4 N; rating is a placeholder, not checked",
+      "example": "E-HRN-33: carries 20.2 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-HRN-33: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-HRN-33\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-MEC-09: carries 0.1 N; rating is a placeholder, not checked",
-      "key": "T2.sim_drop_loads|E-MEC-09: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-MEC-09\"}",
+      "example": "E-MEC-10: carries 0.2 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|E-MEC-10: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-MEC-10\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-PRP-13: carries 2.7 N; rating is a placeholder, not checked",
+      "example": "E-PRP-13: carries 2.4 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-PRP-13: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PRP-13\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-PWR-01: carries 5.0 N; rating is a placeholder, not checked",
+      "example": "E-PWR-01: carries 6.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-PWR-01: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-01\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-PWR-02: carries 18.4 N; rating is a placeholder, not checked",
+      "example": "E-PWR-02: carries 17.4 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-PWR-02: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-02\"}",
       "status": "SKIP"
     },
@@ -1288,19 +1384,19 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-PWR-04: carries 4.3 N; rating is a placeholder, not checked",
+      "example": "E-PWR-04: carries 5.2 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-PWR-04: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-PWR-04\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-WNG-10: carries 2.1 N; rating is a placeholder, not checked",
+      "example": "E-WNG-10: carries 2.8 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-WNG-10: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-10\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "E-WNG-11: carries 2.1 N; rating is a placeholder, not checked",
+      "example": "E-WNG-11: carries 2.8 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|E-WNG-11: carries # N; rating is a placeholder, not checked|{\"joint\":\"E-WNG-11\"}",
       "status": "SKIP"
     },
@@ -1330,7 +1426,7 @@
     },
     {
       "check_id": "T3.control_authority",
-      "example": "yaw: control moment 0.020 N*m, wind moment 0.969 N*m, ratio 0.02 vs min 1.5 (sagged pack, differential thrust at constant total upward thrust, cant geometry only); yaw moment at equal hover thrust -1.387 N*m (not judged); yaw wind moment uses the pitch/roll model (conservative); provisional: operations.yaml#hover_wind_mps, operations.yaml#pack_sag_fraction, operations.yaml#wind_moment_min_lever_fraction pending; not judged: yaw from prop reaction torque is not modelled (motor prp-001-ll: propulsion.spin missing)",
+      "example": "yaw: control moment 0.020 N*m, wind moment 1.036 N*m, ratio 0.02 vs min 1.5 (sagged pack, differential thrust at constant total upward thrust, cant geometry only); yaw moment at equal hover thrust -1.420 N*m (not judged); yaw wind moment uses the pitch/roll model (conservative); provisional: operations.yaml#hover_wind_mps, operations.yaml#pack_sag_fraction, operations.yaml#wind_moment_min_lever_fraction pending; not judged: yaw from prop reaction torque is not modelled (motor prp-001-ll: propulsion.spin missing)",
       "key": "T3.control_authority|yaw: control moment # N*m, wind moment # N*m, ratio # vs min # (sagged pack, differential thrust at constant total upward thrust, cant geometry only); yaw moment at equal hover thrust # N*m (not judged); yaw wind moment uses the pitch/roll model (conservative); provisional: operations.yaml#hover_wind_mps, operations.yaml#pack_sag_fraction, operations.yaml#wind_moment_min_lever_fraction pending; not judged: yaw from prop reaction torque is not modelled (motor prp-001-ll: propulsion.spin missing)|{\"axis\":\"yaw\",\"would_be\":\"FAIL\"}",
       "status": "SKIP"
     },
@@ -1348,7 +1444,7 @@
     },
     {
       "check_id": "T3.mass",
-      "example": "1675 g vs MTOW 1470 g",
+      "example": "1714 g vs MTOW 1470 g",
       "key": "T3.mass|# g vs MTOW # g|{\"band\":\"above\"}",
       "status": "FAIL"
     },
@@ -1371,8 +1467,14 @@
       "status": "SKIP"
     },
     {
+      "check_id": "T7.assembly.once",
+      "example": "assembly sequence must add every component exactly once: duplicated ['wng-002', 'wng-003-c', 'wng-004-l', 'wng-004-r', 'wng-005-l', 'wng-005-r']",
+      "key": "T7.assembly.once|assembly sequence must add every component exactly once: duplicated ['wng-002', 'wng-003-c', 'wng-004-l', 'wng-004-r', 'wng-005-l', 'wng-005-r']|{\"parts\":[\"wng-002\",\"wng-003-c\",\"wng-004-l\",\"wng-004-r\",\"wng-005-l\",\"wng-005-r\"]}",
+      "status": "FAIL"
+    },
+    {
       "check_id": "T7.assembly.touch",
-      "example": "added with nothing already assembled to attach to: wng-010-r (step 13), wng-010-l (step 13)",
+      "example": "added with nothing already assembled to attach to: wng-010-r (step 14), wng-010-l (step 14)",
       "key": "T7.assembly.touch|added with nothing already assembled to attach to: wng-010-r (step #), wng-010-l (step #)|{\"parts\":[\"wng-010-r\",\"wng-010-l\"]}",
       "status": "FAIL"
     },
@@ -1384,13 +1486,13 @@
     },
     {
       "check_id": "T7.transport.packed-airframe",
-      "example": "group packed-airframe: [438, 489, 900] mm does not fit the [1200, 500, 400] mm transport box",
-      "key": "T7.transport.packed-airframe|group packed-airframe: [#, #, #] mm does not fit the [#, #, #] mm transport box|{\"parts\":[\"avn-002\",\"avn-003\",\"avn-004\",\"avn-005\",\"avn-006\",\"avn-007\",\"avn-008\",\"avn-009-s\",\"avn-009-t\",\"avn-010\",\"cge-001\",\"cge-002-a\",\"cge-002-b\",\"cge-003-ll\",\"cge-003-lr\",\"cge-003-ul\",\"cge-003-ur\",\"cge-004\",\"cge-005-l\",\"cge-005-r\",\"cge-006\",\"cge-007-l\",\"cge-007-r\",\"cge-008\",\"cge-009-ll\",\"cge-009-lr\",\"cge-009-ul\",\"cge-009-ur\",\"cge-010-c\",\"cge-010-ll\",\"cge-010-lr\",\"cge-010-ul\",\"cge-010-ur\",\"fin-001-l\",\"fin-001-r\",\"fin-002-l\",\"fin-002-r\",\"fin-003-l\",\"fin-003-r\",\"fin-004-l\",\"fin-004-r\",\"fin-005-l\",\"fin-005-r\",\"fin-006-l\",\"fin-006-r\",\"fin-009-l\",\"fin-009-r\",\"fin-010-l\",\"fin-010-r\",\"ger-001-ll\",\"ger-001-lr\",\"ger-001-ul\",\"ger-001-ur\",\"ger-002-ll\",\"ger-002-lr\",\"ger-002-ul\",\"ger-002-ur\",\"hrn-002\",\"hrn-003-l\",\"hrn-003-r\",\"hrn-004-ll\",\"hrn-004-lr\",\"hrn-004-ul\",\"hrn-004-ur\",\"hwc-001\",\"hwc-002-l\",\"hwc-002-r\",\"hwc-003\",\"mec-001-l\",\"mec-001-r\",\"mec-002-l\",\"mec-002-r\",\"mec-003-l\",\"mec-003-r\",\"mec-004-l\",\"mec-004-r\",\"mec-005-l\",\"mec-005-r\",\"mec-008-l\",\"mec-008-r\",\"prp-001-ll\",\"prp-001-lr\",\"prp-001-ul\",\"prp-001-ur\",\"prp-002-ll\",\"prp-002-lr\",\"prp-002-ul\",\"prp-002-ur\",\"prp-003\",\"prp-004-ll\",\"prp-004-lr\",\"prp-004-ul\",\"prp-004-ur\",\"prp-005-ll\",\"prp-005-lr\",\"prp-005-ul\",\"prp-005-ur\",\"prp-006-ll\",\"prp-006-lr\",\"prp-006-ul\",\"prp-006-ur\",\"pwr-001\",\"pwr-002\",\"pwr-003\",\"wng-001\",\"wng-002\",\"wng-003-c\",\"wng-004-l\",\"wng-004-r\",\"wng-005-l\",\"wng-005-r\",\"wng-006-l\",\"wng-006-r\",\"wng-007-l\",\"wng-007-r\",\"wng-008-ll\",\"wng-008-lu\",\"wng-008-rl\",\"wng-008-ru\",\"wng-009-l\",\"wng-009-r\",\"wng-010-l\",\"wng-010-r\",\"wng-011\",\"wng-012\",\"wng-013-l\",\"wng-013-r\",\"wng-014-l\",\"wng-014-r\"]}",
+      "example": "group packed-airframe: [438, 492, 950] mm does not fit the [1200, 500, 400] mm transport box",
+      "key": "T7.transport.packed-airframe|group packed-airframe: [#, #, #] mm does not fit the [#, #, #] mm transport box|{\"parts\":[\"avn-002\",\"avn-003\",\"avn-004\",\"avn-005\",\"avn-006\",\"avn-007\",\"avn-008\",\"avn-009-s\",\"avn-009-t\",\"avn-010\",\"avn-011\",\"avn-012\",\"avn-013\",\"cge-001\",\"cge-002-a\",\"cge-002-b\",\"cge-003-ll\",\"cge-003-lr\",\"cge-003-ul\",\"cge-003-ur\",\"cge-004\",\"cge-005-l\",\"cge-005-r\",\"cge-006\",\"cge-007-l\",\"cge-007-r\",\"cge-008\",\"cge-009-ll\",\"cge-009-lr\",\"cge-009-ul\",\"cge-009-ur\",\"cge-010-c\",\"cge-010-ll\",\"cge-010-lr\",\"cge-010-ul\",\"cge-010-ur\",\"fin-001-l\",\"fin-001-r\",\"fin-002-l\",\"fin-002-r\",\"fin-003-l\",\"fin-003-r\",\"fin-004-l\",\"fin-004-r\",\"fin-005-l\",\"fin-005-r\",\"fin-006-l\",\"fin-006-r\",\"fin-009-l\",\"fin-009-r\",\"fin-010-l\",\"fin-010-r\",\"ger-001-ll\",\"ger-001-lr\",\"ger-001-ul\",\"ger-001-ur\",\"ger-002-ll\",\"ger-002-lr\",\"ger-002-ul\",\"ger-002-ur\",\"hrn-002\",\"hrn-003-l\",\"hrn-003-r\",\"hrn-004-ll\",\"hrn-004-lr\",\"hrn-004-ul\",\"hrn-004-ur\",\"hwc-001\",\"hwc-002-l\",\"hwc-002-r\",\"hwc-003\",\"mec-001-l\",\"mec-001-r\",\"mec-002-l\",\"mec-002-r\",\"mec-003-l\",\"mec-003-r\",\"mec-004-l\",\"mec-004-r\",\"mec-005-l\",\"mec-005-r\",\"mec-008-l\",\"mec-008-r\",\"mec-009-l\",\"mec-009-r\",\"prp-001-ll\",\"prp-001-lr\",\"prp-001-ul\",\"prp-001-ur\",\"prp-002-ll\",\"prp-002-lr\",\"prp-002-ul\",\"prp-002-ur\",\"prp-003\",\"prp-004-ll\",\"prp-004-lr\",\"prp-004-ul\",\"prp-004-ur\",\"prp-005-ll\",\"prp-005-lr\",\"prp-005-ul\",\"prp-005-ur\",\"prp-006-ll\",\"prp-006-lr\",\"prp-006-ul\",\"prp-006-ur\",\"pwr-001\",\"pwr-002\",\"pwr-003\",\"wng-001\",\"wng-002\",\"wng-003-c\",\"wng-004-l\",\"wng-004-r\",\"wng-005-l\",\"wng-005-r\",\"wng-006-l\",\"wng-006-r\",\"wng-007-l\",\"wng-007-r\",\"wng-008-ll\",\"wng-008-lu\",\"wng-008-rl\",\"wng-008-ru\",\"wng-009-l\",\"wng-009-r\",\"wng-010-l\",\"wng-010-r\",\"wng-011\",\"wng-012\",\"wng-013-l\",\"wng-013-r\",\"wng-014-l\",\"wng-014-r\",\"wng-015-l\",\"wng-015-r\",\"wng-016\"]}",
       "status": "FAIL"
     },
     {
       "check_id": "T7.wiring.e-hrn-01",
-      "example": "harness e-hrn-01: segment pwr-001 to hrn-002 leaves the envelopes by 40 mm (> 5 mm); add exposed_ok with a reason or reroute",
+      "example": "harness e-hrn-01: segment pwr-001 to hrn-002 leaves the envelopes by 43 mm (> 5 mm); add exposed_ok with a reason or reroute",
       "key": "T7.wiring.e-hrn-01|harness e-hrn-01: segment pwr-001 to hrn-002 leaves the envelopes by # mm (> # mm); add exposed_ok with a reason or reroute|{\"parts\":[\"pwr-001\",\"hrn-002\"]}",
       "status": "FAIL"
     },
@@ -1432,19 +1534,19 @@
     },
     {
       "check_id": "T7.wiring.e-hrn-08",
-      "example": "harness e-hrn-08: segment avn-002 to mec-001-l leaves the envelopes by 52 mm (> 5 mm); add exposed_ok with a reason or reroute",
+      "example": "harness e-hrn-08: segment avn-002 to mec-001-l leaves the envelopes by 53 mm (> 5 mm); add exposed_ok with a reason or reroute",
       "key": "T7.wiring.e-hrn-08|harness e-hrn-08: segment avn-002 to mec-001-l leaves the envelopes by # mm (> # mm); add exposed_ok with a reason or reroute|{\"parts\":[\"avn-002\",\"mec-001-l\"]}",
       "status": "FAIL"
     },
     {
       "check_id": "T7.wiring.e-hrn-09",
-      "example": "harness e-hrn-09: segment avn-002 to avn-003 leaves the envelopes by 14 mm (> 5 mm); add exposed_ok with a reason or reroute",
+      "example": "harness e-hrn-09: segment avn-002 to avn-003 leaves the envelopes by 9 mm (> 5 mm); add exposed_ok with a reason or reroute",
       "key": "T7.wiring.e-hrn-09|harness e-hrn-09: segment avn-002 to avn-003 leaves the envelopes by # mm (> # mm); add exposed_ok with a reason or reroute|{\"parts\":[\"avn-002\",\"avn-003\"]}",
       "status": "FAIL"
     },
     {
       "check_id": "T7.wiring.e-hrn-10",
-      "example": "harness e-hrn-10: segment avn-002 to avn-004 leaves the envelopes by 38 mm (> 5 mm); add exposed_ok with a reason or reroute",
+      "example": "harness e-hrn-10: segment avn-002 to avn-004 leaves the envelopes by 39 mm (> 5 mm); add exposed_ok with a reason or reroute",
       "key": "T7.wiring.e-hrn-10|harness e-hrn-10: segment avn-002 to avn-004 leaves the envelopes by # mm (> # mm); add exposed_ok with a reason or reroute|{\"parts\":[\"avn-002\",\"avn-004\"]}",
       "status": "FAIL"
     },
@@ -1462,7 +1564,7 @@
     },
     {
       "check_id": "T7.wiring.e-hrn-14",
-      "example": "harness e-hrn-14: segment pwr-001 to hrn-002 leaves the envelopes by 40 mm (> 5 mm); add exposed_ok with a reason or reroute",
+      "example": "harness e-hrn-14: segment pwr-001 to hrn-002 leaves the envelopes by 43 mm (> 5 mm); add exposed_ok with a reason or reroute",
       "key": "T7.wiring.e-hrn-14|harness e-hrn-14: segment pwr-001 to hrn-002 leaves the envelopes by # mm (> # mm); add exposed_ok with a reason or reroute|{\"parts\":[\"pwr-001\",\"hrn-002\"]}",
       "status": "FAIL"
     },
@@ -1474,14 +1576,20 @@
     },
     {
       "check_id": "T7.wiring.hrn-bat",
-      "example": "harness hrn-bat: segment pwr-001 to hrn-002 leaves the envelopes by 40 mm (> 5 mm); add exposed_ok with a reason or reroute",
+      "example": "harness hrn-bat: segment pwr-001 to hrn-002 leaves the envelopes by 43 mm (> 5 mm); add exposed_ok with a reason or reroute",
       "key": "T7.wiring.hrn-bat|harness hrn-bat: segment pwr-001 to hrn-002 leaves the envelopes by # mm (> # mm); add exposed_ok with a reason or reroute|{\"parts\":[\"pwr-001\",\"hrn-002\"]}",
       "status": "FAIL"
     },
     {
-      "check_id": "T8.bom.verified.b03",
-      "example": "b03: not verified",
-      "key": "T8.bom.verified.b03|b03: not verified|{\"parts\":[]}",
+      "check_id": "T8.bom.line.avn-007",
+      "example": "avn-007 is purchased but has no BOM line",
+      "key": "T8.bom.line.avn-007|avn-007 is purchased but has no BOM line|{\"component\":\"avn-007\"}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.line.avn-012",
+      "example": "avn-012 is purchased but has no BOM line",
+      "key": "T8.bom.line.avn-012|avn-012 is purchased but has no BOM line|{\"component\":\"avn-012\"}",
       "status": "FAIL"
     },
     {
@@ -1509,33 +1617,21 @@
       "status": "FAIL"
     },
     {
-      "check_id": "T8.bom.verified.g05",
-      "example": "g05: not verified",
-      "key": "T8.bom.verified.g05|g05: not verified|{\"parts\":[]}",
-      "status": "FAIL"
-    },
-    {
       "check_id": "T8.bom.verified.r01",
       "example": "r01: not verified",
-      "key": "T8.bom.verified.r01|r01: not verified|{\"parts\":[\"fin-004-l\",\"fin-004-r\",\"fin-006-l\",\"fin-006-r\",\"fin-010-l\",\"fin-010-r\",\"wng-001\",\"wng-006-l\",\"wng-006-r\"]}",
+      "key": "T8.bom.verified.r01|r01: not verified|{\"parts\":[\"fin-004-l\",\"fin-004-r\",\"fin-006-l\",\"fin-006-r\",\"fin-010-l\",\"fin-010-r\",\"wng-001\",\"wng-006-l\",\"wng-006-r\",\"wng-015-l\",\"wng-015-r\",\"wng-016\"]}",
       "status": "FAIL"
     },
     {
       "check_id": "T8.bom.verified.r05",
       "example": "r05: not verified",
-      "key": "T8.bom.verified.r05|r05: not verified|{\"parts\":[\"avn-007\",\"hrd-001\",\"hwc-001\",\"hwc-002-l\",\"hwc-002-r\",\"hwc-003\",\"prp-005-ll\",\"prp-005-lr\",\"prp-005-ul\",\"prp-005-ur\"]}",
+      "key": "T8.bom.verified.r05|r05: not verified|{\"parts\":[\"hrd-001\",\"hwc-001\",\"hwc-002-l\",\"hwc-002-r\",\"hwc-003\",\"prp-005-ll\",\"prp-005-lr\",\"prp-005-ul\",\"prp-005-ur\"]}",
       "status": "FAIL"
     },
     {
       "check_id": "T8.bom.verified.r11",
       "example": "r11: not verified",
       "key": "T8.bom.verified.r11|r11: not verified|{\"parts\":[\"wng-007-l\",\"wng-007-r\"]}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T8.bom.verified.r12",
-      "example": "r12: not verified",
-      "key": "T8.bom.verified.r12|r12: not verified|{\"parts\":[]}",
       "status": "FAIL"
     },
     {
@@ -1557,27 +1653,9 @@
       "status": "FAIL"
     },
     {
-      "check_id": "T8.bom.verified.w07",
-      "example": "w07: not verified",
-      "key": "T8.bom.verified.w07|w07: not verified|{\"parts\":[\"hrn-001\"]}",
-      "status": "FAIL"
-    },
-    {
       "check_id": "T8.bom.verified.w09",
       "example": "w09: not verified",
       "key": "T8.bom.verified.w09|w09: not verified|{\"parts\":[\"pwr-003\"]}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T9.claim.CL-A-CRUISE-AVAIL",
-      "example": "margin -3.7%: 194.17926650590363 against >= 201.57756293265368",
-      "key": "T9.claim.CL-A-CRUISE-AVAIL|margin #%: # against >= #|{\"claim\":\"CL-A-CRUISE-AVAIL\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T9.claim.CL-A-CUTS-REQUIRED",
-      "example": "margin -964.5%: 442.8237623053517 against <= 41.6",
-      "key": "T9.claim.CL-A-CUTS-REQUIRED|margin #%: # against <= #|{\"claim\":\"CL-A-CUTS-REQUIRED\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
       "status": "FAIL"
     },
     {
@@ -1587,34 +1665,10 @@
       "status": "SKIP"
     },
     {
-      "check_id": "T9.claim.CL-A-ELEVON-TORSION-FOAM",
-      "example": "margin -507.8%: 521.5 against <= 85.8",
-      "key": "T9.claim.CL-A-ELEVON-TORSION-FOAM|margin #%: # against <= #|{\"claim\":\"CL-A-ELEVON-TORSION-FOAM\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T9.claim.CL-A-HORN-BEARING-STALL",
-      "example": "margin -103.1%: 40.62 against <= 20.0",
-      "key": "T9.claim.CL-A-HORN-BEARING-STALL|margin #%: # against <= #|{\"claim\":\"CL-A-HORN-BEARING-STALL\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
-      "status": "FAIL"
-    },
-    {
       "check_id": "T9.claim.CL-A-HORN-RIB-COUPON",
       "example": "no calculation: proposed, not verified",
       "key": "T9.claim.CL-A-HORN-RIB-COUPON|no calculation: proposed, not verified|{\"claim\":\"CL-A-HORN-RIB-COUPON\",\"claim_status\":\"PROPOSED\",\"margin_abs\":false,\"read\":false,\"value\":\"-\"}",
       "status": "SKIP"
-    },
-    {
-      "check_id": "T9.claim.CL-A-HORN-RIB-FOAM-HOLD",
-      "example": "margin -420.5%: 446.6 against <= 85.8",
-      "key": "T9.claim.CL-A-HORN-RIB-FOAM-HOLD|margin #%: # against <= #|{\"claim\":\"CL-A-HORN-RIB-FOAM-HOLD\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T9.claim.CL-A-HORN-RIB-FOAM-STALL",
-      "example": "margin -1012.0%: 954.1 against <= 85.8",
-      "key": "T9.claim.CL-A-HORN-RIB-FOAM-STALL|margin #%: # against <= #|{\"claim\":\"CL-A-HORN-RIB-FOAM-STALL\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
-      "status": "FAIL"
     },
     {
       "check_id": "T9.claim.CL-A-HORN-STALL-BENCH",
@@ -1629,58 +1683,10 @@
       "status": "SKIP"
     },
     {
-      "check_id": "T9.claim.CL-A-LINKAGE-FREEPLAY",
-      "example": "margin -28.0%: 1.28 against <= 1.0",
-      "key": "T9.claim.CL-A-LINKAGE-FREEPLAY|margin #%: # against <= #|{\"claim\":\"CL-A-LINKAGE-FREEPLAY\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T9.claim.CL-A-MASS-GATE-ROOM",
-      "example": "margin -30.5%: 1.9183274319999999 against <= 1.47",
-      "key": "T9.claim.CL-A-MASS-GATE-ROOM|margin #%: # against <= #|{\"claim\":\"CL-A-MASS-GATE-ROOM\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T9.claim.CL-A-MASS-PRED",
-      "example": "margin -30.5%: 1.9183274319999999 against <= 1.47",
-      "key": "T9.claim.CL-A-MASS-PRED|margin #%: # against <= #|{\"claim\":\"CL-A-MASS-PRED\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T9.claim.CL-A-PITCH-USE",
-      "example": "margin -18.3%: 0.71 against <= 0.6",
-      "key": "T9.claim.CL-A-PITCH-USE|margin #%: # against <= #|{\"claim\":\"CL-A-PITCH-USE\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":true}",
-      "status": "FAIL"
-    },
-    {
       "check_id": "T9.claim.CL-A-STALL-PRED",
       "example": "calc function 'stall_pred' is not registered",
       "key": "T9.claim.CL-A-STALL-PRED|calc function 'stall_pred' is not registered|{\"claim\":\"CL-A-STALL-PRED\",\"claim_status\":\"PROPOSED\",\"margin_abs\":false,\"read\":false}",
       "status": "SKIP"
-    },
-    {
-      "check_id": "T9.claim.CL-A-VIB-FC",
-      "example": "margin -524.0%: 187.2 against <= 30.0",
-      "key": "T9.claim.CL-A-VIB-FC|margin #%: # against <= #|{\"claim\":\"CL-A-VIB-FC\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T9.claim.CL-A-VIB-GM-SHIFT",
-      "example": "margin -49.0%: 1.02 against >= 2.0",
-      "key": "T9.claim.CL-A-VIB-GM-SHIFT|margin #%: # against >= #|{\"claim\":\"CL-A-VIB-GM-SHIFT\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T9.claim.CL-A-VIB-GM",
-      "example": "margin -45.0%: 1.1 against >= 2.0",
-      "key": "T9.claim.CL-A-VIB-GM|margin #%: # against >= #|{\"claim\":\"CL-A-VIB-GM\",\"claim_status\":\"FAIL\",\"margin_abs\":false,\"read\":false}",
-      "status": "FAIL"
-    },
-    {
-      "check_id": "T9.claim.CL-A-VIB-IN-BAND",
-      "example": "margin -3 abs: 3 against <= 0",
-      "key": "T9.claim.CL-A-VIB-IN-BAND|margin # abs: # against <= #|{\"claim\":\"CL-A-VIB-IN-BAND\",\"claim_status\":\"FAIL\",\"margin_abs\":true,\"read\":true}",
-      "status": "FAIL"
     }
   ],
   "schema": 1,

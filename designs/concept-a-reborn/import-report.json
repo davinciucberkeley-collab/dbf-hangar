@@ -1,24 +1,28 @@
 {
- "attachments": 176,
+ "attachments": 185,
  "bridging_edges_not_emitted": [
   "E-WNG-6R",
   "E-WNG-6L",
   "E-MEC-04",
   "E-MEC-PIN-R3",
-  "E-MEC-10",
+  "E-MEC-11",
   "E-MEC-PIN-L3"
  ],
- "commit": "",
+ "commit": "a77e7de422375f6c18e69afe1690345a57fbd113",
  "embed_ok": [],
  "fallback": [],
  "interfaces": {
-  "attachments": 176,
+  "attachments": 182,
   "bridging": 6,
   "declared_pending": 0,
-  "edges": 197,
+  "edges": 203,
   "pending": 0,
   "pending_ids": [],
-  "unknown_ids": [],
+  "unknown_ids": [
+   "E-WNG-93L",
+   "E-WNG-93R",
+   "E-WNG-94"
+  ],
   "wires": 15
  },
  "parts": {
@@ -28,8 +32,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 738,
-   "volume_mm3": 2483.3
+   "triangles": 736,
+   "volume_mm3": 2483.7
   },
   "AVN-003": {
    "bodies": 12,
@@ -37,8 +41,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 3820,
-   "volume_mm3": 695.8
+   "triangles": 3828,
+   "volume_mm3": 694.3
   },
   "AVN-004": {
    "bodies": 9,
@@ -71,19 +75,19 @@
    "bodies": 4,
    "cuts": 0,
    "how": "rebuilt",
-   "mesh_to_source_volume_max": 1.0,
-   "mesh_to_source_volume_min": 1.0,
-   "triangles": 256,
-   "volume_mm3": 388.4
+   "mesh_to_source_volume_max": 3.0,
+   "mesh_to_source_volume_min": 3.0,
+   "triangles": 48,
+   "volume_mm3": 208.5
   },
   "AVN-008": {
-   "bodies": 11,
+   "bodies": 5,
    "cuts": 4,
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 336,
-   "volume_mm3": 11500.2
+   "triangles": 276,
+   "volume_mm3": 11762.8
   },
   "AVN-009-S": {
    "bodies": 1,
@@ -105,12 +109,39 @@
   },
   "AVN-010": {
    "bodies": 14,
-   "cuts": 8,
+   "cuts": 0,
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 1100,
-   "volume_mm3": 1266.9
+   "triangles": 224,
+   "volume_mm3": 1544.7
+  },
+  "AVN-011": {
+   "bodies": 9,
+   "cuts": 4,
+   "how": "rebuilt",
+   "mesh_to_source_volume_max": 1.0,
+   "mesh_to_source_volume_min": 1.0,
+   "triangles": 582,
+   "volume_mm3": 1890.4
+  },
+  "AVN-012": {
+   "bodies": 4,
+   "cuts": 0,
+   "how": "rebuilt",
+   "mesh_to_source_volume_max": 1.0,
+   "mesh_to_source_volume_min": 1.0,
+   "triangles": 512,
+   "volume_mm3": 68.3
+  },
+  "AVN-013": {
+   "bodies": 8,
+   "cuts": 0,
+   "how": "rebuilt",
+   "mesh_to_source_volume_max": 3.0,
+   "mesh_to_source_volume_min": 3.0,
+   "triangles": 96,
+   "volume_mm3": 320.1
   },
   "CGE-001": {
    "bodies": 6,
@@ -118,8 +149,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 24810,
-   "volume_mm3": 16033.7
+   "triangles": 23936,
+   "volume_mm3": 16014.7
   },
   "CGE-002-A": {
    "bodies": 1,
@@ -127,8 +158,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 0.9971,
    "mesh_to_source_volume_min": 0.9971,
-   "triangles": 1536,
-   "volume_mm3": 18960.3
+   "triangles": 1616,
+   "volume_mm3": 15498.4
   },
   "CGE-002-B": {
    "bodies": 1,
@@ -136,44 +167,44 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 0.9971,
    "mesh_to_source_volume_min": 0.9971,
-   "triangles": 1536,
-   "volume_mm3": 18960.3
+   "triangles": 1616,
+   "volume_mm3": 15498.4
   },
   "CGE-003-LL": {
-   "bodies": 10,
+   "bodies": 12,
    "cuts": 6,
    "how": "rebuilt",
-   "mesh_to_source_volume_max": 1.0,
+   "mesh_to_source_volume_max": 1.0001,
    "mesh_to_source_volume_min": 0.9971,
-   "triangles": 3344,
-   "volume_mm3": 8658.1
+   "triangles": 3780,
+   "volume_mm3": 11782.3
   },
   "CGE-003-LR": {
-   "bodies": 10,
+   "bodies": 12,
    "cuts": 6,
    "how": "rebuilt",
-   "mesh_to_source_volume_max": 1.0,
+   "mesh_to_source_volume_max": 1.0001,
    "mesh_to_source_volume_min": 0.9971,
-   "triangles": 3358,
-   "volume_mm3": 8658.2
+   "triangles": 3588,
+   "volume_mm3": 11780.4
   },
   "CGE-003-UL": {
-   "bodies": 10,
+   "bodies": 12,
    "cuts": 6,
    "how": "rebuilt",
-   "mesh_to_source_volume_max": 1.0,
+   "mesh_to_source_volume_max": 1.0001,
    "mesh_to_source_volume_min": 0.9971,
-   "triangles": 3386,
-   "volume_mm3": 8658.2
+   "triangles": 3642,
+   "volume_mm3": 11780.4
   },
   "CGE-003-UR": {
-   "bodies": 10,
+   "bodies": 12,
    "cuts": 6,
    "how": "rebuilt",
-   "mesh_to_source_volume_max": 1.0,
+   "mesh_to_source_volume_max": 1.0001,
    "mesh_to_source_volume_min": 0.9971,
-   "triangles": 3340,
-   "volume_mm3": 8658.1
+   "triangles": 3806,
+   "volume_mm3": 11782.3
   },
   "CGE-004": {
    "bodies": 1,
@@ -230,13 +261,13 @@
    "volume_mm3": 5965.8
   },
   "CGE-008": {
-   "bodies": 9,
+   "bodies": 7,
    "cuts": 30,
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 1022,
-   "volume_mm3": 10800.3
+   "triangles": 990,
+   "volume_mm3": 10427.7
   },
   "CGE-009-LL": {
    "bodies": 1,
@@ -244,8 +275,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 0.9971,
    "mesh_to_source_volume_min": 0.9971,
-   "triangles": 688,
-   "volume_mm3": 1239.1
+   "triangles": 704,
+   "volume_mm3": 1046.9
   },
   "CGE-009-LR": {
    "bodies": 1,
@@ -253,8 +284,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 0.9971,
    "mesh_to_source_volume_min": 0.9971,
-   "triangles": 688,
-   "volume_mm3": 1239.1
+   "triangles": 704,
+   "volume_mm3": 1046.9
   },
   "CGE-009-UL": {
    "bodies": 1,
@@ -262,8 +293,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 0.9971,
    "mesh_to_source_volume_min": 0.9971,
-   "triangles": 688,
-   "volume_mm3": 1239.1
+   "triangles": 704,
+   "volume_mm3": 1046.9
   },
   "CGE-009-UR": {
    "bodies": 1,
@@ -271,8 +302,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 0.9971,
    "mesh_to_source_volume_min": 0.9971,
-   "triangles": 688,
-   "volume_mm3": 1239.1
+   "triangles": 704,
+   "volume_mm3": 1046.9
   },
   "CGE-010-C": {
    "bodies": 1,
@@ -281,7 +312,7 @@
    "mesh_to_source_volume_max": 0.9886,
    "mesh_to_source_volume_min": 0.9886,
    "triangles": 96,
-   "volume_mm3": 269.0
+   "volume_mm3": 262.1
   },
   "CGE-010-LL": {
    "bodies": 1,
@@ -290,7 +321,7 @@
    "mesh_to_source_volume_max": 0.9886,
    "mesh_to_source_volume_min": 0.9886,
    "triangles": 96,
-   "volume_mm3": 104.8
+   "volume_mm3": 90.8
   },
   "CGE-010-LR": {
    "bodies": 1,
@@ -299,7 +330,7 @@
    "mesh_to_source_volume_max": 0.9886,
    "mesh_to_source_volume_min": 0.9886,
    "triangles": 96,
-   "volume_mm3": 101.3
+   "volume_mm3": 87.4
   },
   "CGE-010-UL": {
    "bodies": 1,
@@ -308,7 +339,7 @@
    "mesh_to_source_volume_max": 0.9886,
    "mesh_to_source_volume_min": 0.9886,
    "triangles": 96,
-   "volume_mm3": 101.3
+   "volume_mm3": 87.4
   },
   "CGE-010-UR": {
    "bodies": 1,
@@ -317,7 +348,7 @@
    "mesh_to_source_volume_max": 0.9886,
    "mesh_to_source_volume_min": 0.9886,
    "triangles": 96,
-   "volume_mm3": 104.8
+   "volume_mm3": 90.8
   },
   "FIN-001-L": {
    "bodies": 1,
@@ -506,7 +537,7 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
    "triangles": 12,
-   "volume_mm3": 5400.0
+   "volume_mm3": 5940.0
   },
   "GER-002-LR": {
    "bodies": 1,
@@ -515,7 +546,7 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
    "triangles": 12,
-   "volume_mm3": 5400.0
+   "volume_mm3": 5940.0
   },
   "GER-002-UL": {
    "bodies": 1,
@@ -524,7 +555,7 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
    "triangles": 12,
-   "volume_mm3": 5400.0
+   "volume_mm3": 5940.0
   },
   "GER-002-UR": {
    "bodies": 1,
@@ -533,7 +564,7 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
    "triangles": 12,
-   "volume_mm3": 5400.0
+   "volume_mm3": 5940.0
   },
   "HRN-002": {
    "bodies": 3,
@@ -568,8 +599,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 308,
-   "volume_mm3": 980.6
+   "triangles": 352,
+   "volume_mm3": 997.8
   },
   "HRN-004-LR": {
    "bodies": 3,
@@ -577,8 +608,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 296,
-   "volume_mm3": 762.2
+   "triangles": 366,
+   "volume_mm3": 779.4
   },
   "HRN-004-UL": {
    "bodies": 3,
@@ -586,8 +617,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 302,
-   "volume_mm3": 589.8
+   "triangles": 360,
+   "volume_mm3": 607.1
   },
   "HRN-004-UR": {
    "bodies": 3,
@@ -595,8 +626,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 310,
-   "volume_mm3": 808.2
+   "triangles": 396,
+   "volume_mm3": 825.5
   },
   "HWC-001": {
    "bodies": 8,
@@ -605,7 +636,7 @@
    "mesh_to_source_volume_max": 0.9886,
    "mesh_to_source_volume_min": 0.9886,
    "triangles": 1344,
-   "volume_mm3": 146.9
+   "volume_mm3": 134.5
   },
   "HWC-002-L": {
    "bodies": 2,
@@ -640,8 +671,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 0.9886,
-   "triangles": 294,
-   "volume_mm3": 9891.7
+   "triangles": 278,
+   "volume_mm3": 9893.9
   },
   "MEC-001-R": {
    "bodies": 5,
@@ -650,7 +681,7 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 0.9886,
    "triangles": 294,
-   "volume_mm3": 9891.7
+   "volume_mm3": 9893.6
   },
   "MEC-002-L": {
    "bodies": 1,
@@ -659,7 +690,7 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
    "triangles": 172,
-   "volume_mm3": 153.4
+   "volume_mm3": 150.6
   },
   "MEC-002-R": {
    "bodies": 1,
@@ -668,7 +699,7 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
    "triangles": 172,
-   "volume_mm3": 153.4
+   "volume_mm3": 150.6
   },
   "MEC-003-L": {
    "bodies": 5,
@@ -677,7 +708,7 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 0.9886,
    "triangles": 598,
-   "volume_mm3": 80.8
+   "volume_mm3": 137.5
   },
   "MEC-003-R": {
    "bodies": 5,
@@ -686,25 +717,25 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 0.9886,
    "triangles": 598,
-   "volume_mm3": 80.8
+   "volume_mm3": 137.5
   },
   "MEC-004-L": {
-   "bodies": 1,
+   "bodies": 2,
    "cuts": 0,
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 264,
-   "volume_mm3": 760.0
+   "triangles": 328,
+   "volume_mm3": 589.4
   },
   "MEC-004-R": {
-   "bodies": 1,
+   "bodies": 2,
    "cuts": 0,
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 264,
-   "volume_mm3": 760.0
+   "triangles": 328,
+   "volume_mm3": 589.4
   },
   "MEC-005-L": {
    "bodies": 1,
@@ -731,7 +762,7 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
    "triangles": 102,
-   "volume_mm3": 66.7
+   "volume_mm3": 80.4
   },
   "MEC-008-R": {
    "bodies": 2,
@@ -740,7 +771,25 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
    "triangles": 102,
-   "volume_mm3": 66.7
+   "volume_mm3": 80.4
+  },
+  "MEC-009-L": {
+   "bodies": 2,
+   "cuts": 0,
+   "how": "rebuilt",
+   "mesh_to_source_volume_max": 1.0,
+   "mesh_to_source_volume_min": 1.0,
+   "triangles": 280,
+   "volume_mm3": 182.8
+  },
+  "MEC-009-R": {
+   "bodies": 2,
+   "cuts": 0,
+   "how": "rebuilt",
+   "mesh_to_source_volume_max": 1.0,
+   "mesh_to_source_volume_min": 1.0,
+   "triangles": 280,
+   "volume_mm3": 182.8
   },
   "PRP-001-LL": {
    "bodies": 14,
@@ -820,8 +869,8 @@
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 0.9886,
-   "triangles": 2404,
-   "volume_mm3": 5651.8
+   "triangles": 2436,
+   "volume_mm3": 5651.0
   },
   "PRP-004-LL": {
    "bodies": 8,
@@ -947,7 +996,7 @@
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
    "triangles": 160,
-   "volume_mm3": 14035.2
+   "volume_mm3": 15443.2
   },
   "PWR-003": {
    "bodies": 1,
@@ -960,12 +1009,12 @@
   },
   "WNG-001": {
    "bodies": 5,
-   "cuts": 114,
+   "cuts": 115,
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 11366,
-   "volume_mm3": 2556887.3
+   "triangles": 11438,
+   "volume_mm3": 2719086.1
   },
   "WNG-002": {
    "bodies": 1,
@@ -974,7 +1023,7 @@
    "mesh_to_source_volume_max": 0.9971,
    "mesh_to_source_volume_min": 0.9971,
    "triangles": 384,
-   "volume_mm3": 31013.0
+   "volume_mm3": 32736.0
   },
   "WNG-003-C": {
    "bodies": 1,
@@ -1131,16 +1180,16 @@
   },
   "WNG-011": {
    "bodies": 1,
-   "cuts": 113,
+   "cuts": 114,
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
-   "triangles": 2974,
-   "volume_mm3": 14615.7
+   "triangles": 3038,
+   "volume_mm3": 14605.7
   },
   "WNG-012": {
    "bodies": 1,
-   "cuts": 115,
+   "cuts": 116,
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
@@ -1167,7 +1216,7 @@
   },
   "WNG-014-L": {
    "bodies": 1,
-   "cuts": 113,
+   "cuts": 114,
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
@@ -1176,12 +1225,39 @@
   },
   "WNG-014-R": {
    "bodies": 1,
-   "cuts": 113,
+   "cuts": 114,
    "how": "rebuilt",
    "mesh_to_source_volume_max": 1.0,
    "mesh_to_source_volume_min": 1.0,
    "triangles": 1638,
    "volume_mm3": 12691.5
+  },
+  "WNG-015-L": {
+   "bodies": 1,
+   "cuts": 0,
+   "how": "rebuilt",
+   "mesh_to_source_volume_max": 1.0,
+   "mesh_to_source_volume_min": 1.0,
+   "triangles": 148,
+   "volume_mm3": 19143.3
+  },
+  "WNG-015-R": {
+   "bodies": 1,
+   "cuts": 0,
+   "how": "rebuilt",
+   "mesh_to_source_volume_max": 1.0,
+   "mesh_to_source_volume_min": 1.0,
+   "triangles": 148,
+   "volume_mm3": 19143.3
+  },
+  "WNG-016": {
+   "bodies": 1,
+   "cuts": 0,
+   "how": "rebuilt",
+   "mesh_to_source_volume_max": 1.0,
+   "mesh_to_source_volume_min": 1.0,
+   "triangles": 148,
+   "volume_mm3": 21004.4
   }
  },
  "proxies": [
@@ -1202,8 +1278,8 @@
    "edge": "E-AVN-01",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 35.7,
-   "source": "contact area 416 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 32.4,
+   "source": "contact area 377 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-AVN-02": {
    "child": "AVN-007",
@@ -1211,125 +1287,157 @@
    "kind": "placeholder",
    "parent": "AVN-010",
    "rated_load_n": 0.1,
-   "source": "placeholder - not from source: CT-GEL-PAD has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.04 N, rounded up)"
+   "source": "placeholder - not from source: CT-GEL-PAD has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.01 N, rounded up)"
   },
   "E-AVN-03": {
-   "child": "AVN-002",
+   "child": "AVN-011",
    "edge": "E-AVN-03",
    "kind": "placeholder",
    "parent": "AVN-007",
+   "rated_load_n": 0.2,
+   "source": "placeholder - not from source: CT-GEL-PAD has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.13 N, rounded up)"
+  },
+  "E-AVN-04": {
+   "child": "AVN-013",
+   "edge": "E-AVN-04",
+   "kind": "placeholder",
+   "parent": "AVN-010",
+   "rated_load_n": 0.1,
+   "source": "placeholder - not from source: CT-GEL-PAD has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.02 N, rounded up)"
+  },
+  "E-AVN-05": {
+   "child": "AVN-011",
+   "edge": "E-AVN-05",
+   "kind": "placeholder",
+   "parent": "AVN-013",
+   "rated_load_n": 0.2,
+   "source": "placeholder - not from source: CT-GEL-PAD has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.13 N, rounded up)"
+  },
+  "E-AVN-06": {
+   "child": "AVN-012",
+   "edge": "E-AVN-06",
+   "kind": "placeholder",
+   "parent": "AVN-011",
+   "rated_load_n": 0.1,
+   "source": "placeholder - not from source: CT-GEL-PAD has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.00 N, rounded up)"
+  },
+  "E-AVN-07": {
+   "child": "AVN-002",
+   "edge": "E-AVN-07",
+   "kind": "placeholder",
+   "parent": "AVN-012",
    "rated_load_n": 1.3,
    "source": "placeholder - not from source: CT-GEL-PAD has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 1.24 N, rounded up)"
   },
-  "E-AVN-04": {
+  "E-AVN-08": {
    "child": "AVN-005",
-   "edge": "E-AVN-04",
+   "edge": "E-AVN-08",
    "kind": "placeholder",
    "parent": "WNG-001",
    "rated_load_n": 0.2,
    "source": "placeholder - not from source: CT-TAPE-FOAM has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.13 N, rounded up)"
   },
-  "E-AVN-05": {
+  "E-AVN-09": {
    "child": "AVN-003",
-   "edge": "E-AVN-05",
+   "edge": "E-AVN-09",
    "kind": "placeholder",
    "parent": "AVN-010",
    "rated_load_n": 0.3,
    "source": "placeholder - not from source: CT-TAPE-FOAM has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.20 N, rounded up)"
   },
-  "E-AVN-06": {
+  "E-AVN-10": {
    "child": "AVN-004",
-   "edge": "E-AVN-06",
+   "edge": "E-AVN-10",
    "kind": "placeholder",
    "parent": "AVN-010",
    "rated_load_n": 0.6,
    "source": "placeholder - not from source: CT-TAPE-FOAM has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.60 N, rounded up)"
   },
-  "E-AVN-07": {
+  "E-AVN-11": {
    "child": "AVN-006",
-   "edge": "E-AVN-07",
+   "edge": "E-AVN-11",
    "kind": "derived",
    "parent": "WNG-001",
    "rated_load_n": 7.1,
    "source": "contact area 83 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
-  "E-AVN-08": {
-   "child": "AVN-006",
-   "edge": "E-AVN-08",
-   "kind": "placeholder",
-   "parent": "AVN-009-T",
-   "rated_load_n": 0.3,
-   "source": "placeholder - not from source: no rule for CT-PITOT-TUBING; set to the platform's own demand (4.5 x g x subtree mass = 0.22 N, rounded up)"
-  },
-  "E-AVN-09": {
-   "child": "AVN-005",
-   "edge": "E-AVN-09",
-   "kind": "placeholder",
-   "parent": "AVN-009-T",
-   "rated_load_n": 0.2,
-   "source": "placeholder - not from source: no rule for CT-PITOT-TUBING; set to the platform's own demand (4.5 x g x subtree mass = 0.13 N, rounded up)"
-  },
-  "E-AVN-10": {
-   "child": "AVN-009-T",
-   "edge": "E-AVN-10",
-   "kind": "placeholder",
-   "parent": "WNG-001",
-   "rated_load_n": 0.1,
-   "source": "placeholder - not from source: CT-TAPE-FOAM has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.02 N, rounded up)"
-  },
-  "E-AVN-11": {
-   "child": "AVN-006",
-   "edge": "E-AVN-11",
-   "kind": "placeholder",
-   "parent": "AVN-009-S",
-   "rated_load_n": 0.3,
-   "source": "placeholder - not from source: no rule for CT-PITOT-TUBING; set to the platform's own demand (4.5 x g x subtree mass = 0.22 N, rounded up)"
-  },
   "E-AVN-12": {
-   "child": "AVN-005",
+   "child": "AVN-006",
    "edge": "E-AVN-12",
    "kind": "placeholder",
-   "parent": "AVN-009-S",
+   "parent": "AVN-009-T",
+   "rated_load_n": 0.3,
+   "source": "placeholder - not from source: no rule for CT-PITOT-TUBING; set to the platform's own demand (4.5 x g x subtree mass = 0.22 N, rounded up)"
+  },
+  "E-AVN-13": {
+   "child": "AVN-005",
+   "edge": "E-AVN-13",
+   "kind": "placeholder",
+   "parent": "AVN-009-T",
    "rated_load_n": 0.2,
    "source": "placeholder - not from source: no rule for CT-PITOT-TUBING; set to the platform's own demand (4.5 x g x subtree mass = 0.13 N, rounded up)"
   },
-  "E-AVN-13": {
-   "child": "AVN-009-S",
-   "edge": "E-AVN-13",
+  "E-AVN-14": {
+   "child": "AVN-009-T",
+   "edge": "E-AVN-14",
    "kind": "placeholder",
    "parent": "WNG-001",
    "rated_load_n": 0.1,
    "source": "placeholder - not from source: CT-TAPE-FOAM has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.02 N, rounded up)"
   },
-  "E-AVN-14": {
+  "E-AVN-15": {
+   "child": "AVN-006",
+   "edge": "E-AVN-15",
+   "kind": "placeholder",
+   "parent": "AVN-009-S",
+   "rated_load_n": 0.3,
+   "source": "placeholder - not from source: no rule for CT-PITOT-TUBING; set to the platform's own demand (4.5 x g x subtree mass = 0.22 N, rounded up)"
+  },
+  "E-AVN-16": {
+   "child": "AVN-005",
+   "edge": "E-AVN-16",
+   "kind": "placeholder",
+   "parent": "AVN-009-S",
+   "rated_load_n": 0.2,
+   "source": "placeholder - not from source: no rule for CT-PITOT-TUBING; set to the platform's own demand (4.5 x g x subtree mass = 0.13 N, rounded up)"
+  },
+  "E-AVN-17": {
+   "child": "AVN-009-S",
+   "edge": "E-AVN-17",
+   "kind": "placeholder",
+   "parent": "WNG-001",
+   "rated_load_n": 0.1,
+   "source": "placeholder - not from source: CT-TAPE-FOAM has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.02 N, rounded up)"
+  },
+  "E-AVN-18": {
    "child": "AVN-008",
-   "edge": "E-AVN-14",
+   "edge": "E-AVN-18",
    "kind": "placeholder",
    "parent": "WNG-001",
    "rated_load_n": 0.7,
    "source": "placeholder - not from source: CT-TAPE-FOAM has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.64 N, rounded up)"
   },
-  "E-AVN-15": {
+  "E-AVN-19": {
    "child": "AVN-002",
-   "edge": "E-AVN-15",
+   "edge": "E-AVN-19",
    "kind": "derived",
    "parent": "HWC-001",
    "rated_load_n": 3726.0,
    "source": "4 x M2 tension 2.07 mm2 (placeholder: ISO 898-1 standard value, not opened) x 450 MPa (arm_cup_checks.md steel tension allowable, EST) (placeholder stress area)"
   },
-  "E-AVN-16": {
+  "E-AVN-20": {
    "child": "HWC-001",
-   "edge": "E-AVN-16",
+   "edge": "E-AVN-20",
    "kind": "derived",
    "parent": "HWC-003",
    "rated_load_n": 3726.0,
    "source": "4 x M2 tension 2.07 mm2 (placeholder: ISO 898-1 standard value, not opened) x 450 MPa (arm_cup_checks.md steel tension allowable, EST) (placeholder stress area)"
   },
-  "E-AVN-17": {
+  "E-AVN-21": {
    "child": "HWC-003",
-   "edge": "E-AVN-17",
+   "edge": "E-AVN-21",
    "kind": "derived",
-   "parent": "AVN-010",
+   "parent": "AVN-011",
    "rated_load_n": 3726.0,
    "source": "4 x M2 tension 2.07 mm2 (placeholder: ISO 898-1 standard value, not opened) x 450 MPa (arm_cup_checks.md steel tension allowable, EST) (placeholder stress area)"
   },
@@ -1346,8 +1454,8 @@
    "edge": "E-CGE-02",
    "kind": "derived",
    "parent": "CGE-001",
-   "rated_load_n": 1581.5,
-   "source": "contact area 791 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 1310.3,
+   "source": "contact area 655 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-03": {
    "child": "CGE-003-UR",
@@ -1362,8 +1470,8 @@
    "edge": "E-CGE-04",
    "kind": "derived",
    "parent": "CGE-009-UR",
-   "rated_load_n": 2767.0,
-   "source": "contact area 1383 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 2314.1,
+   "source": "contact area 1157 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-05": {
    "child": "CGE-009-UR",
@@ -1378,8 +1486,8 @@
    "edge": "E-CGE-06",
    "kind": "derived",
    "parent": "CGE-010-UR",
-   "rated_load_n": 44.7,
-   "source": "contact area 22 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 45.9,
+   "source": "contact area 23 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-07": {
    "child": "CGE-010-UR",
@@ -1394,8 +1502,8 @@
    "edge": "E-CGE-08",
    "kind": "derived",
    "parent": "CGE-002-B",
-   "rated_load_n": 1953.8,
-   "source": "contact area 977 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 1579.5,
+   "source": "contact area 790 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-09": {
    "child": "CGE-002-B",
@@ -1410,24 +1518,24 @@
    "edge": "E-CGE-10",
    "kind": "derived",
    "parent": "CGE-001",
-   "rated_load_n": 1842.0,
-   "source": "contact area 921 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 1566.1,
+   "source": "contact area 783 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-11": {
    "child": "CGE-002-B",
    "edge": "E-CGE-11",
    "kind": "derived",
    "parent": "CGE-010-UL",
-   "rated_load_n": 44.4,
-   "source": "contact area 22 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 45.6,
+   "source": "contact area 23 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-12": {
    "child": "CGE-010-UL",
    "edge": "E-CGE-12",
    "kind": "derived",
    "parent": "CGE-001",
-   "rated_load_n": 70.9,
-   "source": "contact area 35 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 71.5,
+   "source": "contact area 36 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-13": {
    "child": "CGE-003-LR",
@@ -1450,8 +1558,8 @@
    "edge": "E-CGE-15",
    "kind": "derived",
    "parent": "CGE-001",
-   "rated_load_n": 1855.7,
-   "source": "contact area 928 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 1568.4,
+   "source": "contact area 784 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-16": {
    "child": "CGE-002-B",
@@ -1482,31 +1590,31 @@
    "edge": "E-CGE-19",
    "kind": "derived",
    "parent": "CGE-009-LL",
-   "rated_load_n": 2764.3,
-   "source": "contact area 1382 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 2310.3,
+   "source": "contact area 1155 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-20": {
    "child": "CGE-009-LL",
    "edge": "E-CGE-20",
    "kind": "derived",
    "parent": "CGE-001",
-   "rated_load_n": 1840.8,
-   "source": "contact area 920 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 1577.9,
+   "source": "contact area 789 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-21": {
    "child": "CGE-002-A",
    "edge": "E-CGE-21",
    "kind": "derived",
    "parent": "CGE-010-LL",
-   "rated_load_n": 44.7,
-   "source": "contact area 22 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 45.9,
+   "source": "contact area 23 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-22": {
    "child": "CGE-010-LL",
    "edge": "E-CGE-22",
    "kind": "derived",
    "parent": "CGE-001",
-   "rated_load_n": 81.1,
+   "rated_load_n": 81.3,
    "source": "contact area 41 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-23": {
@@ -1514,24 +1622,24 @@
    "edge": "E-CGE-23",
    "kind": "derived",
    "parent": "CGE-010-C",
-   "rated_load_n": 44.5,
-   "source": "contact area 22 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 45.4,
+   "source": "contact area 23 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-24": {
    "child": "CGE-002-B",
    "edge": "E-CGE-24",
    "kind": "derived",
    "parent": "CGE-010-C",
-   "rated_load_n": 44.0,
-   "source": "contact area 22 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 47.3,
+   "source": "contact area 24 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-25": {
    "child": "CGE-010-C",
    "edge": "E-CGE-25",
    "kind": "derived",
    "parent": "CGE-001",
-   "rated_load_n": 121.2,
-   "source": "contact area 61 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 179.9,
+   "source": "contact area 90 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-26": {
    "child": "CGE-001",
@@ -1610,7 +1718,7 @@
    "edge": "E-CGE-35",
    "kind": "derived",
    "parent": "WNG-002",
-   "rated_load_n": 894.1,
+   "rated_load_n": 893.7,
    "source": "contact area 447 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-CGE-36": {
@@ -1618,8 +1726,8 @@
    "edge": "E-CGE-36",
    "kind": "derived",
    "parent": "CGE-008",
-   "rated_load_n": 452.6,
-   "source": "contact area 226 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 429.5,
+   "source": "contact area 215 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-FIN-01": {
    "child": "FIN-001-R",
@@ -1770,16 +1878,16 @@
    "edge": "E-FIN-19",
    "kind": "derived",
    "parent": "FIN-005-L",
-   "rated_load_n": 103.0,
-   "source": "contact area 51 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 104.2,
+   "source": "contact area 52 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-FIN-20": {
    "child": "FIN-005-L",
    "edge": "E-FIN-20",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 1063.3,
-   "source": "contact area 12365 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 1063.5,
+   "source": "contact area 12366 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-FIN-21": {
    "child": "WNG-011",
@@ -1931,7 +2039,7 @@
    "kind": "placeholder",
    "parent": "WNG-001",
    "rated_load_n": 3.9,
-   "source": "placeholder - not from source: CT-TIE has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 3.87 N, rounded up)"
+   "source": "placeholder - not from source: CT-TIE has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 3.84 N, rounded up)"
   },
   "E-HRN-21": {
    "child": "HRN-002",
@@ -1978,39 +2086,39 @@
    "edge": "E-HRN-40",
    "kind": "derived",
    "parent": "HRN-004-UR",
-   "rated_load_n": 46.2,
-   "source": "contact area 23 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 44.3,
+   "source": "contact area 22 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-HRN-41": {
    "child": "CGE-001",
    "edge": "E-HRN-41",
    "kind": "derived",
    "parent": "HRN-004-UL",
-   "rated_load_n": 47.2,
-   "source": "contact area 24 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 60.6,
+   "source": "contact area 30 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-HRN-42": {
    "child": "CGE-001",
    "edge": "E-HRN-42",
    "kind": "derived",
    "parent": "HRN-004-LR",
-   "rated_load_n": 41.7,
-   "source": "contact area 21 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 59.5,
+   "source": "contact area 30 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-HRN-43": {
    "child": "CGE-001",
    "edge": "E-HRN-43",
    "kind": "derived",
    "parent": "HRN-004-LL",
-   "rated_load_n": 51.1,
-   "source": "contact area 26 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 46.8,
+   "source": "contact area 23 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-HRN-50": {
    "child": "HRN-004-UR",
    "edge": "E-HRN-50",
    "kind": "derived",
    "parent": "HRN-003-R",
-   "rated_load_n": 25.9,
+   "rated_load_n": 25.4,
    "source": "contact area 13 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-HRN-51": {
@@ -2018,32 +2126,32 @@
    "edge": "E-HRN-51",
    "kind": "derived",
    "parent": "HRN-003-L",
-   "rated_load_n": 28.3,
-   "source": "contact area 14 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 23.4,
+   "source": "contact area 12 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-HRN-52": {
    "child": "HRN-004-LR",
    "edge": "E-HRN-52",
    "kind": "derived",
    "parent": "HRN-003-R",
-   "rated_load_n": 28.8,
-   "source": "contact area 14 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 25.9,
+   "source": "contact area 13 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-HRN-53": {
    "child": "HRN-004-LL",
    "edge": "E-HRN-53",
    "kind": "derived",
    "parent": "HRN-003-L",
-   "rated_load_n": 31.2,
-   "source": "contact area 16 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+   "rated_load_n": 30.5,
+   "source": "contact area 15 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-MEC-01": {
    "child": "MEC-001-R",
    "edge": "E-MEC-01",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 180.5,
-   "source": "contact area 2099 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 180.6,
+   "source": "contact area 2100 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-MEC-02": {
    "child": "MEC-002-R",
@@ -2062,56 +2170,72 @@
    "source": "redesign/qp/A/structures/qp5_checks.md s1 pushrod buckling, Pcr 73 N at the CAD rod length 52.5 mm (D-194)"
   },
   "E-MEC-05": {
-   "child": "MEC-004-R",
+   "child": "MEC-009-R",
    "edge": "E-MEC-05",
    "kind": "derived",
-   "parent": "WNG-006-R",
-   "rated_load_n": 38.4,
-   "source": "contact area 447 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "parent": "MEC-004-R",
+   "rated_load_n": 805.2,
+   "source": "contact area 403 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
   },
   "E-MEC-06": {
-   "child": "MEC-008-R",
+   "child": "MEC-004-R",
    "edge": "E-MEC-06",
+   "kind": "derived",
+   "parent": "WNG-006-R",
+   "rated_load_n": 38.2,
+   "source": "contact area 444 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+  },
+  "E-MEC-07": {
+   "child": "MEC-008-R",
+   "edge": "E-MEC-07",
    "kind": "derived",
    "parent": "MEC-002-R",
    "rated_load_n": 931.5,
    "source": "1 x M2 tension 2.07 mm2 (placeholder: ISO 898-1 standard value, not opened) x 450 MPa (arm_cup_checks.md steel tension allowable, EST) (placeholder stress area)"
   },
-  "E-MEC-07": {
-   "child": "MEC-001-L",
-   "edge": "E-MEC-07",
-   "kind": "derived",
-   "parent": "WNG-001",
-   "rated_load_n": 180.5,
-   "source": "contact area 2099 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
-  },
   "E-MEC-08": {
-   "child": "MEC-002-L",
+   "child": "MEC-001-L",
    "edge": "E-MEC-08",
    "kind": "doc",
-   "parent": "MEC-001-L",
+   "parent": "WNG-001",
    "rated_load_n": 73.0,
    "source": "redesign/qp/A/structures/qp5_checks.md s1 pushrod buckling, Pcr 73 N at the CAD rod length 52.5 mm (D-194)"
   },
   "E-MEC-09": {
-   "child": "MEC-003-L",
+   "child": "MEC-002-L",
    "edge": "E-MEC-09",
+   "kind": "derived",
+   "parent": "MEC-001-L",
+   "rated_load_n": 931.5,
+   "source": "1 x M2 tension 2.07 mm2 (placeholder: ISO 898-1 standard value, not opened) x 450 MPa (arm_cup_checks.md steel tension allowable, EST) (placeholder stress area)"
+  },
+  "E-MEC-10": {
+   "child": "MEC-003-L",
+   "edge": "E-MEC-10",
    "kind": "placeholder",
    "parent": "MEC-002-L",
    "rated_load_n": 0.1,
-   "source": "placeholder - not from source: no rule for CT-CLEVIS; set to the platform's own demand (4.5 x g x subtree mass = 0.04 N, rounded up)"
-  },
-  "E-MEC-11": {
-   "child": "MEC-004-L",
-   "edge": "E-MEC-11",
-   "kind": "derived",
-   "parent": "WNG-006-L",
-   "rated_load_n": 38.4,
-   "source": "contact area 447 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "source": "placeholder - not from source: no rule for CT-CLEVIS; set to the platform's own demand (4.5 x g x subtree mass = 0.09 N, rounded up)"
   },
   "E-MEC-12": {
-   "child": "MEC-008-L",
+   "child": "MEC-009-L",
    "edge": "E-MEC-12",
+   "kind": "derived",
+   "parent": "MEC-004-L",
+   "rated_load_n": 805.2,
+   "source": "contact area 403 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+  },
+  "E-MEC-13": {
+   "child": "MEC-004-L",
+   "edge": "E-MEC-13",
+   "kind": "derived",
+   "parent": "WNG-006-L",
+   "rated_load_n": 38.2,
+   "source": "contact area 444 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+  },
+  "E-MEC-14": {
+   "child": "MEC-008-L",
+   "edge": "E-MEC-14",
    "kind": "derived",
    "parent": "MEC-002-L",
    "rated_load_n": 931.5,
@@ -2339,7 +2463,7 @@
    "kind": "placeholder",
    "parent": "CGE-008",
    "rated_load_n": 38.8,
-   "source": "placeholder - not from source: CT-STRAP-VELCRO has no published or tested capacity (structures_run.md L225 'strap: 2 x 20 mm Velcro ... not tested'); set to the platform's own demand; retention.load_n 38.8 N in EDGES (4.5 x g x subtree mass = 0.39 N, rounded up)"
+   "source": "placeholder - not from source: CT-STRAP-VELCRO has no published or tested capacity (structures_run.md L225 'strap: 2 x 20 mm Velcro ... not tested'); set to the platform's own demand; retention.load_n 38.8 N in EDGES (4.5 x g x subtree mass = 0.43 N, rounded up)"
   },
   "E-PWR-02": {
    "child": "PWR-001",
@@ -2418,16 +2542,16 @@
    "edge": "E-WNG-10",
    "kind": "placeholder",
    "parent": "WNG-001",
-   "rated_load_n": 0.9,
-   "source": "placeholder - not from source: CT-TAPE-HINGE has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.82 N, rounded up)"
+   "rated_load_n": 1.1,
+   "source": "placeholder - not from source: CT-TAPE-HINGE has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 1.08 N, rounded up)"
   },
   "E-WNG-11": {
    "child": "WNG-006-L",
    "edge": "E-WNG-11",
    "kind": "placeholder",
    "parent": "WNG-001",
-   "rated_load_n": 0.9,
-   "source": "placeholder - not from source: CT-TAPE-HINGE has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 0.82 N, rounded up)"
+   "rated_load_n": 1.1,
+   "source": "placeholder - not from source: CT-TAPE-HINGE has no published or tested capacity (no capacity found in qp/A/structures or the EDGES notes, see knowledge/sources/dbf-concept-a-joint-capacities.md); set to the platform's own demand (4.5 x g x subtree mass = 1.08 N, rounded up)"
   },
   "E-WNG-20": {
    "child": "WNG-007-R",
@@ -2578,8 +2702,8 @@
    "edge": "E-WNG-90",
    "kind": "derived",
    "parent": "WNG-001",
-   "rated_load_n": 3085.3,
-   "source": "contact area 35875 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+   "rated_load_n": 3117.2,
+   "source": "contact area 36246 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   },
   "E-WNG-91": {
    "child": "WNG-012",
@@ -2596,6 +2720,30 @@
    "parent": "WNG-012",
    "rated_load_n": 1280.1,
    "source": "contact area 640 mm2 (measured on the meshes) x structures_a.py L17 BOND_TAU 2.0 MPa (EST)"
+  },
+  "E-WNG-93L": {
+   "child": "WNG-015-L",
+   "edge": "E-WNG-93L",
+   "kind": "derived",
+   "parent": "WNG-001",
+   "rated_load_n": 62.0,
+   "source": "contact area 721 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+  },
+  "E-WNG-93R": {
+   "child": "WNG-015-R",
+   "edge": "E-WNG-93R",
+   "kind": "derived",
+   "parent": "WNG-001",
+   "rated_load_n": 62.5,
+   "source": "contact area 727 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
+  },
+  "E-WNG-94": {
+   "child": "WNG-016",
+   "edge": "E-WNG-94",
+   "kind": "derived",
+   "parent": "WNG-001",
+   "rated_load_n": 68.4,
+   "source": "contact area 796 mm2 (measured on the meshes) x foam_103.md XPS shear 86 kPa (EST)"
   }
  },
  "wire_edges_not_emitted": [
