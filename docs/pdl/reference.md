@@ -50,6 +50,9 @@ Canonical design file. Units are fixed: millimetres, grams, newtons, degrees, se
 | `components` | array of `component` | yes |  |
 | `attachments` | array of `attachment` | yes |  |
 | `files` | `files` |  |  |
+| `links` | array of object |  | Optional (T-194). External pages the hangar deliberately does not hold (build film, drawings sheet, simulation replays, FEA maps), shown as links in the viewer. https only. |
+| `links[].label` | string | yes |  |
+| `links[].url` | string | yes |  |
 | `bom` | `bom` |  |  |
 | `wiring` | `wiring` |  |  |
 | `display` | object |  | v1.3, optional. Switches for derived, visual-only geometry in the GLB and Studio (never components: no mass, no checks). |
