@@ -17,7 +17,7 @@ python3 -m http.server -d viewer      # http://localhost:8000
 - `<id>.fea.json`: per printed part stress-check result (`status`, `up_to_date`, `worst`) for Stress mode.
 - `<id>.glb`: metres, y-up, one named node per component (node name = component id).
 - `<id>.scorecard.json`: `{design_id, accepted, tiers:[{tier, name, status, results:[{check_id, status, message, criterion, data}]}]}`. A result whose `data.pair` is two component ids highlights both on click.
-- `<id>.bom.json`: priced BOM (rows, subsystem totals, cap, MVP cost, build attempts) for BOM/Budget mode; absent when the design has no BOM.
+- `<id>.bom.json`: priced BOM (rows, subsystem totals, cap, MVP cost, build attempts, `verified_count` / `unverified_count`; each row carries `verified`, the plane.yaml `{by, date, method, evidence}` record or null) for BOM/Budget mode, which marks each row verified or `-`; absent when the design has no BOM.
 - `<id>.claims.json`: the claims (id, title, status, part ids) that name parts, for the inspector; absent when the design has no claims.yaml.
 - `<id>.build.json`: build stages `{step, id, title, line, check, tool, parts}` from `assembly.sequence` for Build mode; absent when the design has no assembly.
 - `<id>.mass.json`: `{mass_g, cg_mm, inertia_gmm2, per_component:[{id, mass_g, cg_mm}]}`.
