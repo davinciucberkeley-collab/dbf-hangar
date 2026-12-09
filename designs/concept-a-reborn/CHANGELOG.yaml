@@ -64,6 +64,142 @@
   why: D-262 rating 11.70 N; the imported 8.81 N was the MN2212-era / 0.90-cap figure
     that made the hover pitch-control row read 1.37
   kind: modify
+- date: '2026-12-06T14:34:12Z'
+  key: bom.items[r09]
+  old: '{id: r09, qty: 0, supplier: RMRC, part_number: "RMRC carbon tube 14x12 mm
+    1 m (T-115 / D-272: qty 1 -> 0, no longer used: the hub doublers are 12x10 from
+    R08 and the fin ribs are R15; fin ribs 2 x 0.2155 m = 0.431 m; D-200; D-202: 4
+    hub doublers 4 x 21 mm = 84 mm from the same tube)", unit_cost_usd: 15.36, url:
+    "https://www.readymaderc.com/products/details/carbon-fiber-tube-14mm-x-12mm-1m-long",
+    verified: {by: "DBF-Combined BOM-A.csv @ 48c039a0", date: "2026-11-21", method:
+    browser}}'
+  new: null
+  why: DBF-Combined BOM-A.csv r09 is retired at D-272/T-115 (qty 0, no component uses
+    it); PDL requires qty >= 1 so the importer output failed T0.schema; the line costs
+    0 USD so the BOM total is unchanged
+  kind: remove
+- date: '2026-12-06T14:34:15Z'
+  key: components[prp-001-ll].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: 'D-262 rating: DBF-Combined prop_a.py full(16.8 V, duty 0.94 = A.param Q_M_SPIN_MAX,
+    Rm 0.106 ohm incl. ETFE phase leads) x 0.93 derate = 1193 gf = 11.70 N per motor;
+    the imported 8.81 N (898 gf) is the MN2212-era / 0.90-cap figure and the importer
+    still emits it (re-applied at the D-280 re-import)'
+  kind: modify
+- date: '2026-12-06T14:34:15Z'
+  key: components[prp-001-lr].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: 'D-262 rating: DBF-Combined prop_a.py full(16.8 V, duty 0.94 = A.param Q_M_SPIN_MAX,
+    Rm 0.106 ohm incl. ETFE phase leads) x 0.93 derate = 1193 gf = 11.70 N per motor;
+    the imported 8.81 N (898 gf) is the MN2212-era / 0.90-cap figure and the importer
+    still emits it (re-applied at the D-280 re-import)'
+  kind: modify
+- date: '2026-12-06T14:34:15Z'
+  key: components[prp-001-ul].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: 'D-262 rating: DBF-Combined prop_a.py full(16.8 V, duty 0.94 = A.param Q_M_SPIN_MAX,
+    Rm 0.106 ohm incl. ETFE phase leads) x 0.93 derate = 1193 gf = 11.70 N per motor;
+    the imported 8.81 N (898 gf) is the MN2212-era / 0.90-cap figure and the importer
+    still emits it (re-applied at the D-280 re-import)'
+  kind: modify
+- date: '2026-12-06T14:34:15Z'
+  key: components[prp-001-ur].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: 'D-262 rating: DBF-Combined prop_a.py full(16.8 V, duty 0.94 = A.param Q_M_SPIN_MAX,
+    Rm 0.106 ohm incl. ETFE phase leads) x 0.93 derate = 1193 gf = 11.70 N per motor;
+    the imported 8.81 N (898 gf) is the MN2212-era / 0.90-cap figure and the importer
+    still emits it (re-applied at the D-280 re-import)'
+  kind: modify
+- date: '2026-12-06T14:34:18Z'
+  key: description
+  old: 'Four canted motors (T-Motor MN2212 KV780, APC 9x4.5 props) on four carbon
+    arms off a printed hub, a 0.90 m x 0.245 m XPS-foam wing (Selig S5010) with two
+    elevons, two fin tubes that double as the four landing feet. Sits on the fin tips
+    nose-up for hover. Built from the team''s own CAD (redesign/qp/A/cad/model, stub
+    backend). Nothing built or flown.
+
+    '
+  new: Four canted motors (SunnySky X2216 880KV, APC 9x4.5MR props) on two continuous
+    carbon arm tubes through a machined 6061 hub, a 0.95 m span XPS-foam wing (Selig
+    S5010, drawn wing area 0.2262 m2, NP 45.9 mm) with a glass skin, two elevons and
+    fixed trailing-edge strips, two fin tubes that double as the four landing feet.
+    4S 2800 mAh pack on an XT90, battery current through the Kakute H743-Wing sensor,
+    8 V servo rail. Sits on the fin tips nose-up for hover. Built from the team's
+    own CAD (DBF-Combined redesign/qp/A/cad, D-280, 1.963 kg EST predicted; 0 failing
+    claims at predicted mass; stall 17.88 vs 18 m/s thin; FC vibration 25.11 vs 30
+    m/s2, gain margin 2.03). Nothing built or flown.
+  why: 'importer text predates v1 (D-227/228: SunnySky X2216 880KV) and the D-262
+    audit fixes (XT90, FC current sensor, 8 V servo rail); updated to D-278..D-280
+    (span 0.95 m, fixed trailing-edge strips, drawn wing area, NP 45.9 mm); re-applied
+    at the D-280 re-import'
+  kind: modify
+- date: '2026-12-09T07:23:26Z'
+  key: bom.items[r09]
+  old: '{id: r09, qty: 0, supplier: RMRC, part_number: "RMRC carbon tube 14x12 mm
+    1 m (T-115 / D-272: qty 1 -> 0, no longer used: the hub doublers are 12x10 from
+    R08 and the fin ribs are R15; fin ribs 2 x 0.2155 m = 0.431 m; D-200; D-202: 4
+    hub doublers 4 x 21 mm = 84 mm from the same tube)", unit_cost_usd: 15.36, url:
+    "https://www.readymaderc.com/products/details/carbon-fiber-tube-14mm-x-12mm-1m-long",
+    verified: {by: "DBF-Combined BOM-A.csv @ a77e7de4", date: "2026-11-21", method:
+    browser}}'
+  new: null
+  why: importer emits qty 0 for retired line r09 (RMRC 14x12 tube, T-115 / D-272);
+    fails PDL schema qty>=1; cost 0 USD, same deviation as 2026-12-05 and 2026-12-06
+  kind: remove
+- date: '2026-12-09T07:23:34Z'
+  key: components[prp-001-ll].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: D-262 rating 11.70 N; the importer emits 8.81 N (MN2212-era / 0.90-cap figure);
+    re-applied after re-import
+  kind: modify
+- date: '2026-12-09T07:23:35Z'
+  key: components[prp-001-lr].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: D-262 rating 11.70 N; the importer emits 8.81 N (MN2212-era / 0.90-cap figure);
+    re-applied after re-import
+  kind: modify
+- date: '2026-12-09T07:23:36Z'
+  key: components[prp-001-ul].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: D-262 rating 11.70 N; the importer emits 8.81 N (MN2212-era / 0.90-cap figure);
+    re-applied after re-import
+  kind: modify
+- date: '2026-12-09T07:23:38Z'
+  key: components[prp-001-ur].propulsion.max_thrust_n
+  old: 8.81
+  new: 11.7
+  why: D-262 rating 11.70 N; the importer emits 8.81 N (MN2212-era / 0.90-cap figure);
+    re-applied after re-import
+  kind: modify
+- date: '2026-12-09T07:23:39Z'
+  key: description
+  old: 'Four canted motors (T-Motor MN2212 KV780, APC 9x4.5 props) on four carbon
+    arms off a printed hub, a 0.90 m x 0.245 m XPS-foam wing (Selig S5010) with two
+    elevons, two fin tubes that double as the four landing feet. Sits on the fin tips
+    nose-up for hover. Built from the team''s own CAD (redesign/qp/A/cad/model, stub
+    backend). Nothing built or flown.
+
+    '
+  new: Four canted motors (SunnySky X2216 880KV, APC 9x4.5MR props) on two continuous
+    carbon arm tubes through a machined 6061 hub, a 0.95 m span XPS-foam wing (Selig
+    S5010, drawn wing area 0.2262 m2, NP 45.9 mm) with a glass skin, two elevons and
+    fixed trailing-edge strips, two fin tubes that double as the four landing feet.
+    4S 2800 mAh pack on an XT90, battery current through the Kakute H743-Wing sensor,
+    8 V servo rail. Sits on the fin tips nose-up for hover. Built from the team's
+    own CAD (DBF-Combined redesign/qp/A/cad, D-283, 1.963 kg EST predicted; 0 failing
+    claims at predicted mass; stall 17.88 vs 18 m/s thin; FC vibration 25.11 vs 30
+    m/s2, gain margin 2.13, pitch use 0.50 of 0.60, roll gains x 0.95 (D-282), damper
+    fluid 40,000 cSt (D-283)). Nothing built or flown.
+  why: importer text predates v1 and the D-262 audit fixes; refreshed to the D-283
+    state (T-162)
+  kind: modify
 - date: '2026-12-08T07:13:37Z'
   key: bom.items[p04].unit_cost_usd
   old: 45.66
