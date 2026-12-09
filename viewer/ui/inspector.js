@@ -1,5 +1,5 @@
 // Inspector (right column of Designs mode): facts about the selected part(s).
-import { h, fmt } from '../lib.js';
+import { h, fmt, claimNumbers } from '../lib.js';
 import { partChecks } from '../vp/status.js';
 
 const cur = { ctx: null, parts: null, mass: null, vp: null, scorecard: null, bom: null, claims: null };
@@ -60,7 +60,7 @@ export function refreshInspector() {
   ...(pend ? [h('span', { class: 'tag', 'data-testid': 'tag-moved' }, 'moved')] : []),
   ...(p.visual_only ? [] : [nudge(vp, id, pend?.delta_mm ?? [0, 0, 0], lock)]),
   ...(cur.scorecard ? [checksList(ctx, cur.scorecard, parts, id)] : []),
-  ...(cl.length ? [h('section', { class: 'part-claims' }, h('h4', {}, `Claims (${cl.length})`), h('ul', { 'data-testid': 'part-claims' }, cl.map((c) => h('li', { 'data-testid': 'part-claim', title: c.id }, h('span', { class: 'cid' }, c.id), ' ', c.title, c.status ? ` (${c.status})` : ''))))] : []));
+  ...(cl.length ? [h('section', { class: 'part-claims' }, h('h4', {}, `Claims (${cl.length})`), h('ul', { 'data-testid': 'part-claims' }, cl.map((c) => h('li', { 'data-testid': 'part-claim', title: c.id }, h('span', { class: 'cid' }, c.id), ' ', c.title, c.status ? ` (${c.status})` : '', claimCells(c)))))] : []));
 }
 
 // Numeric nudge: the three inputs show the part's pending offset (mm); typing one moves the part to that offset.
@@ -73,4 +73,10 @@ function nudge(vp, id, delta, lock) {
         const d = [0, 0, 0]; d[k] = v - delta[k];
         if (d[k] !== 0) vp.moveBy(id, d);
       } })));
+}
+
+// Value, limit and margin of a claim as the claims graph holds them (formatted in lib.js claimNumbers); nothing when it has none.
+function claimCells(c) {
+  const n = claimNumbers(c), bits = [n.value && `value ${n.value}`, n.limit && `limit ${n.limit}`, n.margin && `margin ${n.margin}`].filter(Boolean);
+  return bits.length ? h('div', { class: 'small muted', 'data-testid': 'part-claim-numbers' }, bits.join(' | ')) : null;
 }
