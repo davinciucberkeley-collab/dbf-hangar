@@ -2734,9 +2734,10 @@ bom:
     - prp-002-ul
     - prp-002-ur
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-14'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings read 2026-12-08: 9.40 USD, in stock"
   - id: p04
     qty: 1
     supplier: RMRC
@@ -2746,9 +2747,10 @@ bom:
     component_ids:
     - prp-003
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-14'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc read 2026-12-08: 46.11 USD, in stock | NOTE (U20.13, D167): this check read 46.11 USD; the plan keeps Dillon's DBF-Combined a77e7de4 price 45.66 USD, which this record does not confirm"
   - id: w01
     qty: 2
     supplier: RDQ
@@ -2768,9 +2770,10 @@ bom:
     unit_cost_usd: 63.34
     url: https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-12-08'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger read 2026-12-08: 63.34 USD, backorder Dec 2026"
   - id: w03
     qty: 2
     supplier: RMRC
@@ -2778,9 +2781,10 @@ bom:
     unit_cost_usd: 7.61
     url: https://www.readymaderc.com/products/details/tbs-lipo-battery-bag
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-14'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/products/details/tbs-lipo-battery-bag read 2026-12-08: 7.61 USD, backorder Dec 2026"
   - id: w04
     qty: 1
     supplier: Local
@@ -2829,9 +2833,10 @@ bom:
     component_ids:
     - pwr-002
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-15'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs read 2026-12-08: 1.99 USD, in stock"
   - id: w09
     qty: 1
     supplier: Amazon
@@ -2846,9 +2851,10 @@ bom:
     unit_cost_usd: 76.99
     url: https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-14'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2 read 2026-12-08: 76.99 USD, in stock"
   - id: v02
     qty: 1
     supplier: RMRC
@@ -2858,9 +2864,10 @@ bom:
     component_ids:
     - avn-003
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-14'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2 read 2026-12-08: 22.83 USD, in stock | NOTE (U20.13, D167): this check read 22.83 USD; the plan keeps Dillon's DBF-Combined a77e7de4 price 23.08 USD, which this record does not confirm"
   - id: v03
     qty: 1
     supplier: RMRC
@@ -2931,9 +2938,10 @@ bom:
     - mec-002-l
     - mec-002-r
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-15'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo read 2026-12-08: 13.99 USD, in stock"
   - id: m02
     qty: 2
     supplier: RMRC
@@ -2949,6 +2957,7 @@ bom:
       by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-12-02'
       method: browser
+      evidence: "NOTE (U20.13, D167): Dillon replaced this line (D-269, DuBro Kwik-Link x2 at 1.89 USD, a77e7de4). Main's check 'W35-S2 web check (U20.8)' webfetch 2026-12-08 read 8.99 USD for the superseded RMRC 10 pc set https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn; it does not apply to this line and is kept here for the record | main's record text: https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn read 2026-12-08: 8.99 USD, in stock"
   - id: r01
     qty: 1
     supplier: Local
@@ -2978,9 +2987,10 @@ bom:
     - fin-001-l
     - fin-001-r
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-15'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long read 2026-12-08: 27.46 USD, in stock (1 left)"
   - id: r08
     qty: 2
     supplier: RMRC
@@ -2996,9 +3006,10 @@ bom:
     - cge-009-ur
     - wng-002
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-15'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long read 2026-12-08: 12.26 USD, in stock"
   - id: r14
     qty: 1
     supplier: RMRC
@@ -3094,9 +3105,10 @@ bom:
     unit_cost_usd: 13.98
     url: https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-15'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy read 2026-12-08: 13.98 USD, in stock (M5T 8.49 + M1100G 5.49)"
   - id: g01
     qty: 1
     supplier: RMRC
@@ -3104,9 +3116,10 @@ bom:
     unit_cost_usd: 35.31
     url: https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter
     verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-14'
-      method: browser
+      by: "W35-S2 web check (U20.8)"
+      date: "2026-12-08"
+      method: webfetch
+      evidence: "https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter read 2026-12-08: 35.31 USD, in stock"
   - id: g02
     qty: 1
     supplier: Amazon
@@ -3558,7 +3571,8 @@ assembly:
     - fin-005-l
     - fin-009-r
     - fin-009-l
-    note: 'A1: Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)'
+    note: "A1: Wing core on the bench | ShopBot the S5010 core (245 x 950 mm) in two halves; bond; CF bulkheads in; wet-lay the glass skin. | Check: Core straight within 1 mm, no twist (EST); weigh: CAD 105.7 g with skin tape"
+    tool: "ShopBot CNC + end mills, S5010 gauge, glass cloth, epoxy, nitrile gloves, squeegee"
   - step: 2
     add:
     - cge-001
@@ -3603,25 +3617,30 @@ assembly:
     - prp-005-ul
     - prp-005-lr
     - prp-005-ll
-    note: 'B1: Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads; before this step, B0a: Bench: cut the two arm tubes (552.4 mm of 10x8), the bridge (114.5 mm, D-206 / T-077 p8, from the 16x14 fin-tube offcut) and the two struts (290.0 mm of 8x6) from the carbon stock; sand the ends square; before this step, B0m: Bench: each X2216 screwed to its X-mount, the three 18 AWG extensions spliced on and heat-shrunk (F2: before the leads are threaded in B0k); before this step, B0k: THREAD (bench, before the motors go on the cups): feed the three 20 AWG leads of each motor (100 mm X2216 stock + extension, EST) from the cup side through the 4.8 mm lead hole, the collar and the tube bore to the 4.8 mm exit hole at s +-18 mm; the free ends are laid flat along the tube until the hub conduits are on (B2b1-B2b4); the motors are already on their X-mounts (B0m); the mounts are bolted to the cups in B1a; before this step, B1a: Bench (F1 split): each motor mount bolted to its cup plate (4 x M3x14 + nyloc); before this step, B1b: Bench (F1 split): props on (adapter, prop, washer, M5 nyloc); rotation marked'
+    note: "B1: Cage unit: motors, props, dock | Dock the finished cage unit (motors and props on, B1a / B1b) on the wing from below; bond the centre node. | Check: Props: UR + LL = MRP clockwise; UL + LR = MR counter-clockwise (seen from thrust side)"
+    tool: "hex key, threadlocker, caliper, epoxy (clamps), tape to mark prop direction"
   - step: 3
     add:
     - wng-002
-    note: 'A2b: Bench: the cut spar lies on the bench, centre line and plug marks drawn on the outside (SPAR_BENCH start)'
+    note: "A2b: Cut and mark the spar (bench) | Cut the 12x10 spar to 950 mm; on the bench, mark the centre line (475 mm from each end) and the plug marks on the outside. | Check: Spar 950 mm +-1 mm; centre mark 475 mm from both ends; marks at 175 and 95 mm from each end"
+    tool: "tube cutter or saw, sandpaper, steel rule, fine marker, masking tape"
   - step: 4
     add:
     - wng-003-c
-    note: 'A3: Bench: centre plug pushed into the bare spar from the right end to the centre mark (pusher with a tape stop at 440 mm)'
+    note: "A3: Centre plug into the spar (bench) | Push the centre plug into the bare spar from the right end with the pusher until its tape stop meets the spar end (465 mm). | Check: Tape stop at the spar end = plug centre on the 475 mm mark; plug OD 9.8 mm, 20 mm long; CAD 1.2 g"
+    tool: "printer (PETG), pusher (8 mm rod or the 8x6 strut offcut) with a masking-tape stop, epoxy, caliper"
   - step: 5
     add:
     - wng-004-r
     - wng-005-r
-    note: 'A4: Bench: right plugs pushed in from the right end (tape stops at 140 and 60 mm)'
+    note: "A4: Right plugs into the spar (bench) | From the right end: the strut-clamp plug to its stop (165 mm), then the rib-saddle plug (85 mm). | Check: Plug centres 175 mm and 95 mm from the right end (+-1 mm); CAD 1.2 g each"
+    tool: "pusher with tape stops at 165 and 85 mm, epoxy"
   - step: 6
     add:
     - wng-004-l
     - wng-005-l
-    note: 'A5: Bench: left plugs pushed in from the left end (tape stops at 140 and 60 mm)'
+    note: "A5: Left plugs into the spar (bench), cure | Same from the left end (stops 165 and 85 mm); check from both ends with a rod; cure 24 h. | Check: From each end a rod stops at 85 mm (the rib-saddle plug face); spar + 5 plugs CAD 58.5 g"
+    tool: "pusher, epoxy, steel rule"
   - step: 7
     add:
     - wng-002
@@ -3630,158 +3649,190 @@ assembly:
     - wng-005-r
     - wng-004-l
     - wng-005-l
-    note: 'A2: Spar with its five bonded plugs through the core bore from the right tip (T-077 p8: after the cage dock, through the fin-node and centre bulkhead holes, the strut clamps and the centre node sleeve)'
+    note: "A2: Spar with plugs into the core | T-077 p8: AFTER the cage dock (B1). Push the cured spar with its plugs from the right tip through the core bore, the bulkheads, the strut clamps and the centre-node sleeve; bond it. | Check: Spar ends flush with both core tips (+-1 mm): the plugs are then at their stations; wing CAD 164.2 g"
+    tool: "epoxy, mixing cups, gloves, steel rule"
   - step: 8
     add:
     - hrn-003-r
     - hrn-003-l
-    note: 'B2a: D-199: phase-lead raceways R and L lowered from above into their foam grooves (through the slots in the hub pad flange), before the tray'
+    note: "B2a: Phase-lead raceways | Print both raceways; lower each into its foam groove from above (before the tray). | Check: Raceway seats in the groove without force; weigh: CAD 1.8 g each"
+    tool: "printer (PETG), bench dry-fit, no glue yet"
   - step: 9
     add:
     - hrn-004-ur
-    note: 'B2b1: D-202: hub conduit UR lowered onto its sleeve and the raceway window (along the tube t axis, toward the tube)'
+    note: "B2b1: Hub conduit UR | Print conduit UR; lower from above onto its sleeve and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on the raceway window; CAD 0.8-1.3 g"
+    tool: "printer (PETG), caliper"
   - step: 10
     add:
     - hrn-004-ul
-    note: 'B2b2: D-202: hub conduit UL lowered onto its sleeve and the raceway window'
+    note: "B2b2: Hub conduit UL | Print conduit UL; lower from above onto its sleeve and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on the raceway window; CAD 0.8-1.3 g"
+    tool: "printer (PETG), caliper"
   - step: 11
     add:
     - hrn-004-lr
-    note: 'B2b3: D-202: hub conduit LR raised onto its sleeve and the raceway window (from below)'
+    note: "B2b3: Hub conduit LR | Print conduit LR; raise from below onto its sleeve and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on the raceway window; CAD 0.8-1.3 g"
+    tool: "printer (PETG), caliper"
   - step: 12
     add:
     - hrn-004-ll
-    note: 'B2b4: D-202: hub conduit LL raised onto its sleeve and the raceway window (from below)'
+    note: "B2b4: Hub conduit LL | Print conduit LL; raise from below onto its sleeve and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on the raceway window; CAD 0.8-1.3 g"
+    tool: "printer (PETG), caliper"
   - step: 13
     add:
     - cge-008
-    note: 'B3: Pack tray lowered from above into the core tray slot, bonded to the hub aft face; before this step, B2c: THREAD: feed the free ends of the 12 phase strands (B0) through their hub conduit, the raceway and the foam ditch (fish thread from the ditch end); the free ends stay out at x 29 mm for the ESC pads'
+    note: "B3: Pack tray | Lower the printed tray into the core slot; bond it to the hub aft face. | Check: Tray sits flat on the hub pad, raceways not pinched; CAD 3.8 g"
+    tool: "epoxy, clamps or tape, caliper"
   - step: 14
     add:
     - wng-009-r
     - wng-010-r
     - wng-009-l
     - wng-010-l
-    note: 'B4: Hinge damper units (stator with rotor in its annulus, silicone fluid filled) into the core notches at the elevon tips from aft, before the ribs; the notch is open aft'
+    note: "B4: Hinge damper units | Assemble each damper, fill it with 40,000 cSt silicone (Flash Point FPR040000), set it in its core notch at the elevon tip. | Check: Rotor turns with a slow, even drag; no fluid leaks after 10 min; CAD 2.0 g + 0.5 g"
+    tool: "printer, syringe, 40,000 cSt silicone (Flash Point FPR040000), silicone O-ring / cord, wipes"
   - step: 15
     add:
     - fin-002-r
     - fin-002-l
-    note: 'C1: Ribs (25x23, T-077 p8) in from aft between the fin-node bulkheads, through the plate notches; flox fillets, then the 4-ply rib straps over the rib top and bottom (straps not drawn)'
+    note: "C1: Fin ribs | Cut two 25x23 carbon ribs to 215.5 mm (T-077 p8, D-226); push each in from aft between its two fin bulkheads; flox; strap. | Check: Rib length 215.5 mm (CAD); CAD mass 26.0 g each (25x23 x 215.5 mm x 1.6 g/cm3)"
+    tool: "tube cutter, sandpaper, epoxy, calipers"
   - step: 16
     add:
     - fin-006-r
     - fin-006-l
-    note: 'C1a: Upper rib fairings (half-round blisters over the rib and strap) lowered onto the skin from above, bonded'
+    note: "C1a: Rib fairings | Cut two XPS half-round blisters (x 70.5 to 176.25 mm, R 13.9 mm); bond each over the rib and its strap on the upper skin. | Check: Half-round R 13.9 mm about the rib axis (rib 12.5 + strap 0.2 + 1.2 mm wall), blends to the skin; CAD 0.6 g (EST)"
+    tool: "knife and sanding block (or the ShopBot with the core job), sandpaper, foam-safe CA or epoxy, tape"
   - step: 17
     add:
     - fin-010-r
     - fin-010-l
-    note: 'C1b: Lower rib fairings (half-round blisters under the rib, T-077 p8) raised onto the lower skin from below, bonded'
+    note: "C1b: Lower rib fairings | Cut two XPS half-round blisters for the underside of the 25 mm rib; bond each on the lower skin from below (T-077 p8). | Check: Same section as C1a, mirrored; CAD 0.4 g (EST)"
+    tool: "knife and sanding block, foam-safe CA, tape"
   - step: 18
     add:
     - wng-006-r
     - wng-007-r
-    note: 'C2: Right elevon with its balance horn on from aft (horn and lead enter the core pocket; tape hinge after)'
+    note: "C2: Right elevon with balance strip | Cut the elevons; bond a 10.0 g lead strip + 2 tabs on each nose (T-077 p8); tape-hinge; push them in. | Check: Lead strip 10 x 0.83 x 106 mm = 10.0 g each (T-077 p8 flutter re-run, T077p8_data/flutter_p8.md); elevon 12.4 g EST with the glass skin (D-271); both strips within 0.3 g"
+    tool: "lead sheet 1.3 mm, snips, knife, epoxy, hinge tape, 0.1 g scale"
   - step: 19
     add:
     - wng-006-l
     - wng-007-l
-    note: 'C2c: Left elevon with its balance horn on from aft (F12 split: one elevon per step)'
+    note: "C2c: Left elevon with balance strip | Same as C2 for the left elevon: strip weighed, rotor flange bonded at neutral, pushed in from aft, swing check. | Check: Both lead strips within 0.3 g of each other; left elevon swings +-21 deg freely"
+    tool: "as C2"
   - step: 20
     add:
     - wng-008-ru
     - wng-008-lu
-    note: 'C2a: Upper lens caps (with stop bosses) lowered onto the skin over the strip windows, bonded'
+    note: "C2a: Upper lens caps | Print the two upper caps; lower each over the strip window on the upper skin; bond the flange. | Check: Cap wall 0.6 mm; clearance to the lead at the stop 0.5 mm or more; CAD 3.8 g"
+    tool: "printer (vase mode), epoxy, tape"
   - step: 21
     add:
     - wng-008-rl
     - wng-008-ll
-    note: 'C2b: Lower lens caps (with stop bosses) raised onto the skin, bonded'
+    note: "C2b: Lower lens caps | Print the two lower caps; raise each onto the lower skin; bond; check the stops both ways. | Check: Elevon stops at +-21 deg; CAD 3.8 g each"
+    tool: "printer (vase mode), epoxy, tape"
   - step: 22
     add:
     - fin-004-r
-    note: 'C3: Fairing, right, from outboard'
+    note: "C3: Fin fairing, right | Machine a 3 mm XPS fairing 387 mm long on the ShopBot (hot wire as the backup); tape it; slide it on from outboard; bond with foam-safe CA. | Check: Fairing 3 mm thick, 387 mm tall (T-084), 4 mm elliptical leading edge; CAD 9.0 g"
+    tool: "ShopBot (face an XPS slab to 3 mm, then profile; backup: hot wire), tape, sandpaper, foam-safe CA"
   - step: 23
     add:
     - fin-004-l
-    note: 'C4: Fairing, left, from outboard'
+    note: "C4: Fin fairing, left | Same as C3 for the left fin: slide the fairing on from outboard. | Check: Fairings match: both 8.4 g within 0.3 g"
+    tool: "as C3"
   - step: 24
     add:
     - fin-003-r
     - fin-003-l
-    note: 'C5: Root blocks onto the rib ends from aft'
+    note: "C5: Fin root fittings | Machine two 6061 root fittings; bond each plug into its rib end from aft; it takes the fin tube in C6. | Check: Ring bore 16.2 mm, ring OD 18.2 x 38 mm; plug OD 22.8 / ID 20.8 x 31 mm slides into the 25x23 rib with about 0.1 mm per side; end plate 2.0 mm; CAD 12.0 g each (drawn volume x 2.70 g/cm3; weigh, record)"
+    tool: "Tormach 440 (Jacobs metal shop) or knee mill, 1/8 in and 1/4 in end mills, boring head, epoxy, caliper, Scotch-Brite + acetone"
   - step: 25
     add:
     - fin-001-r
     - fin-001-l
-    note: 'C6: Fin tubes down through the blocks'
+    note: "C6: Fin tubes | Cut two 16x14 fin tubes to 387.4 mm; drop each through its block; bond; keep them vertical. | Check: Tube 387.4 mm (T-084), centre at x 294 mm, y +-380 mm; vertical within 1 degree; CAD 29.2 g each"
+    tool: "tube cutter, epoxy, square / plumb, calipers"
   - step: 26
     add:
     - ger-001-ur
     - ger-001-ul
-    note: 'C7: Upper shoes on the tube ends'
+    note: "C7: Upper shoes | Print four foot shoes; slide the two upper ones on the top tube ends from above and bond. | Check: Shoe plate faces aft; ring on the tube; CAD 4.3 g (Onyx, printed_mass.json)"
+    tool: "printer (PETG), epoxy"
   - step: 27
     add:
     - ger-001-lr
     - ger-001-ll
-    note: 'C8: Lower shoes on the tube ends'
+    note: "C8: Lower shoes | Raise the two lower shoes onto the bottom tube ends from below and bond. | Check: All four plates coplanar within 1 mm (EST)"
+    tool: epoxy
   - step: 28
     add:
     - ger-002-ur
     - ger-002-ul
     - ger-002-lr
     - ger-002-ll
-    note: 'C9: Foot pads on the shoe plates'
+    note: "C9: Foot pads | Cut four EVA/PE pads 12 x 15 x 33 mm (D-277: was 30 mm); slide each on from aft onto its shoe plate and press on. | Check: Pad 12 x 15 x 33 mm, flat; weigh: CAD 0.77 g each"
+    tool: "knife, double-sided tape (CAD: pad PSA)"
   - step: 29
     add:
     - mec-001-r
     - mec-001-l
-    note: 'D1: Servos into their pockets'
+    note: "D1: Servos in their pockets | Drop the two EMAX ES3054HV servos into the core pockets from above; fix them. | Check: Servo 28.4 x 26.7 x 13.0 mm (servodatabase); weigh: 20.5 g each"
+    tool: "servo tester, screwdriver, foam-safe CA or epoxy dab"
   - step: 30
     add:
     - mec-002-r
     - mec-002-l
-    note: 'D2: Servo arms on the splines'
+    note: "D2: Servo arms | Drill the arm hole 1.90 mm at 8.5 mm; centre each servo with the tester; press the arm on the spline so it sits level. | Check: Arm hole 1.90 mm, 8.5 mm from the shaft (CAD D-271; window 7.8-8.97 mm); arm 1.0 g"
+    tool: "servo tester, 1.90 mm metric drill, calipers"
   - step: 31
     add:
     - mec-004-r
     - mec-004-l
     - mec-009-r
     - mec-009-l
-    note: 'D3: Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded (D-212 rev 3)'
+    note: "D3: Horns on the elevons | Cut a 2.2 mm slot through each elevon, push the printed horn rib down into it and bond it; tape over the slot. | Check: Horn hole directly above the hinge line (x 183.75 mm), 9.155 mm up from the hinge axis (CAD D-212 rev 3); printed horn core 0.73 g + 2 CF cheeks 0.29 g (CAD, D-271)"
+    tool: "slot guide, 2 mm saw / hot wire, #58 drill (1.067 mm), 0.5 mm CF sheet (T2) cheeks, 1080 glass (T3), epoxy, scale"
   - step: 32
     add:
     - mec-003-r
     - mec-003-l
-    note: 'D4: Pushrods into arm hole (Z-bend) and over the horn blade (clevis cheeks straddle it; pin follows in D5)'
+    note: "D4: Pushrods | Bend-test one rod; Z-bend the 1.83 mm DuBro 2-56 rod into the 1.90 mm arm hole; set the Kwik-Link cheeks over the horn blade. | Check: Pushrod + Kwik-Link 1.94 g (CAD); rod test at 99 N passed; clevis cheeks straddle the horn blade"
+    tool: "Z-bend pliers, small pliers, calipers, 7.9 kg weight or spring scale"
   - step: 33
     add:
     - mec-008-r
     - mec-008-l
     - hwc-002-r
     - hwc-002-l
-    note: 'D2a: Z-bend keepers over the Z-bends, then the M2x8 arm screws through keeper and arm into the output shafts (D-212 rev 3; was M2x6 before D4)'
+    note: "D2a: Z-bend keepers and arm screws | Lay the printed keeper on the arm over the Z-bend; fit the M2 x 8 screw through keeper and arm into the output shaft; snug, threadlocker. | Check: Rod free to swing under the keeper bridge; it cannot lift more than 0.3 mm; arm cannot be pulled off"
+    tool: "small screwdriver, threadlocker"
   - step: 34
     add:
     - mec-005-r
-    note: 'D5: Clevis pin R pressed in along y through the cheeks and the horn hole (from outboard)'
+    note: "D5: Clevis pin, right | Press the 1.0 x 4.4 mm clevis pin through the cheeks and the horn hole from outboard. | Check: Pin flush, free to pivot; CAD 0.03 g"
+    tool: "tweezers, small pliers"
   - step: 35
     add:
     - mec-005-l
-    note: 'D5b: Clevis pin L pressed in along y (from outboard)'
+    note: "D5b: Clevis pin, left | Press the left clevis pin in along y from outboard; run each elevon through its full travel. | Check: Both elevons move +-20 deg smoothly, equal throw"
+    tool: "tweezers, servo tester"
   - step: 36
     add:
     - avn-006
-    note: 'E1: Pitot into its groove from the front (left wing, y -420; its attachment block runs in the nose channel)'
+    note: "E1: Pitot probe | Lines on the barbs first (outside the wing); then slide the pitot into its left leading-edge groove from the front; bond it. | Check: Pitot EST 160 x 3 mm with its plastic block (RMRC publishes no size); weigh: CAD 5.0 g"
+    tool: caliper
   - step: 37
     add:
     - avn-010
-    note: 'E2: R2 bosses and pads on the skin (the four FC posts carry no nuts now: the thin nuts sit under the FC carrier, T-115 / D-272; no plate, T-073 R2); before this step, D0: THREAD: each servo 3-wire lead is fed from the servo pocket along its foam groove (3 mm under the skin, aft of the spar) to the slit at x 64 mm (right lead |y| 24 mm, left lead y -80 mm, T-092 / D-239) with a fish wire; the free end stays out of the slit for the FC pads'
+    note: "E2: FC / ESC / GPS / RX bosses (R2) | Print the pads on their 4 breakaway carriers; bond one carrier at a time on the skin; snip the rails (no plate). | Check: FC posts on the 80 x 80 mm pad square (x 27 / 107, y -35 / -115), ESC bosses on 20 x 20; CAD mass in printed_mass.json"
+    tool: "printer (PETG), tweezers, flush cutters, fine file"
   - step: 38
     add:
     - prp-003
-    note: 'E3: ESC on its bosses and pads (F17 split: one board per step)'
+    note: "E3: ESC on its bosses | Set the 4-in-1 ESC on its four bosses and foam pads (20 x 20 mm pattern), motor pads outboard. | Check: ESC 20.0 g; seated on all four bosses"
+    tool: "foam tape (VHB-class), tweezers, 0.1 g scale"
   - step: 39
     add:
     - avn-013
@@ -3790,45 +3841,55 @@ assembly:
     - avn-011
     - avn-012
     - avn-002
-    note: 'E3e: FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC (stacked and screwed first, so every tap is with the FC on; T-135 review M1)'
+    note: "E3e: FC on its soft mount | Bond the wedges; stack the spacers and the FC on the carrier, arrow aft, and fit its four M2 screws (the E3a screws) first; trim the four silicone 30A pads on tape until the 7b tap (FC on) reads about 31 Hz; bond them with RTV silicone, cure 24 h, re-tap (acceptance), do the 3 mm displacement proof, fit the two slack safety loops (D-274, T-135). | Check: FC on the carrier on 4 inclined RTV-bonded pads (pad axis 35.26 deg above horizontal toward the pad centre, 6.35 mm long, section trimmed to the band; drawn 2.87 mm square, EST); post-cure 7b tap: translations 29.3-32.5 Hz (32.5-35.8 Hz only with measured zeta <= 0.07), zeta 0.035-0.14, taken with the FC and its screws on; displacement proof 3 mm along each of x, y, z, 60 s each, no peel or gap; 2 glass-yarn safety loops slack about 10 mm; FC 28 g (vendor, with USB extender); arrow aft"
+    tool: "CA (foam-safe) for the wedges, Permatex clear RTV silicone 80050 (S2), double-sided foam tape (VHB-class, stock) for the trim, clean dry cloth, sharp blade + steel rule, tweezers, 0.1 g scale, 35 deg gauge block, 3 mm feeler or ruler gauge, 10 mm drill shank or hex key (loop spacer), thin epoxy (T4) for the loop splices"
   - step: 40
     add:
     - avn-003
     - avn-004
-    note: 'E3f: RX and GPS on their bosses and pads'
+    note: "E3f: RX and GPS | Set the RX and the GPS on their bosses and pads (GPS y +27.5 to +52.5 mm, RX y -52.5 to -39.5 mm). | Check: RX 4.6 g, GPS 13.5 g; GPS has sky view (nothing metal above it)"
+    tool: "foam tape, tweezers"
   - step: 41
     add:
     - avn-005
-    note: 'E3g: Airspeed board into its pocket in the left wing tip (seated dry: lifted again for the pitot lines in E3d)'
+    note: "E3g: Airspeed board | Seat the airspeed board dry in its left-tip pocket at x 69-84 mm, ports forward; it comes out again for the lines in E3d. | Check: Board 15 x 15 mm sits flat in the pocket; ports face forward"
+    tool: tweezers
   - step: 42
     add:
     - hwc-001
-    note: 'E3a: Four M2 screws down through the FC and spacers into the thin nuts under the carrier plate (not the wing bosses); fitted before the E3e taps, checked here; the bench acceptance tap (after the screws, before the FC leads are soldered) is repeated as TP-10b 7b flight acceptance on the finished airframe'
+    note: "E3a: FC screws | The four M2 screws (stock 8 or 10 mm, per hole) down through the FC board and the spacers into the thin nuts under the carrier plate (never into the wing bosses) were fitted in E3e before the taps; check them here (the bench acceptance tap is the post-cure tap in E3e, taken with these screws in and before the FC leads are soldered in E3b / E3h; the flight acceptance is TP-10b 7b on the finished, wired airframe and governs). | Check: Screws snug; FC does not rock on the carrier; the carrier still moves freely on its pads"
+    tool: "small screwdriver, tweezers (hold the nuts)"
   - step: 43
     add:
     - avn-009-t
     - avn-009-s
-    note: 'E3d: Pitot lines (FLEXIBLE silicone: no rigid insertion path, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model): each 39 mm line pushed on its probe barb, laid in the pocket over the spar and pushed on its board port; pocket taped'
+    note: "E3d: Pitot lines | Lay the two lines (on the barbs since E1) up over the spar; lift the board, push them on its ports, re-seat it; tape the pockets. | Check: Blow gently into the pitot tip: the airspeed reading rises; no kink in either line"
+    tool: "scissors, hinge tape"
   - step: 44
     add:
     - pwr-003
-    note: 'E3c: Anti-slip pad stuck on the tray floor; before this step, E3b: LAY: solder the ESC signal ribbon to the FC (at y -75 mm, T-092 / D-239) and the servo leads to the FC pads S5 / S6 (every lead stays under the cover or in a groove); the RX, GPS and airspeed leads follow in E3h; before this step, E3h: LAY (F19 split): solder the RX CRSF lead, the GPS lead and the airspeed I2C lead to the FC (JST plugs on the sensor ends)'
+    note: "E3c: Anti-slip pad | Stick the 100 x 30 x 1 mm silicone pad on the tray floor. | Check: Pad 100 x 30 x 1.0 mm; CAD 3.5 g (EST)"
+    tool: "knife, scissors"
   - step: 45
     add:
     - pwr-001
-    note: 'E4: Pack into the tray; before this step, E4p: Bench (AM-071): re-terminate both RDQ packs from XT60 to XT90 male (W10 pigtail lap-spliced), one lead at a time, polarity checked'
+    note: "E4: Flight pack in the tray | Lay the RDQ 2800 mAh 4S pack in the tray against the lip; the strap goes on next. | Check: Pack 105 x 35 x 29 mm, 270 g; no swelling or dents; resting near 15.2 V (4 x 3.8 V, EST)"
+    tool: "0.1 g scale, TBS LiPo bag"
   - step: 46
     add:
     - hrn-002
-    note: 'E4a: XT90 female with its 12 AWG tail dry-fitted to the pack lead XT90 male, then unplugged until the first power-up after E7 with the props off (AM-078 C-2; the CAD draws the mated flight position) (AM-071; plugs on from aft, taped on the skin; tail soldered to the FC BAT-IN / GND pads after)'
+    note: "E4a: XT90 female | Dry-fit the XT90 female on the pack XT90 male to set the tail route; tape it; UNPLUG it again. | Check: Polarity: red to +, black to -; pack unplugged when done"
+    tool: "multimeter, foam tape, cable ties"
   - step: 47
     add:
     - pwr-002
-    note: 'E5: Two pack straps (y +-35 mm), each passed round the tray plate front edge and aft end and closed over the pack (FLEXIBLE: no rigid insertion path exists, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model; the threading is by hand; D-224 rung 3a: the bridge tube and the hub collar are not enclosed); before this step, E4b: LAY: mate the pack XT90 male (re-terminated in E4p, AM-071) to the XT90 female (E4a) (dry-fit in E4a, unplugged again); the vendor pack power leads (E-HRN-13) and balance lead (E-HRN-14) come on the pack and are taped to the skin along their route, the balance plug on the pack top'
+    note: "E5: Pack straps | Pass each of the two straps round the tray plate and over the pack and close the buckle. | Check: Pack does not move when you shake the aircraft; XT90 still unplugged"
+    tool: "two pack straps (W08), hands only"
   - step: 48
     add:
     - avn-008
-    note: 'E7: Bay cover (with the T-092 FC annex over the FC at y -75 mm) lowered over the FC and ESC onto the skin (the GPS lead and the battery tail drop into the bottom-open slots, the two antennas into the slots of the annex aft wall at x 114.5 (D-272: the RX hood is deleted, the RX sits under the aft annex roof); the RX UART and I2C leads and the phase bundles are already inside), foam tape + two ties; before this step, E6a: LAY (F23 split): solder the battery tail to the FC BAT-IN / GND pads (E-HRN-12) and the FC BAT-OUT / GND pads to the ESC BAT pads (E-HRN-15, AM-071 C-1); before this step, E6: LAY: solder the 12 phase leads (free ends fed out of the ditch in B2c) to the ESC motor pads; the battery path is soldered in E6a'
+    note: "E7: Bay cover | Print the bay cover; lower it over the FC (annex on the left) and the ESC; foam tape and two ties. | Check: Cover and FC annex (with its aft roof over the carrier and RX, D-272) fit; leads and antennas drop into the bottom-open slots; CAD AVN-008 mass in printed_mass.json (14.6 g with the T-092 annex)"
+    tool: "printer, foam tape, ties"
   - step: 49
     add:
     - hrd-001
