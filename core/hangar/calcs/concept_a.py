@@ -1,4 +1,4 @@
-"""Concept A calculations ported from the team's redesign/qp/A/proofs at a93f14d; registered by name in hangar.calcs.CALCS."""
+"""Concept A calculations ported from the team's redesign/qp/A/proofs at a93f14d; D-277 inputs (v_limit, voltage-scheduled spin cap) and the AM-071 rpm bracket from the team source at a77e7de4; registered by name in hangar.calcs.CALCS."""
 import math
 from datetime import date, timedelta as td
 
@@ -13,10 +13,10 @@ def _prop(tab, n):
             return a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])
 
 
-def _run(tab, kv, rm, i0, vm):
+def _run(tab, kv, rm, i0, vm, nmax=12000.0):
     """motor terminal voltage -> (rpm, I, thrust N, shaft W)"""
     kt = 60 / (2 * math.pi * kv)
-    lo, hi = 3000.0, 12000.0
+    lo, hi = 3000.0, nmax
     for _ in range(60):
         n = (lo + hi) / 2
         th, pw = _prop(tab, n)
@@ -29,48 +29,64 @@ def _run(tab, kv, rm, i0, vm):
     return n, q / kt + i0, th, pw
 
 
-def _full(tab, kv, rm, i0, rp, vrest, duty):
+def _full(tab, kv, rm, i0, rp, vrest, duty, nmax=12000.0):
     """four motors saturated at `duty`, pack drop through rp"""
     lo, hi = 3.0, vrest
     for _ in range(50):
         vb = (lo + hi) / 2
-        i = _run(tab, kv, rm, i0, vb * duty)[1]
+        i = _run(tab, kv, rm, i0, vb * duty, nmax)[1]
         lo, hi = (vb, hi) if vrest - 4 * i * rp > vb else (lo, vb)
-    return _run(tab, kv, rm, i0, vb * duty) + (vb,)
+    return _run(tab, kv, rm, i0, vb * duty, nmax) + (vb,)
 
 
-def _hover(tab, kv, rm, i0, m, der, cant, dl, eff, cm, g):
+def _hover(tab, kv, rm, i0, m, der, cant, dl, eff, cm, g, nmax=12000.0):
     """(gf per motor, rpm, A per motor, motor W, pack W incl. margins, pack A, motor volts)"""
     t = m * g / (4 * math.cos(math.radians(cant)) * dl) / der
     lo, hi = 3.0, 16.0
     for _ in range(60):
         vm = (lo + hi) / 2
-        lo, hi = (vm, hi) if _run(tab, kv, rm, i0, vm)[2] < t else (lo, vm)
-    n, i, th, pw = _run(tab, kv, rm, i0, vm)
+        lo, hi = (vm, hi) if _run(tab, kv, rm, i0, vm, nmax)[2] < t else (lo, vm)
+    n, i, th, pw = _run(tab, kv, rm, i0, vm, nmax)
     pin_ = vm * i / eff * cm
     return t * der / g * 1000, n, i, vm * i, 4 * pin_, 4 * pin_ / 14.8, vm
 
 
-def _tw(tab, kv, rm, i0, rp, der, cant, hot, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, m):
+CAP_FLOOR = 0.90   # Q_M_SPIN_MAX documented range 0.9-1.0
+
+
+def sched_cap(v_limit, v_rest):
+    """D-277: duty cap written by the spin-cap script = clamp(v_limit / v_rest, CAP_FLOOR, 1.0), v_rest the resting pack voltage."""
+    return max(CAP_FLOOR, min(1.0, v_limit / v_rest))
+
+
+def _tw(tab, kv, rm, i0, rp, der, cant, hot, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, m, v_limit=None, static=False):
+    cap = {"fresh": spin_cap, "sag": spin_cap}
+    nmax = 12000.0 if v_limit is None else 14000.0
+    if v_limit is not None and not static:
+        cap = {"fresh": sched_cap(v_limit, v_fresh), "sag": sched_cap(v_limit, v_sag_rest)}
     th = {}
     for tag, vr in (("fresh", v_fresh), ("sag", v_sag_rest)):
-        for duty in (1.0, spin_cap):
-            t_ = _full(tab, kv, rm, i0, rp, vr, duty)[2]
+        for duty in (1.0, cap[tag]):
+            t_ = _full(tab, kv, rm, i0, rp, vr, duty, nmax)[2]
             th[(tag, duty)] = 4 * t_ / g * 1000 * (hot if tag == "sag" else 1.0) * der * math.cos(math.radians(cant))
     r = {k: v / (m * 1000) for k, v in th.items()}
     win = lambda tw: 100 * (hi_frac * tw - lo) / (hi_frac * tw + lo)
-    return {"fresh_cap": r[("fresh", spin_cap)], "sag_cap": r[("sag", spin_cap)], "fresh_unc": r[("fresh", 1.0)], "sag_unc": r[("sag", 1.0)],
-            "window_cap_pct": win(r[("sag", spin_cap)]), "window_unc_pct": win(r[("sag", 1.0)]), "sag_cap_gf": th[("sag", spin_cap)]}
+    return {"fresh_cap": r[("fresh", cap["fresh"])], "sag_cap": r[("sag", cap["sag"])], "fresh_unc": r[("fresh", 1.0)], "sag_unc": r[("sag", 1.0)],
+            "window_cap_pct": win(r[("sag", cap["sag"])]), "window_unc_pct": win(r[("sag", 1.0)]), "sag_cap_gf": th[("sag", cap["sag"])]}
 
 
-def _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty):
-    ih = _hover(apc_table, kv, rm_ohm, i0_a, m, 1.0, cant_deg, download, 0.98, 1.10, g)
+def _one_motor_in(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty, nmax=12000.0):
+    ih = _hover(apc_table, kv, rm_ohm, i0_a, m, 1.0, cant_deg, download, 0.98, 1.10, g, nmax)
     vb = v_fresh
     for _ in range(30):
-        i = _run(apc_table, kv, rm_ohm, i0_a, vb * duty)[1]
+        n, i = _run(apc_table, kv, rm_ohm, i0_a, vb * duty, nmax)[:2]
         ipack = i * duty + 3 * ih[2] * ih[6] / vb
         vb = v_fresh - rp_ohm * ipack
-    return i
+    return i, n
+
+
+def _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty, nmax=12000.0):
+    return _one_motor_in(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty, nmax)[0]
 
 
 # ================================================================ mass
@@ -104,23 +120,43 @@ def static_margin(np, cg, c):
 
 
 # ================================================================ thrust-to-weight and the transition window
-def tw_at(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, m):
-    return _tw(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, m)
+def tw_at(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, m, v_limit=None):
+    return _tw(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, m, v_limit)
 
 
-def window_mass(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, w):
-    th = _tw(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, 1.0)["sag_cap_gf"]
+def window_mass(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, w, v_limit=None):
+    th = _tw(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, 1.0, v_limit)["sag_cap_gf"]
+    w = w / 100
+    return th * hi_frac / (lo * (1 + w) / (1 - w)) / 1000
+
+
+def window_mass_static(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, w, v_limit=None):
+    th = _tw(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, 1.0, v_limit, static=True)["sag_cap_gf"]
     w = w / 100
     return th * hi_frac / (lo * (1 + w) / (1 - w)) / 1000
 
 
 # ================================================================ motor current, ESC
-def motor_current_capped(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty):
-    return _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty)
+def motor_current_capped(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty=None, v_limit=None, v_sag_rest=None):
+    if v_limit is None:
+        return _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty)
+    vs = [v_fresh] + [round(12.0 + 0.1 * k, 1) for k in range(int(round((v_fresh - 12.0) / 0.1)) + 1)]
+    # fallback: script not running, static cap on a fresh pack; outputs stay numeric, static_cap_governs_* says whether that case set the maximum
+    ist, nst = _one_motor_in(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, spin_cap, 14000.0)
+    best_i, best_n, at_i, at_n = ist, nst, v_fresh, v_fresh
+    st_i = st_n = 1.0
+    for v in vs:
+        i, n = _one_motor_in(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v, g, m, sched_cap(v_limit, v), 14000.0)
+        if i > best_i:
+            best_i, at_i, st_i = i, v, 0.0
+        if n > best_n:
+            best_n, at_n, st_n = n, v, 0.0
+    return {"i_a": best_i, "rpm": best_n, "v_at_max_i": at_i, "v_at_max_rpm": at_n, "static_cap_governs_i": st_i, "static_cap_governs_rpm": st_n}
 
 
-def esc_required(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, factor):
-    return factor * _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, 1.0)
+def esc_required(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, factor, v_limit=None, v_sag_rest=None):
+    nmax = 12000.0 if v_limit is None else 14000.0
+    return factor * _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, 1.0, nmax)
 
 
 # ================================================================ mission: cruise time, energy to BATT_LOW, fence
@@ -276,6 +312,7 @@ CALCS = {
     "static_margin": static_margin,
     "tw_at": tw_at,
     "window_mass": window_mass,
+    "window_mass_static": window_mass_static,
     "motor_current_capped": motor_current_capped,
     "esc_required": esc_required,
     "cruise_need": cruise_need,

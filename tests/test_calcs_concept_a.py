@@ -9,6 +9,7 @@ from hangar.claims.calc import resolve_calc
 from hangar.design import REPO_ROOT
 
 GOLDEN = json.loads((REPO_ROOT / "tests/fixtures/concept-a-calcs/golden.json").read_text(encoding="utf-8"))
+GOLDEN_D277 = json.loads((REPO_ROOT / "tests/fixtures/concept-a-calcs/golden-d277.json").read_text(encoding="utf-8"))
 DBF_PROOFS = Path(os.environ.get("DBF_COMBINED", "C:/Users/trist/DBF-Combined")) / "redesign/qp/A/proofs"
 
 
@@ -29,7 +30,7 @@ def test_golden_has_36_nodes_and_28_functions():
 
 def test_registered_set_is_exactly_the_28_names():
     assert {r["function"] for r in GOLDEN} <= set(CALCS)
-    assert set(CALCS) - {"sum_values"} == {r["function"] for r in GOLDEN} | {"scale_value", "read_value"}
+    assert set(CALCS) - {"sum_values"} == {r["function"] for r in GOLDEN} | {"scale_value", "read_value"} | {"window_mass_static"}
 
 
 def test_read_value_echoes_its_input():  # T28
@@ -39,7 +40,7 @@ def test_read_value_echoes_its_input():  # T28
     assert read_value(v="x") == {"v": "x"}
 
 
-@pytest.mark.parametrize("row", GOLDEN, ids=[r["id"] for r in GOLDEN])
+@pytest.mark.parametrize("row", GOLDEN + GOLDEN_D277, ids=[r["id"] for r in GOLDEN] + [r["id"] + "-d277" for r in GOLDEN_D277])
 def test_golden_outputs_match(row):
     fn = resolve_calc(row["function"])
     res = fn(**row["input_values"])
