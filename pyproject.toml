@@ -7,7 +7,7 @@ name = "dbf-hangar"
 version = "1.0.0.dev0"
 description = "Shared schema, validators, CLI and MCP server for our aircraft designs"
 requires-python = ">=3.10"
-dependencies = ["pyyaml", "jsonschema", "numpy", "scipy", "trimesh", "manifold3d", "rtree", "networkx", "ruamel.yaml>=0.18", "click", "mujoco>=3"]
+dependencies = ["pyyaml", "jsonschema", "numpy", "scipy", "trimesh", "manifold3d>=3.5,<4", "rtree", "networkx", "ruamel.yaml>=0.18", "click", "mujoco>=3"]
 
 [project.optional-dependencies]
 sim = []  # kept for compatibility: mujoco is now a core dependency
