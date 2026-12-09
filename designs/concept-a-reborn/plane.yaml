@@ -1,5 +1,5 @@
 # Concept A (scaled quad tailsitter flying wing, D-182), imported by `plane import dbf` from
-# davinciucberkeley-collab/dbf-combined @ 48c039a0 (read only). GENERATED: edit the importer, not this file.
+# davinciucberkeley-collab/dbf-combined @ a77e7de4 (read only). GENERATED: edit the importer, not this file.
 # Frame: the source's own (metres; x aft from the wing leading edge, y right, z up in cruise) scaled x1000 to mm;
 # the origin is the wing LE at the centre, not a nose datum. Read README.md for provenance and gaps.
 # Every number cites its source in a comment; anything the source does not give is marked "placeholder - not from source".
@@ -8,10 +8,10 @@ id: concept-a-reborn
 name: Concept A, scaled quad tailsitter flying wing (D-182)
 authors: ["UC Berkeley DBF capstone team (source repo dbf-combined)", "imported for dbf-hangar by `plane import dbf`"]
 status: designed
-description: "Four canted motors (SunnySky X2216 880KV, APC 9x4.5MR props) on two continuous carbon arm tubes through a machined 6061 hub, a 0.95 m span XPS-foam wing (Selig S5010, drawn wing area 0.2262 m2, NP 45.9 mm) with a glass skin, two elevons and fixed trailing-edge strips, two fin tubes that double as the four landing feet. 4S 2800 mAh pack on an XT90, battery current through the Kakute H743-Wing sensor, 8 V servo rail. Sits on the fin tips nose-up for hover. Built from the team's own CAD (DBF-Combined redesign/qp/A/cad, D-280, 1.963 kg EST predicted; 0 failing claims at predicted mass; stall 17.88 vs 18 m/s thin; FC vibration 25.11 vs 30 m/s2, gain margin 2.03). Nothing built or flown."
+description: "Four canted motors (SunnySky X2216 880KV, APC 9x4.5MR props) on two continuous carbon arm tubes through a machined 6061 hub, a 0.95 m span XPS-foam wing (Selig S5010, drawn wing area 0.2262 m2, NP 45.9 mm) with a glass skin, two elevons and fixed trailing-edge strips, two fin tubes that double as the four landing feet. 4S 2800 mAh pack on an XT90, battery current through the Kakute H743-Wing sensor, 8 V servo rail. Sits on the fin tips nose-up for hover. Built from the team's own CAD (DBF-Combined redesign/qp/A/cad, D-283, 1.963 kg EST predicted; 0 failing claims at predicted mass; stall 17.88 vs 18 m/s thin; FC vibration 25.11 vs 30 m/s2, gain margin 2.13, pitch use 0.50 of 0.60, roll gains x 0.95 (D-282), damper fluid 40,000 cSt (D-283)). Nothing built or flown."
 lineage:
   derived_from: []
-  inspired_by: ["dbf-combined@48c039a0 redesign/qp/A/cad (a_model.py, amodel/), qp/A/params-A.json"]
+  inspired_by: ["dbf-combined@a77e7de4 redesign/qp/A/cad (a_model.py, amodel/), qp/A/params-A.json"]
 morphology:
   lift: flying-wing
   vtol_method: tailsitter
@@ -1434,22 +1434,22 @@ components:
     material: "PETG (printed)"
     manufacturing: {method: 3d-print-fdm, machine: "jacobs-fdm"}
 
-  # WNG-009-L wing: Hinge damper stator (L): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)
+  # WNG-009-L wing: Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)
   # src: PARTS[WNG-009-L].mass_g 2.0 (redesign/qp/A/cad/amodel, via a_model.PARTS); geometry rebuilt from 3 body(ies) + 0 cut(s) (dbf_geometry), STL in meshes/; manufacturing: printed PETG (parts-a.csv: Made (printed PETG), BOM R03 Prusa)
   - id: wng-009-l
     type: other
-    description: "Hinge damper stator (L): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)"
+    description: "Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
     geometry: {mesh: {file: meshes/wng-009-l.stl}}
     position: [0, 0, 0]
     mass_g: 2
     material: "PETG + silicone"
     manufacturing: {method: 3d-print-fdm, machine: "jacobs-fdm"}
 
-  # WNG-009-R wing: Hinge damper stator (R): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)
+  # WNG-009-R wing: Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)
   # src: PARTS[WNG-009-R].mass_g 2.0 (redesign/qp/A/cad/amodel, via a_model.PARTS); geometry rebuilt from 3 body(ies) + 0 cut(s) (dbf_geometry), STL in meshes/; manufacturing: printed PETG (parts-a.csv: Made (printed PETG), BOM R03 Prusa)
   - id: wng-009-r
     type: other
-    description: "Hinge damper stator (R): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)"
+    description: "Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
     geometry: {mesh: {file: meshes/wng-009-r.stl}}
     position: [0, 0, 0]
     mass_g: 2
@@ -2152,551 +2152,551 @@ files:
   - path: meshes/AVN-002.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-003.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-004.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-005.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-006.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-007.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-008.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-009-S.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-009-T.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-010.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-011.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-012.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/AVN-013.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-001.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-002-A.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-002-B.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-003-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-003-LR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-003-UL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-003-UR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-004.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-005-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-005-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-006.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-007-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-007-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-008.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-009-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-009-LR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-009-UL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-009-UR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-010-C.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-010-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-010-LR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-010-UL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/CGE-010-UR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-001-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-001-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-002-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-002-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-003-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-003-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-004-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-004-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-005-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-005-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-006-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-006-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-009-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-009-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-010-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/FIN-010-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/GER-001-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/GER-001-LR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/GER-001-UL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/GER-001-UR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/GER-002-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/GER-002-LR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/GER-002-UL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/GER-002-UR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/HRN-002.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/HRN-003-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/HRN-003-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/HRN-004-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/HRN-004-LR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/HRN-004-UL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/HRN-004-UR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/HWC-001.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/HWC-002-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/HWC-002-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/HWC-003.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-001-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-001-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-002-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-002-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-003-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-003-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-004-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-004-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-005-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-005-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-008-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-008-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-009-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/MEC-009-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-001-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-001-LR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-001-UL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-001-UR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-002-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-002-LR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-002-UL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-002-UR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-003.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-004-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-004-LR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-004-UL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-004-UR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-005-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-005-LR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-005-UL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-005-UR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-006-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-006-LR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-006-UL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PRP-006-UR.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PWR-001.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PWR-002.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/PWR-003.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-001.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-002.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-003-C.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-004-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-004-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-005-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-005-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-006-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-006-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-007-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-007-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-008-LL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-008-LU.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-008-RL.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-008-RU.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-009-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-009-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-010-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-010-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-011.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-012.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-013-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-013-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-014-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-014-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-015-L.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-015-R.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
   - path: meshes/WNG-016.stl
     format: stl
     role: derived
-    note: rebuilt from DBF-Combined 48c039a0 redesign/qp/A/cad by plane import dbf
+    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
 bom:
   items:
   - id: p01
@@ -2719,7 +2719,7 @@ bom:
     - prp-006-ul
     - prp-006-ur
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-21'
       method: browser
   - id: p02
@@ -2734,7 +2734,7 @@ bom:
     - prp-002-ul
     - prp-002-ur
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-14'
       method: browser
   - id: p04
@@ -2746,7 +2746,7 @@ bom:
     component_ids:
     - prp-003
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-14'
       method: browser
   - id: w01
@@ -2758,18 +2758,18 @@ bom:
     component_ids:
     - pwr-001
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-19'
       method: browser
   - id: w02
     qty: 1
     supplier: RMRC
     part_number: ToolkitRC M6AC charger
-    unit_cost_usd: 63.71
+    unit_cost_usd: 63.34
     url: https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
-      date: '2026-11-14'
+      by: DBF-Combined BOM-A.csv @ a77e7de4
+      date: '2026-12-08'
       method: browser
   - id: w03
     qty: 2
@@ -2778,7 +2778,7 @@ bom:
     unit_cost_usd: 7.61
     url: https://www.readymaderc.com/products/details/tbs-lipo-battery-bag
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-14'
       method: browser
   - id: w04
@@ -2788,7 +2788,7 @@ bom:
     unit_cost_usd: 13.99
     url: https://www.harborfreight.com/30-cal-metal-ammo-can-57767.html
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-14'
       method: browser
   - id: w05
@@ -2800,7 +2800,7 @@ bom:
     component_ids:
     - hrn-002
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-15'
       method: browser
   - id: w06
@@ -2816,6 +2816,10 @@ bom:
     url: https://www.wiremasters.com/m22759-32-18-4
     component_ids:
     - hrn-001
+    verified:
+      by: DBF-Combined BOM-A.csv @ a77e7de4
+      date: '2026-12-08'
+      method: browser
   - id: w08
     qty: 1
     supplier: RMRC
@@ -2825,7 +2829,7 @@ bom:
     component_ids:
     - pwr-002
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-15'
       method: browser
   - id: w09
@@ -2842,7 +2846,7 @@ bom:
     unit_cost_usd: 76.99
     url: https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-14'
       method: browser
   - id: v02
@@ -2854,7 +2858,7 @@ bom:
     component_ids:
     - avn-003
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-14'
       method: browser
   - id: v03
@@ -2866,7 +2870,7 @@ bom:
     component_ids:
     - avn-002
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-21'
       method: browser
   - id: v04
@@ -2878,7 +2882,7 @@ bom:
     component_ids:
     - avn-004
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-15'
       method: browser
   - id: v05
@@ -2893,7 +2897,7 @@ bom:
     - avn-009-s
     - avn-009-t
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-14'
       method: browser
   - id: v06
@@ -2902,15 +2906,19 @@ bom:
     part_number: 2 x 18650 Li-ion cells for the Radiomaster Pocket (Sony VTC6M 3000 mAh 2-pack)
     unit_cost_usd: 14.99
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-29'
       method: browser
   - id: v07
     qty: 1
     supplier: Amazon
     part_number: microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10 (SDSQUA4-032G-GN6MA) for the Kakute H743-Wing log (TP-3 1 kHz log)
-    unit_cost_usd: 21.3
-    url: https://camelcamelcamel.com/product/B08GY9NYRM
+    unit_cost_usd: 23.99
+    url: https://www.amazon.com/SanDisk-Ultra-microSDHC-Memory-Adapter/dp/B08GY9NYRM
+    verified:
+      by: DBF-Combined BOM-A.csv @ a77e7de4
+      date: '2026-12-08'
+      method: browser
   - id: m01
     qty: 2
     supplier: RMRC
@@ -2923,7 +2931,7 @@ bom:
     - mec-002-l
     - mec-002-r
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-15'
       method: browser
   - id: m02
@@ -2938,7 +2946,7 @@ bom:
     - mec-005-l
     - mec-005-r
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-12-02'
       method: browser
   - id: r01
@@ -2970,7 +2978,7 @@ bom:
     - fin-001-l
     - fin-001-r
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-15'
       method: browser
   - id: r08
@@ -2988,7 +2996,7 @@ bom:
     - cge-009-ur
     - wng-002
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-15'
       method: browser
   - id: r14
@@ -3004,7 +3012,7 @@ bom:
     - cge-010-ul
     - cge-010-ur
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-17'
       method: browser
   - id: r10
@@ -3017,7 +3025,7 @@ bom:
     - cge-005-l
     - cge-005-r
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-21'
       method: browser
   - id: r03
@@ -3061,7 +3069,7 @@ bom:
     - wng-010-l
     - wng-010-r
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-20'
       method: browser
   - id: r05
@@ -3086,7 +3094,7 @@ bom:
     unit_cost_usd: 13.98
     url: https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-15'
       method: browser
   - id: g01
@@ -3096,7 +3104,7 @@ bom:
     unit_cost_usd: 35.31
     url: https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-14'
       method: browser
   - id: g02
@@ -3119,12 +3127,21 @@ bom:
     supplier: Amazon
     part_number: 'Handheld anemometer + pole (R-WIND-MEASURE: >= 3 RFS mornings)'
     unit_cost_usd: 12.99
+    url: https://www.amazon.com/s?k=handheld+anemometer
+    verified:
+      by: DBF-Combined BOM-A.csv @ a77e7de4
+      date: '2026-12-08'
+      method: browser
   - id: b03
     qty: 1
     supplier: Amazon
-    part_number: 1 kgf bar cell + HX711 (+K-type probes) for the yaw-torque arm
-    unit_cost_usd: 17.0
-    url: https://www.amazon.com/dp/B0F52QCK3T
+    part_number: 1 kgf load cell + HX711 (two sets ShangHJ; no K-type probes on this line; see note) for the yaw-torque arm
+    unit_cost_usd: 9.99
+    url: https://www.amazon.com/s?k=1kg+load+cell+HX711
+    verified:
+      by: DBF-Combined BOM-A.csv @ a77e7de4
+      date: '2026-12-08'
+      method: browser
   - id: b04
     qty: 1
     supplier: Amazon
@@ -3140,9 +3157,14 @@ bom:
     - wng-007-r
   - id: r12
     qty: 1
-    supplier: Amazon
-    part_number: Silicone damping fluid 35,000 cSt (RC diff-oil grade) (2 hinge dampers, about 0.6 g fill each, plus coupon and refill spare), small bottle
-    unit_cost_usd: 15.0
+    supplier: AMain
+    part_number: Silicone damping fluid 40,000 cSt, Flash Point Silicone Differential Oil 75 ml FPR040000 (RC diff-oil grade; was 35,000 cSt, a grade nobody sells) (2 hinge dampers, about 0.6 g fill each, plus coupon and refill spare), small bottle
+    unit_cost_usd: 10.99
+    url: https://www.amainhobbies.com/flash-point-silicone-differential-oil-75ml-40000cst-fpr040000/p577361?v=568456
+    verified:
+      by: DBF-Combined BOM-A.csv @ a77e7de4
+      date: '2026-12-08'
+      method: browser
   - id: r13
     qty: 1
     supplier: Amazon
@@ -3155,7 +3177,7 @@ bom:
     unit_cost_usd: 43.29
     url: https://www.zoro.com/zoro-select-flat-bar-stock-aluminum-25-in-over-w-61f2x25-12/i/G0529051/
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-22'
       method: browser
   - id: t2
@@ -3165,7 +3187,7 @@ bom:
     unit_cost_usd: 15.98
     url: https://www.amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-20'
       method: browser
   - id: t3
@@ -3175,7 +3197,7 @@ bom:
     unit_cost_usd: 6.46
     url: https://www.wicksaircraft.com/shop/deck-cloth-1080/
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-20'
       method: browser
   - id: t4
@@ -3185,7 +3207,7 @@ bom:
     unit_cost_usd: 20.2
     url: https://www.uscomposites.com/prices.html
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-20'
       method: browser
   - id: t5
@@ -3195,7 +3217,7 @@ bom:
     unit_cost_usd: 2.02
     url: https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-strips
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-20'
       method: browser
   - id: t6
@@ -3205,7 +3227,7 @@ bom:
     unit_cost_usd: 14.99
     url: https://www.amazon.com/s?k=APT+UHMW+tape+1+inch+5+yds+10+mil
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-20'
       method: browser
   - id: t7
@@ -3215,7 +3237,7 @@ bom:
     unit_cost_usd: 23.79
     url: https://www.amazon.com/s?k=EVA+foam+sheet+12x12+1%2F2+inch+high+density
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-20'
       method: browser
   - id: t8
@@ -3225,7 +3247,7 @@ bom:
     unit_cost_usd: 24.69
     url: https://www.amazon.com/s?k=EVA+foam+sheet+12x12+1%2F2+inch+high+density
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-20'
       method: browser
   - id: t9
@@ -3235,7 +3257,7 @@ bom:
     unit_cost_usd: 13.99
     url: https://www.amazon.com/s?k=arduino+nano+clone+atmega328p+usb-c
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-20'
       method: browser
   - id: t10
@@ -3253,7 +3275,7 @@ bom:
     - fin-002-l
     - fin-002-r
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-21'
       method: browser
   - id: t11
@@ -3267,7 +3289,7 @@ bom:
     - fin-003-l
     - fin-003-r
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-22'
       method: browser
   - id: t12
@@ -3277,7 +3299,7 @@ bom:
     unit_cost_usd: 4.9
     url: https://www.uscomposites.com/prices.html
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-21'
       method: browser
   - id: w10
@@ -3287,7 +3309,7 @@ bom:
     unit_cost_usd: 12.99
     url: https://www.readymaderc.com/products/details/86593-xt90-male-female-adapters-with-12awg-10cm-leads
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-21'
       method: browser
   - id: w11
@@ -3297,7 +3319,7 @@ bom:
     unit_cost_usd: 4.29
     url: https://www.readymaderc.com/products/details/premium-silicone-wire-12ga-red-1m
     verified:
-      by: DBF-Combined BOM-A.csv @ 48c039a0
+      by: DBF-Combined BOM-A.csv @ a77e7de4
       date: '2026-11-29'
       method: browser
   - id: r16
@@ -3306,18 +3328,30 @@ bom:
     part_number: 'CF tube 10x8 mm 1 m (T-115 / D-272 arm tubes: two continuous tubes 2 x 0.5524 m, one per 1 m tube)'
     unit_cost_usd: 14.5
     url: https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes
+    verified:
+      by: DBF-Combined BOM-A.csv @ a77e7de4
+      date: '2026-12-08'
+      method: browser
   - id: s1
     qty: 1
     supplier: Zoro
     part_number: 'Solid silicone sheet rubber, Shore 30A, 1/4 in (6.35 mm) x 6 x 6 in, E-James 2830-1/4P (Zoro item G7934115) + 4 M2 nylon spacers 2 mm (D-274 / T-133: FC soft mount, 4 strips 2.865 x 2.865 x 6.35 mm cut from the sheet, inclined 35.26 deg on the drawn posts; carrier from T2, wedges printed PETG R03; replaces the D-272 Sorbothane 30 sheet)'
     unit_cost_usd: 10.19
     url: https://www.zoro.com/e-james-sheet-rubber-14-6-x-6-silicone-30-2830-14p-2830-14p/i/G7934115/
+    verified:
+      by: DBF-Combined BOM-A.csv @ a77e7de4
+      date: '2026-12-08'
+      method: browser
   - id: s2
     qty: 1
     supplier: Amazon
     part_number: 'Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube (T-135 / N-C1: bonds the four silicone 30A pads to the PETG wedges and the carrier wedges after the tape-fixed trim, E3e; acetoxy cure, tack free 1 h, full cure 24 h)'
-    unit_cost_usd: 7.38
+    unit_cost_usd: 5.37
     url: https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html
+    verified:
+      by: DBF-Combined BOM-A.csv @ a77e7de4
+      date: '2026-12-08'
+      method: browser
 wiring:
   harnesses:
   - id: e-hrn-01
@@ -3800,4 +3834,4 @@ assembly:
     - hrd-001
     - hrn-001
     note: 'mass proxies (hardware lumps, wiring harness): the source plan has no step for them; added last'
-notes: "CAD source (python, read only): DBF-Combined@48c039a0 redesign/qp/A/cad; BOM: redesign/qp/A/BOM-A.csv; imported by plane import dbf"
+notes: "CAD source (python, read only): DBF-Combined@a77e7de4 redesign/qp/A/cad; BOM: redesign/qp/A/BOM-A.csv; imported by plane import dbf"
