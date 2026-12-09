@@ -28,8 +28,8 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | W17 Sourced gates (D88) | 1 | 1 |
 | W18 Physics checks (D89) | 4 | 4 |
 | W19 Studio UI and 3D viewer (D92) | 1 | 1 |
-| Other (no wave row) | 16 | 14 |
-| **all** | 90 | 86 |
+| Other (no wave row) | 17 | 14 |
+| **all** | 91 | 86 |
 
 ### Open ledger items by owner
 
@@ -252,6 +252,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.10 | Gate correctness after the flip, and the design-new template (T38, T49, T189) | 2/2 | done | - |
 | U20.11 | Same verdict everywhere: environment parity for T1 (T184, T188) | 3/3 | done | - |
 | U20.12 | design set speed on the active designs (T182) | 2/2 | done | - |
+| U20.13 | Merge Dillon's PR #16 (concept-a-reborn re-import D-280/D-283) with nothing lost [hard] | 0/2 | not started | - |
 
 ## Ledger
 
@@ -260,7 +261,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | ruling | 5 | 41 | 9 | 1 | 0 | 56 |
 | task | 48 | 142 | 13 | 3 | 0 | 206 |
 | idea | 21 | 0 | 4 | 0 | 0 | 25 |
-| decision | 14 | 0 | 0 | 4 | 408 | 426 |
+| decision | 14 | 0 | 0 | 4 | 409 | 427 |
 
 ## Overdue
 

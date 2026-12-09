@@ -7971,3 +7971,15 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-08'
+  - id: D167
+    kind: decision
+    text: "PR #16 merge: Dillon's re-import is the source for imported data; hangar additions (BOM verification records, build stage text, CHANGELOG history) survive on top; core calc gains v_limit/v_sag_rest instead of baselining FAILs (default, conductor 2026-12-09)"
+    source: ledger/prompts.jsonl P382
+    owner: Tristan
+    status: decided
+    due: ''
+    units:
+      - U20.13
+    evidence: ledger/prompts.jsonl
+    decided_in: ''
+    updated: '2026-12-09'

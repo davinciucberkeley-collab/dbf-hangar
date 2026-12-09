@@ -449,6 +449,7 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D164 | U20.1 Q-D3 (T198 part): can the build stages become data hangar imports? | yes (Tristan 12-08, P379): build stages become PDL data (from DBF-Combined `a_build_steps.py`), so brief 5 Build mode goes ahead; Q-V1 checked by the conductor from the OpenCAE repo instead of waiting on Vaibhav (P379) | Tristan | 12-08 | decided (Tristan 2026-12-08) |
 | D165 | R47 (net lines removed >= added) blocks Build mode (brief 5 adds ~165 lines, deletes 0) | R47 is a guideline, not a gate: prefer subtraction, report the net, but do not block a wanted feature on it (Tristan 12-08, P380) | Tristan | 12-08 | decided (Tristan 2026-12-08) |
 | D166 | U20.1 brief 2 after Q-V1 = NO (W35-S4 `u20.1/q-v1.md`: no shared parts on concept-a, different load cases and SF, new route crashes on concept-a) | brief 2 is not built: keep the old fea.py route as the source of per-part stress; Analysis keeps both until OpenCAE structure covers the printed parts with landing + thrust loads; fix the new-route crash on concept-a separately (T206) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
+| D167 | PR #16 conflicts with main on concept-a-reborn (baselines, BOM re-verify, build stage text) and fails 10 claims on missing calc inputs | Dillon's re-import is the source for imported data (geometry, masses, prices, claims, parameters); hangar-side additions survive on top (BOM verification records, 43 build stage tool/note values, CHANGELOG history from both sides); where a price differs, his a77e7de4 value wins and the verification record is kept with a note that it predates the price; core calc gains v_limit/v_sag_rest so the claims recompute rather than baselining the FAILs; baselines refreshed only in a designs-only commit after the core fix; merged through an integration branch containing PR #16's commits | Tristan | 12-09 | decided (default, conductor 2026-12-09) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -975,6 +976,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-B27 | `builder` | Haiku | U20.1 `briefs/U20.1-5-1-build-json.md` | branch `std/u20-1-5-1-build-json` | brief pass check; CI green |
 | W35-B28 | `builder-plus` | Sonnet | U20.1 `briefs/U20.1-5-2-build-mode.md` (hard; after 5-1) | branch `std/u20-1-5-2-build-mode` | brief pass check; CI green |
 | W35-B29 | `builder` | Haiku | U20.1 `briefs/U20.1-5-3-build-data.md` (designs only; after 5-1) | branch `std/u20-1-5-3-build-data` | brief pass check; CI green |
+| W35-T12 | `tactician` | Sonnet | U20.13 Step 1: briefs for the D-277 calc inputs and the PR #16 merge resolution (D167) | `briefs/U20.13-*.md` | builder-ready bar; keep-list complete; class marked |
 | W35-T10 | `tactician` | Sonnet | U20.12 Step 1: profile design set on active designs; brief or drop (T182) | `u20.12/profile.md`, `briefs/U20.12-*.md` if worth it | numbers with commands; builder-ready bar if a brief |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
@@ -1459,6 +1461,13 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Profile and brief** (tactician): timings per design with cProfile top entries; a builder-ready brief only if worth it, with a speed test that does not flake on CI *(W35-T10 9ff0e2b `u20.12/profile.md`: design set 2.4-2.7 s on concept-a and concept-a-reborn, 5.7 s on c172-rc, no single hotspot; T182 targets not in the top entries; DROP)*
 - [x] **Step 2: Build** (builder / builder-plus per class) and review; merge *(not needed: Step 1 measured DROP; T182 dropped)*
+
+### Unit U20.13: Merge Dillon's PR #16 (concept-a-reborn re-import D-280/D-283) with nothing lost [hard]
+
+**Scope (Tristan 12-09, P382: "merge it so no info is lost"):** PR #16 re-imports concept-a-reborn from DBF-Combined a77e7de4 (137 parts, span 0.95 m, D-283 gains, damper, BOM prices, 1.963 kg EST) and conflicts with main's concept-a-reborn changes since its base a2299d3: the U20.6 baseline refresh, the U20.8 BOM re-verify records and prices, and the U20.1-5-3 build stage text. Its 10 claim FAILs come from `core/hangar/calcs/concept_a.py` lacking the D-277 inputs `v_limit` / `v_sag_rest`. D167.
+
+- [ ] **Step 1: Briefs** (tactician): (a) core calc update for the D-277 inputs, core only; (b) the merge resolution, designs only through the plane CLI where possible, with a keep-list of every main-side fact and how it survives
+- [ ] **Step 2: Build** (builder-plus) and review; integration with PR #16's commits so GitHub shows it merged; full-run green; merge
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 
