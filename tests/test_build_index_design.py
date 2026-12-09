@@ -217,12 +217,33 @@ def test_claims_json_lists_claims_with_parts():
     from hangar.design import load_design, DESIGNS_DIR
     import hangar.index as index_mod
     r = index_mod.claims_json(load_design(MINI))
-    assert r == {"design": "claims-mini", "claims": [{"id": "CL-MASS-GATE", "title": "Primary mass within cap", "status": None, "parts": ["center_body", "wing", "battery"]}]}
+    c0 = r["claims"][0]
+    assert r["design"] == "claims-mini" and len(r["claims"]) == 1
+    assert (c0["id"], c0["title"], c0["status"], c0["parts"]) == ("CL-MASS-GATE", "Primary mass within cap", None, ["center_body", "wing", "battery"])
+    assert c0["limit"] == {"op": "<=", "value": 500} and c0["margin_abs"] is False and c0["margin"] == pytest.approx(-0.1)
     assert index_mod.claims_json(_tailsitter()) is None
     r = index_mod.claims_json(load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml"))
     assert r is not None
     assert all(c["parts"] for c in r["claims"])
     assert any("wng-001" in c["parts"] for c in r["claims"])
+
+
+def test_claims_json_carries_graph_numbers():
+    """T-194: each exported claim carries the claims graph's value, limit, margin, margin_abs and unit unchanged."""
+    from hangar.design import load_design, DESIGNS_DIR
+    from hangar.claims.graph import load_claims
+    import hangar.index as index_mod
+    d = load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml")
+    g = load_claims(d)
+    res = {r.id: r for r in g.recompute()}
+    out = {c["id"]: c for c in index_mod.claims_json(d)["claims"]}
+    assert out
+    for cid, c in out.items():
+        r = res[cid]
+        assert (c["value"], c["limit"], c["margin"], c["margin_abs"]) == (r.value, r.limit, r.margin, r.margin_abs)
+        assert c["unit"] == g.nodes[cid].get("unit", "")
+    c = out["CL-A-MASS-PRED"]
+    assert c["limit"] == {"op": "<=", "value": 1.47} and c["margin"] < 0 and c["unit"] == "kg"
 
 
 def test_claims_key_in_entries(tmp_path):
