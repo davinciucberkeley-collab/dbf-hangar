@@ -8005,3 +8005,26 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-09'
+  - id: D168
+    kind: decision
+    text: 'manifold3d 4.0.0 drops FillRule and breaks CI: pin manifold3d>=3.5,<4 now (default, conductor 2026-12-09)'
+    source: reviews/2026-12-07-w35.md
+    owner: Tristan
+    status: decided
+    due: ''
+    units:
+      - U20.14
+    evidence: reviews/2026-12-07-w35.md
+    decided_in: ''
+    updated: '2026-12-09'
+  - id: T209
+    kind: task
+    text: Adapt core/hangar/importers/dbf_geometry.py:197-199 to manifold3d 4.x (FillRule removed) and lift the <4 pin (D168)
+    source: reviews/2026-12-07-w35.md
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-09'

@@ -450,6 +450,7 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D165 | R47 (net lines removed >= added) blocks Build mode (brief 5 adds ~165 lines, deletes 0) | R47 is a guideline, not a gate: prefer subtraction, report the net, but do not block a wanted feature on it (Tristan 12-08, P380) | Tristan | 12-08 | decided (Tristan 2026-12-08) |
 | D166 | U20.1 brief 2 after Q-V1 = NO (W35-S4 `u20.1/q-v1.md`: no shared parts on concept-a, different load cases and SF, new route crashes on concept-a) | brief 2 is not built: keep the old fea.py route as the source of per-part stress; Analysis keeps both until OpenCAE structure covers the printed parts with landing + thrust loads; fix the new-route crash on concept-a separately (T206) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D167 | PR #16 conflicts with main on concept-a-reborn (baselines, BOM re-verify, build stage text) and fails 10 claims on missing calc inputs | Dillon's re-import is the source for imported data (geometry, masses, prices, claims, parameters); hangar-side additions survive on top (BOM verification records, 43 build stage tool/note values, CHANGELOG history from both sides); where a price differs, his a77e7de4 value wins and the verification record is kept with a note that it predates the price; core calc gains v_limit/v_sag_rest so the claims recompute rather than baselining the FAILs; baselines refreshed only in a designs-only commit after the core fix; merged through an integration branch containing PR #16's commits | Tristan | 12-09 | decided (default, conductor 2026-12-09) |
+| D168 | manifold3d 4.0.0 breaks every geometry CI job (FillRule removed) | pin `manifold3d>=3.5,<4` in pyproject.toml now (local envs are 3.5.5); adapt to 4.x later (T209) | Tristan | 12-09 | decided (default, conductor 2026-12-09) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -979,6 +980,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-T12 | `tactician` | Sonnet | U20.13 Step 1: briefs for the D-277 calc inputs and the PR #16 merge resolution (D167) | `briefs/U20.13-*.md` | builder-ready bar; keep-list complete; class marked |
 | W35-B30 | `builder-plus` | Sonnet | U20.13 `briefs/U20.13-1-calc-inputs.md` (hard, core) | branch `std/u20-13-1-calc-inputs` | brief pass check; CI green |
 | W35-B31 | `builder-plus` | Sonnet | U20.13 `briefs/U20.13-2-merge-resolution.md` (hard, designs; after -1 merges) | branch `std/integration-w35-12` | keep-list check OK; CI full-run green |
+| W35-B32 | `builder` | Haiku | U20.14 pin manifold3d<4 (inline brief) | branch `std/u20-14-pin-manifold` | CI full-run green |
 | W35-T10 | `tactician` | Sonnet | U20.12 Step 1: profile design set on active designs; brief or drop (T182) | `u20.12/profile.md`, `briefs/U20.12-*.md` if worth it | numbers with commands; builder-ready bar if a brief |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
@@ -1470,6 +1472,12 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Briefs** (tactician): (a) core calc update for the D-277 inputs, core only; (b) the merge resolution, designs only through the plane CLI where possible, with a keep-list of every main-side fact and how it survives *(W35-T12 704acbd: -1 calc inputs (hard, core), -2 merge resolution (hard, designs; keep-list 175 facts, 78 checks); stage text applied by step id from a77e7de4 (49 steps; 25 equal main, 18 newer text wins, old text kept in CHANGELOG); p04/v02 his price wins, records kept with evidence note; m02 is a new part)*
 - [ ] **Step 2: Build** (builder-plus) and review; integration with PR #16's commits so GitHub shows it merged; full-run green; merge
+
+### Unit U20.14: main red: pin manifold3d below 4 (D168)
+
+**Scope:** manifold3d 4.0.0 (unpinned in `pyproject.toml:10`) drops `FillRule`; `core/hangar/importers/dbf_geometry.py:197-199` calls `m.FillRule.EvenOdd`, so every CI job that builds geometry fails (main validate 48355795280 on 7343caf). Pin `manifold3d>=3.5,<4` now; adapting to 4.x is a later task (T209).
+
+- [ ] **Step 1: Build** (builder, inline brief) and review; merge
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 
