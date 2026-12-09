@@ -221,6 +221,7 @@ def test_claims_json_lists_claims_with_parts():
     assert r["design"] == "claims-mini" and len(r["claims"]) == 1
     assert (c0["id"], c0["title"], c0["status"], c0["parts"]) == ("CL-MASS-GATE", "Primary mass within cap", None, ["center_body", "wing", "battery"])
     assert c0["limit"] == {"op": "<=", "value": 500} and c0["margin_abs"] is False and c0["margin"] == pytest.approx(-0.1)
+    assert c0["computed_status"] == "FAIL"   # T-201: the status of the same recompute run as the numbers; stored status stays None
     assert index_mod.claims_json(_tailsitter()) is None
     r = index_mod.claims_json(load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml"))
     assert r is not None
@@ -241,6 +242,8 @@ def test_claims_json_carries_graph_numbers():
     for cid, c in out.items():
         r = res[cid]
         assert (c["value"], c["limit"], c["margin"], c["margin_abs"]) == (r.value, r.limit, r.margin, r.margin_abs)
+        assert c["computed_status"] == r.status   # T-201: same run as the numbers
+        assert c["status"] == g.nodes[cid].get("status")   # stored status kept separate
         assert c["unit"] == g.nodes[cid].get("unit", "")
     c = out["CL-A-MASS-PRED"]
     assert c["limit"] == {"op": "<=", "value": 1.47} and c["margin"] < 0 and c["unit"] == "kg"

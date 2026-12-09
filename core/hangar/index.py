@@ -250,10 +250,10 @@ def claims_json(design) -> dict | None:
     for n in g.nodes.values():
         if n["type"] != "claim" or not n.get("parts"):
             continue
-        r = res.get(n["id"])   # the graph's own numbers, exported as they are (None when absent)
+        r = res.get(n["id"])   # the graph's own numbers and the status of that same run, exported as they are (None when absent)
         claims.append({"id": n["id"], "title": n.get("title", ""), "status": n.get("status"), "parts": list(n["parts"]),
                        "value": r.value if r else None, "limit": r.limit if r else None, "margin": r.margin if r else None,
-                       "margin_abs": r.margin_abs if r else None, "unit": n.get("unit", "")})
+                       "margin_abs": r.margin_abs if r else None, "computed_status": r.status if r else None, "unit": n.get("unit", "")})
     if not claims:
         return None
     return {"design": str(design.data.get("id", design.base_dir.name)), "claims": claims}
