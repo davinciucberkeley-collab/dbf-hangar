@@ -36,6 +36,10 @@ def dumps(obj) -> str:
     return json.dumps(obj, indent=2, default=_jsonable)
 
 
+# Joint fields copied from each attachment exactly as the design holds them (None when absent); rated_load_n is in N.
+JOINT_FIELDS = ("method", "rated_load_n", "rating_basis", "connection", "seat")
+
+
 def parts_json(design) -> dict:
     """The part tree the viewer draws: parent, depth and flags per component, plus every attachment label.
 
@@ -79,7 +83,8 @@ def parts_json(design) -> dict:
                       "articulated": False, "position_mm": [float(x) for x in v.point_mm], "position_expr": False,
                       "has_cavities": False, "visual_only": True, "local_only": False})
     return {"design": str(design.data.get("id", design.base_dir.name)), "root": root, "parts": parts,
-            "attachments": [{"label": att_label(a), "parent": a["parent"], "child": a["child"]} for a in atts]}
+            "attachments": [{"label": att_label(a), "parent": a["parent"], "child": a["child"],
+                            **{k: a.get(k) for k in JOINT_FIELDS}} for a in atts]}
 
 
 def mechanism_sweeps(design) -> dict | None:
