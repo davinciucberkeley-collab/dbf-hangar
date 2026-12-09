@@ -35,7 +35,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 
 | owner | open | next due |
 |---|---|---|
-| Dillon | 31 | 2026-12-08 |
+| Dillon | 33 | 2026-12-08 |
 | James | 1 | 2026-12-08 |
 | Tristan | 13 | 2026-12-15 |
 | Vaibhav | 2 | - |
@@ -54,7 +54,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 - T75 (Dillon, due 2026-12-08): concept-a T2.sim_rest FAIL: tailsitter tips 81 deg on its gear; widen the gear footprint or lower...
 - T76 (Dillon, due 2026-12-08): concept-a T3.static_margin FAIL 16.4% MAC (CG x=21 mm); move CG or confirm the target band
 - T77 (Dillon, due 2026-12-08): concept-a harnesses e-hrn-01 and e-hrn-14 have no gauge_awg (T7.electrical_rating WARN); set gauge...
-- and 24 more in `ledger/items.yaml`
+- and 26 more in `ledger/items.yaml`
 
 ## Units by wave
 
@@ -252,14 +252,14 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.10 | Gate correctness after the flip, and the design-new template (T38, T49, T189) | 2/2 | done | - |
 | U20.11 | Same verdict everywhere: environment parity for T1 (T184, T188) | 3/3 | done | - |
 | U20.12 | design set speed on the active designs (T182) | 2/2 | done | - |
-| U20.13 | Merge Dillon's PR #16 (concept-a-reborn re-import D-280/D-283) with nothing lost [hard] | 0/2 | not started | - |
+| U20.13 | Merge Dillon's PR #16 (concept-a-reborn re-import D-280/D-283) with nothing lost [hard] | 1/2 | in progress | - |
 
 ## Ledger
 
 | kind | open | done | dropped | superseded | decided | total |
 |---|---|---|---|---|---|---|
 | ruling | 5 | 41 | 9 | 1 | 0 | 56 |
-| task | 48 | 142 | 13 | 3 | 0 | 206 |
+| task | 50 | 142 | 13 | 3 | 0 | 208 |
 | idea | 21 | 0 | 4 | 0 | 0 | 25 |
 | decision | 14 | 0 | 0 | 4 | 409 | 427 |
 

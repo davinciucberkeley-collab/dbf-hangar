@@ -977,6 +977,8 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-B28 | `builder-plus` | Sonnet | U20.1 `briefs/U20.1-5-2-build-mode.md` (hard; after 5-1) | branch `std/u20-1-5-2-build-mode` | brief pass check; CI green |
 | W35-B29 | `builder` | Haiku | U20.1 `briefs/U20.1-5-3-build-data.md` (designs only; after 5-1) | branch `std/u20-1-5-3-build-data` | brief pass check; CI green |
 | W35-T12 | `tactician` | Sonnet | U20.13 Step 1: briefs for the D-277 calc inputs and the PR #16 merge resolution (D167) | `briefs/U20.13-*.md` | builder-ready bar; keep-list complete; class marked |
+| W35-B30 | `builder-plus` | Sonnet | U20.13 `briefs/U20.13-1-calc-inputs.md` (hard, core) | branch `std/u20-13-1-calc-inputs` | brief pass check; CI green |
+| W35-B31 | `builder-plus` | Sonnet | U20.13 `briefs/U20.13-2-merge-resolution.md` (hard, designs; after -1 merges) | branch `std/integration-w35-12` | keep-list check OK; CI full-run green |
 | W35-T10 | `tactician` | Sonnet | U20.12 Step 1: profile design set on active designs; brief or drop (T182) | `u20.12/profile.md`, `briefs/U20.12-*.md` if worth it | numbers with commands; builder-ready bar if a brief |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
@@ -1466,7 +1468,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 **Scope (Tristan 12-09, P382: "merge it so no info is lost"):** PR #16 re-imports concept-a-reborn from DBF-Combined a77e7de4 (137 parts, span 0.95 m, D-283 gains, damper, BOM prices, 1.963 kg EST) and conflicts with main's concept-a-reborn changes since its base a2299d3: the U20.6 baseline refresh, the U20.8 BOM re-verify records and prices, and the U20.1-5-3 build stage text. Its 10 claim FAILs come from `core/hangar/calcs/concept_a.py` lacking the D-277 inputs `v_limit` / `v_sag_rest`. D167.
 
-- [ ] **Step 1: Briefs** (tactician): (a) core calc update for the D-277 inputs, core only; (b) the merge resolution, designs only through the plane CLI where possible, with a keep-list of every main-side fact and how it survives
+- [x] **Step 1: Briefs** (tactician): (a) core calc update for the D-277 inputs, core only; (b) the merge resolution, designs only through the plane CLI where possible, with a keep-list of every main-side fact and how it survives *(W35-T12 704acbd: -1 calc inputs (hard, core), -2 merge resolution (hard, designs; keep-list 175 facts, 78 checks); stage text applied by step id from a77e7de4 (49 steps; 25 equal main, 18 newer text wins, old text kept in CHANGELOG); p04/v02 his price wins, records kept with evidence note; m02 is a new part)*
 - [ ] **Step 2: Build** (builder-plus) and review; integration with PR #16's commits so GitHub shows it merged; full-run green; merge
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)

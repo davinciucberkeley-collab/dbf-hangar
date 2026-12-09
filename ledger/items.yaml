@@ -7983,3 +7983,25 @@ items:
     evidence: ledger/prompts.jsonl
     decided_in: ''
     updated: '2026-12-09'
+  - id: T207
+    kind: task
+    text: 'concept-a-reborn (DBF-Combined a77e7de4): T7.assembly.once fails, A2b and A2 both add wng-002, wng-003-c, wng-004-l/r, wng-005-l/r; fix in a_build_steps.py and re-import'
+    source: plans/2026-11-20-standardization/briefs/U20.13-2-merge-resolution.md
+    owner: Dillon
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-09'
+  - id: T208
+    kind: task
+    text: 'concept-a-reborn (a77e7de4): purchased parts avn-007 and avn-012 have no BOM line (T8.bom.line); add them in BOM-A and re-import'
+    source: plans/2026-11-20-standardization/briefs/U20.13-2-merge-resolution.md
+    owner: Dillon
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-09'
