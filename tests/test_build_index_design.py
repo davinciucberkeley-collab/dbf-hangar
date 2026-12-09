@@ -225,6 +225,18 @@ def test_claims_json_lists_claims_with_parts():
     assert any("wng-001" in c["parts"] for c in r["claims"])
 
 
+def test_design_links_exported_unchanged_or_none(tmp_path):
+    """T-194: index entries carry the design's links list as written, None when it has none."""
+    from hangar.design import Design
+    import hangar.index as index_mod
+    d = _tailsitter()
+    assert index_mod.design_entry(d, tmp_path)["links"] is None
+    links = [{"label": "Build film", "url": "https://example.org/film"}]
+    d2 = Design({**d.data, "links": links}, d.path)
+    assert index_mod.design_entry(d2, tmp_path)["links"] == links
+    assert index_mod.error_entry("x", "boom")["links"] is None
+
+
 def test_claims_key_in_entries(tmp_path):
     import hangar.index as index_mod
     assert index_mod.design_entry(_tailsitter(), tmp_path)["claims"] is None
