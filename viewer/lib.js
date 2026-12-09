@@ -26,6 +26,13 @@ export function claimNumbers(c) {
   const margin = c && num(c.margin) ? (c.margin_abs ? `${sg(c.margin)}${Number(c.margin.toPrecision(3))}${u} abs` : `${sg(c.margin)}${(c.margin * 100).toFixed(1)}%`) : null;
   return { value, limit, margin };
 }
+// Status of a claim row (T-201): the computed status belongs to the computed numbers (same recompute run), so it is shown with them;
+// the stored status is returned as a label only when it differs. With no computed status the stored one is shown alone.
+export function claimStatus(c) {
+  const comp = c && c.computed_status ? c.computed_status : null, st = c && c.status ? c.status : null;
+  if (!comp) return { status: st, stored: null };
+  return { status: comp, stored: st && st !== comp ? `stored: ${st}` : null };
+}
 export const $ = (id) => document.getElementById(id);
 export const fmt = (v, n = 1) => (v == null || Number.isNaN(v) ? '–' : Number(v).toFixed(n));
 export function getJSON(path) {
