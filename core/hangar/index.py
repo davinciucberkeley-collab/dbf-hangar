@@ -296,6 +296,7 @@ def design_entry(design, out_dir: Path, file_id: str | None = None) -> dict:
         "mass": f"{fid}.mass.json",
         "parts": f"{fid}.parts.json",
         "tiers": {str(t["tier"]): t["status"] for t in card_dict["tiers"]},
+        "links": meta.get("links"),
         "error": None,
         **extra,
     }
@@ -327,5 +328,6 @@ def error_entry(did: str, message: str, meta: dict | None = None) -> dict:
         "bom": None,
         "claims": None,
         "build": None,
+        "links": None,
         "error": message,
     }
