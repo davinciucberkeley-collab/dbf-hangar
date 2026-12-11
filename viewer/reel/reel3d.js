@@ -92,6 +92,7 @@ function flightOn(on) {
 }
 let flyT = 0;
 const qSpin = new THREE.Quaternion(), OUTLINE = new THREE.Color(0x23262b);
+let flyFading = false;
 const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
 
 function paint(fn) {   // fn(mesh) -> [solid opacity, edge opacity, lit?]
@@ -141,6 +142,7 @@ const shots = {
     const wob = rm.matches ? 0 : hov, x = mix(A.x, B.x) + wob * 0.03 * s * Math.sin(t * 1.7), y = mix(A.y, B.y), z = mix(A.z, B.z) + wob * 0.03 * s * Math.sin(t * 1.3 + 1);
     const fade = rm.matches ? 1 : ease(u / 0.03) * ease((1 - u) / 0.05);
     paint(o => [o.userData.prop && !rm.matches ? 0.28 * fade : fade, 0, false]);
+    flyFading = fade < 0.999;   // while the aircraft fades in or out, frame() lays its depth down first, so the covers hide what is under them
     pivot.scale.setScalar(1); pivot.position.set(x, y, z); pivot.rotation.set(0, mix(A.psi, B.psi), 0);
     root.rotation.set(-mix(A.bank, B.bank) + wob * 0.035 * Math.sin(t * 2.1), 0, -Math.PI / 2 * hov - 0.07 * b + wob * 0.03 * Math.sin(t * 1.6));
     if (!rm.matches) for (const p of props) { p.node.quaternion.copy(qSpin.setFromAxisAngle(p.axis, p.dir * t * 47)).multiply(p.q0); p.disc.material.opacity = 0.13 * fade; }
@@ -182,6 +184,12 @@ function frame(now) {
   shots[mode]((now - t0) / 1000);
   if (mode === 'hero') {   // depth first, then colour: the solid model fades in as one body, with no part showing through another
     renderer.autoClear = false; renderer.clear(); scene.overrideMaterial = depthOnly; renderer.render(scene, camera); scene.overrideMaterial = null; renderer.render(scene, camera); renderer.autoClear = true;
+  } else if (mode === 'fly' && flyFading) {   // same idea for the airframe alone: without it every part is see-through during the fade and the wiring shows through the covers
+    const hid = [world, trail, ...props.map(p => p.disc), ...meshes.filter(o => o.userData.prop)].filter(o => o && o.visible);
+    for (const o of hid) o.visible = false;
+    renderer.autoClear = false; renderer.clear(); scene.overrideMaterial = depthOnly; renderer.render(scene, camera); scene.overrideMaterial = null;
+    for (const o of hid) o.visible = true;
+    renderer.render(scene, camera); renderer.autoClear = true;
   } else renderer.render(scene, camera);
   raf = requestAnimationFrame(frame);
 }
