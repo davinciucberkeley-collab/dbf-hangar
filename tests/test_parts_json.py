@@ -61,3 +61,18 @@ def test_unreached_part_has_no_parent(tmp_path):
     by = {p["id"]: p for p in parts_json(load_design(d))["parts"]}
     for k in "bc":
         assert by[k]["parent"] is None and by[k]["depth"] == 0
+
+
+def test_attachments_carry_joint_fields_as_the_design_holds_them():
+    """T-199 A: method, rated_load_n (N), rating_basis, connection and seat come through unchanged, None when absent."""
+    design = load_design(REPO / "designs" / "concept-a-reborn")
+    pj = parts_json(design)
+    raw = {a.get("id") or f"{a['parent']}->{a['child']}": a for a in design.data["attachments"]}
+    assert len(pj["attachments"]) == len(raw) > 0   # no fixed count: it changes with each re-import (176, then 185 after PR #16)
+    for a in pj["attachments"]:
+        src = raw[a["label"]]
+        for key in ("method", "rated_load_n", "rating_basis", "connection", "seat"):
+            assert key in a and a[key] == src.get(key), (a["label"], key)
+    e = next(a for a in pj["attachments"] if a["label"] == "E-WNG-4R")
+    assert (e["method"], e["rated_load_n"], e["rating_basis"], e["connection"]) == ("glued", 5.2, "derived", "CT-EPOXY")
+    assert e["seat"] is None  # the design records no seat here: None, not a guess

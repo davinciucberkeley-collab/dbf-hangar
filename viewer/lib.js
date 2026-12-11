@@ -42,3 +42,14 @@ export async function opCall(name, params = {}) {
   if (!body.ok) throw new Error((body.messages || []).join('; ') || `HTTP ${body.httpStatus}`);
   return body.data;
 }
+
+// The joints (attachments) a part sits in, from parts.json: the label, the part at the other end and the fields the design holds
+// for the joint (method, rating in N with its basis, connection id, seat). A field the design lacks is null; nothing is computed.
+export function jointsOf(parts, id) {
+  return (parts?.attachments || []).filter((a) => a.parent === id || a.child === id).map((a) => ({
+    label: a.label, other: a.parent === id ? a.child : a.parent, role: a.parent === id ? 'parent' : 'child',
+    method: a.method ?? null,
+    rating: a.rated_load_n == null ? null : `${a.rated_load_n} N${a.rating_basis ? ` (${a.rating_basis})` : ''}`,
+    connection: a.connection ?? null, seat: a.seat ?? null,
+  }));
+}

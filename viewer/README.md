@@ -20,6 +20,7 @@ python3 -m http.server -d viewer      # http://localhost:8000
 - `<id>.bom.json`: priced BOM (rows, subsystem totals, cap, MVP cost, build attempts) for BOM/Budget mode; absent when the design has no BOM.
 - `<id>.claims.json`: the claims (id, title, status, part ids) that name parts, for the inspector; absent when the design has no claims.yaml.
 - `<id>.build.json`: build stages `{step, id, title, line, check, tool, parts}` from `assembly.sequence` for Build mode; absent when the design has no assembly.
+- `<id>.parts.json`: `{design, root, parts, attachments}`; each attachment is `{label, parent, child, method, rated_load_n (N), rating_basis, connection, seat}`, the last five copied from the design unchanged (null when the design does not record them). The inspector's Joints list reads them.
 - `<id>.mass.json`: `{mass_g, cg_mm, inertia_gmm2, per_component:[{id, mass_g, cg_mm}]}`.
 - `branches.json` and `branches/<slug>/index.json`: read-only views of teammates' branches that change designs/ (written by `plane build-branches --out viewer/data`); absent when there are none.
 Branch designs (from branches.json) appear in the design popover under the Branch menu and in Compare as `<slug>:<design id>`; they are read-only, and Compare links accept `main:<id>` for main.
