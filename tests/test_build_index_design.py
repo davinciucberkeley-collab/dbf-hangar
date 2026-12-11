@@ -165,14 +165,14 @@ def test_bom_json_concept_a_reborn_numbers():
     assert b["cap_usd"] == 2000
     assert len(b["rows"]) == 57
     assert b["unpriced"] == []
-    assert b["total_usd"] == 1408.12  # U20.13: PR #16 re-import prices (D167)
-    assert b["mvp_usd"] == 1408.12  # U20.13: PR #16 re-import prices (D167)
-    assert b["reusable_usd"] == 877.15  # U20.13: PR #16 re-import prices (D167)
+    assert b["total_usd"] == 1408.30  # P04 / V02 / V07 page reads of 2026-12-09 (DBF-Combined D-284, D-285)
+    assert b["mvp_usd"] == 1408.30  # P04 / V02 / V07 page reads of 2026-12-09 (DBF-Combined D-284, D-285)
+    assert b["reusable_usd"] == 877.33  # after the P04 / V02 / V07 page reads (D-284, D-285)
     assert b["consumable_usd"] == 530.97
-    assert b["remaining_usd"] == 591.88  # U20.13: PR #16 re-import prices (D167)
+    assert b["remaining_usd"] == 591.70  # after the P04 / V02 / V07 page reads (D-284, D-285)
     assert b["attempts"] == 2
     assert {s["key"]: s["cost_usd"] for s in b["subsystems"]} == {
-        "p": 147.02, "w": 246.78, "v": 347.81, "m": 31.76, "r": 250.83, "t": 224.92, "g": 118.45, "b": 24.99, "other": 15.56}  # U20.13: PR #16 re-import prices (D167)
+        "p": 147.47, "w": 246.78, "v": 347.54, "m": 31.76, "r": 250.83, "t": 224.92, "g": 118.45, "b": 24.99, "other": 15.56}  # p and v after the P04 / V02 / V07 page reads (D-284, D-285)
     assert round(sum(s["cost_usd"] for s in b["subsystems"]), 2) == b["total_usd"]
     by = {r["id"]: r for r in b["rows"]}
     for i in ("p01", "w01", "t9"):
