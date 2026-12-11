@@ -68,7 +68,7 @@ def test_attachments_carry_joint_fields_as_the_design_holds_them():
     design = load_design(REPO / "designs" / "concept-a-reborn")
     pj = parts_json(design)
     raw = {a.get("id") or f"{a['parent']}->{a['child']}": a for a in design.data["attachments"]}
-    assert len(pj["attachments"]) == len(raw) == 176
+    assert len(pj["attachments"]) == len(raw) > 0   # no fixed count: it changes with each re-import (176, then 185 after PR #16)
     for a in pj["attachments"]:
         src = raw[a["label"]]
         for key in ("method", "rated_load_n", "rating_basis", "connection", "seat"):
