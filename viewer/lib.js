@@ -15,6 +15,24 @@ export function h(tag, attrs = {}, ...kids) {
   for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   return el;
 }
+// Inspector claim numbers from an index claim ({value, limit:{op,value}, margin, margin_abs, unit}); each is text or null.
+// Margin is the claims graph's own: signed fraction of the limit (negative fails), or a plain distance when the limit is 0 (margin_abs).
+export function claimNumbers(c) {
+  const num = (v) => (typeof v === 'number' && Number.isFinite(v));
+  const u = c && c.unit && c.unit !== '-' ? ` ${c.unit}` : '';
+  const sg = (x) => (x >= 0 ? '+' : '');
+  const value = c && c.value != null ? (num(c.value) ? `${Number(c.value.toPrecision(4))}${u}` : String(c.value)) : null;
+  const limit = c && c.limit && c.limit.op && num(c.limit.value) ? `${c.limit.op} ${c.limit.value}${u}` : null;
+  const margin = c && num(c.margin) ? (c.margin_abs ? `${sg(c.margin)}${Number(c.margin.toPrecision(3))}${u} abs` : `${sg(c.margin)}${(c.margin * 100).toFixed(1)}%`) : null;
+  return { value, limit, margin };
+}
+// Status of a claim row (T-201): the computed status belongs to the computed numbers (same recompute run), so it is shown with them;
+// the stored status is returned as a label only when it differs. With no computed status the stored one is shown alone.
+export function claimStatus(c) {
+  const comp = c && c.computed_status ? c.computed_status : null, st = c && c.status ? c.status : null;
+  if (!comp) return { status: st, stored: null };
+  return { status: comp, stored: st && st !== comp ? `stored: ${st}` : null };
+}
 export const $ = (id) => document.getElementById(id);
 export const fmt = (v, n = 1) => (v == null || Number.isNaN(v) ? '–' : Number(v).toFixed(n));
 export function getJSON(path) {
