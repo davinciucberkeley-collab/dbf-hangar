@@ -1,0 +1,214 @@
+{
+ "method": "ffmpeg freezedetect n=0.002 d=0.6 on each stage clip; moving stretches in the first 11 s (title card) and last 7 s (checkpoint card) left out where others exist; up to three kept (first, middle, last of those at least 1 s long), each cut to at most 3 s plus a short hold; each stretch starts 0.3 s after the movement begins, past the previous step's card and callout labels (AM-258)",
+ "clips": [
+  {
+   "stage": 1,
+   "source": "assets/animation/build/a-stage-01.mp4",
+   "source_s": 24.9,
+   "moving_stretches": 3,
+   "moving_s": 1.8,
+   "kept_source_times_s": [
+    [
+     3.23,
+     4.4
+    ],
+    [
+     18.23,
+     19.32
+    ]
+   ],
+   "clip_s": null,
+   "note": "stage 1 has under 2 s of movement apart from the title and checkpoint cards: the reel shows its still picture instead"
+  },
+  {
+   "stage": 2,
+   "source": "assets/animation/build/a-stage-02.mp4",
+   "source_s": 313.5,
+   "moving_stretches": 24,
+   "moving_s": 68.7,
+   "kept_source_times_s": [
+    [
+     43.63,
+     46.73
+    ],
+    [
+     232.05,
+     235.15
+    ],
+    [
+     300.13,
+     302.44
+    ]
+   ],
+   "clip_s": 8.5
+  },
+  {
+   "stage": 3,
+   "source": "assets/animation/build/a-stage-03.mp4",
+   "source_s": 102.1,
+   "moving_stretches": 12,
+   "moving_s": 32.0,
+   "kept_source_times_s": [
+    [
+     17.26,
+     20.36
+    ],
+    [
+     46.67,
+     49.77
+    ],
+    [
+     79.09,
+     82.19
+    ]
+   ],
+   "clip_s": 9.2
+  },
+  {
+   "stage": 4,
+   "source": "assets/animation/build/a-stage-04.mp4",
+   "source_s": 42.2,
+   "moving_stretches": 5,
+   "moving_s": 9.5,
+   "kept_source_times_s": [
+    [
+     16.84,
+     18.65
+    ],
+    [
+     29.8,
+     32.9
+    ]
+   ],
+   "clip_s": 4.9
+  },
+  {
+   "stage": 5,
+   "source": "assets/animation/build/a-stage-05.mp4",
+   "source_s": 64.2,
+   "moving_stretches": 8,
+   "moving_s": 19.8,
+   "kept_source_times_s": [
+    [
+     24.55,
+     26.4
+    ],
+    [
+     37.47,
+     40.57
+    ],
+    [
+     49.47,
+     52.52
+    ]
+   ],
+   "clip_s": 8.0
+  },
+  {
+   "stage": 6,
+   "source": "assets/animation/build/a-stage-06.mp4",
+   "source_s": 61.9,
+   "moving_stretches": 7,
+   "moving_s": 20.7,
+   "kept_source_times_s": [
+    [
+     12.59,
+     14.03
+    ],
+    [
+     27.92,
+     31.02
+    ],
+    [
+     44.38,
+     46.73
+    ]
+   ],
+   "clip_s": 6.8
+  },
+  {
+   "stage": 7,
+   "source": "assets/animation/build/a-stage-07.mp4",
+   "source_s": 37.7,
+   "moving_stretches": 5,
+   "moving_s": 15.1,
+   "kept_source_times_s": [
+    [
+     16.01,
+     19.11
+    ],
+    [
+     23.51,
+     26.61
+    ]
+   ],
+   "clip_s": 6.2
+  },
+  {
+   "stage": 8,
+   "source": "assets/animation/build/a-stage-08.mp4",
+   "source_s": 99.7,
+   "moving_stretches": 10,
+   "moving_s": 32.4,
+   "kept_source_times_s": [
+    [
+     18.17,
+     19.4
+    ],
+    [
+     56.01,
+     59.11
+    ],
+    [
+     84.43,
+     87.53
+    ]
+   ],
+   "clip_s": 7.4
+  },
+  {
+   "stage": 9,
+   "source": "assets/animation/build/a-stage-09.mp4",
+   "source_s": 153.8,
+   "moving_stretches": 12,
+   "moving_s": 43.6,
+   "kept_source_times_s": [
+    [
+     18.76,
+     21.86
+    ],
+    [
+     88.18,
+     91.28
+    ],
+    [
+     136.63,
+     138.11
+    ]
+   ],
+   "clip_s": 7.6
+  },
+  {
+   "stage": 10,
+   "source": "assets/animation/build/a-stage-10.mp4",
+   "source_s": 120.0,
+   "moving_stretches": 13,
+   "moving_s": 30.0,
+   "kept_source_times_s": [
+    [
+     12.84,
+     14.23
+    ],
+    [
+     51.42,
+     52.98
+    ],
+    [
+     109.3,
+     112.4
+    ]
+   ],
+   "clip_s": 6.0
+  }
+ ]
+}
