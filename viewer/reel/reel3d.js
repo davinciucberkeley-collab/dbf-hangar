@@ -205,6 +205,7 @@ function setMode(m) {
     const on = document.querySelector('.slide.on'); setMode(on ? on.dataset.shot || null : null);
   } catch (err) {
     document.documentElement.classList.remove('try3d');
+    document.dispatchEvent(new CustomEvent('reel:no3d'));
     console.warn('reel 3-D shots unavailable, still pictures stay:', err && err.message);
   }
 })();

@@ -67,6 +67,8 @@
     if (rm.matches) { v.controls = true; return; }
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
+  // 3-D turned out to be unavailable (load failed or took too long): start the fallback clips of the slide on screen now, not at its next visit
+  document.addEventListener('reel:no3d', function () { var s = slides[cur]; if (s) Array.prototype.forEach.call(s.querySelectorAll('video'), startVideo); });
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       var s = en.target, vids = s.querySelectorAll('video');
@@ -85,7 +87,12 @@
   var stages = [['Wing core and spar'], ['Cage frame, motors, props'], ['Raceways, pack tray, dampers'], ['Fin ribs and fairings'], ['Elevons and balance strips'], ['Fins: fairings, blocks, tubes'], ['Landing feet'], ['Servos, pushrods, horns'], ['Avionics: pitot, ESC, FC'], ['Pack, strap, bay cover']];
   var bv = document.getElementById('buildvid'), sc = document.getElementById('stagechips'), cap = document.getElementById('stagecap'), st = 1;
   // each stage plays a short cut of its build-film clip holding only the stretches where parts move (clips/cuts.json); stage 1 has almost none and shows its still picture
-  bv.addEventListener('ended', function () { sc.children[st + 1 > 9 ? 1 : st + 1].click(); });   // when a cut ends the next stage plays, so the picture never stands still
+  var bvErr = 0;
+  function nextStage() { sc.children[st + 1 > 9 ? 1 : st + 1].click(); }
+  bv.addEventListener('ended', nextStage);   // when a cut ends the next stage plays, so the picture never stands still
+  bv.addEventListener('playing', function () { bvErr = 0; });
+  // a cut that fails to load: go on to the next stage; give up after three in a row so a broken connection does not spin
+  bv.addEventListener('error', function () { if (bv.getAttribute('src') && ++bvErr <= 3) nextStage(); });
   stages.forEach(function (info, i) {
     var name = info[0], n = String(i + 1), b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.textContent = n; b.setAttribute('aria-label', 'Stage ' + n + ': ' + name);

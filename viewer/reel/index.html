@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* hold the still pictures back while the 3-D shots load; show them if 3-D does not arrive (T-213) */
+<script>/* hold the still pictures back while the 3-D shots load; show them if 3-D does not arrive (T-212) */
 (function(){var d=document.documentElement,ok=false;try{var c=document.createElement("canvas");ok=!!(c.getContext("webgl2")||c.getContext("webgl"));}catch(e){}
-if(ok){d.classList.add("try3d");setTimeout(function(){if(!d.classList.contains("has3d"))d.classList.remove("try3d");},9000);}})();</script>
+if(ok){d.classList.add("try3d");setTimeout(function(){if(!d.classList.contains("has3d")&&d.classList.contains("try3d")){d.classList.remove("try3d");document.dispatchEvent(new CustomEvent("reel:no3d"));}},9000);}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <!-- Source notes in the comments of this page (T-, AM- and D- ids, file paths) refer to the DBF-Combined repository: https://github.com/davinciucberkeley-collab/DBF-Combined -->
