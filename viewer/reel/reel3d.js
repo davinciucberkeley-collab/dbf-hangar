@@ -117,7 +117,7 @@ const shots = {
     t = Math.max(0, t);
     const still = rm.matches, k = still ? 1 : ease((t - 1.2) / 2.6), l = still ? 0.6 : ease(t / 1.2) * (1 - 0.4 * k);
     paint(() => [k, l, false]);
-    for (const o of meshes) { o.userData.edge.material.color.set(LINE).lerp(OUTLINE, k); o.material.depthWrite = false; }   // depth comes from the depth-first pass only: if the faces wrote their own depth near full opacity, the outlines lying on them would drop out in one frame;   // the outline stays: light lines on the dark page turn into dark outlines on the solid model
+    for (const o of meshes) { o.userData.edge.material.color.set(LINE).lerp(OUTLINE, k); o.material.depthWrite = false; }   // depth comes from the depth-first pass only: if the faces wrote their own depth near full opacity, the outlines lying on them would drop out in one frame. The outline stays: light lines on the dark page turn into dark outlines on the solid model
     pivot.position.set(0, 0, 0); pivot.scale.setScalar(1); root.rotation.z = 0;
     pivot.rotation.y = still ? 0 : -0.5 * Math.exp(-t / 1.7) + 0.18 * Math.sin(t * 0.22) * ease((t - 1.5) / 5);   // one continuous turn: settles, then sways
     look([-0.95, 0.85, 1.25], 2.55, 0.04, 0);
@@ -188,7 +188,7 @@ function frame(now) {
 function setMode(m) {
   if (m === mode) return;
   mode = shots[m] ? m : null; t0 = performance.now(); subT = 0; userPicked = false;
-  if (trail) { trail.visible = mode === 'fly'; trail.userData.n = 0; trail.userData.ph = -1; }
+  if (trail) { trail.visible = mode === 'fly'; trail.userData.ph = -1; }
   if (root) { root.rotation.set(0, 0, 0); pivot.rotation.set(0, 0, 0); }
   flightOn(mode === 'fly');
   cv.classList.toggle('show', !!mode);

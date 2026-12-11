@@ -210,5 +210,6 @@
    ],
    "clip_s": 6.0
   }
- ]
+ ],
+ "note": "Source paths are files of the DBF-Combined repository (redesign/site/assets/animation/build/), not of this one."
 }

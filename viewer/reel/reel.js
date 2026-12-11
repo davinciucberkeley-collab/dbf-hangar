@@ -63,6 +63,7 @@
   function startVideo(v) {
     if ((document.documentElement.classList.contains('has3d') || document.documentElement.classList.contains('try3d')) && v.closest('.fb')) return;   // replaced by a live 3-D shot
     if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
+    if (!v.getAttribute('src')) return;   // nothing to play (build stage 1 shows its still picture)
     if (rm.matches) { v.controls = true; return; }
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
@@ -80,12 +81,10 @@
   }, { root: reel, threshold: 0.6 });
   slides.forEach(function (s) { io.observe(s); });
 
-  // name, loop start (s), loop end (s). Each stage clip opens on a text title card (4 to 12.5 s long, found with ffmpeg scene
-  // detection, T192_data/README.md); the loop starts 1 s after the card has faded so parts are moving at once, and ends before the clip does.
-  var stages = [['Wing core and spar', 5, 24], ['Cage frame, motors, props', 6, 40], ['Raceways, pack tray, dampers', 10.2, 40], ['Fin ribs and fairings', 6.8, 30], ['Elevons and balance strips', 9.4, 40], ['Fins: fairings, blocks, tubes', 8.8, 40], ['Landing feet', 9, 36], ['Servos, pushrods, horns', 10.9, 40], ['Avionics: pitot, ESC, FC', 10.6, 45], ['Pack, strap, bay cover', 13.5, 50]];
+  // stage names, in build order
+  var stages = [['Wing core and spar'], ['Cage frame, motors, props'], ['Raceways, pack tray, dampers'], ['Fin ribs and fairings'], ['Elevons and balance strips'], ['Fins: fairings, blocks, tubes'], ['Landing feet'], ['Servos, pushrods, horns'], ['Avionics: pitot, ESC, FC'], ['Pack, strap, bay cover']];
   var bv = document.getElementById('buildvid'), sc = document.getElementById('stagechips'), cap = document.getElementById('stagecap'), st = 1;
   // each stage plays a short cut of its build-film clip holding only the stretches where parts move (clips/cuts.json); stage 1 has almost none and shows its still picture
-  function seekStart() { try { bv.currentTime = 0; } catch (e) {} }
   bv.addEventListener('ended', function () { sc.children[st + 1 > 9 ? 1 : st + 1].click(); });   // when a cut ends the next stage plays, so the picture never stands still
   stages.forEach(function (info, i) {
     var name = info[0], n = String(i + 1), b = document.createElement('button');
@@ -93,9 +92,9 @@
     b.setAttribute('aria-pressed', i === 1 ? 'true' : 'false');
     b.addEventListener('click', function () {
       Array.prototype.forEach.call(sc.children, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-      st = i;
+      st = i;   // data-src follows the chosen stage, so coming back to the slide restarts that stage, not stage 2
       var f = 'clips/stage-' + (i < 9 ? '0' : '') + n;
-      bv.poster = 'img/stage-' + (i < 9 ? '0' : '') + n + '.webp'; if (i === 0) { bv.pause(); bv.removeAttribute('src'); } else bv.src = f + '.mp4'; cap.textContent = 'Stage ' + n + ': ' + name.toLowerCase();
+      bv.poster = 'img/stage-' + (i < 9 ? '0' : '') + n + '.webp'; if (i === 0) { bv.pause(); bv.removeAttribute('src'); bv.dataset.src = ''; } else { bv.src = f + '.mp4'; bv.dataset.src = f + '.mp4'; } cap.textContent = 'Stage ' + n + ': ' + name.toLowerCase();
       bv.load(); if (i > 0) startVideo(bv);
     });
     sc.appendChild(b);
