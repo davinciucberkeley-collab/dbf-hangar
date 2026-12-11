@@ -2600,3 +2600,33 @@
   why: 'U20.13 (D167): re-apply main''s U20.8 BOM re-verify record (W35-S2 web check
     (U20.8), 2026-12-08) on top of PR #16'
   kind: add
+- date: '2026-12-10T23:32:07Z'
+  key: bom.items[p04].unit_cost_usd
+  old: 45.66
+  new: 46.11
+  why: 'RMRC product page read 2026-12-09: 46.11 USD (DBF-Combined BOM-A.csv P04,
+    D-284, T-189); the 2026-12-08 hangar check read the same value; Dillon 2026-12-10'
+  kind: modify
+- date: '2026-12-10T23:32:20Z'
+  key: bom.items[v02].unit_cost_usd
+  old: 23.08
+  new: 22.83
+  why: 'RMRC product page read 2026-12-09: 22.83 USD (DBF-Combined BOM-A.csv V02,
+    D-284, T-189); the 2026-12-08 hangar check read the same value; Dillon 2026-12-10'
+  kind: modify
+- date: '2026-12-10T23:32:22Z'
+  key: bom.items[v07].unit_cost_usd
+  old: 23.99
+  new: 23.97
+  why: 'Amazon product page read by Dillon 2026-12-09: 23.97 USD (DBF-Combined BOM-A.csv
+    V07, D-285, T-202); Dillon 2026-12-10'
+  kind: modify
+- date: '2026-12-10T23:32:23Z'
+  key: requirements.mtow_g
+  old: 1470
+  new: 1979
+  why: 'predicted mass 1.9788 kg (CL-A-MASS-PRED after D-286: build overrun 3.2 %
+    of predicted mass); the hangar recomputes claims at mtow_g, so it holds the design
+    mass until the field is split into limit and design mass; flying limit is 2.163
+    kg (CL-A-WINDOW-MASS); the 1.47 kg gate was retired (D-273); Dillon 2026-12-10'
+  kind: modify

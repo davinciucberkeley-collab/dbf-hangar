@@ -18,7 +18,7 @@ morphology:
   tail: none            # no tail; two fin tubes (FIN-001/002/004) at y +-380 mm act as fins and landing legs
   propulsion_count: 4   # PRP-001-UR/UL/LR/LL
 requirements:
-  mtow_g: 1470              # params-A.json req.mass_gate_kg 1.47 kg (A-P1 weigh-in gate)
+  mtow_g: 1979              # params-A.json req.mass_gate_kg 1.47 kg (A-P1 weigh-in gate)
   cruise_speed_mps: 18        # params-A.json mission.cruise_ms
   stall_speed_max_mps: 13.85    # params-A.json mission.cruise_ms 17 / req.cruise_ratio 1.3 (A-P6: 1.3 Vs < cruise)
   budget_usd: 2000           # params-A.json req.budget_usd
@@ -2742,7 +2742,7 @@ bom:
     qty: 1
     supplier: RMRC
     part_number: SpeedyBee BLS 35A Mini V2 4-in-1 ESC 20x20 (DShot300/600; 7.2 g board)
-    unit_cost_usd: 45.66
+    unit_cost_usd: 46.11
     url: https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc
     component_ids:
     - prp-003
@@ -2859,7 +2859,7 @@ bom:
     qty: 1
     supplier: RMRC
     part_number: Radiomaster RP3 V2 ELRS RX
-    unit_cost_usd: 23.08
+    unit_cost_usd: 22.83
     url: https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2
     component_ids:
     - avn-003
@@ -2920,7 +2920,7 @@ bom:
     qty: 1
     supplier: Amazon
     part_number: microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10 (SDSQUA4-032G-GN6MA) for the Kakute H743-Wing log (TP-3 1 kHz log)
-    unit_cost_usd: 23.99
+    unit_cost_usd: 23.97
     url: https://www.amazon.com/SanDisk-Ultra-microSDHC-Memory-Adapter/dp/B08GY9NYRM
     verified:
       by: DBF-Combined BOM-A.csv @ a77e7de4
