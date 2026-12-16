@@ -57,3 +57,16 @@ def test_short_title_and_tightest():
               "{id:'f',title:'Failing',value:5,limit:{op:'<=',value:4},margin:-0.25}]")
     assert [c["id"] for c in _run(f"m.tightest({claims})")] == ["f", "a", "c"]
     assert _run("m.tightest(undefined)") == []
+
+
+def test_limit_rows_sort_thinnest_first_and_keep_rows_without_a_margin_last():
+    claims = ("[{id:'b',title:'B',value:1,limit:{op:'<=',value:2},margin:0.5,computed_status:'PASS'},"
+              "{id:'n',title:'N',value:null,limit:null,margin:null,computed_status:'PROPOSED'},"
+              "{id:'a',title:'A',value:1,limit:{op:'<=',value:1.01},margin:0.01,computed_status:'STALE'},"
+              "{id:'x',title:'X',value:3,limit:{op:'<=',value:2},margin:-0.5,computed_status:'FAIL'},"
+              "{id:'k',title:'K',value:1,limit:{op:'<=',value:0},margin:0.2,margin_abs:true,status:'PASS'}]")
+    rows = _run(f"m.limitRows({claims})")
+    assert [r["id"] for r in rows] == ["x", "a", "b", "k", "n"]
+    assert [r["checked"] for r in rows] == [True, False, True, True, False]
+    assert rows[3]["margin"] is None and rows[3]["status"] == "PASS"
+    assert _run("m.limitRows(undefined)") == []
