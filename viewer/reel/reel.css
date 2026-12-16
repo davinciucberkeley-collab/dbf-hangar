@@ -1,15 +1,15 @@
 /* Highlight reel. T-209 film-style pass: one dark stage, one sentence per slide, the picture fills the frame,
    one large number per slide, small print for limits, one accent colour kept for the chosen / key item.
-   No network fonts: system stack only. */
+   Type and palette follow the hangar home page (../home.css); the face falls back to the system stack when the font file does not load. */
 :root {
-  --font-sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
+  --font-sans: "Manrope Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: "Manrope Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   /* One dark stage. The aircraft is drawn live from the exported model (reel3d.js) so it needs no light studio background;
      the build film and still renders are on a light background and sit in a soft-edged pool of light. */
   color-scheme: dark;
-  --bg: #0B0C0E; --panel: #14161A; --line: #23262C; --line-2: #343840;
-  --fg: #F3F4F6; --fg-2: #A4AAB4; --fg-3: #7E848E; --unlit: #6B717B;
-  --accent: #4C8DFF; --on-accent: #0B0C0E;
+  --bg: #0b0d10; --panel: #161a20; --line: #2a313b; --line-2: #3c4651;
+  --fg: #eef1f5; --fg-2: #b4bcc8; --fg-3: #8d97a5; --unlit: #6B717B;
+  --accent: #ff8a6b; --on-accent: #0b0d10;
   --warn: #F2C063;
   --pad-x: 5vw; --strip: 7.5vh;
 }
@@ -199,3 +199,10 @@ html:not(.has3d) #insidechips { display: none; }
   .nav button, .nav .count { font-size: .8rem; padding: .55em .7em; }
 }
 .has-stat .media.bleed { margin-right: 0; }
+
+/* Hangar look (T-230): one sans face, sentence-case labels, heavier headings, rounded controls. Values only. */
+.label, .phases li, .stat .k, .rank-h, .chip, .tl .d, .spec dt, .spec dd, .nav button { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.fine, .stat .s, .rank .nm small, .spec .id span { letter-spacing: 0; font-weight: 500; }
+.h { font-weight: 800; letter-spacing: -.03em; }
+.rank .val, .num, .nav .count { font-weight: 700; font-variant-numeric: tabular-nums; }
+.chip, .nav button { border-radius: 999px; }

@@ -9,7 +9,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const cv = document.getElementById('stage3d');
 const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
-const ACCENT = 0x4c8dff, LINE = 0xc9d2de;
+const ACCENT = 0xff8a6b, LINE = 0xc9d2de;
 // subsystem keys are the model's own (node extras.subsystem); labels are plain words for the chips
 const SUBS = [['harness', 'Wiring'], ['mechanisms', 'Linkages'], ['propulsion', 'Propulsion'], ['avionics', 'Avionics'], ['power', 'Battery'], ['cage', 'Motor frame'], ['landing', 'Landing feet']];
 
@@ -71,7 +71,7 @@ function flightSet(m) {
   const pad = new THREE.Mesh(new THREE.RingGeometry(0.62 * s, 0.66 * s, 64), new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.8, side: THREE.DoubleSide })); pad.rotation.x = -Math.PI / 2; pad.position.y = 0.002 * s; world.add(pad);
   shadow = new THREE.Mesh(new THREE.CircleGeometry(0.42 * s, 40), new THREE.MeshBasicMaterial({ color: 0x050608, transparent: true, opacity: 0.7, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.004 * s; world.add(shadow);
   [ground, grid, pad, shadow].forEach((o, i) => { o.renderOrder = -4 + i; for (const mt of [].concat(o.material)) { mt.depthWrite = false; mt.depthTest = false; } });
-  fog = new THREE.Fog(0x0b0c0e, 7 * s, 26 * s);
+  fog = new THREE.Fog(0x0b0d10, 7 * s, 26 * s);
   // path table: straight up from the pad, pitch over while it gathers speed, then a banked left-hand circuit around the camera
   const N = 600, L = 1.3 * s, R = 3.7 * s, y0 = ext.x / 2, h = 1.9 * s, D = L + 2 * Math.PI * R * 0.82, sp = [], P = [];
   let tot = 0; for (let i = 0; i <= N; i++) { const u = i / N; tot += ease((u - 0.2) / 0.26); sp.push(tot); }
