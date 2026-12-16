@@ -16,7 +16,7 @@
 <body>
 <div id="app">
   <header id="topbar">
-    <h1 class="appname">Plane Studio</h1>
+    <h1 class="appname"><a href="home.html" data-testid="home-link" title="Hangar home">Plane Studio</a></h1>
     <div class="picker-wrap">
       <button id="design-picker" class="btn" data-testid="design-picker" type="button" aria-haspopup="listbox" aria-expanded="false">Pick a design</button>
       <aside id="sidebar" class="popover" hidden>
@@ -36,6 +36,7 @@
     <nav id="modes" class="seg" role="tablist"></nav>
     <button id="compare-toggle" class="btn" data-testid="compare-toggle" type="button" aria-pressed="false" title="Compare two designs side by side">Compare</button>
     <span id="mode-hint" class="muted small"></span>
+    <details id="tools-menu" class="menu" data-testid="tools-menu"><summary class="btn">Tools</summary><div id="tools-list" class="menu-list"></div></details>
     <button id="theme-toggle" class="btn" data-testid="theme-toggle" type="button" title="Switch light / dark">Theme</button>
   </header>
 

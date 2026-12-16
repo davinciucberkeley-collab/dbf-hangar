@@ -1,0 +1,29 @@
+/* Hangar films page: home.css gives the tokens and the header chips; this file gives the page its own flow. */
+body.film-page { overflow: auto; }
+.film-page header { position: sticky; top: 0; left: 0; right: 0; padding: 16px 28px; pointer-events: auto; background: color-mix(in srgb, var(--wall-1) 86%, transparent); backdrop-filter: blur(10px); }
+.film-page main { position: static; pointer-events: auto; max-width: 1180px; margin: 0 auto; padding: 8px 28px 48px; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--chip); border-radius: 18px; box-shadow: var(--shadow); }
+.seg a { height: 30px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 15px; font-weight: 600; font-size: 13.5px; color: var(--ink-2); }
+.seg a:hover { color: var(--ink); } .seg a[aria-current] { background: var(--ink); color: var(--on-ink); }
+.tools { margin-left: auto; } .tools .pick-list { left: auto; right: 0; }
+.tools .pick-list a { display: flex; align-items: center; gap: 10px; }
+.screen { position: relative; border-radius: 16px; overflow: hidden; background: #0b0d10; box-shadow: var(--shadow); aspect-ratio: 16 / 9; }
+.screen video { display: block; width: 100%; height: 100%; background: #0b0d10; }
+.film-msg { position: absolute; left: 0; right: 0; bottom: 56px; margin: 0; text-align: center; color: #eef1f5; font-weight: 600; }
+.meta { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 20px 2px 0; }
+.film-page h1 { position: static; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -.035em; line-height: 1; max-width: none; }
+.sub { margin: 0; color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+#stages-wrap { margin-top: 26px; } #stages-wrap h2 { margin: 0 0 10px 2px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.track { display: flex; gap: 3px; height: 34px; }
+.track button { flex: 0 0 auto; min-width: 14px; border: 0; padding: 0; border-radius: 6px; background: var(--track); color: var(--ink-2); font: 700 12px var(--sans); cursor: pointer; position: relative; overflow: hidden; transition: background .15s var(--ease); }
+.track button:hover { background: var(--ink-3); color: var(--on-ink); }
+.track button[aria-current] { background: var(--ink); color: var(--on-ink); }
+.track button i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--mark); opacity: .35; pointer-events: none; }
+.stages { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.stages button { display: block; width: 100%; text-align: left; border: 0; padding: 0; background: var(--chip); color: var(--ink); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); cursor: pointer; font: inherit; transition: transform .2s var(--ease); }
+.stages button:hover { transform: translateY(-2px); }
+.stages button[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.stages img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--track); }
+.stages .t { display: block; padding: 9px 12px 2px; font-weight: 700; font-size: 13.5px; line-height: 1.3; }
+.stages .n { display: block; padding: 0 12px 11px; color: var(--ink-3); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } .film-page header { padding: 12px 14px; flex-wrap: wrap; } .film-page main { padding: 4px 14px 32px; } .track { height: 40px; } }

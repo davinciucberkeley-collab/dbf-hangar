@@ -371,3 +371,7 @@ body.readonly [data-edit], body.readonly .nudge, body.readonly [data-testid="too
 .toast.err { color: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.4s; } }
 @media (forced-colors: active) { .part-row[aria-selected="true"] > .row-main { outline: 2px solid Highlight; } .status-dot[data-status] { forced-color-adjust: none; } }
+#topbar .appname a { color: inherit; text-decoration: none; }
+#tools-menu { margin-left: auto; }
+#tools-menu + #theme-toggle { margin-left: 0; }
+#tools-menu > summary { display: inline-block; }

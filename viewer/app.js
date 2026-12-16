@@ -5,6 +5,7 @@ import { Viewport } from './vp/scene.js';
 import { syncTree } from './ui/tree.js';
 import { refreshInspector } from './ui/inspector.js';
 import { initApplyBar, bindApplyBar } from './ui/applybar.js';
+import { toolsFor, defaultDesign } from './tools.js';
 
 const DATA = 'data/';
 const MODES = ['designs', 'compare', 'stress', 'bom', 'build', 'ledger'];
@@ -154,6 +155,7 @@ function setPicker(open) {
 function updatePicker() {
   const btn = $('design-picker'), d = byId(state.selected);
   btn.replaceChildren(d ? (d.name || d.id) : 'Pick a design', ' ▾');
+  $('tools-list').replaceChildren(...toolsFor(state.selected).map((t) => h('a', { href: t.id === 'model' ? 'home.html#d=' + encodeURIComponent(state.selected || '') : t.href, 'data-testid': 'tool-' + t.id, ...(t.external ? { target: '_blank', rel: 'noopener' } : {}) }, t.id === 'model' ? 'Home' : t.label, h('span', {}, t.id === 'model' ? 'The aircraft and every tool' : t.hint))));
   if (state.index?.designs.some((x) => x.pending)) btn.append(' ', h('span', { class: 'badge pending', 'data-testid': 'picker-pending' }, 'checking...'));
 }
 function assign(slot, id) {
@@ -281,7 +283,7 @@ async function init() {
   fillSels();
 
   const p = new URLSearchParams(location.hash.slice(1)); const sd = byId(p.get('d')); state.ref = sd?.ref || 'main'; fillRefs();
-  state.selected = sd ? sd.id : visible().find((d) => !d.error && !d.archived)?.id ?? visible()[0]?.id ?? null;
+  state.selected = sd ? sd.id : defaultDesign(visible());
   state.slotA = byId(p.get('a'))?.id ?? null; state.slotB = byId(p.get('b'))?.id ?? null;
   if (p.get('m') === 'physics') { state.timelineOpen = true; p.set('m', 'designs'); } // old Physics links open the model with the timeline
   setMode(MODES.includes(p.get('m')) ? p.get('m') : p.has('a') || p.has('b') ? 'compare' : 'designs');
