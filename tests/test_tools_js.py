@@ -80,3 +80,18 @@ def test_framed_pages_come_only_from_the_tool_list():
     out = json.loads(subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
     first = _run("m.TOOLS.find((t) => t.frame).id")
     assert out == ["sims", first, first, True]
+
+
+def test_framed_address_asks_for_the_hangar_look_before_the_fragment():
+    frame = (VIEWER / "frame.js").as_uri()
+    code = (f"import {{ skinned }} from '{frame}';"
+            "console.log(JSON.stringify([skinned('https://x.test/site/#sims', 'light'), skinned('https://x.test/site/', 'dark'),"
+            "skinned('https://x.test/site/?a=1#p', 'anything')]));")
+    out = json.loads(subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
+    assert out == ["https://x.test/site/?skin=hangar&theme=light#sims", "https://x.test/site/?skin=hangar&theme=dark",
+                   "https://x.test/site/?a=1&skin=hangar&theme=dark#p"]
+
+
+def test_viewer_loads_the_hangar_skin_after_its_own_stylesheet():
+    html = (VIEWER / "index.html").read_text(encoding="utf-8")
+    assert (VIEWER / "skin.css").is_file() and html.index('href="style.css"') < html.index('href="skin.css"')
