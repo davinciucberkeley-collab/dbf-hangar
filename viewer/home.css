@@ -4,6 +4,7 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --is-dark: 1; --wall-1: #0b0d10; --wall-2: #171b21; --chip: #161a20; --chip-2: #20262e; --ink: #eef1f5; --ink-2: #b4bcc8; --ink-3: #8d97a5; --track: #2a313b; --mark: #ff8a6b; --on-ink: #0b0d10; --shadow: 0 0 0 1px #ffffff12, 0 12px 30px -10px #000000b0; } }
 :root[data-theme="dark"] { --is-dark: 1; --wall-1: #0b0d10; --wall-2: #171b21; --chip: #161a20; --chip-2: #20262e; --ink: #eef1f5; --ink-2: #b4bcc8; --ink-3: #8d97a5; --track: #2a313b; --mark: #ff8a6b; --on-ink: #0b0d10; --shadow: 0 0 0 1px #ffffff12, 0 12px 30px -10px #000000b0; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
 html { color-scheme: light dark; scrollbar-color: var(--ink-3) transparent; }
 body { color: var(--ink); font: 14.5px/1.45 var(--sans); background: linear-gradient(180deg, var(--wall-1) 0%, var(--wall-1) 54%, var(--wall-2) 100%) fixed; overflow: hidden; -webkit-font-smoothing: antialiased; }
@@ -28,14 +29,16 @@ header > * { pointer-events: auto; }
 .pick-list a small { color: var(--ink-3); font-weight: 500; }
 .pick-list a:hover { background: var(--chip-2); } .pick-list a[aria-current] { background: var(--ink); color: var(--on-ink); } .pick-list a[aria-current] small { color: inherit; opacity: .75; }
 .ok { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 18px; background: var(--ink); color: var(--on-ink); font-weight: 600; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-.ok i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .ok.bad i { background: var(--mark); }
+.ok i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .ok.bad i { background: var(--mark); } .ok.open i { background: #f2c94c; }
 main { position: fixed; inset: 0; pointer-events: none; }
 main a, main nav { pointer-events: auto; }
-h1 { position: absolute; left: 28px; top: 82px; margin: 0; font-size: clamp(44px, 7vw, 96px); font-weight: 800; letter-spacing: -.04em; line-height: .94; text-wrap: balance; max-width: 60vw; }
-.lede { position: absolute; left: 31px; top: calc(82px + clamp(44px, 7vw, 96px) + 12px); margin: 0; color: var(--ink-2); font-size: 16px; font-weight: 500; }
+.title { position: absolute; left: 28px; top: 82px; max-width: min(60vw, 900px); }
+h1 { margin: 0; font-size: clamp(44px, 7vw, 96px); font-weight: 800; letter-spacing: -.04em; line-height: .94; text-wrap: balance; }
+h1.long { font-size: clamp(30px, 3.6vw, 52px); line-height: 1; letter-spacing: -.03em; }
+.lede { margin: 12px 0 0 3px; color: var(--ink-2); font-size: 16px; font-weight: 500; }
 .spec { position: absolute; right: 28px; top: 82px; display: grid; gap: 12px; text-align: right; color: var(--ink-3); font-size: 12.5px; font-weight: 600; }
 .spec b { display: block; color: var(--ink); font-size: 20px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
-.dock { position: absolute; left: 28px; top: 28vh; display: flex; flex-direction: column; gap: 1px; padding: 6px; background: var(--chip); border-radius: 16px; box-shadow: var(--shadow); max-height: calc(72vh - 178px); overflow-y: auto; }
+.dock { position: absolute; left: 28px; top: 28vh; display: flex; flex-direction: column; gap: 1px; padding: 6px; background: var(--chip); border-radius: 16px; box-shadow: var(--shadow); max-height: calc(72vh - 178px); overflow-y: auto; overscroll-behavior: contain; }
 .dock .grp { padding: 8px 10px 2px; color: var(--ink-3); font-size: 12px; font-weight: 700; }
 .dock .grp:first-child { padding-top: 4px; }
 .dock a { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 14px 0 10px; border-radius: 10px; color: var(--ink-2); font-weight: 600; font-size: 13.5px; white-space: nowrap; transition: background .15s var(--ease), color .15s var(--ease); }
@@ -50,7 +53,7 @@ h1 { position: absolute; left: 28px; top: 82px; margin: 0; font-size: clamp(44px
 .fact .l { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-height: 2.7em; color: var(--ink-3); font-size: 12.5px; font-weight: 600; line-height: 1.35; }
 .fact .v { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .fact .lim { display: flex; justify-content: space-between; gap: 8px; color: var(--ink-3); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.fact .lim b { color: var(--ink-2); font-weight: 700; } .fact.fails .lim b, .fact.fails .v { color: var(--mark); }
+.fact .lim b { color: var(--ink-2); font-weight: 700; } .fact .tag { display: inline-block; margin-top: 6px; padding: 0 7px; border-radius: 9px; border: 1px solid var(--ink-3); color: var(--ink-2); font-size: 11.5px; font-weight: 700; line-height: 17px; } .fact.fails .lim b, .fact.fails .v { color: var(--mark); }
 .g { position: relative; display: block; height: 4px; margin: 8px 0 7px; background: var(--track); border-radius: 2px; }
 .g-fill { position: absolute; inset: 0 auto 0 0; background: var(--ink); border-radius: 2px; }
 .g-tick { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--mark); }
@@ -63,7 +66,7 @@ h1 { position: absolute; left: 28px; top: 82px; margin: 0; font-size: clamp(44px
 @media (max-width: 720px), (max-height: 620px) {
   body { overflow: auto; } #stage { position: relative; height: 58vh; min-height: 320px; } #stage canvas { position: absolute; }
   header { position: absolute; left: 14px; right: 14px; top: 12px; } .ok span { display: none; } .ok { padding: 0 14px; }
-  main { position: static; padding: 0 14px 18px; } h1 { position: absolute; left: 14px; top: 62px; max-width: 90vw; } .lede { display: none; }
+  main { position: static; padding: 0 14px 18px; } .title { left: 14px; top: 62px; max-width: 90vw; } .lede { display: none; }
   .spec { position: static; display: flex; flex-wrap: wrap; gap: 14px 22px; text-align: left; margin: 14px 2px; }
   .dock { position: static; max-height: none; } .limits { position: static; margin-top: 16px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fact:nth-child(n+4):not(.film) { display: block; } .film { display: block; grid-column: 1 / -1; aspect-ratio: 16 / 9; }

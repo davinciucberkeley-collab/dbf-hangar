@@ -22,12 +22,14 @@ function gauge(c) {
   const g = el('span', { class: 'g', role: 'img', 'aria-label': `${sig(c.value)} ${c.unit || ''}, limit ${c.limit.op} ${sig(c.limit.value)}` }, el('span', { class: 'g-fill' }), el('span', { class: 'g-tick' }));
   g.firstChild.style.width = pct(c.value); g.lastChild.style.left = pct(c.limit.value); return g;
 }
+const STATE = { STALE: 'inputs changed, re-check', PROPOSED: 'proposed, not run' };
 const unit = (c) => (c.unit && c.unit !== '-' ? ' ' + c.unit : '');
 function factCard(c, href) {
   const fails = c.margin < 0;
   return el('a', { class: 'fact' + (fails ? ' fails' : ''), href, title: `${c.id}: ${c.title}`, 'data-testid': 'home-fact' },
     el('span', { class: 'l' }, shortTitle(c.title)), el('span', { class: 'v' }, sig(c.value) + unit(c)), gauge(c),
-    el('span', { class: 'lim' }, `${c.limit.op === '>=' ? 'needs' : 'limit'} ${sig(c.limit.value)}${unit(c)}`, el('b', {}, `${c.margin >= 0 ? '+' : ''}${(c.margin * 100).toFixed(1)} %`)));
+    el('span', { class: 'lim' }, `${c.limit.op === '>=' ? 'needs' : 'limit'} ${sig(c.limit.value)}${unit(c)}`, el('b', {}, `${c.margin >= 0 ? '+' : ''}${(c.margin * 100).toFixed(1)} %`)),
+    STATE[c.computed_status || c.status] ? el('span', { class: 'tag' }, STATE[c.computed_status || c.status]) : null);
 }
 
 function stage(host, file) {
@@ -66,9 +68,10 @@ async function init() {
   try { index = await json('index.json'); } catch (e) { $('stage-msg').textContent = `Could not load data/index.json (${e.message}). Run: plane build-index --out viewer/data`; $('stage-msg').hidden = false; return; }
   const designs = index.designs || [], want = new URLSearchParams(location.hash.slice(1)).get('d');
   const d = designs.find((x) => x.id === want && !x.error) || designs.find((x) => x.id === defaultDesign(designs));
+  if (want && d && d.id !== want) { $('stage-msg').textContent = `No design "${want}" here. Showing ${d.id}.`; $('stage-msg').hidden = false; setTimeout(() => { $('stage-msg').hidden = true; }, 6000); }
   if (!d) { $('stage-msg').textContent = 'No design in data/index.json.'; $('stage-msg').hidden = false; return; }
   const name = (d.name || d.id).split(',')[0];
-  document.title = `${name} · Hangar`; $('name').textContent = name; $('pick-name').textContent = name;
+  document.title = `${name} · Hangar`; $('name').textContent = name; $('name').classList.toggle('long', name.length > 14); $('pick-name').textContent = name;
   $('lede').textContent = LEDE[d.morphology?.vtol_method] || (d.name || '').split(',').slice(1).join(',').trim();
   const s3d = stage($('stage'), HERO[d.id] || 'data/' + d.glb);
   $('theme-toggle').onclick = () => { const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), next = cur === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; try { localStorage.setItem('plane-theme', next); } catch { /* ignore */ } s3d.theme(); };
@@ -87,13 +90,14 @@ async function init() {
   const [mass, parts, bom, claims] = await Promise.all([d.mass && json(d.mass).catch(() => null), d.parts && json(d.parts).catch(() => null), d.bom && json(d.bom).catch(() => null), d.claims && json(d.claims).catch(() => null)]);
   const spec = $('spec'), cell = (v, l) => el('span', {}, el('b', {}, v), l);
   const pred = claims?.claims.find((c) => /MASS-PRED$/.test(c.id) && typeof c.value === 'number');
-  if (pred) spec.append(cell(num(pred.value * (pred.unit === 'kg' ? 1000 : 1)) + ' g', 'predicted take-off'));
+  if (pred) spec.append(cell(num(pred.value * (pred.unit === 'kg' ? 1000 : 1)) + ' g', 'predicted take-off' + ((pred.computed_status || pred.status) === 'PASS' ? '' : ', to re-check')));
   if (mass?.mass_g) spec.append(cell(num(mass.mass_g) + ' g', 'modelled parts'));
   if (parts?.parts) spec.append(cell(num(parts.parts.length), 'parts'));
-  if (bom?.total_usd != null) spec.append(cell('$' + num(bom.total_usd), bom.cap_usd ? `one build, cap $${num(bom.cap_usd)}` : 'one build'));
+  if (bom?.total_usd > 0 && !(bom.unpriced || []).length) spec.append(cell('$' + num(bom.total_usd), bom.cap_usd ? `priced lines, cap $${num(bom.cap_usd)}` : 'priced lines'));
   const cl = claims?.claims || [], st = (c) => c.computed_status || c.status, failing = cl.filter((c) => st(c) === 'FAIL').length;
-  if (cl.length) { $('claims-n').textContent = `${failing} of ${cl.length} claims failing`; $('claims').classList.toggle('bad', failing > 0); $('claims').hidden = false; }
-  const tight = tightest(cl), facts = $('facts'), viewer = `index.html#m=designs&d=${encodeURIComponent(d.id)}`;
+  const unchecked = cl.filter((c) => st(c) !== 'PASS' && st(c) !== 'FAIL').length;
+  if (cl.length) { const text = `${failing} of ${cl.length} claims failing` + (unchecked ? `, ${unchecked} to re-check` : ''); $('claims-n').textContent = text; $('claims').setAttribute('aria-label', text); $('claims').classList.toggle('bad', failing > 0); $('claims').classList.toggle('open', !failing && unchecked > 0); $('claims').href = 'limits.html#d=' + encodeURIComponent(d.id); $('claims').hidden = false; }
+  const tight = tightest(cl), facts = $('facts'), viewer = `limits.html#d=${encodeURIComponent(d.id)}`;
   facts.append(...tight.map((c) => factCard(c, viewer)));
   if (tight.length) $('facts-h').hidden = false;
   const film = tools.find((t) => t.id === 'film');
