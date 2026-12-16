@@ -15,6 +15,12 @@ export function h(tag, attrs = {}, ...kids) {
   for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   return el;
 }
+// BOM price marker from a bom row's `verified` record ({by, date, method, evidence}); null record = no marker text ('-').
+export function verifiedMark(v) {
+  if (!v || typeof v !== 'object') return { label: '-', verified: false, title: 'No verification record' };
+  const bits = [v.date && 'verified ' + v.date, v.method && 'by ' + v.method, v.by && 'checked by ' + v.by].filter(Boolean);
+  return { label: 'verified', verified: true, title: bits.join(', ') || 'verified' };
+}
 export const $ = (id) => document.getElementById(id);
 export const fmt = (v, n = 1) => (v == null || Number.isNaN(v) ? '–' : Number(v).toFixed(n));
 export function getJSON(path) {
