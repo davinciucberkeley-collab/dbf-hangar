@@ -97,7 +97,7 @@ async function init() {
   facts.append(...tight.map((c) => factCard(c, viewer)));
   if (tight.length) $('facts-h').hidden = false;
   const film = tools.find((t) => t.id === 'film');
-  if (film && POSTER[d.id]) facts.append(el('a', { class: 'film', href: film.href, 'data-testid': 'home-film' }, el('img', { src: POSTER[d.id], alt: 'Build film: the aircraft part-way through assembly', width: 480, height: 270, loading: 'lazy' }), el('span', {}, icon(film.icon, 16), 'Build film')));
+  if (film && POSTER[d.id]) facts.append(el('a', { class: 'film', href: film.href, 'data-testid': 'home-film' }, el('img', { src: POSTER[d.id], alt: 'Build film: the aircraft part-way through assembly', width: 480, height: 270 }), el('span', {}, icon(film.icon, 16), 'Build film')));
   document.body.dataset.ready = '1';
 }
 if (typeof document !== 'undefined') init();

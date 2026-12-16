@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer · Hangar</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope/index.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="film.css">
+</head>
+<body class="film-page frame-page">
+<a class="skip" href="#frame">Skip to the page</a>
+<header>
+  <a class="brand" href="home.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l9-6 9 6v10M7 20v-7h10v7"/></svg>Hangar</a>
+  <span class="here" id="here">Explorer</span>
+  <a id="pop" class="pop" target="_blank" rel="noopener" data-testid="frame-pop">Open in its own tab</a>
+  <details class="pick tools" data-testid="frame-tools">
+    <summary>Tools<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div id="tools-list" class="pick-list"></div>
+  </details>
+  <button id="theme-toggle" class="chip" type="button" aria-label="Switch light or dark">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+  </button>
+</header>
+<main>
+  <iframe id="frame" data-testid="frame" title="Explorer" loading="eager" referrerpolicy="no-referrer"></iframe>
+</main>
+<script type="module" src="frame.js"></script>
+</body>
+</html>

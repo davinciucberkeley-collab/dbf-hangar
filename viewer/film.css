@@ -1,4 +1,4 @@
-/* Hangar sub-pages (films, pictures, limits): home.css gives the tokens and the header chips; this file gives these pages their own flow. */
+/* Hangar sub-pages (films, pictures, limits, framed pages): home.css gives the tokens and the header chips; this file gives these pages their own flow. */
 body.film-page { overflow: auto; }
 .film-page header { position: sticky; top: 0; left: 0; right: 0; padding: 16px 28px; pointer-events: auto; background: color-mix(in srgb, var(--wall-1) 86%, transparent); backdrop-filter: blur(10px); }
 .film-page main { position: static; pointer-events: auto; max-width: 1180px; margin: 0 auto; padding: 8px 28px 48px; }
@@ -68,3 +68,9 @@ body.film-page { overflow: auto; }
 .chart .tag { flex: none; white-space: nowrap; display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 9px; border: 1px solid var(--ink-3); color: var(--ink-2); font-size: 11.5px; font-weight: 700; line-height: 17px; vertical-align: 1px; }
 .chart .none { color: var(--ink-3); font-size: 12.5px; }
 @media (max-width: 760px) { .chart li { grid-template-columns: minmax(0, 1fr) 64px; row-gap: 6px; } .chart a { white-space: normal; } .chart .bar { grid-column: 1 / -1; grid-row: 2; } .chart .vl { grid-column: 1 / -1; } .key { margin-left: 0; } }
+/* framed pages: another site's page under the hangar header */
+.frame-page { overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+.frame-page header { position: static; flex: none; }
+.frame-page main { flex: 1; max-width: none; margin: 0; padding: 0 12px 12px; min-height: 0; }
+.frame-page iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 14px; background: var(--chip); box-shadow: var(--shadow); }
+.pop { font-weight: 600; font-size: 13px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; } .pop:hover { color: var(--ink); }
