@@ -1,5 +1,5 @@
 // Designs mode: 3D view plus scorecard (tiers, FAIL rows first).
-import { TIERS } from '../lib.js';
+import { designLinks, TIERS } from '../lib.js';
 import { renderTree } from '../ui/tree.js';
 import { renderInspector, setInspectorScorecard } from '../ui/inspector.js';
 import { rowParts, partStatus } from '../vp/status.js';
@@ -29,6 +29,9 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
   vp.main.setStatus(new Map());
   if (!d) { box.append(h('p', { class: 'muted' }, 'Select a design from the list.')); return; }
   box.append(h('h2', {}, d.name || d.id), h('div', { class: 'sub id' }, `${d.id} · ${d.status}`));
+  const links = designLinks(d.links);
+  if (links.length) box.append(h('div', { class: 'small', 'data-testid': 'design-links' }, links.flatMap((l, i) => [i ? ' · ' : null,
+    l.href ? h('a', { href: l.href, target: '_blank', rel: 'noopener', 'data-testid': 'design-link' }, l.label) : h('span', { 'data-testid': 'design-link-text', title: l.text }, `${l.label}: ${l.text}`)])));
   window.planeViewer?.onScorecard?.(box, d);
   if (d.pending) { box.append(h('p', { class: 'muted' }, 'Running the checks on this design. This can take up to a minute for a detailed model.')); return; }
   if (d.error) { box.append(h('div', { class: 'errbox' }, d.error)); return; }
