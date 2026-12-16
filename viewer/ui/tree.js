@@ -22,25 +22,27 @@ export function renderTree(ctx, d, parts) {
     const li = h('li', { class: 'part-row' + (mesh.has(p.id) ? '' : ' no-mesh'), 'data-id': p.id, 'data-type': p.type ?? '', 'aria-selected': 'false', 'data-hidden': '0', 'data-ghost': '0', 'data-moved': '0', 'data-status': '' });
     const ul = h('ul', {});
     const caret = kids.length
-      ? h('button', { class: 'caret', type: 'button', 'aria-label': 'Expand or collapse', onclick: (e) => { e.stopPropagation(); ul.hidden = !ul.hidden; caret.textContent = ul.hidden ? '▸' : '▾'; } })
+      ? h('button', { class: 'caret', type: 'button', 'aria-label': 'Expand or collapse', 'aria-expanded': 'true', onclick: (e) => { e.stopPropagation(); ul.hidden = !ul.hidden; caret.textContent = ul.hidden ? '▸' : '▾'; caret.setAttribute('aria-expanded', String(!ul.hidden)); } })
       : h('span', { class: 'caret-gap' });
-    const eye = h('button', { class: 'eye', type: 'button', 'data-testid': 'eye-' + p.id, title: 'Hide or show', disabled: mesh.has(p.id) ? null : true,
-      onclick: (e) => { e.stopPropagation(); vp.setHidden([p.id], !vp.hidden.has(p.id)); } }, '◉');
-    const ghost = h('button', { class: 'ghost', type: 'button', 'data-testid': 'ghost-' + p.id, title: 'Ghost or solid', disabled: mesh.has(p.id) ? null : true,
-      onclick: (e) => { e.stopPropagation(); vp.setGhost([p.id], !vp.state().ghosted.includes(p.id)); } }, '\u25cc');
-    const main = h('div', { class: 'row-main', tabindex: 0,
-      onclick: (e) => {
+    const eye = h('button', { class: 'eye', type: 'button', 'data-testid': 'eye-' + p.id, title: 'Hide or show', 'aria-label': 'Hide or show', disabled: mesh.has(p.id) ? null : true,
+      onclick: (e) => { e.stopPropagation(); vp.setHidden([p.id], !vp.hidden.has(p.id)); } }, h('span', { 'aria-hidden': 'true' }, '◉'));
+    const ghost = h('button', { class: 'ghost', type: 'button', 'data-testid': 'ghost-' + p.id, title: 'Ghost or solid', 'aria-label': 'Ghost or solid', disabled: mesh.has(p.id) ? null : true,
+      onclick: (e) => { e.stopPropagation(); vp.setGhost([p.id], !vp.state().ghosted.includes(p.id)); } }, h('span', { 'aria-hidden': 'true' }, '\u25cc'));
+    const pick = (e) => {
         const sel = vp.state().selection;
         if (e.ctrlKey || e.metaKey) ctx.setHighlight(sel.includes(p.id) ? sel.filter((i) => i !== p.id) : [...sel, p.id]);
         else ctx.setHighlight([p.id]);
-      },
+    };
+    const main = h('div', { class: 'row-main', tabindex: 0,
+      onclick: pick,
+      onkeydown: (e) => { if (e.target === main && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(e); } },
       ondblclick: () => { ctx.setHighlight([p.id]); vp.fitTo([p.id]); } },
-    caret, eye, ghost, h('span', { class: 'status-dot', 'data-status': '' }), h('span', { class: 'pid' }, p.id), h('span', { class: 'ptype muted small' }, p.type ?? ''), h('span', { class: 'tag moved-tag' }, 'moved'));
+    caret, eye, ghost, h('span', { class: 'status-dot', 'data-status': '' }), h('span', { class: 'pid', title: p.id }, p.id), h('span', { class: 'ptype muted small' }, p.type ?? ''), h('span', { class: 'tag moved-tag' }, 'moved'));
     li.append(main);
     if (kids.length) {
       ul.append(...kids.map(row));
       const open = p.depth < 2;
-      ul.hidden = !open; caret.textContent = open ? '▾' : '▸';
+      ul.hidden = !open; caret.textContent = open ? '▾' : '▸'; caret.setAttribute('aria-expanded', String(open));
       li.append(ul);
     }
     return li;

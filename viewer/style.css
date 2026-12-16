@@ -375,3 +375,10 @@ body.readonly [data-edit], body.readonly .nudge, body.readonly [data-testid="too
 #tools-menu { margin-left: auto; }
 #tools-menu + #theme-toggle { margin-left: 0; }
 #tools-menu > summary { display: inline-block; }
+
+/* UI pass 2: audit A1-A9, C1, C2, D1 */
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; } }
+.design-item .row1 > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.part-row .pid { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

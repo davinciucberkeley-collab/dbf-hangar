@@ -27,7 +27,7 @@ export default async function render({ state, el, h, fmt, getJSON, byId, vp, set
     h('tbody', {}, data.rows.map((r) => {
       const pn = r.part_number == null ? '-' : String(r.part_number);
       const attrs = { 'data-testid': 'bom-row', 'data-id': r.id };
-      if (r.component_ids.length) Object.assign(attrs, { 'data-parts': r.component_ids.join('|'), tabindex: 0, onclick: () => pick(r), onkeydown: (e) => { if (e.key === 'Enter') pick(r); } });
+      if (r.component_ids.length) Object.assign(attrs, { 'data-parts': r.component_ids.join('|'), tabindex: 0, onclick: () => pick(r), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r); } } });
       return h('tr', attrs, h('td', { class: 'mono' }, r.id), h('td', { title: pn }, pn.length > 70 ? pn.slice(0, 70) + '...' : pn),
         h('td', {}, r.supplier ?? '-'), h('td', { class: 'num' }, String(r.qty)), h('td', { class: 'num' }, usd(r.unit_cost_usd)),
         h('td', { class: 'num' }, usd(r.cost_usd)), h('td', {}, r.reusable ? 're-used' : 're-made'), h('td', {}, markCell(r)));

@@ -18,7 +18,7 @@ export async function renderTimeline(ctx, d) {
   if (vp.dead || vp.mountInfo?.id !== d.id || !vp.transforms) return;
   let mech, touched = new Set(), i = 0, raf = 0, last = 0, acc = 0;
   const sel = h('select', { 'data-testid': 'tl-mech', onchange: () => load() }, sw.mechanisms.map((m) => h('option', { value: m.id }, m.id)));
-  const scrub = h('input', { type: 'range', 'data-testid': 'tl-scrub', min: 0, max: 0, value: 0, oninput: () => { i = +scrub.value; apply(i); } });
+  const scrub = h('input', { type: 'range', 'data-testid': 'tl-scrub', 'aria-label': 'Mechanism step', min: 0, max: 0, value: 0, oninput: () => { i = +scrub.value; apply(i); } });
   const speed = h('select', { 'data-testid': 'tl-speed' }, ['0.5', '1', '2'].map((v) => h('option', { value: v }, v)));
   speed.value = '1';
   const loop = h('input', { type: 'checkbox', 'data-testid': 'tl-loop' });

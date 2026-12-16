@@ -58,14 +58,14 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
     const go = () => { const v = vp.main; if (v.focusKey === ids.join('|')) v.clearFocus(); else v.focusParts(ids); };
     const attrs = { class: `result ${r.status}` + (has ? ' has-parts' : ''), 'data-testid': 'check-row', 'data-check-id': r.check_id, 'data-parts': has ? ids.join('|') : null,
       tabindex: has ? 0 : null, role: has ? 'button' : null, title: r.check_id,
-      onclick: has ? go : null, onkeydown: has ? (ev) => { if (ev.key === 'Enter') go(); } : null };
+      onclick: has ? go : null, onkeydown: has ? (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { if (ev.target !== ev.currentTarget) return; ev.preventDefault(); go(); } } : null };
     if (text.fallback) {
       return h('div', attrs,
         h('div', { class: 'top' }, badge(r.status), h('span', { class: 'cid' }, r.check_id),
           has ? h('span', { class: 'partshint' }, 'show ' + ids.slice(0, 3).join(' + ') + (ids.length > 3 ? ` + ${ids.length - 3} more` : '')) : null),
         h('div', { class: 'msg' }, r.message), r.criterion ? h('div', { class: 'crit' }, r.criterion) : null);
     }
-    const chips = text.parts.map((p) => h('span', { class: 'chip', onclick: has ? (ev) => { ev.stopPropagation(); go(); } : null }, p.label));
+    const chips = text.parts.map((p) => h('span', Object.assign({ class: 'chip', onclick: has ? (ev) => { ev.stopPropagation(); go(); } : null }, has ? { tabindex: 0, role: 'button', onkeydown: (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); go(); } } } : {}), p.label));
     return h('div', attrs,
       h('div', { class: 'top' }, badge(r.status), h('span', { class: 'title' }, text.title), chips,
         text.report_only ? h('span', { class: 'rtag' }, 'report-only' + (text.would_be ? ` (would be ${text.would_be})` : '')) : null),

@@ -129,7 +129,7 @@ function renderSidebar() {
       : h('span', { class: 'badge ' + (d.accepted ? 'accepted' : 'rejected') }, d.accepted ? 'accepted' : 'rejected');
     const tags = Object.entries(d.morphology || {}).map(([k, v]) => h('span', { class: 'tag', title: k }, String(v)));
     const pills = TIERS.map((t) => { const s = d.tiers?.[t] ?? 'NONE'; return h('span', { class: 'pill ' + s, title: `Tier ${t}: ${s}` }, 'T' + t); });
-    const li = h('li', { class: 'design-item' + (sel ? ' selected' : ''), tabindex: 0, 'data-id': d.id, onclick: () => choose(d.id), onkeydown: (e) => { if (e.key === 'Enter') choose(d.id); } },
+    const li = h('li', { class: 'design-item' + (sel ? ' selected' : ''), tabindex: 0, 'data-id': d.id, role: 'button', onclick: () => choose(d.id), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { if (e.target !== e.currentTarget) return; e.preventDefault(); choose(d.id); } } },
       h('div', { class: 'row1' }, h('div', {}, h('div', { class: 'name' }, d.name || d.id), h('div', { class: 'id' }, d.id)), badge),
       h('div', { class: 'tags' }, h('span', { class: 'tag status' }, d.status), tags),
       h('div', { class: 'pills' }, pills),
@@ -184,7 +184,7 @@ function setMode(id) {
   if (id !== state.mode && !confirmDiscard()) return;
   state.mode = id; document.body.dataset.mode = id;
   for (const m of MODES) $('mode-' + m).hidden = m !== id;
-  document.querySelectorAll('#modes button').forEach((b) => b.classList.toggle('active', b.dataset.mode === (id === 'compare' ? 'designs' : id)));
+  document.querySelectorAll('#modes button').forEach((b) => { const on = b.dataset.mode === (id === 'compare' ? 'designs' : id); b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
   $('compare-toggle').setAttribute('aria-pressed', String(id === 'compare')); $('compare-toggle').hidden = id !== 'designs' && id !== 'compare';
   $('mode-hint').textContent = HINTS[id] || '';
   if (id === 'compare') {
@@ -214,7 +214,7 @@ async function init() {
     try { localStorage.setItem('plane-theme', next); } catch { /* ignore */ }
     setTimeout(() => Object.values(vps).forEach((v) => v.applyTheme()), 0);
   };
-  $('modes').append(...TABS.map((m) => h('button', { 'data-mode': m, role: 'tab', onclick: () => setMode(m) }, LABELS[m])));
+  $('modes').append(...TABS.map((m) => h('button', { 'data-mode': m, role: 'tab', 'aria-selected': 'false', onclick: () => setMode(m) }, LABELS[m])));
   $('compare-toggle').onclick = () => setMode(state.mode === 'compare' ? 'designs' : 'compare');
   $('view-bar').append(...[['iso', 'Iso'], ['front', 'Front'], ['top', 'Top'], ['side', 'Side']].map(([n, t]) => h('button', { type: 'button', 'data-testid': 'view-' + n, onclick: () => vps.main?.view(n) }, t)),
     h('button', { type: 'button', 'data-testid': 'view-fit', onclick: () => vps.main?.fitTo(highlightIds.size ? [...highlightIds] : [...(vps.main.ids || [])]) }, 'Fit'));
