@@ -70,3 +70,13 @@ def test_limit_rows_sort_thinnest_first_and_keep_rows_without_a_margin_last():
     assert [r["checked"] for r in rows] == [True, False, True, True, False]
     assert rows[3]["margin"] is None and rows[3]["status"] == "PASS"
     assert _run("m.limitRows(undefined)") == []
+
+
+def test_framed_pages_come_only_from_the_tool_list():
+    frame = (VIEWER / "frame.js").as_uri()
+    code = (f"import {{ framed }} from '{frame}'; import {{ TOOLS }} from '{LIB}';"
+            "console.log(JSON.stringify([framed('#sims').id, framed('#https://example.com').id, framed('').id,"
+            "TOOLS.filter((t) => t.frame).every((t) => t.href.startsWith('frame.html#') && t.frame.startsWith('https://') && !t.external)]));")
+    out = json.loads(subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
+    first = _run("m.TOOLS.find((t) => t.frame).id")
+    assert out == ["sims", first, first, True]
