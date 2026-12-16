@@ -95,3 +95,15 @@ def test_framed_address_asks_for_the_hangar_look_before_the_fragment():
 def test_viewer_loads_the_hangar_skin_after_its_own_stylesheet():
     html = (VIEWER / "index.html").read_text(encoding="utf-8")
     assert (VIEWER / "skin.css").is_file() and html.index('href="style.css"') < html.index('href="skin.css"')
+
+
+def test_pill_frames_start_on_the_old_tab_stretch_midway_and_end_in_place():
+    pill = (VIEWER / "pill.js").as_uri()
+    code = (f"import {{ pillFrames }} from '{pill}';"
+            "const right = pillFrames({ l: 0, w: 100 }, { l: 200, w: 50 }), left = pillFrames({ l: 200, w: 50 }, { l: 0, w: 100 });"
+            "console.log(JSON.stringify([right.map((f) => f.transform), left.map((f) => f.transform)]));")
+    right, left = json.loads(subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
+    assert right[0] == "translateX(-200px) scale(2, 1)" and right[2] == "translateX(0px) scale(1, 1)"
+    assert left[0] == "translateX(200px) scale(0.5, 1)" and left[2] == "translateX(0px) scale(1, 1)"
+    # midway: left edge half way (100), right edge 78 % of the way (217), so 117 wide against 50 at the end, and 8 % flatter
+    assert right[1] == "translateX(-100px) scale(2.34, 0.92)" and left[1].endswith(", 0.92)")
