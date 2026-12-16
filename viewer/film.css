@@ -1,4 +1,4 @@
-/* Hangar films page: home.css gives the tokens and the header chips; this file gives the page its own flow. */
+/* Hangar sub-pages (films, pictures, limits): home.css gives the tokens and the header chips; this file gives these pages their own flow. */
 body.film-page { overflow: auto; }
 .film-page header { position: sticky; top: 0; left: 0; right: 0; padding: 16px 28px; pointer-events: auto; background: color-mix(in srgb, var(--wall-1) 86%, transparent); backdrop-filter: blur(10px); }
 .film-page main { position: static; pointer-events: auto; max-width: 1180px; margin: 0 auto; padding: 8px 28px 48px; }
@@ -27,3 +27,44 @@ body.film-page { overflow: auto; }
 .stages .t { display: block; padding: 9px 12px 2px; font-weight: 700; font-size: 13.5px; line-height: 1.3; }
 .stages .n { display: block; padding: 0 12px 11px; color: var(--ink-3); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } .film-page header { padding: 12px 14px; flex-wrap: wrap; } .film-page main { padding: 4px 14px 32px; } .track { height: 40px; } }
+/* pictures */
+.here { font-weight: 700; color: var(--ink-2); padding-left: 12px; border-left: 1.5px solid var(--track); }
+.pictures-page main { max-width: 1320px; }
+#gallery h2 { margin: 26px 2px 10px; font-size: 13px; font-weight: 700; color: var(--ink-2); } #gallery h2:first-child { margin-top: 6px; }
+.pics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.pics .lead { grid-column: span 2; grid-row: span 2; }
+.pics button { position: relative; display: block; width: 100%; height: 100%; border: 0; padding: 0; border-radius: 14px; overflow: hidden; background: var(--chip); box-shadow: var(--shadow); cursor: zoom-in; font: inherit; color: #fff; }
+.pics img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .5s var(--ease); }
+.pics button:hover img { transform: scale(1.03); }
+.pics span { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 12px 10px; text-align: left; font-weight: 700; font-size: 13.5px; background: linear-gradient(transparent, #0b0d10cc); }
+.lightbox { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; background: #0b0d10f2; color: #eef1f5; overscroll-behavior: contain; }
+.lightbox::backdrop { background: #0b0d10; }
+.lightbox figure { margin: 0; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; padding: 56px 64px 22px; gap: 14px; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+.lightbox figcaption { max-width: 78ch; text-align: center; color: #c8ced8; font-size: 14.5px; line-height: 1.5; min-height: 3em; }
+.lightbox .chip { position: absolute; z-index: 1; background: #20262e; color: #eef1f5; box-shadow: none; width: 40px; height: 40px; border-radius: 20px; }
+.lightbox .chip:hover { background: #2f3742; }
+#lb-close { right: 16px; top: 12px; } #lb-prev { left: 12px; top: 50%; margin-top: -20px; } #lb-next { right: 12px; top: 50%; margin-top: -20px; }
+@media (max-width: 900px) { .pics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lightbox figure { padding: 60px 10px 18px; } #lb-prev, #lb-next { top: auto; bottom: 14px; margin: 0; } .lightbox figcaption { padding: 0 48px; } }
+/* limits: one row per claim, margin to its limit on a shared 0 to 50 % scale */
+.limits-page main { max-width: 1080px; }
+.lim-bar { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 18px 0 12px; }
+.seg button { height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: none; font: 600 13.5px var(--sans); color: var(--ink-2); cursor: pointer; }
+.seg button:hover { color: var(--ink); } .seg button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.key { margin: 0 0 0 auto; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; color: var(--ink-3); font-size: 12.5px; font-weight: 500; }
+.k-fill { width: 22px; height: 6px; border-radius: 0 3px 3px 0; background: var(--ink); } .k-tick { width: 2px; height: 14px; background: var(--mark); margin-left: 10px; } .k-cap { margin-left: 10px; }
+.chart { list-style: none; margin: 0; padding: 4px 0; background: var(--chip); border-radius: 16px; box-shadow: var(--shadow); }
+.chart li { display: grid; grid-template-columns: minmax(0, 420px) minmax(120px, 1fr) 76px minmax(0, 190px); align-items: center; gap: 14px; padding: 7px 16px; font-variant-numeric: tabular-nums; }
+.chart li + li { border-top: 1px solid var(--track); }
+.chart li:hover, .chart li:focus-within { background: var(--chip-2); }
+.chart a { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chart a:hover { text-decoration: underline; }
+.chart .bar { position: relative; height: 6px; border-left: 2px solid var(--mark); background: linear-gradient(90deg, var(--track) 0 1px, transparent 1px) 0 0 / 20% 100%; }
+.chart .bar i { position: absolute; left: 2px; top: 0; bottom: 0; background: var(--ink); border-radius: 0 3px 3px 0; min-width: 2px; }
+.chart .bar.cut i { border-radius: 0; } .chart .bar.cut::after { content: ""; position: absolute; right: -7px; top: -2px; border: 5px solid transparent; border-left-color: var(--ink); }
+.chart .bar.neg i { background: var(--mark); }
+.chart .m { text-align: right; font-weight: 800; font-size: 13.5px; }
+.chart .vl { color: var(--ink-3); font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chart .tag { flex: none; white-space: nowrap; display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 9px; border: 1px solid var(--ink-3); color: var(--ink-2); font-size: 11.5px; font-weight: 700; line-height: 17px; vertical-align: 1px; }
+.chart .none { color: var(--ink-3); font-size: 12.5px; }
+@media (max-width: 760px) { .chart li { grid-template-columns: minmax(0, 1fr) 64px; row-gap: 6px; } .chart a { white-space: normal; } .chart .bar { grid-column: 1 / -1; grid-row: 2; } .chart .vl { grid-column: 1 / -1; } .key { margin-left: 0; } }
