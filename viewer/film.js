@@ -1,5 +1,6 @@
 // Hangar films page: the build film with its stages on one time line, and the flight film. Clips are streamed from the address in film/<design>.json.
 import { toolsFor, icon } from './tools.js';
+import { slidePill } from './pill.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) n.setAttribute(k, v); n.append(...kids.flat().filter((k) => k != null && k !== false)); return n; };
@@ -43,6 +44,7 @@ async function init() {
     $('film-sub').textContent = which === 'build' ? `${f.steps} steps in ${stages.length} stages · ${clock(f.seconds)}` : (f.note || '');
     $('stages-wrap').hidden = which !== 'build';
     for (const a of document.querySelectorAll('.seg a')) { if (a.dataset.film === which) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+    slidePill(document.querySelector('.seg'), (c) => c.hasAttribute('aria-current'));
     mark();
   };
   addEventListener('hashchange', show); show(); document.body.dataset.ready = '1';

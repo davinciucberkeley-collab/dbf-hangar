@@ -6,6 +6,7 @@ import { syncTree } from './ui/tree.js';
 import { refreshInspector } from './ui/inspector.js';
 import { initApplyBar, bindApplyBar } from './ui/applybar.js';
 import { toolsFor, defaultDesign } from './tools.js';
+import { slidePill } from './pill.js';
 
 const DATA = 'data/';
 const MODES = ['designs', 'compare', 'stress', 'bom', 'build', 'ledger'];
@@ -215,6 +216,7 @@ async function init() {
     setTimeout(() => Object.values(vps).forEach((v) => v.applyTheme()), 0);
   };
   $('modes').append(...TABS.map((m) => h('button', { 'data-mode': m, role: 'tab', 'aria-selected': 'false', onclick: () => setMode(m) }, LABELS[m])));
+  slidePill($('modes'), (b) => b.classList.contains('active'));
   $('compare-toggle').onclick = () => setMode(state.mode === 'compare' ? 'designs' : 'compare');
   $('view-bar').append(...[['iso', 'Iso'], ['front', 'Front'], ['top', 'Top'], ['side', 'Side']].map(([n, t]) => h('button', { type: 'button', 'data-testid': 'view-' + n, onclick: () => vps.main?.view(n) }, t)),
     h('button', { type: 'button', 'data-testid': 'view-fit', onclick: () => vps.main?.fitTo(highlightIds.size ? [...highlightIds] : [...(vps.main.ids || [])]) }, 'Fit'));

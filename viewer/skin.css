@@ -109,3 +109,8 @@ textarea.yaml { border-radius: 12px; }
 /* review T-231: the mode tabs scroll inside their pill instead of widening the page on narrow screens */
 #modes.seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
 #modes.seg button { flex: none; }
+/* sliding pill (pill.js): the marker carries the fill, the current tab only keeps its text colour */
+#modes.has-pill { position: relative; } #modes.has-pill > button { position: relative; z-index: 1; }
+#modes.has-pill > button.active { background: none; }
+.pill-ind { position: absolute; transform-origin: 0 50%; will-change: transform; border-radius: 15px; background: var(--accent); pointer-events: none; }
+@media (forced-colors: active) { .pill-ind { background: Highlight; } }

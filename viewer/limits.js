@@ -1,5 +1,6 @@
 // Hangar limits page: every claim of the selected design as one row, its margin to the limit drawn on a shared scale. Reads data/<design>.claims.json.
 import { toolsFor, icon, defaultDesign, limitRows, CAP } from './tools.js';
+import { slidePill } from './pill.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) n.setAttribute(k, v); n.append(...kids.flat().filter((k) => k != null && k !== false)); return n; };
@@ -35,6 +36,7 @@ async function init() {
     return el('li', { 'data-thin': r.margin < 0.05 ? '1' : '0', 'data-open': r.checked ? '0' : '1' }, el('span', { style: 'min-width:0;display:flex;align-items:center' }, label, tag), bar, el('span', { class: 'm' }, `${r.margin >= 0 ? '+' : ''}${(r.margin * 100).toFixed(1)} %`), el('span', { class: 'vl', title: vl }, vl));
   };
   chart.append(...rows.map(row));
+  slidePill(document.querySelector('.seg'), (c) => c.getAttribute('aria-pressed') === 'true');
   for (const b of document.querySelectorAll('.seg button')) b.onclick = () => {
     for (const o of document.querySelectorAll('.seg button')) o.setAttribute('aria-pressed', String(o === b));
     for (const li of chart.children) li.hidden = b.dataset.f === 'thin' ? li.dataset.thin !== '1' : b.dataset.f === 'open' ? li.dataset.open !== '1' : false;
