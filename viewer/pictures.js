@@ -27,7 +27,7 @@ async function init() {
     const b = el('button', { type: 'button', class: grid.children.length === 0 ? 'lead' : null, 'aria-label': `${p.title}. Open full screen.` }, el('img', { src: url(p), alt: '', loading: i < 4 ? 'eager' : 'lazy', width: 640, height: 360 }), el('span', {}, p.title));
     b.onclick = () => open(i); grid.append(b);
   });
-  for (const g of gallery.querySelectorAll('.pics')) { const rest = g.children.length - 1; if (rest > 4 && (rest - 4) % 4 === 2) { g.lastElementChild.classList.add('wide'); g.lastElementChild.previousElementSibling.classList.add('wide'); } }
+  for (const g of gallery.querySelectorAll('.pics')) { const rest = g.children.length - 1; const over = rest > 4 ? (rest - 4) % 4 : 0; if (over === 2) { g.lastElementChild.classList.add('wide'); g.lastElementChild.previousElementSibling.classList.add('wide'); } else if (over === 3) g.lastElementChild.classList.add('wide'); }
   const want = Number(new URLSearchParams(location.hash.slice(1)).get('p')); if (want >= 1 && want <= pics.length) open(want - 1);
   document.body.dataset.ready = '1';
 }

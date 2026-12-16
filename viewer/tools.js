@@ -14,7 +14,7 @@ export const TOOLS = [
   { id: 'limits', group: 'Prove', label: 'Limits', hint: 'Every claim against its limit', href: 'limits.html#d={d}', icon: 'M4 6h9M4 12h14M4 18h6M17 4v16' },
   { id: 'sims', group: 'Prove', label: 'Simulations', hint: 'Flight, landing, linkage', href: 'frame.html#sims', only: A, frame: EXPLORER + '#sims', icon: 'M4 19V5m0 14h16M7 15l4-5 3 3 5-7' },
   { id: 'proof', group: 'Prove', label: 'Proof chain', hint: 'Every claim and its source', href: 'frame.html#proof', only: A, frame: EXPLORER + '#proof', icon: 'M9 12l2 2 4-4M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z' },
-  { id: 'story', group: 'Prove', label: 'Decision story', hint: 'Why this design, 43 concepts', href: 'frame.html#decision', only: A, frame: EXPLORER + '#decision', icon: 'M5 4v16M5 5h11l-2 3.5 2 3.5H5' },
+  { id: 'story', group: 'Prove', label: 'Decision story', hint: 'Why this design', href: 'frame.html#decision', only: A, frame: EXPLORER + '#decision', icon: 'M5 4v16M5 5h11l-2 3.5 2 3.5H5' },
   { id: 'explorer', group: 'Tools', label: 'Explorer', hint: 'Concept A design record', href: 'frame.html#aircraft', only: A, frame: EXPLORER + '#aircraft', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm3.5 5.5l-2 5-5 2 2-5z' },
   { id: 'cae', group: 'Tools', label: 'OpenCAE Studio', hint: 'Stress program (desktop)', href: 'https://github.com/davinciucberkeley-collab/OpenCAEModel', external: true, icon: 'M4 18l5-9 4 6 3-4 4 7zM4 6h4M4 10h2' },
 ];

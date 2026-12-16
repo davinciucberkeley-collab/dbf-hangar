@@ -81,10 +81,10 @@ async function init() {
   $('pick-list').replaceChildren(...others.map((x) => el('a', { href: '#d=' + encodeURIComponent(x.id), 'aria-current': x.id === d.id ? 'true' : null }, (x.name || x.id).split(',')[0], el('small', {}, x.id))));
   addEventListener('hashchange', () => location.reload());
   // tool dock, grouped
-  const tools = toolsFor(d.id), dock = $('dock'); let group = '';
+  const tools = toolsFor(d.id), dock = $('dock'); let group = '', box = null;
   for (const t of tools) {
-    if (t.group !== group) { group = t.group; dock.append(el('span', { class: 'grp' }, group)); }
-    dock.append(el('a', { href: t.href, title: t.hint, 'data-testid': 'home-tool-' + t.id, target: t.external ? '_blank' : null, rel: t.external ? 'noopener' : null }, icon(t.icon), t.label, t.external ? el('span', { class: 'ext', 'aria-label': 'opens in a new tab' }, icon('M9 7h8v8M17 7L7 17', 12)) : null));
+    if (t.group !== group) { group = t.group; box = el('div', { class: 'group' }, el('span', { class: 'grp' }, group)); dock.append(box); }
+    box.append(el('a', { href: t.href, title: t.hint, 'data-testid': 'home-tool-' + t.id, target: t.external ? '_blank' : null, rel: t.external ? 'noopener' : null }, icon(t.icon), t.label, t.external ? el('span', { class: 'ext', 'aria-label': 'opens in a new tab' }, icon('M9 7h8v8M17 7L7 17', 12)) : null));
   }
   // facts: mass, parts, budget, then the claims closest to their limits
   const [mass, parts, bom, claims] = await Promise.all([d.mass && json(d.mass).catch(() => null), d.parts && json(d.parts).catch(() => null), d.bom && json(d.bom).catch(() => null), d.claims && json(d.claims).catch(() => null)]);
@@ -96,7 +96,7 @@ async function init() {
   if (bom?.total_usd > 0 && !(bom.unpriced || []).length) spec.append(cell('$' + num(bom.total_usd), bom.cap_usd ? `priced lines, cap $${num(bom.cap_usd)}` : 'priced lines'));
   const cl = claims?.claims || [], st = (c) => c.computed_status || c.status, failing = cl.filter((c) => st(c) === 'FAIL').length;
   const unchecked = cl.filter((c) => st(c) !== 'PASS' && st(c) !== 'FAIL').length;
-  if (cl.length) { const text = `${failing} of ${cl.length} claims failing` + (unchecked ? `, ${unchecked} to re-check` : ''); $('claims-n').textContent = text; $('claims').setAttribute('aria-label', text); $('claims').classList.toggle('bad', failing > 0); $('claims').classList.toggle('open', !failing && unchecked > 0); $('claims').href = 'limits.html#d=' + encodeURIComponent(d.id); $('claims').hidden = false; }
+  if (cl.length) { const text = `${failing} of ${cl.length} claims failing` + (unchecked ? `, ${unchecked} not confirmed` : ''); $('claims-n').textContent = text; $('claims').setAttribute('aria-label', text); $('claims').classList.toggle('bad', failing > 0); $('claims').classList.toggle('open', !failing && unchecked > 0); $('claims').href = 'limits.html#d=' + encodeURIComponent(d.id); $('claims').hidden = false; }
   const tight = tightest(cl), facts = $('facts'), viewer = `limits.html#d=${encodeURIComponent(d.id)}`;
   facts.append(...tight.map((c) => factCard(c, viewer)));
   if (tight.length) $('facts-h').hidden = false;

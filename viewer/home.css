@@ -40,7 +40,8 @@ h1.long { font-size: clamp(30px, 3.6vw, 52px); line-height: 1; letter-spacing: -
 .spec b { display: block; color: var(--ink); font-size: 20px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
 .dock { position: absolute; left: 28px; top: 28vh; display: flex; flex-direction: column; gap: 1px; padding: 6px; background: var(--chip); border-radius: 16px; box-shadow: var(--shadow); max-height: calc(72vh - 178px); overflow-y: auto; overscroll-behavior: contain; }
 .dock .grp { padding: 8px 10px 2px; color: var(--ink-3); font-size: 12px; font-weight: 700; }
-.dock .grp:first-child { padding-top: 4px; }
+.dock .group { display: flex; flex-direction: column; gap: 1px; break-inside: avoid; }
+.dock .group:first-child .grp { padding-top: 4px; }
 .dock a { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 14px 0 10px; border-radius: 10px; color: var(--ink-2); font-weight: 600; font-size: 13.5px; white-space: nowrap; transition: background .15s var(--ease), color .15s var(--ease); }
 .dock a:hover { background: var(--chip-2); color: var(--ink); }
 .dock a:active { background: var(--ink); color: var(--on-ink); }
@@ -61,12 +62,12 @@ h1.long { font-size: clamp(30px, 3.6vw, 52px); line-height: 1; letter-spacing: -
 .film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
 .film:hover img { transform: scale(1.04); }
 .film span { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 9px; border-radius: 15px; background: #ffffff; color: #101418; font-weight: 700; font-size: 13px; }
-@media (min-width: 721px) and (min-height: 621px) and (max-height: 1080px) { .dock { display: block; columns: 2; column-gap: 4px; overflow: visible; max-height: none; } .dock a, .dock .grp { break-inside: avoid; } .dock .grp { break-after: avoid; padding-top: 6px; } }
+@media (min-width: 721px) and (min-height: 621px) and (max-height: 1080px) { .dock { display: block; columns: 2; column-gap: 4px; overflow: visible; max-height: none; } .dock .grp { padding-top: 6px; } }
 @media (max-width: 1180px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fact:nth-child(n+4):not(.film) { display: none; } .film { display: none; } .spec { display: none; } }
 @media (max-width: 720px), (max-height: 620px) {
   body { overflow: auto; } #stage { position: relative; height: 58vh; min-height: 320px; } #stage canvas { position: absolute; }
-  header { position: absolute; left: 14px; right: 14px; top: 12px; } .ok span { display: none; } .ok { padding: 0 14px; }
-  main { position: static; padding: 0 14px 18px; } .title { left: 14px; top: 62px; max-width: 90vw; } .lede { display: none; }
+  header { position: absolute; left: 14px; right: 14px; top: 12px; } header { flex-wrap: wrap; row-gap: 8px; } .ok { font-size: 12.5px; }
+  main { position: static; padding: 0 14px 18px; } .title { left: 14px; top: 104px; max-width: 90vw; } .lede { display: none; }
   .spec { position: static; display: flex; flex-wrap: wrap; gap: 14px 22px; text-align: left; margin: 14px 2px; }
   .dock { position: static; max-height: none; } .limits { position: static; margin-top: 16px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fact:nth-child(n+4):not(.film) { display: block; } .film { display: block; grid-column: 1 / -1; aspect-ratio: 16 / 9; }

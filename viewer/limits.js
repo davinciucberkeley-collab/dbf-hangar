@@ -22,7 +22,7 @@ async function init() {
   if (!d.claims) { document.querySelector('.lim-bar').hidden = true; $('chart').hidden = true; return fail(`${name} records no claims.`); }
   let rows; try { rows = limitRows((await (await fetch('data/' + d.claims, { cache: 'no-cache' })).json()).claims); } catch (e) { return fail('Could not load the claims file.'); }
   const withM = rows.filter((r) => r.margin !== null), thin = withM.filter((r) => r.margin < 0.05), failing = rows.filter((r) => r.status === 'FAIL'), open = rows.filter((r) => !r.checked);
-  $('lim-sub').textContent = `${name} · ${rows.length} claims · ${failing.length} failing · ${thin.length} under 5 % · ${open.length} to re-check or run`;
+  $('lim-sub').textContent = `${name} · ${rows.length} claims · ${failing.length} failing · ${thin.length} under 5 % · ${open.length} not confirmed`;
   const viewer = `index.html#m=designs&d=${encodeURIComponent(d.id)}`, chart = $('chart');
   const row = (r) => {
     const tag = r.status && r.status !== 'PASS' ? el('span', { class: 'tag' }, WORD[r.status] || r.status.toLowerCase()) : null;
