@@ -28,52 +28,52 @@ if(ok){d.classList.add("try3d");setTimeout(function(){if(!d.classList.contains("
   <header class="head">
     <p class="label">DBF VTOL team</p>
     <!-- Claude designs, students build: CLAUDE.md (AM-008, 2026-11-19) -->
-    <h1 class="h">Designing a VTOL aircraft with AI agents</h1>
+    <h1 class="h">We are building a VTOL aircraft that AI agents designed</h1>
   </header>
   <figure class="body media bleed fb">
     <img src="assets/a-hero-iso.webp" alt="Render of the aircraft in isometric view: a flat wing with two upright fins and four motor arms crossing in the middle, a battery pack in the centre." width="1600" height="1000">
   </figure>
-  <p class="fine rv">Concept A, a scaled quad tailsitter. Designed by Claude, built by the students.</p>
+  <p class="fine rv">Concept A is a quad tailsitter with a 0.95 m wing. Claude did the design work and the four of us build it.</p>
 </section>
 
 <!-- 2 -->
 <!-- Source: T195_data/team_facts.md (Tristan's card, updated 2026-12-01): "one design format and CLI", Rehearsal 5, 1:10 Cessna 172, "0 failing checks in 51 min". Picture: screenshot of the public site taken 2026-12-09 (T195_data/shoot_hangar.js). Wording confirmed by Tristan (AM-226); facts unchanged in T-209. -->
 <section class="slide has-stat" id="s2" aria-label="Slide 2: Tristan: DBF Hangar" data-dur="9">
   <header class="head">
-    <p class="label">The team's tools · Tristan</p>
-    <h2 class="h">DBF Hangar: one design format, command line and viewer</h2>
+    <p class="label">Tristan</p>
+    <h2 class="h">Tristan's DBF Hangar keeps a whole design in one format</h2>
   </header>
   <figure class="body media shot">
     <img class="crop" src="img/hangar-site-dark.webp" alt="Cropped screenshot of the public DBF Hangar site: the Plane Studio viewer showing a 3-D 1:10 Cessna 172 model and its parts tree on the left." width="1600" height="900">
   </figure>
   <aside class="stat rv">
     <p class="n"><span data-count="51">51</span> <small>min</small></p>
-    <p class="k">Blank prompt to a 1:10 Cessna 172</p>
-    <p class="s">0 failing checks. Rehearsal 5, from his weekly card (updated 1 Dec).</p>
+    <p class="k">From a blank prompt to a 1:10 Cessna 172</p>
+    <p class="s">No failing checks. This was Rehearsal 5, as reported on his weekly card of 1 Dec.</p>
   </aside>
-  <p class="fine rv">The Hangar viewer, Cessna 172 design (public site, screenshot 2026-12-09, not the rehearsal run)</p>
+  <p class="fine rv">It comes with a command line and this viewer. The screenshot is the public site on 9 Dec with the Cessna design, not the rehearsal run.</p>
 </section>
 
 <!-- 3 -->
 <!-- Source: T195_data/team_facts.md (Vaibhav's card): "import a CAD file (STEP/STL/OBJ), fill one parameter sheet, then Run all"; full pipeline list; command line for agents. Picture: tools/opencae-studio/docs/images/bracket_von_mises.png (webp copy). Wording confirmed by Vaibhav (AM-226); facts unchanged in T-209. -->
 <section class="slide" id="s3" aria-label="Slide 3: Vaibhav: OpenCAE" data-dur="9">
   <header class="head">
-    <p class="label">The team's tools · Vaibhav</p>
-    <h2 class="h">OpenCAE: import a CAD file, fill one parameter sheet, press Run all</h2>
-    <p class="sub rv">Mass, propulsion, FEA, CFD, hover sim and requirement checks, with a command line for agents.</p>
+    <p class="label">Vaibhav</p>
+    <h2 class="h">Vaibhav's OpenCAE runs the analysis from a CAD file and one parameter sheet</h2>
+    <p class="sub rv">You import the CAD, fill in the sheet and press Run all. It covers mass, propulsion, FEA, CFD, a hover sim and requirement checks, and agents can drive it from the command line.</p>
   </header>
   <figure class="body media shot">
     <img src="img/opencae-bracket-von-mises.webp" alt="Screenshot of OpenCAE Studio: a 3-D L-bracket coloured by von Mises stress, a model tree on the left and a results panel on the right." width="1600" height="1000">
   </figure>
-  <p class="fine rv">Example case: OpenCAE Studio, von Mises stress on a bracket. Not the aircraft.</p>
+  <p class="fine rv">The picture is an example case in OpenCAE Studio, von Mises stress on a bracket. It is not our aircraft.</p>
 </section>
 
 <!-- 4 -->
 <!-- Source: T195_data/team_facts.md (James's card); role lines shortened from the Purpose column of the role table in docs/reference/agent-standard/agents-v0.2.md (lines 20-25); cheapest tier first: CLAUDE.md "Agent Standard" paragraph. No picture exists. Wording confirmed by James (AM-226); facts unchanged in T-209. -->
 <section class="slide" id="s4" aria-label="Slide 4: James: agent standards and weekly updates" data-dur="10">
   <header class="head">
-    <p class="label">The team's tools · James</p>
-    <h2 class="h">Agent standards: six fixed roles, cheapest model first</h2>
+    <p class="label">James</p>
+    <h2 class="h">Our agents work in six fixed roles, under the standard James refined</h2>
   </header>
   <dl class="body roles">
     <div class="rv"><dt>Builder</dt><dd>Executes one narrowly specified task.</dd></div>
@@ -83,41 +83,41 @@ if(ok){d.classList.add("try3d");setTimeout(function(){if(!d.classList.contains("
     <div class="rv"><dt>Reviewer</dt><dd>Runs the validators, then judges against named criteria.</dd></div>
     <div class="rv"><dt>Advisor</dt><dd>Says what to do instead when work misses the intent.</dd></div>
   </dl>
-  <p class="fine rv">James made the team's weekly updates page and refined the agent standards; a fresh test run used them.</p>
+  <p class="fine rv">The cheapest model that can do a job gets it first. A fresh test run used the standard. James also made our weekly updates page.</p>
 </section>
 
 <!-- 5 -->
 <section class="slide" id="s5" aria-label="Slide 5: Dillon: concept A tooling" data-dur="10">
   <header class="head">
-    <p class="label">The team's tools · Dillon</p>
-    <h2 class="h">Concept A tooling: every part, build step and claim can be opened</h2>
+    <p class="label">Dillon</p>
+    <h2 class="h">On Dillon's Concept A pages you can open any part, build step or claim</h2>
   </header>
   <div class="body shots">
-    <figure class="rv"><div class="frame"><img src="img/tool-explorer-3d-dark.webp" alt="Screenshot of the Explorer aircraft page: the 3-D model with a parts tree and mass figures." width="890" height="645"></div><figcaption><b>The Explorer</b><span>Click a part for its numbers, interfaces and claims.</span></figcaption></figure>
-    <figure class="rv"><div class="frame"><img src="img/tool-build-guide-dark.webp" alt="Screenshot of the build guide: a stage title, the clip of parts going together and the step card." width="700" height="470"></div><figcaption><b>The build guide</b><span>77 steps, each with parts, checks and a clip.</span></figcaption></figure>
-    <figure class="rv"><div class="frame"><img src="img/tool-proof-chain-dark.webp" alt="Screenshot of the proof chain page: 114 claims, 0 failing their limit, and how to read a claim card." width="960" height="500"></div><figcaption><b>The proof chain</b><span>Each claim traced to inputs and sources.</span></figcaption></figure>
+    <figure class="rv"><div class="frame"><img src="img/tool-explorer-3d-dark.webp" alt="Screenshot of the Explorer aircraft page: the 3-D model with a parts tree and mass figures." width="890" height="645"></div><figcaption><b>The Explorer</b><span>Click a part to see its numbers, what it connects to and which claims rest on it.</span></figcaption></figure>
+    <figure class="rv"><div class="frame"><img src="img/tool-build-guide-dark.webp" alt="Screenshot of the build guide: a stage title, the clip of parts going together and the step card." width="700" height="470"></div><figcaption><b>The build guide</b><span>77 steps. Each one lists its parts and checks and has a clip.</span></figcaption></figure>
+    <figure class="rv"><div class="frame"><img src="img/tool-proof-chain-dark.webp" alt="Screenshot of the proof chain page: 114 claims, 0 failing their limit, and how to read a claim card." width="960" height="500"></div><figcaption><b>The proof chain</b><span>Every claim links back to its inputs and where they came from.</span></figcaption></figure>
   </div>
 </section>
 
 <!-- 6 -->
 <section class="slide" id="s6" aria-label="Slide 6: how it flies" data-dur="12" data-shot="fly">
   <header class="head">
-    <p class="label">The aircraft · how it flies</p>
+    <p class="label">How it flies</p>
     <h2 class="h">It takes off on four motors, then pitches over and flies on its wing</h2>
   </header>
   <figure class="body media bleed fb">
     <ol class="phases" id="flyphases" aria-hidden="true"><li><b>1</b>Take-off on four motors</li><li><b>2</b>Pitch over</li><li><b>3</b>Cruise on the wing</li></ol>
     <video data-src="assets/a-how-it-flies.mp4" poster="assets/a-poster.webp" muted loop playsinline preload="none" aria-label="Animation of the aircraft taking off, transitioning to forward flight and landing"></video>
   </figure>
-  <p class="fine rv">Drawn from the CAD model. An illustration with hand-set timing, not a simulation result. It lands on its tail the same way.</p>
+  <p class="fine rv">We drew this from the CAD model and set the timing by hand, so it is not a simulation result. It lands on its tail the same way.</p>
 </section>
 
 <!-- 7 -->
 <!-- Four concepts sized to equal depth; weighted score A 71, B 67, D2 59, T 45: redesign/review/QP-1/BOARD.md:13-18 (KPI table), :80. K09-L cheapest workable build about $2,577: CLAUDE.md "History" paragraph (D-182, 2026-11-14). -->
 <section class="slide has-stat" id="s7" aria-label="Slide 7: how the concept was chosen" data-dur="10">
   <header class="head">
-    <p class="label">The aircraft · how it was chosen</p>
-    <h2 class="h">Four concepts were sized to the same depth. The tailsitter scored highest</h2>
+    <p class="label">How we chose it</p>
+    <h2 class="h">We sized four concepts to the same depth. The tailsitter scored highest</h2>
   </header>
   <div class="body rank" role="img" aria-label="Weighted score out of 100: A tailsitter 71, B quadplane 67, D2 kit 59, T tilt-tri 45">
     <p class="rank-h"><span>Concept</span><span>Weighted score, of 100</span></p>
@@ -128,36 +128,36 @@ if(ok){d.classList.add("try3d");setTimeout(function(){if(!d.classList.contains("
   </div>
   <aside class="stat rv">
     <p class="n">4 <small>to</small> 1</p>
-    <p class="k">Concepts compared, one chosen</p>
-    <p class="s">Scored on cost, risk, schedule, transport, mission, reuse and what the students learn.</p>
+    <p class="k">Four concepts in, one picked</p>
+    <p class="s">We scored them on cost, risk, schedule, transport, mission, reuse and what we learn by building it.</p>
   </aside>
-  <p class="fine rv">Decision of 2026-11-14. The earlier design, K09-L, was dropped on cost: about $2,577 against the $2,000 limit (estimate).</p>
+  <p class="fine rv">Decided on 14 Nov 2026. We dropped the earlier design, K09-L, because it came to about $2,577 against our $2,000 limit (estimate).</p>
 </section>
 
 <!-- 8 -->
 <!-- 77 steps, 137 parts, 0 blocked: CLAUDE.md ("3-D gates PASS on the D-279 CAD (2026-12-06: 77 steps, 137 parts, 0 blocked, 0 open wire ends)"). Stage clips re-rendered 2026-12-08 / 09 on the 0.95 m wing (file dates in assets/build/). -->
 <section class="slide has-stat" id="s8" aria-label="Slide 8: the build" data-dur="12">
   <header class="head">
-    <p class="label">The aircraft · the build</p>
-    <h2 class="h">The build is 77 steps, and every step was checked in 3-D</h2>
+    <p class="label">The build</p>
+    <h2 class="h">We checked each of the 77 build steps in 3&#8209;D for collisions</h2>
   </header>
   <figure class="body media bleed">
     <video id="buildvid" data-src="clips/stage-02.mp4" poster="img/stage-02.webp" muted playsinline preload="none" aria-label="Build film clip for the selected stage"></video>
   </figure>
   <aside class="stat rv">
     <p class="n"><span data-count="137">137</span></p>
-    <p class="k">Parts placed, 0 blocked steps</p>
+    <p class="k">Parts placed. No step is blocked</p>
     <div class="chips" role="group" aria-label="Build stage" id="stagechips"></div>
     <p class="s" id="stagecap" aria-live="polite">Stage 2: cage frame, motors, props</p>
   </aside>
-  <p class="fine rv">Ten stages; a short cut of the selected stage, moving parts only. <a href="https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation/build/a-build.mp4" target="_blank" rel="noopener">Whole film (28 MB, new tab)</a></p>
+  <p class="fine rv">There are ten stages. Pick one to see a short cut of it, moving parts only. <a href="https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation/build/a-build.mp4" target="_blank" rel="noopener">Whole film (28 MB, opens a new tab)</a></p>
 </section>
 
 <!-- 9 -->
 <section class="slide" id="s9" aria-label="Slide 9: inside" data-dur="20" data-shot="xray">
   <header class="head">
-    <p class="label">The aircraft · inside</p>
-    <h2 class="h">Wires run inside the tubes, and the linkages sit inside the wing</h2>
+    <p class="label">Inside</p>
+    <h2 class="h">The wires run inside the tubes and the linkages sit inside the wing</h2>
   </header>
   <figure class="body media bleed fb">
     <img id="insideimg" src="assets/a-cutaway-xray.webp" alt="Cutaway render of the aircraft" loading="lazy">
@@ -169,11 +169,11 @@ if(ok){d.classList.add("try3d");setTimeout(function(){if(!d.classList.contains("
 <!-- 114 claims, 0 fail at predicted mass 1.979 kg EST: CLAUDE.md (run_all 2026-12-09 after D-286). Margins: stall 17.95 vs 18 m/s (+0.28 %), cruise 203.4 vs 201.6 s (+0.88 %), cold-servo factor 1.544 vs 1.5 (+2.9 %), gain margin 2.13 vs 2.0 (2.12696 / 2 = +6.3 %; D286_sims/REPORT.md): CLAUDE.md status paragraph. 12 claims under 5 % margin: docs/audits/2026-12-08-sensitivity.md. Unmeasured: max lift (TP-11), FC pad bench test (TP-10b), motor weights (W-1). -->
 <section class="slide has-stat" id="s10" aria-label="Slide 10: checked before built" data-dur="11">
   <header class="head">
-    <p class="label">The aircraft · checked before it is built</p>
-    <h2 class="h">114 claims were checked against their limits. None fail, and four are close</h2>
+    <p class="label">Checked before we build</p>
+    <h2 class="h">We checked 114 claims against their limits. None fail, but stall speed passes by only 0.28 %</h2>
   </header>
   <div class="body rank thin" role="img" aria-label="Thinnest margins: stall speed plus 0.28 percent, cruise time plus 0.88 percent, cold servo torque plus 2.9 percent, control gain margin plus 6.3 percent">
-    <p class="rank-h"><span>Thinnest margins</span><span>Room to the limit</span></p>
+    <p class="rank-h"><span>Thinnest margins</span><span>Margin</span></p>
     <div class="row win rv"><span class="nm">Stall speed<small>17.95 against 18 m/s</small></span><span class="track"><i style="--v:3.5"></i></span><span class="val">+0.28 %</span></div>
     <div class="row rv"><span class="nm">Cruise time<small>203.4 against 201.6 s</small></span><span class="track"><i style="--v:11"></i></span><span class="val">+0.88 %</span></div>
     <div class="row rv"><span class="nm">Cold-servo torque<small>1.544 against 1.5</small></span><span class="track"><i style="--v:36.25"></i></span><span class="val">+2.9 %</span></div>
@@ -182,17 +182,17 @@ if(ok){d.classList.add("try3d");setTimeout(function(){if(!d.classList.contains("
   <aside class="stat rv">
     <p class="n"><span data-count="0">0</span> <small>of 114</small></p>
     <p class="k">Claims failing</p>
-    <p class="s">At the predicted mass, 1.979 kg (estimate). 12 claims have under 5 % room.</p>
+    <p class="s">At the predicted mass of 1.979 kg (estimate). 12 claims pass by less than 5 %.</p>
   </aside>
-  <p class="fine warn rv">Predictions, not measurements. Not measured yet: max lift, flight-controller pad test, motor weights.</p>
+  <p class="fine warn rv">These are predictions. We have not yet measured max lift, bench-tested the flight-controller pads or weighed the motors.</p>
 </section>
 
 <!-- 11 -->
 <!-- $1,982.94 total, margin $17.06, 11 unverified lines; one aircraft: spend 1,634.47, reserve 365.53: CLAUDE.md (D-285, bom_a.py); 58 data rows of BOM-A.csv -->
 <section class="slide has-stat" id="s11" aria-label="Slide 11: budget" data-dur="9">
   <header class="head">
-    <p class="label">The aircraft · budget</p>
-    <h2 class="h">Everything, bought new, fits the $2,000 limit with $17 to spare</h2>
+    <p class="label">Budget</p>
+    <h2 class="h">Buying everything new comes to $1,982.94, which leaves $17 of our $2,000</h2>
   </header>
   <div class="body bars">
     <div class="rv"><div class="bar-l"><span>Whole bill of materials</span><span class="num">$1,982.94 of $2,000</span></div><div class="bar" role="img" aria-label="Bill of materials 1,982.94 dollars of a 2,000 dollar limit"><i class="a" style="--v:99.147"></i></div></div>
@@ -201,37 +201,37 @@ if(ok){d.classList.add("try3d");setTimeout(function(){if(!d.classList.contains("
   <aside class="stat rv">
     <p class="n">$<span data-count="1982.94" data-dec="2">1,982.94</span></p>
     <p class="k">Of the $2,000 limit</p>
-    <p class="s">Two airframes do not fit.</p>
+    <p class="s">A second airframe does not fit.</p>
   </aside>
-  <p class="fine rv">11 of 58 lines are unverified local-purchase allowances. Nothing is ordered yet.</p>
+  <p class="fine rv">11 of the 58 lines are allowances for local purchases that we have not verified. We have not ordered anything yet.</p>
 </section>
 
 <!-- 12 -->
 <section class="slide" id="s12" aria-label="Slide 12: what is next" data-dur="9">
   <header class="head">
-    <p class="label">What is next</p>
-    <h2 class="h">Next: order, build, decide, fly</h2>
+    <p class="label">Next</p>
+    <h2 class="h">Nothing is ordered or built yet. It has to fly by the end of April</h2>
   </header>
   <div class="body tl-wrap">
     <ol class="tl">
       <!-- Order 1 $925.73 ON HOLD (AM-140): CLAUDE.md -->
-      <li class="rv"><span class="d">Now</span><span class="t">Order 1 on hold</span><span class="n">$925.73, held by the team</span></li>
+      <li class="rv"><span class="d">Now</span><span class="t">Order 1 on hold</span><span class="n">$925.73. We are holding it for now</span></li>
       <!-- no fabrication before Jacobs reopens (AM-037): CLAUDE.md -->
-      <li class="rv"><span class="d">Spring 2027</span><span class="t">Makerspace reopens</span><span class="n">Reopening date not published; bench work starts then</span></li>
+      <li class="rv"><span class="d">Spring 2027</span><span class="t">Makerspace reopens</span><span class="n">No date published yet. Bench work starts then</span></li>
       <!-- go/no-go Fri 2027-01-29 (D-248): CLAUDE.md -->
-      <li class="rv"><span class="d">2027-01-29</span><span class="t">Go / no-go</span><span class="n">One decision date</span></li>
+      <li class="rv"><span class="d">29 Jan 2027</span><span class="t">Go / no-go</span><span class="n">One decision date</span></li>
       <!-- built and flight-tested by end of April 2027: CLAUDE.md hard constraints -->
-      <li class="now rv"><span class="d">End of April 2027</span><span class="t">Built and flown</span><span class="n">The hard deadline</span></li>
+      <li class="now rv"><span class="d">End of April 2027</span><span class="t">Built and flown</span><span class="n">Our hard deadline</span></li>
     </ol>
   </div>
-  <p class="fine rv">No fabrication until the makerspace reopens.</p>
+  <p class="fine rv">We cannot make parts until the makerspace reopens.</p>
 </section>
 
 <!-- 13 -->
 <section class="slide end" id="s13" aria-label="Slide 13: close" data-dur="8" data-shot="lines">
   <div class="endcard">
-    <h2 class="h">Designed by agents. Built by students.</h2>
-    <p class="credit rv">Tristan: DBF Hangar. Vaibhav: OpenCAE. James: agent standards and weekly updates. Dillon: concept A.</p>
+    <h2 class="h">Claude did the design. We build it and fly it by the end of April 2027</h2>
+    <p class="credit rv">Tristan made DBF Hangar and Vaibhav made OpenCAE. James refined the agent standard and made the weekly updates page. Dillon ran Concept A.</p>
     <p class="label rv">DBF VTOL team</p>
   </div>
 </section>
