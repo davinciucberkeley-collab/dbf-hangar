@@ -104,4 +104,5 @@ async function init() {
   if (film && POSTER[d.id]) facts.append(el('a', { class: 'film', href: film.href, 'data-testid': 'home-film' }, el('img', { src: POSTER[d.id], alt: 'Build film: the aircraft part-way through assembly', width: 480, height: 270 }), el('span', {}, icon(film.icon, 16), 'Build film')));
   document.body.dataset.ready = '1';
 }
-if (typeof document !== 'undefined') init();
+// The page ships with placeholder words ("Hangar", "Design"); home.css keeps them unseen until `filled` is set, so nobody sees them flash by.
+if (typeof document !== 'undefined') init().finally(() => document.body.classList.add('filled'));
