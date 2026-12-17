@@ -29,7 +29,6 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); f
 
 /* headline: one sentence, top left; words light up one after another when the slide is on screen */
 .label { font-family: var(--font-mono); font-size: clamp(.8rem, .82vw, 1.15rem); letter-spacing: .09em; text-transform: uppercase; color: var(--fg-3); margin: 0 0 1.3vh; }
-.label::before { content: ""; display: inline-block; width: .55em; height: .55em; background: var(--fg-3); margin-right: .8em; vertical-align: .08em; }
 .h { margin: 0; font-weight: 600; letter-spacing: -0.012em; line-height: 1.14; font-size: clamp(1.5rem, 2.75vw, 4.2rem); max-width: 27ch; text-wrap: balance; }
 .h .w { color: var(--unlit); transition: color .45s ease; transition-delay: calc(var(--i) * 85ms + 150ms); }
 .on .h .w { color: var(--fg); }
