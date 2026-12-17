@@ -43,4 +43,4 @@ async function init() {
   };
   document.body.dataset.ready = '1';
 }
-if (typeof document !== 'undefined') init();
+if (typeof document !== 'undefined') init().finally(() => document.body.classList.add('filled'));   // film.css keeps the unfilled page unseen until now

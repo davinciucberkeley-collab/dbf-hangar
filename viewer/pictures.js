@@ -31,4 +31,4 @@ async function init() {
   const want = Number(new URLSearchParams(location.hash.slice(1)).get('p')); if (want >= 1 && want <= pics.length) open(want - 1);
   document.body.dataset.ready = '1';
 }
-if (typeof document !== 'undefined') init();
+if (typeof document !== 'undefined') init().finally(() => document.body.classList.add('filled'));   // film.css keeps the unfilled page unseen until now
