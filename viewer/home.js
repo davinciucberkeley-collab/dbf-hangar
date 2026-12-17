@@ -82,6 +82,7 @@ async function init() {
   addEventListener('hashchange', () => location.reload());
   // tool dock, grouped
   const tools = toolsFor(d.id), dock = $('dock'); let group = '', box = null;
+  dock.replaceChildren();   // home-first.js may have put the last-seen copy here
   for (const t of tools) {
     if (t.group !== group) { group = t.group; box = el('div', { class: 'group' }, el('span', { class: 'grp' }, group)); dock.append(box); }
     box.append(el('a', { href: t.href, title: t.hint, 'data-testid': 'home-tool-' + t.id, target: t.external ? '_blank' : null, rel: t.external ? 'noopener' : null }, icon(t.icon), t.label, t.external ? el('span', { class: 'ext', 'aria-label': 'opens in a new tab' }, icon('M9 7h8v8M17 7L7 17', 12)) : null));
@@ -89,6 +90,7 @@ async function init() {
   // facts: mass, parts, budget, then the claims closest to their limits
   const [mass, parts, bom, claims] = await Promise.all([d.mass && json(d.mass).catch(() => null), d.parts && json(d.parts).catch(() => null), d.bom && json(d.bom).catch(() => null), d.claims && json(d.claims).catch(() => null)]);
   const spec = $('spec'), cell = (v, l) => el('span', {}, el('b', {}, v), l);
+  spec.replaceChildren(); $('facts').replaceChildren();   // the last-seen copy stays up until the fresh numbers are in hand, then is swapped in one step
   const pred = claims?.claims.find((c) => /MASS-PRED$/.test(c.id) && typeof c.value === 'number');
   if (pred) spec.append(cell(num(pred.value * (pred.unit === 'kg' ? 1000 : 1)) + ' g', 'predicted take-off' + ((pred.computed_status || pred.status) === 'PASS' ? '' : ', to re-check')));
   if (mass?.mass_g) spec.append(cell(num(mass.mass_g) + ' g', 'modelled parts'));
@@ -103,6 +105,13 @@ async function init() {
   const film = tools.find((t) => t.id === 'film');
   if (film && POSTER[d.id]) facts.append(el('a', { class: 'film', href: film.href, 'data-testid': 'home-film' }, el('img', { src: POSTER[d.id], alt: 'Build film: the aircraft part-way through assembly', width: 480, height: 270 }), el('span', {}, icon(film.icon, 16), 'Build film')));
   document.body.dataset.ready = '1';
+  // keep what was drawn, so home-first.js can show it at once the next time this page opens in this tab
+  try {
+    const html = {}, attrs = {};
+    for (const id of ['name', 'lede', 'pick-name', 'pick-list', 'dock', 'spec', 'claims', 'facts']) html[id] = $(id).innerHTML;
+    for (const id of ['name', 'claims', 'facts-h']) attrs[id] = { cls: $(id).className, hidden: $(id).hidden, href: $(id).getAttribute('href') };
+    sessionStorage.setItem('hangar-home:' + (want || ''), JSON.stringify({ v: 1, title: document.title, html, attrs }));
+  } catch { /* storage full or blocked: the page still works, it just fills from the files each time */ }
 }
 // The page ships with placeholder words ("Hangar", "Design"); home.css keeps them unseen until `filled` is set, so nobody sees them flash by.
 if (typeof document !== 'undefined') await init().finally(() => document.body.classList.add('filled'));
