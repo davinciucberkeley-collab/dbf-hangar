@@ -194,3 +194,16 @@ def test_home_has_an_exploded_view_slider():
 def test_proof_chain_bar_sits_below_the_hangar_bar():
     css = (VIEWER / "xp" / "xp.css").read_text(encoding="utf-8")
     assert "html.in-hangar #proofapp { margin-top:" in css   # its Guide / Requirements / Overview switch was hidden behind the hangar bar
+
+
+def test_opencae_has_a_place_in_the_hangar_that_claims_nothing():
+    page = (VIEWER / "cae.html").read_text(encoding="utf-8")
+    assert "Not in the hangar yet" in page and 'data-testid="cae-slot"' in page and "home-page" not in page
+    assert "init().finally(() => document.body.classList.add('filled'))" in (VIEWER / "cae.js").read_text(encoding="utf-8")
+    tools = _run("m.TOOLS.map((t) => [t.id, t.href, !!t.external])")
+    assert ["stress", "cae.html#d={d}", False] in tools
+
+
+def test_home_model_goes_back_and_turns_again_when_left_alone():
+    home = (VIEWER / "home.js").read_text(encoding="utf-8")
+    assert "const IDLE_MS = 5000" in home and "controls.addEventListener('end'" in home and "controls.autoRotate = !still" in home
