@@ -105,3 +105,12 @@ def test_pill_frames_start_on_the_old_tab_stretch_midway_and_end_in_place():
     assert left[0] == "translateX(200px) scale(0.5, 1)" and left[2] == "translateX(0px) scale(1, 1)"
     # midway: left edge half way (100), right edge 78 % of the way (217), so 117 wide against 50 at the end, and 8 % flatter
     assert right[1] == "translateX(-100px) scale(2.34, 0.92)" and left[1].endswith(", 0.92)")
+
+
+def test_home_page_keeps_its_placeholder_words_unseen_until_it_is_filled_in():
+    css = (VIEWER / "home.css").read_text(encoding="utf-8")
+    assert ".home-page:not(.filled) main" in css and "(scripting: enabled)" in css
+    assert '<body class="home-page">' in (VIEWER / "home.html").read_text(encoding="utf-8")
+    assert "init().finally(() => document.body.classList.add('filled'))" in (VIEWER / "home.js").read_text(encoding="utf-8")
+    for other in ("film.html", "limits.html", "pictures.html"):   # they load home.css too and must not be hidden by it
+        assert "home-page" not in (VIEWER / other).read_text(encoding="utf-8")
