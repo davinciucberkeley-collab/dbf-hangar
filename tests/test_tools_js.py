@@ -206,4 +206,4 @@ def test_opencae_has_a_place_in_the_hangar_that_claims_nothing():
 
 def test_home_model_goes_back_and_turns_again_when_left_alone():
     home = (VIEWER / "home.js").read_text(encoding="utf-8")
-    assert "const IDLE_MS = 5000" in home and "controls.addEventListener('end'" in home and "controls.autoRotate = !still" in home
+    assert "const IDLE_MS = 5000" in home and "controls.addEventListener('end'" in home and "controls.autoRotate = !still" in home and "ease(k)" in home
