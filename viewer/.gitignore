@@ -1,1 +1,3 @@
 data/
+# the copied proof chain keeps its own data files; these are sources, not build output
+!xp/proofs/data/
