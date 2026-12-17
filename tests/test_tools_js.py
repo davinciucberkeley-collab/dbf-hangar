@@ -128,3 +128,14 @@ def test_every_hangar_page_applies_the_saved_theme_before_its_stylesheets():
     assert "localStorage.getItem('plane-theme')" in (VIEWER / "theme.js").read_text(encoding="utf-8")
     xp = (VIEWER / "xp" / "index.html").read_text(encoding="utf-8")
     assert xp.index("localStorage.getItem('plane-theme')") < xp.index('rel="stylesheet"')
+
+
+def test_page_changes_hold_the_old_page_and_cross_fade():
+    for name in ("home", "limits", "film", "pictures"):
+        page = (VIEWER / f"{name}.html").read_text(encoding="utf-8")
+        tag = f'<script type="module" blocking="render" src="{name}.js"></script>'
+        assert tag in page and page.index(tag) < page.index("</head>"), name
+    for css in ("home.css", "skin.css", "reel/reel.css", "xp/xp.css"):
+        assert "@view-transition { navigation: auto; }" in (VIEWER / css).read_text(encoding="utf-8"), css
+    for css in ("home.css", "film.css"):   # a fade-in of the page body would put the empty frame back
+        assert "transition: opacity" not in (VIEWER / css).read_text(encoding="utf-8").split("until")[-1], css
