@@ -188,7 +188,7 @@ def test_home_has_an_exploded_view_slider():
     page = (VIEWER / "home.html").read_text(encoding="utf-8")
     home = (VIEWER / "home.js").read_text(encoding="utf-8")
     assert 'id="explode" type="range"' in page and "<span>Assembled</span>" in page and "<span>Exploded</span>" in page
-    assert "$('explode').oninput" in home and "addScaledVector(p.out, x * 0.42)" in home
+    assert "$('explode').oninput" in home and "addScaledVector(p.out, x * 0.8)" in home
 
 
 def test_proof_chain_bar_sits_below_the_hangar_bar():
