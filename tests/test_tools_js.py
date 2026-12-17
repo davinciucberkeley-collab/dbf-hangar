@@ -162,11 +162,23 @@ def test_home_shows_its_last_seen_content_at_once():
     assert "sessionStorage.getItem('hangar-home:' + want)" in first and "classList.add('filled')" in first
     assert "sessionStorage.setItem('hangar-home:' + (want || '')" in home
     # the saved copy is replaced, never added to; the cards are cleared only once the fresh numbers are in hand
-    assert "dock.replaceChildren()" in home
-    assert home.index("await Promise.all") < home.index("spec.replaceChildren(); $('facts').replaceChildren()")
+    assert "dock.replaceChildren(...inside.map(" in home and "{ v: 2, title" in home and "snap.v !== 2" in first   # a copy saved by the earlier layout is not put back
+    assert home.index("await Promise.all") < home.index("facts.replaceChildren();   // the last-seen copy")
 
 
 def test_copied_page_does_not_wait_for_the_web_fonts():
     xp = (VIEWER / "xp" / "index.html").read_text(encoding="utf-8")
     line = next(l for l in xp.splitlines() if "fonts.googleapis.com/css2" in l)
     assert 'media="print" onload="this.media=\'all\'"' in line   # as a blocking stylesheet it held each page change by about 0.2 s
+
+
+def test_home_is_design_e_and_only_two_links_leave_the_hangar():
+    page = (VIEWER / "home.html").read_text(encoding="utf-8")
+    home = (VIEWER / "home.js").read_text(encoding="utf-8")
+    css = (VIEWER / "home.css").read_text(encoding="utf-8")
+    assert 'id="out"' in page and 'id="go"' in page and 'id="dock"' in page and 'id="facts"' in page
+    assert "tools.filter((t) => t.external)" in home and "inside = tools.filter((t) => !t.external)" in home
+    assert "--mark: #ff2d8a" in css and "Instrument Serif" in css and "IBM Plex Mono" in css
+    for name in ("home.html", "film.html", "limits.html", "pictures.html", "index.html"):   # every page loads the same typefaces
+        assert "@fontsource-variable/archivo/index.css" in (VIEWER / name).read_text(encoding="utf-8")
+    assert "#ff2d8a" in (VIEWER / "skin.css").read_text(encoding="utf-8") and "#ff2d8a" in (VIEWER / "xp" / "xp.css").read_text(encoding="utf-8")
