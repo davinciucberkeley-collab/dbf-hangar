@@ -120,15 +120,17 @@ async function init() {
   const [mass, parts, bom, claims] = await Promise.all([d.mass && json(d.mass).catch(() => null), d.parts && json(d.parts).catch(() => null), d.bom && json(d.bom).catch(() => null), d.claims && json(d.claims).catch(() => null)]);
   const facts = $('facts'), to = (id) => inside.find((t) => t.id === id)?.href;
   facts.replaceChildren();   // the last-seen copy stays up until the fresh numbers are in hand, then is swapped in one step
+  // the claims file lists only the claims tied to parts, so the count is of those, not of every claim in the proof chain
   const cl = claims?.claims || [], st = (c) => c.computed_status || c.status, failing = cl.filter((c) => st(c) === 'FAIL').length;
   const unchecked = cl.filter((c) => st(c) !== 'PASS' && st(c) !== 'FAIL').length;
-  if (cl.length) { const text = `${failing} of ${cl.length} claims failing` + (unchecked ? `, ${unchecked} not confirmed` : ''); $('claims-n').textContent = text; $('claims').setAttribute('aria-label', text); $('claims').classList.toggle('bad', failing > 0); $('claims').classList.toggle('open', !failing && unchecked > 0); $('claims').href = to('limits'); $('claims').hidden = false; }
-  if (cl.length) facts.append(figure('Claims failing', String(failing), `of ${cl.length}` + (unchecked ? `, ${unchecked} not confirmed` : ''), to('limits')));
+  if (cl.length) { const text = `${failing} of ${cl.length} part claims failing` + (unchecked ? `, ${unchecked} not confirmed` : ''); $('claims-n').textContent = text; $('claims').setAttribute('aria-label', text); $('claims').classList.toggle('bad', failing > 0); $('claims').classList.toggle('open', !failing && unchecked > 0); $('claims').href = to('limits'); $('claims').hidden = false; }
+  if (cl.length) facts.append(figure('Part claims failing', String(failing), `of ${cl.length}` + (unchecked ? `, ${unchecked} not confirmed` : ''), to('limits')));
   facts.append(...tightest(cl, 3).map((c, i) => factCard(c, to('limits'), i === 2)));
   const pred = cl.find((c) => /MASS-PRED$/.test(c.id) && typeof c.value === 'number');
   if (pred) facts.append(figure('Predicted mass', num(pred.value * (pred.unit === 'kg' ? 1000 : 1)), 'g' + (st(pred) === 'PASS' ? '' : ', to re-check'), to('model')));
   else if (mass?.mass_g) facts.append(figure('Modelled parts', num(mass.mass_g), 'g', to('model')));
-  if (bom?.total_usd > 0 && !(bom.unpriced || []).length) facts.append(figure('Budget', '$' + num(bom.total_usd), bom.cap_usd ? `of $${num(bom.cap_usd)}` : 'priced lines', to('bom')));
+  // the hangar's total is the priced lines only: no tax, shipping or reserve, so it is not the whole budget
+  if (bom?.total_usd > 0 && !(bom.unpriced || []).length) facts.append(figure('Goods, before tax', '$' + num(bom.total_usd), bom.cap_usd ? `of $${num(bom.cap_usd)}` : 'priced lines', to('bom')));
   else if (parts?.parts) facts.append(figure('Parts', num(parts.parts.length), '', to('model')));
   document.body.dataset.ready = '1';
   // keep what was drawn, so home-first.js can show it at once the next time this page opens in this tab

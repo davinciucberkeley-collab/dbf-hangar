@@ -51,7 +51,7 @@ export function refreshInspector() {
   const pend = vp.pending().find((x) => x.id === id), lock = vp.state().explode?.t > 0;
   box.append(h('dl', {},
     h('dt', {}, 'type'), h('dd', {}, p.type ?? '-'),
-    h('dt', {}, 'mass'), h('dd', {}, m ? `${fmt(m.mass_g, 1)} g` : '-'),
+    h('dt', { title: 'Sum of the drawn parts, with no allowance for glue, paint or build overrun' }, 'parts mass'), h('dd', {}, m ? `${fmt(m.mass_g, 1)} g` : '-'),
     h('dt', {}, 'position (mm)'), h('dd', {}, p.position_mm.map((v) => fmt(v, 1)).join(', ')),
     h('dt', {}, 'parent'), h('dd', {}, parent),
     h('dt', {}, 'attachment'), h('dd', {}, p.attachment ?? '-'),

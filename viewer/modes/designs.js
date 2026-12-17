@@ -38,7 +38,7 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
   box.append(h('div', { class: 'summary' },
     h('span', { class: 'badge ' + (d.accepted ? 'accepted' : 'rejected') }, d.accepted ? 'accepted' : 'rejected'),
     h('span', { class: 'pills' }, TIERS.map((t) => h('span', { class: 'pill ' + (d.tiers?.[t] ?? 'NONE') }, 'T' + t)))),
-    h('div', { class: 'kv' }, h('span', {}, h('b', {}, 'mass '), `${fmt(d.mass_g, 0)} g`),
+    h('div', { class: 'kv' }, h('span', {}, h('b', { title: 'Sum of the drawn parts, with no allowance for glue, paint or build overrun' }, 'parts mass '), `${fmt(d.mass_g, 0)} g`),
       h('span', {}, h('b', {}, 'cg '), (d.cg_mm || []).map((v) => fmt(v, 0)).join(', ') + ' mm')));
   let sc;
   try { sc = await getJSON(d.scorecard); } catch (e) { box.append(h('div', { class: 'errbox' }, 'Scorecard unavailable: ' + e.message)); return; }
