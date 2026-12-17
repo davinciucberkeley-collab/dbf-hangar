@@ -46,6 +46,7 @@ function stage(host, file) {
   scene.add(new THREE.HemisphereLight(0xffffff, 0x4a5260, 0.35));
   const key = new THREE.DirectionalLight(0xfff6ea, 1.7); key.position.set(-2, 4, 3); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0004; scene.add(key);
   const floorMat = new THREE.ShadowMaterial({ opacity: 0.3 }), floor = new THREE.Mesh(new THREE.CircleGeometry(40, 64), floorMat); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const parts = []; let pending = 0, explode = () => {};
   const camera = new THREE.PerspectiveCamera(26, 1, 0.01, 500), controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.autoRotateSpeed = 0.6;
   controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -61,10 +62,17 @@ function stage(host, file) {
     key.position.set(-2 * r * 2, 4 * r * 2, 3 * r * 2); const sc = key.shadow.camera; sc.left = sc.bottom = -r * 2.4; sc.right = sc.top = r * 2.4; sc.far = r * 30; sc.updateProjectionMatrix();
     controls.target.set(0, s.y / 2 + r * 0.25, 0); camera.near = r / 50; camera.far = r * 100; camera.updateProjectionMatrix();
     camera.position.set(d * Math.cos(elv) * Math.sin(az), controls.target.y + d * Math.sin(elv), d * Math.cos(elv) * Math.cos(az));
-    host.dataset.ready = '1';
+    // exploded view: every part moves straight out from the middle of the aircraft; the camera backs off so the parts stay in the picture
+    m.updateMatrixWorld(true); const mid = controls.target.clone(), d0 = d;
+    m.traverse((o) => { if (o.isMesh) parts.push({ o, w0: o.getWorldPosition(new THREE.Vector3()), out: new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).sub(mid) }); });
+    explode = (x) => {
+      for (const p of parts) { const w = p.w0.clone().addScaledVector(p.out, x); p.o.parent.worldToLocal(w); p.o.position.copy(w); }
+      camera.position.sub(mid).setLength(d0 * (1 + 0.85 * x)).add(mid);
+    };
+    explode(pending); host.dataset.ready = '1';
   }, undefined, () => { host.dataset.ready = 'error'; $('stage-msg').hidden = false; });
   renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
-  return { theme };
+  return { theme, explode: (x) => { pending = x; explode(x); } };
 }
 
 async function init() {
@@ -83,6 +91,7 @@ async function init() {
   const s3d = stage($('stage'), HERO[d.id] || 'data/' + d.glb);
   $('theme-toggle').onclick = () => { const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), next = cur === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; try { localStorage.setItem('plane-theme', next); } catch { /* ignore */ } s3d.theme(); };
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => s3d.theme());
+  $('explode').value = 0; $('explode').oninput = (e) => s3d.explode(e.target.value / 100);
   // design picker: the other designs that load
   const others = designs.filter((x) => !x.error && !x.archived);
   $('pick-list').replaceChildren(...others.map((x) => el('a', { href: '#d=' + encodeURIComponent(x.id), 'aria-current': x.id === d.id ? 'true' : null }, (x.name || x.id).split(',')[0], el('small', {}, x.id))));

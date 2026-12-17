@@ -61,6 +61,13 @@ main a, main nav { pointer-events: auto; }
 .dock .n { font: 400 11px var(--mono); letter-spacing: .08em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .dock a:hover { border-color: var(--mark); } .dock a:hover .n { color: var(--mark); }
 .dock a:active { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+/* exploded view: one slider under the aircraft */
+.explode { position: absolute; left: 50%; bottom: 152px; transform: translateX(-46%); width: min(30vw, 440px); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; pointer-events: auto; color: var(--ink-2); font: 400 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.explode input { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 0; background: none; cursor: pointer; }
+.explode input::-webkit-slider-runnable-track { height: 2px; background: var(--ink-3); }
+.explode input::-moz-range-track { height: 2px; background: var(--ink-3); }
+.explode input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -8px; border: 0; border-radius: 50%; background: var(--mark); }
+.explode input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--mark); }
 /* figures row: claims, the ones closest to their limits, mass, budget */
 .limits { position: absolute; left: 54px; right: 54px; bottom: 30px; }
 .facts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid var(--ink); }
@@ -77,12 +84,13 @@ a.fact:hover .l span { color: var(--ink); }
 .g-tick { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--mark); }
 @media (max-width: 1699px) { .fact.more { display: none; } }
 @media (max-width: 1180px) { .out { display: none; } .out + .ok { margin-left: auto; } }
+@media (max-height: 700px) { .explode { bottom: 136px; } }
 @media (max-width: 720px), (max-height: 560px) {
   body { overflow: auto; } #stage { position: relative; height: 46vh; min-height: 280px; margin-top: 56px; } #stage canvas { position: absolute; }
   header { position: absolute; left: 16px; right: 16px; top: 14px; flex-wrap: wrap; row-gap: 8px; } .brand { margin-right: auto; } .ok, .out + .ok { margin-left: 0; order: 9; font-size: 10.5px; } body.home-page::before, body.film-page::before { display: none; }
   main { position: static; padding: 0 16px 24px; } .lead { position: static; max-width: none; } .lede { margin-top: 18px; } .go { margin-top: 20px; }
   .dock { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 28px; gap: 7px; } .dock a { height: 40px; font-size: 15px; }
-  .limits { position: static; margin-top: 30px; }
+  .limits { position: static; margin-top: 30px; } .explode { position: static; transform: none; width: auto; margin: 4px 0 26px; }
   .facts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0; } .fact, .fact + .fact { padding: 12px 12px 14px 0; border-left: 0; border-top: 1px solid var(--line); } .fact.more { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
