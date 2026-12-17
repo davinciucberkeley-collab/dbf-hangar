@@ -164,3 +164,9 @@ def test_home_shows_its_last_seen_content_at_once():
     # the saved copy is replaced, never added to; the cards are cleared only once the fresh numbers are in hand
     assert "dock.replaceChildren()" in home
     assert home.index("await Promise.all") < home.index("spec.replaceChildren(); $('facts').replaceChildren()")
+
+
+def test_copied_page_does_not_wait_for_the_web_fonts():
+    xp = (VIEWER / "xp" / "index.html").read_text(encoding="utf-8")
+    line = next(l for l in xp.splitlines() if "fonts.googleapis.com/css2" in l)
+    assert 'media="print" onload="this.media=\'all\'"' in line   # as a blocking stylesheet it held each page change by about 0.2 s
