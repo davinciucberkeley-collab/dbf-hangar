@@ -208,5 +208,5 @@ html:not(.has3d) #insidechips { display: none; }
 .chip, .nav button { border-radius: 999px; }
 /* page changes inside the hangar cross-fade (browsers with cross-document view transitions): the page you leave stays on screen and fades into the next one, so no empty frame shows in between */
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .12s; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }

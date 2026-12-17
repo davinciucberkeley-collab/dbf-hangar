@@ -83,5 +83,5 @@ h1.long { font-size: clamp(30px, 3.6vw, 52px); line-height: 1; letter-spacing: -
 /* no fade-in: with the render-blocking page program the first frame drawn is already the filled page, and a fade would put an empty frame back */
 /* page changes inside the hangar cross-fade (browsers with cross-document view transitions): the page you leave stays on screen and fades into the next one, so no empty frame shows in between */
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .12s; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
