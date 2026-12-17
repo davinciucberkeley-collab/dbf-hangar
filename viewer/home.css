@@ -79,5 +79,8 @@ h1.long { font-size: clamp(30px, 3.6vw, 52px); line-height: 1; letter-spacing: -
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 /* until home.js has filled the page in, its placeholder words stay unseen (they used to flash by on every visit); with scripts off they show */
 @media (scripting: enabled) { .home-page:not(.filled) main, .home-page:not(.filled) header .pick { opacity: 0; } }
-.home-page main, .home-page header .pick { transition: opacity .18s var(--ease); }
-@media (prefers-reduced-motion: reduce) { .home-page main, .home-page header .pick { transition: none; } }
+/* no fade-in: with the render-blocking page program the first frame drawn is already the filled page, and a fade would put an empty frame back */
+/* page changes inside the hangar cross-fade (browsers with cross-document view transitions): the page you leave stays on screen and fades into the next one, so no empty frame shows in between */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }

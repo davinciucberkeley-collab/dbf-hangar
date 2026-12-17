@@ -15,6 +15,8 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
 } }
 </script>
+<!-- in the head and render-blocking: the browser keeps the page you came from on screen until this page is filled in, so no empty page shows in between -->
+<script type="module" blocking="render" src="home.js"></script>
 </head>
 <body class="home-page">
 <a class="skip" href="#dock">Skip to the tools</a>
@@ -43,6 +45,5 @@
     <div id="facts" class="facts"></div>
   </section>
 </main>
-<script type="module" src="home.js"></script>
 </body>
 </html>

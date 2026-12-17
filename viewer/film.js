@@ -49,4 +49,4 @@ async function init() {
   };
   addEventListener('hashchange', show); show(); document.body.dataset.ready = '1';
 }
-if (typeof document !== 'undefined') init().finally(() => document.body.classList.add('filled'));   // film.css keeps the unfilled page unseen until now
+if (typeof document !== 'undefined') await init().finally(() => document.body.classList.add('filled'));   // film.css keeps the unfilled page unseen until now

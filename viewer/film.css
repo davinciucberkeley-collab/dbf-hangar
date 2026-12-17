@@ -79,5 +79,4 @@ body.film-page { overflow: auto; }
 @media (forced-colors: active) { .pill-ind { background: Highlight; } .has-pill .pill-t { mix-blend-mode: normal; color: inherit; } }
 /* until the page program has filled the page in, its empty frame (title, empty bars) stays unseen: it used to flash by on arrival. Same rule as the home page. */
 @media (scripting: enabled) { .film-page:not(.filled) main { opacity: 0; } }
-.film-page main { transition: opacity .18s var(--ease); }
-@media (prefers-reduced-motion: reduce) { .film-page main { transition: none; } }
+/* no fade-in: with the render-blocking page program the first frame drawn is already the filled page, and a fade would put an empty frame back */

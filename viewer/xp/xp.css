@@ -20,3 +20,7 @@ html.in-hangar .shell { grid-template-columns: minmax(0, 1fr); max-width: 1500px
 .xp-list a:hover { background: color-mix(in srgb, var(--x-ink) 8%, transparent); }
 .xp-bar :focus-visible { outline: 2px solid var(--x-ink); outline-offset: 2px; }
 @media (max-width: 600px) { .xp-bar { padding: 12px 14px; } .xp-here { display: none; } }
+/* page changes inside the hangar cross-fade, as on the other hangar pages */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }

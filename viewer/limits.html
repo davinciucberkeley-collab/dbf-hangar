@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope/index.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="film.css">
+<!-- in the head and render-blocking: the browser keeps the page you came from on screen until this page is filled in, so no empty page shows in between -->
+<script type="module" blocking="render" src="limits.js"></script>
 </head>
 <body class="film-page limits-page">
 <a class="skip" href="#chart">Skip to the chart</a>
@@ -40,6 +42,5 @@
   <ol id="chart" class="chart" data-testid="limits-chart"></ol>
   <p id="lim-msg" class="sub" role="status" hidden></p>
 </main>
-<script type="module" src="limits.js"></script>
 </body>
 </html>

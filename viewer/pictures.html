@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope/index.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="film.css">
+<!-- in the head and render-blocking: the browser keeps the page you came from on screen until this page is filled in, so no empty page shows in between -->
+<script type="module" blocking="render" src="pictures.js"></script>
 </head>
 <body class="film-page pictures-page">
 <a class="skip" href="#gallery">Skip to the pictures</a>
@@ -34,6 +36,5 @@
   <button id="lb-next" class="chip" type="button" aria-label="Next picture"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
 </dialog>
-<script type="module" src="pictures.js"></script>
 </body>
 </html>
