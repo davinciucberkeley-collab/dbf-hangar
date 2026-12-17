@@ -66,8 +66,8 @@ function stage(host, file) {
     m.updateMatrixWorld(true); const mid = controls.target.clone(), d0 = d;
     m.traverse((o) => { if (o.isMesh) parts.push({ o, w0: o.getWorldPosition(new THREE.Vector3()), out: new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).sub(mid) }); });
     explode = (x) => {
-      for (const p of parts) { const w = p.w0.clone().addScaledVector(p.out, x); p.o.parent.worldToLocal(w); p.o.position.copy(w); }
-      camera.position.sub(mid).setLength(d0 * (1 + 0.85 * x)).add(mid);
+      for (const p of parts) { const w = p.w0.clone().addScaledVector(p.out, x * 0.42); p.o.parent.worldToLocal(w); p.o.position.copy(w); }
+      camera.position.sub(mid).setLength(d0 * (1 + 0.12 * x)).add(mid);
     };
     explode(pending); host.dataset.ready = '1';
   }, undefined, () => { host.dataset.ready = 'error'; $('stage-msg').hidden = false; });
