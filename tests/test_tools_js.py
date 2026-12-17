@@ -139,3 +139,16 @@ def test_page_changes_hold_the_old_page_and_cross_fade():
         assert "@view-transition { navigation: auto; }" in (VIEWER / css).read_text(encoding="utf-8"), css
     for css in ("home.css", "film.css"):   # a fade-in of the page body would put the empty frame back
         assert "transition: opacity" not in (VIEWER / css).read_text(encoding="utf-8").split("until")[-1], css
+
+
+def test_a_page_can_never_stay_hidden_and_the_copied_page_has_a_real_head():
+    # an older cached page program never sets `filled`: the stylesheet shows the page by itself after a moment
+    for css in ("home.css", "film.css"):
+        text = (VIEWER / css).read_text(encoding="utf-8")
+        assert "animation: show-anyway 0s linear .7s forwards" in text, css
+    assert "@keyframes show-anyway" in (VIEWER / "home.css").read_text(encoding="utf-8")
+    xp = (VIEWER / "xp" / "index.html").read_text(encoding="utf-8")
+    head = xp[:xp.index("</head>")]
+    assert head.count('rel="stylesheet"') >= 6 and '<link rel="stylesheet" href="xp.css">' in head   # in the body they let a white frame through
+    assert 'rel="stylesheet"' not in xp[xp.index("<body>"):]
+    assert "display: block !important" in (VIEWER / "xp" / "xp.css").read_text(encoding="utf-8")
