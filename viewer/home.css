@@ -57,7 +57,7 @@ main a, main nav { pointer-events: auto; }
 .go:hover span { transform: translateX(4px); }
 /* the tools: rounded bars, each as wide as its words, lined up on the right edge */
 .dock { position: absolute; right: 54px; top: clamp(84px, 12.4vh, 100px); display: flex; flex-direction: column; align-items: flex-end; gap: clamp(3px, .8vh, 7px); }
-.dock a { display: inline-flex; align-items: center; gap: 14px; height: clamp(28px, 4.9vh, 41px); padding: 0 18px 0 15px; border: 1px solid var(--line); border-radius: 99px; font-weight: 500; font-size: 16px; letter-spacing: -.01em; white-space: nowrap; background: color-mix(in srgb, var(--wall-1) 70%, transparent); transition: border-color .15s var(--ease), background .15s var(--ease), color .15s var(--ease); }
+.dock a { display: inline-flex; align-items: center; gap: 14px; height: clamp(27px, 4.55vh, 39px); padding: 0 18px 0 15px; border: 1px solid var(--line); border-radius: 99px; font-weight: 500; font-size: 16px; letter-spacing: -.01em; white-space: nowrap; background: color-mix(in srgb, var(--wall-1) 70%, transparent); transition: border-color .15s var(--ease), background .15s var(--ease), color .15s var(--ease); }
 .dock .n { font: 400 11px var(--mono); letter-spacing: .08em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .dock a:hover { border-color: var(--mark); } .dock a:hover .n { color: var(--mark); }
 .dock a:active { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
