@@ -207,3 +207,10 @@ def test_opencae_has_a_place_in_the_hangar_that_claims_nothing():
 def test_home_model_goes_back_and_turns_again_when_left_alone():
     home = (VIEWER / "home.js").read_text(encoding="utf-8")
     assert "const IDLE_MS = 5000" in home and "controls.addEventListener('end'" in home and "controls.autoRotate = !still" in home and "ease(k)" in home
+
+
+def test_hangar_is_dark_unless_light_was_chosen():
+    theme = (VIEWER / "theme.js").read_text(encoding="utf-8")
+    assert "setAttribute('data-theme', t === 'light' ? 'light' : 'dark')" in theme and "prefers-color-scheme" not in theme
+    xp = (VIEWER / "xp" / "index.html").read_text(encoding="utf-8")
+    assert "if(t!=='light')t='dark';d.setAttribute('data-theme',t);" in xp
