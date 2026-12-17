@@ -18,6 +18,7 @@ const LEDE = { 'concept-a-reborn': A_LEDE, 'concept-a': A_LEDE };
 const COUNT = { 2: 'twin', 3: 'tri', 4: 'quad', 6: 'hex', 8: 'octo' };
 // The line under the name: what kind of aircraft it is, from the design's own morphology; else the rest of its name.
 const kind = (d) => { const m = d.morphology || {}; if (m.vtol_method && m.vtol_method !== 'none') return [COUNT[m.propulsion_count], m.vtol_method].filter(Boolean).join(' '); return (d.name || '').split(',').slice(1).join(',').split(' (')[0].trim(); };
+const IDLE_MS = 5000;   // how long the model is left alone before it goes back to its starting view
 const SQUIG = '<svg class="squig" viewBox="0 0 440 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C70 4 120 20 190 11 S320 5 436 12"/></svg>';
 
 // Value against limit on one scale: the fill is the value, the tick is the limit.
@@ -49,8 +50,17 @@ function stage(host, file) {
   const parts = []; let pending = 0, explode = () => {};
   const camera = new THREE.PerspectiveCamera(26, 1, 0.01, 500), controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.autoRotateSpeed = 0.6;
-  controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  renderer.domElement.addEventListener('pointerdown', () => { controls.autoRotate = false; }, { once: true });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; controls.autoRotate = !still;
+  // dragging stops the turn; left alone for 5 s, the view eases back to where it started and the turn begins again
+  let homeDir = null, idleSince = 0, goingHome = false;
+  controls.addEventListener('start', () => { controls.autoRotate = false; goingHome = false; idleSince = 0; });
+  controls.addEventListener('end', () => { idleSince = performance.now(); });
+  const goHome = () => {
+    if (!homeDir || !idleSince || performance.now() - idleSince < IDLE_MS) return;
+    goingHome = true; const off = camera.position.clone().sub(controls.target), len = off.length(), dir = off.normalize(), left = dir.angleTo(homeDir);
+    if (left < 0.004) { goingHome = false; idleSince = 0; controls.autoRotate = !still; return; }
+    dir.lerp(homeDir, Math.min(1, 0.008 + 0.0016 / left)).normalize(); camera.position.copy(controls.target).addScaledVector(dir, len);
+  };
   const theme = () => { const dark = getComputedStyle(document.documentElement).getPropertyValue('--is-dark').trim() === '1'; renderer.toneMappingExposure = dark ? 0.85 : 1.25; floorMat.opacity = dark ? 0.5 : 0.18; };
   const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (w > 900) camera.setViewOffset(w, h, -w * 0.03, h * 0.035, w, h); else camera.clearViewOffset(); };
   new ResizeObserver(size).observe(host); size(); theme();
@@ -69,9 +79,9 @@ function stage(host, file) {
       for (const p of parts) { const w = p.w0.clone().addScaledVector(p.out, x * 0.8); p.o.parent.worldToLocal(w); p.o.position.copy(w); }
       camera.position.sub(mid).setLength(d0 * (1 + 0.12 * x)).add(mid);
     };
-    explode(pending); host.dataset.ready = '1';
+    homeDir = camera.position.clone().sub(mid).normalize(); explode(pending); host.dataset.ready = '1';
   }, undefined, () => { host.dataset.ready = 'error'; $('stage-msg').hidden = false; });
-  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  renderer.setAnimationLoop(() => { goHome(); controls.update(); renderer.render(scene, camera); host.dataset.view = goingHome ? 'returning' : controls.autoRotate ? 'turning' : 'held'; });
   return { theme, explode: (x) => { pending = x; explode(x); } };
 }
 
