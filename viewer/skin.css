@@ -1,47 +1,48 @@
 /* Hangar skin for the viewer (std/dillon-ui). Loaded after style.css: it only overrides values, so removing
    the <link> in index.html gives the earlier look back. Palette, type and shapes come from home.css. */
 :root, :root[data-theme="light"] {
-  --bg: #eceef0; --panel: #ffffff; --panel-2: #f0f1f3; --text: #101418; --muted: #56616d;
-  --border: #dfe2e6; --accent: #101418; --accent-soft: #e4e6e9; --on-accent: #ffffff; --moved: #b02a18; --skip: #5b6474;
-  --vp-bg: #e4e6e9; --edge: #27303f; --mark: #c8321f; --wall-2: #c5c9ce;
-  --shadow: 0 1px 2px #1014181a, 0 10px 28px -8px #10141840;
-  --sans: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+  --bg: #f4f3ef; --panel: #ffffff; --panel-2: #e9e8e3; --text: #0a0a0c; --muted: #66656a;
+  --border: #cfcec8; --accent: #0a0a0c; --accent-soft: #d9d8d2; --on-accent: #f4f3ef; --moved: #d1006b; --skip: #66656a;
+  --vp-bg: #e9e8e3; --edge: #2a2a30; --mark: #d1006b; --wall-2: #f4f3ef;
+  --shadow: 0 0 0 1px #cfcec8;
+  --sans: "Archivo Variable", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   --text-xs: 11.5px; --text-sm: 12.5px; --text-md: 13.5px; --text-lg: 16px;
   --radius-sm: 8px; --radius: 10px; --radius-lg: 14px; --control-h: 28px;
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0b0d10; --panel: #161a20; --panel-2: #20262e; --text: #eef1f5; --muted: #8d97a5;
-  --border: #2a313b; --accent: #eef1f5; --accent-soft: #2a313b; --on-accent: #0b0d10; --moved: #ff8a6b;
-  --vp-bg: #0f1216; --edge: #c4cee0; --mark: #ff8a6b; --wall-2: #171b21;
-  --shadow: 0 0 0 1px #ffffff12, 0 12px 30px -10px #000000b0; } }
+  --bg: #08080a; --panel: #111114; --panel-2: #1f1f24; --text: #f4f3ef; --muted: #8f8e89;
+  --border: #2e2e34; --accent: #f4f3ef; --accent-soft: #2a2a30; --on-accent: #08080a; --moved: #ff2d8a;
+  --vp-bg: #0d0d10; --edge: #c9c8c3; --mark: #ff2d8a; --wall-2: #08080a;
+  --shadow: 0 0 0 1px #2e2e34; } }
 :root[data-theme="dark"] {
-  --bg: #0b0d10; --panel: #161a20; --panel-2: #20262e; --text: #eef1f5; --muted: #8d97a5;
-  --border: #2a313b; --accent: #eef1f5; --accent-soft: #2a313b; --on-accent: #0b0d10; --moved: #ff8a6b;
-  --vp-bg: #0f1216; --edge: #c4cee0; --mark: #ff8a6b; --wall-2: #171b21;
-  --shadow: 0 0 0 1px #ffffff12, 0 12px 30px -10px #000000b0; }
+  --bg: #08080a; --panel: #111114; --panel-2: #1f1f24; --text: #f4f3ef; --muted: #8f8e89;
+  --border: #2e2e34; --accent: #f4f3ef; --accent-soft: #2a2a30; --on-accent: #08080a; --moved: #ff2d8a;
+  --vp-bg: #0d0d10; --edge: #c9c8c3; --mark: #ff2d8a; --wall-2: #08080a;
+  --shadow: 0 0 0 1px #2e2e34; }
 
 body { font: 13.5px/1.45 var(--sans); background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 54%, var(--wall-2) 100%) fixed; -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--text); color: var(--on-accent); }
-h1, h2, h3 { font-weight: 800; letter-spacing: -.02em; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; }
 input:focus, select:focus, button:focus-visible,
 :is(a, summary, [tabindex], [role="tab"], [role="treeitem"]):focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
 
 /* top bar: chips on the wall, as on the home page */
 #topbar { background: transparent; border-bottom: 0; padding: 16px 20px 10px; gap: 10px 12px; }
-#topbar .appname { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+#topbar .appname { font: 600 15px var(--mono); letter-spacing: .3em; text-transform: uppercase; }
+#topbar .appname a::before { display: none !important; }
 #topbar .appname a::before { content: ""; display: inline-block; width: 17px; height: 17px; margin-right: 8px; vertical-align: -2px; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M9 20v-6h6v6'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M9 20v-6h6v6'/%3E%3C/svg%3E") center / contain no-repeat; }
-#topbar .btn, #tools-menu > summary { height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: var(--panel); box-shadow: var(--shadow); font-weight: 600; display: inline-flex; align-items: center; }
+#topbar .btn, #tools-menu > summary { height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: none; box-shadow: var(--shadow); font: 400 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; display: inline-flex; align-items: center; }
 #topbar .btn:hover, #tools-menu > summary:hover { background: var(--panel-2); }
 #topbar .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-#modes.seg { border: 0; padding: 3px; gap: 2px; border-radius: 18px; background: var(--panel); box-shadow: var(--shadow); overflow: visible; }
+#modes.seg { border: 0; padding: 3px; gap: 2px; border-radius: 18px; background: none; box-shadow: var(--shadow); overflow: visible; }
 #modes.seg button { height: 30px; padding: 0 14px; border-radius: 15px; font-weight: 600; color: var(--muted); }
 #modes.seg button:hover { color: var(--text); }
 #modes.seg button.active { background: var(--accent); color: var(--on-accent); }
 #mode-hint { font-weight: 500; }
-.menu-list, #sidebar.popover { border: 0; border-radius: 14px; box-shadow: var(--shadow); padding: 6px; }
+.menu-list, #sidebar.popover { border: 0; border-radius: 8px; box-shadow: var(--shadow); padding: 6px; }
 .menu-list a { border-radius: 9px; font-weight: 600; } .menu-list a span { font-weight: 500; }
 #sidebar { border: 0; }
 .design-item { border-radius: 10px; }
@@ -52,7 +53,7 @@ input, select { border-radius: 10px; background: var(--panel-2); border-color: t
 
 /* the three panes become cards on the wall */
 #mode-designs.inspect { gap: 10px; padding: 4px 14px 14px; }
-#parts-tree, #side-right, #center-col { border: 0; border-radius: 16px; background: var(--panel); box-shadow: var(--shadow); overflow: hidden; }
+#parts-tree, #side-right, #center-col { border: 0; border-radius: 8px; background: var(--panel); box-shadow: var(--shadow); overflow: hidden; }
 #parts-tree { overflow-y: auto; padding: 10px; }
 #side-right > .panel { background: transparent; }
 #inspector { border-bottom-color: var(--border); }
@@ -64,14 +65,14 @@ input, select { border-radius: 10px; background: var(--panel-2); border-color: t
 .mode.compare { display: flex; flex-direction: column; }
 .mode.compare[hidden] { display: none; }
 .compare-views { background: transparent; gap: 10px; flex: none; }
-.compare-views > .vp-wrap, #compare-table, #bom-view, #build-view, .mode > .panel { border: 0; border-radius: 16px; background: var(--panel); box-shadow: var(--shadow); overflow: hidden; }
+.compare-views > .vp-wrap, #compare-table, #bom-view, #build-view, .mode > .panel { border: 0; border-radius: 8px; background: var(--panel); box-shadow: var(--shadow); overflow: hidden; }
 #compare-table, #bom-view, #build-view { overflow: auto; }
 .vp-head { background: transparent; border-bottom-color: var(--border); }
 
 /* controls */
 .btn, .dlg button, .group-by button, .ab button { border-color: var(--border); border-radius: 10px; font-weight: 600; }
 .btn:hover, .dlg button:hover { border-color: var(--text); }
-.vp-toolbar { border-radius: 14px; box-shadow: var(--shadow); padding: 5px 8px; }
+.vp-toolbar { border-radius: 8px; box-shadow: var(--shadow); padding: 5px 8px; }
 .view-bar button { border-radius: 9px; border-color: transparent; background: var(--panel-2); font-weight: 600; }
 .see-inside button[aria-pressed="true"], #tool-bar button[aria-pressed="true"], .ab button.on { background: var(--accent); color: var(--on-accent); }
 .group-by button.active { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }

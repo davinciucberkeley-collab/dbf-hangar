@@ -2,40 +2,41 @@
    hangar's frame.html adds: the head script then puts class "skin-hangar" on <html>. Without the class nothing here
    applies and the Explorer looks as before. Values only: palette, type and shapes of ../../../dbf-hangar/viewer/home.css.
    No content, number or layout grid is changed. */
-@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope/index.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/index.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css");
 
 :root.skin-hangar {
-  --font-sans: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
-  --font-head: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
-  --radius-xs: 6px; --radius-sm: 9px; --radius-md: 14px; --radius-lg: 16px;
-  --hg-mark: #c8321f; --hg-wall-2: #c5c9ce; --hg-shadow: 0 1px 2px #1014181a, 0 10px 28px -8px #10141840;
+  --font-sans: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+  --font-head: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px; --radius-lg: 8px;
+  --hg-mark: #d1006b; --hg-wall-2: #f4f3ef; --hg-shadow: 0 0 0 1px #cfcec8;
 }
 :root.skin-hangar, :root.skin-hangar[data-theme="light"] {
-  --bg: #eceef0; --panel: #ffffff; --panel-2: #f0f1f3; --panel-3: #e4e6e9;
-  --line: #e4e6e9; --line-2: #c5c9ce; --line-3: #8d97a5;
-  --fg: #101418; --fg-2: #3c4651; --fg-3: #56616d; --fg-inverse: #ffffff;
-  --accent: #101418; --accent-hover: #3c4651; --accent-wash: #e4e6e9; --accent-line: #c5c9ce; --on-accent: #ffffff;
-  --stage-top: #eceef0; --stage-bottom: #c5c9ce; --stage-grid: #b4bcc8;
+  --bg: #f4f3ef; --panel: #ffffff; --panel-2: #e9e8e3; --panel-3: #d9d8d2;
+  --line: #d9d8d2; --line-2: #cfcec8; --line-3: #8f8e89;
+  --fg: #0a0a0c; --fg-2: #3e3e42; --fg-3: #66656a; --fg-inverse: #f4f3ef;
+  --accent: #0a0a0c; --accent-hover: #3e3e42; --accent-wash: #d9d8d2; --accent-line: #cfcec8; --on-accent: #f4f3ef;
+  --stage-top: #f4f3ef; --stage-bottom: #e9e8e3; --stage-grid: #cfcec8;
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--hg-mark);
 }
 :root.skin-hangar[data-theme="dark"] {
-  --bg: #0b0d10; --panel: #161a20; --panel-2: #20262e; --panel-3: #2a313b;
-  --line: #2a313b; --line-2: #3c4651; --line-3: #8d97a5;
-  --fg: #eef1f5; --fg-2: #b4bcc8; --fg-3: #8d97a5; --fg-inverse: #0b0d10;
-  --accent: #eef1f5; --accent-hover: #ffffff; --accent-wash: #2a313b; --accent-line: #3c4651; --on-accent: #0b0d10;
-  --stage-top: #171b21; --stage-bottom: #0b0d10; --stage-grid: #2a313b;
-  --hg-mark: #ff8a6b; --hg-wall-2: #171b21; --hg-shadow: 0 0 0 1px #ffffff12, 0 12px 30px -10px #000000b0;
+  --bg: #08080a; --panel: #111114; --panel-2: #1f1f24; --panel-3: #2a2a30;
+  --line: #2a2a30; --line-2: #3a3a40; --line-3: #8f8e89;
+  --fg: #f4f3ef; --fg-2: #b0afaa; --fg-3: #8f8e89; --fg-inverse: #08080a;
+  --accent: #f4f3ef; --accent-hover: #ffffff; --accent-wash: #2a2a30; --accent-line: #3a3a40; --on-accent: #08080a;
+  --stage-top: #111114; --stage-bottom: #08080a; --stage-grid: #2a2a30;
+  --hg-mark: #ff2d8a; --hg-wall-2: #08080a; --hg-shadow: 0 0 0 1px #2e2e34;
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--hg-mark);
 }
 
 .skin-hangar body { background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 54%, var(--hg-wall-2) 100%) fixed; }
 .skin-hangar ::selection { background: var(--fg); color: var(--fg-inverse); }
-.skin-hangar h1, .skin-hangar .ds-display, .skin-hangar .ds-h1 { font-weight: 800; letter-spacing: -.035em; }
-.skin-hangar h2, .skin-hangar h3, .skin-hangar .ds-h2, .skin-hangar .md-h2 { font-weight: 800; letter-spacing: -.02em; }
+.skin-hangar h1, .skin-hangar .ds-display, .skin-hangar .ds-h1 { font-weight: 600; letter-spacing: -.035em; }
+.skin-hangar h2, .skin-hangar h3, .skin-hangar .ds-h2, .skin-hangar .md-h2 { font-weight: 600; letter-spacing: -.02em; }
 .skin-hangar b, .skin-hangar strong { font-weight: 700; }
-.skin-hangar .ds-label { text-transform: none; letter-spacing: 0; font-weight: 700; }
+.skin-hangar .ds-label { font-weight: 400; }
 
 /* the hangar header already carries the brand and the light / dark switch */
 .skin-hangar .app-bar .ds-brand, .skin-hangar .app-bar #theme { display: none; }
@@ -65,5 +66,5 @@
 .skin-hangar .ds-seg button { border-radius: 15px; }
 .skin-hangar .ds-seg button[aria-pressed="true"] { background: var(--fg); color: var(--fg-inverse); box-shadow: none; }
 .skin-hangar .ds-btn, .skin-hangar .ds-chip, .skin-hangar .ds-iconbtn { border-radius: 18px; }
-:root.skin-hangar[data-theme="dark"] { --fg-3: #98a2b0; }
+:root.skin-hangar[data-theme="dark"] { --fg-3: #8f8e89; }
 /* the Explorer's menu button stays on narrow screens; its brand and theme button are the hangar header's */

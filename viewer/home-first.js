@@ -6,7 +6,7 @@
   try {
     var want = new URLSearchParams(location.hash.slice(1)).get('d') || '';
     var snap = JSON.parse(sessionStorage.getItem('hangar-home:' + want) || 'null');
-    if (!snap || snap.v !== 1) return;
+    if (!snap || snap.v !== 2) return;
     Object.keys(snap.html).forEach(function (id) { var n = document.getElementById(id); if (n) n.innerHTML = snap.html[id]; });
     Object.keys(snap.attrs).forEach(function (id) {
       var n = document.getElementById(id); if (!n) return;
