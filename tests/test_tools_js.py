@@ -114,3 +114,13 @@ def test_home_page_keeps_its_placeholder_words_unseen_until_it_is_filled_in():
     assert "init().finally(() => document.body.classList.add('filled'))" in (VIEWER / "home.js").read_text(encoding="utf-8")
     for other in ("film.html", "limits.html", "pictures.html"):   # they load home.css too and must not be hidden by it
         assert "home-page" not in (VIEWER / other).read_text(encoding="utf-8")
+
+
+def test_every_hangar_page_applies_the_saved_theme_before_its_stylesheets():
+    for name in ("home.html", "index.html", "film.html", "limits.html", "pictures.html"):
+        page = (VIEWER / name).read_text(encoding="utf-8")
+        assert '<script src="theme.js"></script>' in page, name
+        assert page.index('<script src="theme.js"></script>') < page.index('rel="stylesheet"'), name
+    assert "localStorage.getItem('plane-theme')" in (VIEWER / "theme.js").read_text(encoding="utf-8")
+    xp = (VIEWER / "xp" / "index.html").read_text(encoding="utf-8")
+    assert xp.index("localStorage.getItem('plane-theme')") < xp.index('rel="stylesheet"')
