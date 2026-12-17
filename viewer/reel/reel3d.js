@@ -13,7 +13,7 @@ const ACCENT = 0xff8a6b, LINE = 0xc9d2de;
 // subsystem keys are the model's own (node extras.subsystem); labels are plain words for the chips
 const SUBS = [['harness', 'Wiring'], ['mechanisms', 'Linkages'], ['propulsion', 'Propulsion'], ['avionics', 'Avionics'], ['power', 'Battery'], ['cage', 'Motor frame'], ['landing', 'Landing feet']];
 
-let renderer, scene, camera, pivot, root, size = 1, meshes = [], trail, mode = null, t0 = 0, sub = 0, subT = 0, raf = 0, userPicked = false;
+let renderer, scene, camera, pivot, root, size = 1, meshes = [], trail, mode = null, t0 = 0, sub = 0, subT = 0, xrayT = 0, raf = 0, userPicked = false;
 let ext = new THREE.Vector3(1, 1, 1), props = [], world = null, shadow = null, path = null, fog = null;
 const camTgt = new THREE.Vector3();
 
@@ -95,14 +95,15 @@ const qSpin = new THREE.Quaternion(), OUTLINE = new THREE.Color(0x23262b);
 let flyFading = false;
 const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
 
-function paint(fn) {   // fn(mesh) -> [solid opacity, edge opacity, lit?]
+const ACCENT_C = new THREE.Color(ACCENT);
+function paint(fn) {   // fn(mesh) -> [solid opacity, edge opacity, lit]; lit is false / true or a level from 0 to 1 (part-way while a group fades)
   for (const o of meshes) {
-    const [s, e, lit] = fn(o), mat = o.material;
+    const [s, e, lit] = fn(o), w = Number(lit) || 0, mat = o.material;
     mat.opacity = s; mat.depthWrite = s > 0.98; mat.colorWrite = s > 0.004;
-    mat.color.copy(lit ? new THREE.Color(ACCENT) : o.userData.col);
-    if (mat.emissive) { mat.emissive.set(lit ? ACCENT : 0x000000); mat.emissiveIntensity = lit ? 0.55 : 0; }
+    mat.color.copy(o.userData.col).lerp(ACCENT_C, w);
+    if (mat.emissive) { mat.emissive.set(w > 0 ? ACCENT : 0x000000); mat.emissiveIntensity = 0.55 * w; }
     o.userData.edge.material.opacity = e; o.userData.edge.visible = e > 0.004;
-    o.userData.edge.material.color.set(lit ? ACCENT : LINE);
+    o.userData.edge.material.color.set(LINE).lerp(ACCENT_C, w);
   }
 }
 const ease = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
@@ -131,7 +132,13 @@ const shots = {
   xray(t) {
     if (!userPicked && !rm.matches && t - subT > 2.6) { subT = t; sub = (sub + 1) % SUBS.length; chipState(); }
     const key = SUBS[sub][0], f = rm.matches ? 1 : ease(t / 1.2);
-    paint(o => o.userData.sub === key ? [1, 0, true] : [0.05 * f + (1 - f), 0.22 * f, false]);
+    // each part keeps a lit level that moves to its target over FADE seconds, so changing the group cross-fades (no fade with reduced motion)
+    const FADE = 0.45, dt = Math.min(0.1, Math.max(0, t - xrayT)), step = rm.matches || t < xrayT ? 1 : dt / FADE; xrayT = t;
+    paint(o => {
+      const to = o.userData.sub === key ? 1 : 0, lv = o.userData.lit ?? to;
+      const w = o.userData.lit = lv + Math.max(-step, Math.min(step, to - lv)), k = ease(w), dim = 0.05 * f + (1 - f);
+      return [dim + (1 - dim) * k, 0.22 * f * (1 - k), k];
+    });
     pivot.position.set(0, 0, 0); pivot.scale.setScalar(1); root.rotation.z = 0; pivot.rotation.y = rm.matches ? 0 : 0.25 * Math.sin(t * 0.18);
     look([-0.75, 1.0, 1.1], 2.6, 0.05, 0);
   },
