@@ -23,6 +23,8 @@ html.in-hangar .shell { grid-template-columns: minmax(0, 1fr); max-width: 1500px
 .xp-list a:hover { background: color-mix(in srgb, var(--x-ink) 8%, transparent); }
 .xp-bar :focus-visible { outline: 2px solid var(--x-mark); outline-offset: 2px; }
 @media (max-width: 600px) { .xp-bar { padding: 12px 14px; } .xp-here { display: none; } }
+/* the proof chain's own bar (search, Guide / Requirements / Overview) sat behind the hangar bar: start it below, and shorten the app by the same amount */
+html.in-hangar #proofapp { margin-top: 68px; } html.in-hangar #proofapp .app { height: calc(100vh - 84px); min-height: 0; }
 /* page changes inside the hangar cross-fade, as on the other hangar pages */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .12s; }
