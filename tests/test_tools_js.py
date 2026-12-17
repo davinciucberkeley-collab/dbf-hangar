@@ -152,3 +152,15 @@ def test_a_page_can_never_stay_hidden_and_the_copied_page_has_a_real_head():
     assert head.count('rel="stylesheet"') >= 6 and '<link rel="stylesheet" href="xp.css">' in head   # in the body they let a white frame through
     assert 'rel="stylesheet"' not in xp[xp.index("<body>"):]
     assert "display: block !important" in (VIEWER / "xp" / "xp.css").read_text(encoding="utf-8")
+
+
+def test_home_shows_its_last_seen_content_at_once():
+    page = (VIEWER / "home.html").read_text(encoding="utf-8")
+    assert '<script src="home-first.js"></script>\n</body>' in page   # plain script at the end of the body: runs before the first frame
+    first = (VIEWER / "home-first.js").read_text(encoding="utf-8")
+    home = (VIEWER / "home.js").read_text(encoding="utf-8")
+    assert "sessionStorage.getItem('hangar-home:' + want)" in first and "classList.add('filled')" in first
+    assert "sessionStorage.setItem('hangar-home:' + (want || '')" in home
+    # the saved copy is replaced, never added to; the cards are cleared only once the fresh numbers are in hand
+    assert "dock.replaceChildren()" in home
+    assert home.index("await Promise.all") < home.index("spec.replaceChildren(); $('facts').replaceChildren()")
