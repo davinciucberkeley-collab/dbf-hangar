@@ -51,13 +51,13 @@ function stage(host, file) {
   controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   renderer.domElement.addEventListener('pointerdown', () => { controls.autoRotate = false; }, { once: true });
   const theme = () => { const dark = getComputedStyle(document.documentElement).getPropertyValue('--is-dark').trim() === '1'; renderer.toneMappingExposure = dark ? 0.85 : 1.25; floorMat.opacity = dark ? 0.5 : 0.18; };
-  const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (w > 900) camera.setViewOffset(w, h, -w * 0.035, -h * 0.07, w, h); else camera.clearViewOffset(); };
+  const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (w > 900) camera.setViewOffset(w, h, -w * 0.03, h * 0.035, w, h); else camera.clearViewOffset(); };
   new ResizeObserver(size).observe(host); size(); theme();
   new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(file, (gltf) => {
     const m = gltf.scene; m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     const box = new THREE.Box3().setFromObject(m), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()), r = Math.max(s.x, s.y, s.z) * 0.5;
     m.position.sub(c); m.position.y += s.y / 2 + r * 0.25; scene.add(m);
-    const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (host.clientWidth > 900 ? 1.5 : 1.12), az = THREE.MathUtils.degToRad(30), elv = THREE.MathUtils.degToRad(16);
+    const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (host.clientWidth > 900 ? 1.24 : 1.0), az = THREE.MathUtils.degToRad(30), elv = THREE.MathUtils.degToRad(16);
     key.position.set(-2 * r * 2, 4 * r * 2, 3 * r * 2); const sc = key.shadow.camera; sc.left = sc.bottom = -r * 2.4; sc.right = sc.top = r * 2.4; sc.far = r * 30; sc.updateProjectionMatrix();
     controls.target.set(0, s.y / 2 + r * 0.25, 0); camera.near = r / 50; camera.far = r * 100; camera.updateProjectionMatrix();
     camera.position.set(d * Math.cos(elv) * Math.sin(az), controls.target.y + d * Math.sin(elv), d * Math.cos(elv) * Math.cos(az));
