@@ -78,5 +78,5 @@ body.film-page { overflow: auto; }
 .has-pill > :hover .pill-t, .has-pill > [aria-current] .pill-t, .has-pill > [aria-pressed="true"] .pill-t { color: #fff; }
 @media (forced-colors: active) { .pill-ind { background: Highlight; } .has-pill .pill-t { mix-blend-mode: normal; color: inherit; } }
 /* until the page program has filled the page in, its empty frame (title, empty bars) stays unseen: it used to flash by on arrival. Same rule as the home page. */
-@media (scripting: enabled) { .film-page:not(.filled) main { opacity: 0; } }
+@media (scripting: enabled) { .film-page:not(.filled) main { opacity: 0; animation: show-anyway 0s linear .7s forwards; } }   /* show-anyway (home.css): never stays hidden */
 /* no fade-in: with the render-blocking page program the first frame drawn is already the filled page, and a fade would put an empty frame back */

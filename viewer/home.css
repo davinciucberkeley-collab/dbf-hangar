@@ -78,7 +78,8 @@ h1.long { font-size: clamp(30px, 3.6vw, 52px); line-height: 1; letter-spacing: -
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 /* until home.js has filled the page in, its placeholder words stay unseen (they used to flash by on every visit); with scripts off they show */
-@media (scripting: enabled) { .home-page:not(.filled) main, .home-page:not(.filled) header .pick { opacity: 0; } }
+@media (scripting: enabled) { .home-page:not(.filled) main, .home-page:not(.filled) header .pick { opacity: 0; animation: show-anyway 0s linear .7s forwards; } }
+@keyframes show-anyway { to { opacity: 1; } }   /* safety: if `filled` never comes (a browser holding an older copy of the page program, or a failed one), the page shows itself after 0.7 s */
 /* no fade-in: with the render-blocking page program the first frame drawn is already the filled page, and a fade would put an empty frame back */
 /* page changes inside the hangar cross-fade (browsers with cross-document view transitions): the page you leave stays on screen and fades into the next one, so no empty frame shows in between */
 @view-transition { navigation: auto; }

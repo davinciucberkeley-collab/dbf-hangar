@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-</head>
-<body>
 <title>Concept A · Hangar</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>(function(){var d=document.documentElement,t=null;d.classList.add('skin-hangar','in-hangar');try{t=localStorage.getItem('plane-theme');}catch(e){}
 if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);
-var v=(location.hash||'').slice(1).split(/[\/?&]/)[0];if(!v)location.replace('#sims');})();</script>
+var v=(location.hash||'').slice(1).split(/[\/?&]/)[0];if(!v){location.replace('#sims');v='sims';}
+if(v==='sims'||v==='decision'||v==='proof')d.setAttribute('data-v',v);
+try{var r=document.createElement('script');r.type='speculationrules';r.textContent=JSON.stringify({prerender:[{where:{and:[{href_matches:'/*'},{not:{href_matches:'*/reel/*'}}]},eagerness:'moderate'}]});document.head.appendChild(r);}catch(e){}
+var q=function(e){if(e.viewTransition){e.viewTransition.ready.catch(function(){});e.viewTransition.finished.catch(function(){});}};addEventListener('pagereveal',q);addEventListener('pageswap',q);})();</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope/index.css">
 <meta name="description" content="Scaled quad tailsitter (D-182, J6 board, 2026-11-14; D-181 quadplane superseded the same day; previously K09-L): 3-D aircraft explorer, configuration decision, team, subsystems, status and documents. UC Berkeley MEng capstone DBF VTOL redesign.">
@@ -26,7 +27,8 @@ var v=(location.hash||'').slice(1).split(/[\/?&]/)[0];if(!v)location.replace('#s
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
 </script>
-
+</head>
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 4v16"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="7" r="2.2"/><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="2.2"/></symbol>

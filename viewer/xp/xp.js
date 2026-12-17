@@ -12,4 +12,5 @@ function here() {
 }
 document.getElementById('xp-theme').onclick = () => { const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', next); try { localStorage.setItem('plane-theme', next); } catch { /* ignore */ } };
 document.addEventListener('click', (e) => { const d = document.querySelector('.xp-tools'); if (d.open && !e.target.closest('.xp-tools')) d.open = false; });
+root.removeAttribute('data-v');   // the page program has shown the right section by now
 addEventListener('hashchange', () => setTimeout(here)); here();   // this program is loaded after the page program, which sets its own title
