@@ -52,14 +52,19 @@ function stage(host, file) {
   controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.autoRotateSpeed = 0.6;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches; controls.autoRotate = !still;
   // dragging stops the turn; left alone for 5 s, the view eases back to where it started and the turn begins again
-  let homeDir = null, idleSince = 0, goingHome = false;
-  controls.addEventListener('start', () => { controls.autoRotate = false; goingHome = false; idleSince = 0; });
+  let homeDir = null, idleSince = 0, goingHome = false, from = null, t0 = 0, dur = 0, turnFrom = 0;
+  const TURN = controls.autoRotateSpeed, ease = (t) => t * t * t * (t * (t * 6 - 15) + 10), swing = new THREE.Quaternion(), none = new THREE.Quaternion();
+  controls.addEventListener('start', () => { controls.autoRotate = false; goingHome = false; idleSince = 0; turnFrom = 0; });
   controls.addEventListener('end', () => { idleSince = performance.now(); });
   const goHome = () => {
-    if (!homeDir || !idleSince || performance.now() - idleSince < IDLE_MS) return;
-    goingHome = true; const off = camera.position.clone().sub(controls.target), len = off.length(), dir = off.normalize(), left = dir.angleTo(homeDir);
-    if (left < 0.004) { goingHome = false; idleSince = 0; controls.autoRotate = !still; return; }
-    dir.lerp(homeDir, Math.min(1, 0.008 + 0.0016 / left)).normalize(); camera.position.copy(controls.target).addScaledVector(dir, len);
+    const now = performance.now();
+    if (turnFrom) { const k = Math.min(1, (now - turnFrom) / 2500); controls.autoRotateSpeed = TURN * ease(k); if (k === 1) turnFrom = 0; }   // the turn picks up gently
+    if (!homeDir || !idleSince || now - idleSince < IDLE_MS) return;
+    const off = camera.position.clone().sub(controls.target), len = off.length();
+    if (!goingHome) { goingHome = true; from = off.clone().normalize(); t0 = now; dur = 1600 + 1400 * Math.min(1, from.angleTo(homeDir) / 2); swing.setFromUnitVectors(from, homeDir); }
+    const k = Math.min(1, (now - t0) / dur), dir = from.clone().applyQuaternion(none.clone().slerp(swing, ease(k)));   // one swing along the shortest arc, slow at both ends
+    camera.position.copy(controls.target).addScaledVector(dir, len);
+    if (k === 1) { goingHome = false; idleSince = 0; if (!still) { controls.autoRotateSpeed = 0; controls.autoRotate = true; turnFrom = now; } }
   };
   const theme = () => { const dark = getComputedStyle(document.documentElement).getPropertyValue('--is-dark').trim() === '1'; renderer.toneMappingExposure = dark ? 0.85 : 1.25; floorMat.opacity = dark ? 0.5 : 0.18; };
   const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (w > 900) camera.setViewOffset(w, h, -w * 0.03, h * 0.035, w, h); else camera.clearViewOffset(); };
