@@ -182,3 +182,10 @@ def test_home_is_design_e_and_only_two_links_leave_the_hangar():
     for name in ("home.html", "film.html", "limits.html", "pictures.html", "index.html"):   # every page loads the same typefaces
         assert "@fontsource-variable/archivo/index.css" in (VIEWER / name).read_text(encoding="utf-8")
     assert "#ff2d8a" in (VIEWER / "skin.css").read_text(encoding="utf-8") and "#ff2d8a" in (VIEWER / "xp" / "xp.css").read_text(encoding="utf-8")
+
+
+def test_home_has_an_exploded_view_slider():
+    page = (VIEWER / "home.html").read_text(encoding="utf-8")
+    home = (VIEWER / "home.js").read_text(encoding="utf-8")
+    assert 'id="explode" type="range"' in page and "<span>Assembled</span>" in page and "<span>Exploded</span>" in page
+    assert "$('explode').oninput" in home and "addScaledVector(p.out, x)" in home
