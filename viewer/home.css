@@ -7,6 +7,7 @@
 [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
 html { color-scheme: light dark; scrollbar-color: var(--ink-3) transparent; }
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }   /* the browser's own blank page between two pages follows the choice too */
 body { color: var(--ink); font: 14.5px/1.45 var(--sans); background: linear-gradient(180deg, var(--wall-1) 0%, var(--wall-1) 54%, var(--wall-2) 100%) fixed; overflow: hidden; -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--ink); color: var(--on-ink); }
 a { color: inherit; text-decoration: none; }
