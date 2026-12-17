@@ -1019,7 +1019,7 @@ def test_picker_opens_filters_and_selects(browser, pages_base):
     assert page.evaluate("window.planeViewer.selected()") == "example-tailsitter-wing"
     assert not page.is_visible("#sidebar")
     name = page.evaluate("window.planeViewer.designs().find(d => d.id === 'example-tailsitter-wing').name")
-    assert name in page.inner_text('[data-testid="design-picker"]')
+    assert name.lower() in page.inner_text('[data-testid="design-picker"]').lower()   # the picker shows its label in capitals
     page.click('[data-testid="design-picker"]')
     assert page.is_visible("#sidebar")
     page.keyboard.press("Escape")
