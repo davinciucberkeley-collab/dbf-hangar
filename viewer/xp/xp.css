@@ -1,0 +1,21 @@
+/* Hangar header and frame for the copied Explorer sections (written by DBF-Combined redesign/site/make_hangar_sections.py; do not edit here).
+   Tokens are the hangar home page's (viewer/home.css). */
+html.in-hangar { --x-wall: #eceef0; --x-chip: #fff; --x-ink: #101418; --x-ink-2: #3c4651; --x-shadow: 0 1px 2px rgba(16,20,24,.06), 0 8px 24px rgba(16,20,24,.08); }
+html.in-hangar[data-theme="dark"] { --x-wall: #0b0d10; --x-chip: #161a20; --x-ink: #eef1f5; --x-ink-2: #b4bcc8; --x-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); }
+html.in-hangar .app-bar, html.in-hangar .side-nav, html.in-hangar #nav, html.in-hangar .nav-scrim, html.in-hangar [data-pclose], html.in-hangar .phead-back { display: none !important; }
+html.in-hangar .shell { grid-template-columns: minmax(0, 1fr); max-width: 1500px; margin: 0 auto; }
+@media (min-width: 1360px) { html.in-hangar .shell.has-rail { grid-template-columns: minmax(0, 1fr) var(--rail-w); } }
+.xp-bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 16px 28px; font-family: "Manrope Variable", system-ui, sans-serif;
+  background: color-mix(in srgb, var(--x-wall) 86%, transparent); backdrop-filter: blur(10px); }
+.xp-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; letter-spacing: -.01em; color: var(--x-ink); text-decoration: none; }
+.xp-here { font-weight: 600; font-size: 14px; color: var(--x-ink-2); padding-left: 10px; }
+.xp-tools { position: relative; margin-left: auto; }
+.xp-tools summary, .xp-chip { height: 36px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 18px; background: var(--x-chip); color: var(--x-ink);
+  font: 700 14px "Manrope Variable", system-ui, sans-serif; box-shadow: var(--x-shadow); cursor: pointer; list-style: none; }
+.xp-tools summary::-webkit-details-marker { display: none; }
+.xp-chip { width: 36px; padding: 0; justify-content: center; }
+.xp-list { position: absolute; right: 0; top: 44px; min-width: 220px; padding: 6px; border-radius: 14px; background: var(--x-chip); box-shadow: var(--x-shadow); display: grid; }
+.xp-list a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: var(--x-ink); font-weight: 600; font-size: 14px; text-decoration: none; }
+.xp-list a:hover { background: color-mix(in srgb, var(--x-ink) 8%, transparent); }
+.xp-bar :focus-visible { outline: 2px solid var(--x-ink); outline-offset: 2px; }
+@media (max-width: 600px) { .xp-bar { padding: 12px 14px; } .xp-here { display: none; } }
