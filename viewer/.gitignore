@@ -1,3 +1,4 @@
 data/
-# the copied proof chain keeps its own data files; these are sources, not build output
+# the copied Explorer sections keep their own data files; these are sources, not build output
+!xp/data/
 !xp/proofs/data/
