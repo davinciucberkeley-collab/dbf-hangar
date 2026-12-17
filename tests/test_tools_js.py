@@ -72,24 +72,22 @@ def test_limit_rows_sort_thinnest_first_and_keep_rows_without_a_margin_last():
     assert _run("m.limitRows(undefined)") == []
 
 
-def test_framed_pages_come_only_from_the_tool_list():
-    frame = (VIEWER / "frame.js").as_uri()
-    code = (f"import {{ framed }} from '{frame}'; import {{ TOOLS }} from '{LIB}';"
-            "console.log(JSON.stringify([framed('#sims').id, framed('#https://example.com').id, framed('').id,"
-            "TOOLS.filter((t) => t.frame).every((t) => t.href.startsWith('frame.html#') && t.frame.startsWith('https://') && !t.external)]));")
-    out = json.loads(subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
-    first = _run("m.TOOLS.find((t) => t.frame).id")
-    assert out == ["sims", first, first, True]
+def test_only_the_two_entries_under_tools_leave_the_hangar():
+    tools = _run("m.TOOLS.map((t) => [t.id, t.group, t.href, !!t.external])")
+    assert sorted(t[0] for t in tools if t[3]) == ["cae", "explorer"]
+    assert all(t[1] == "Tools" and t[2].startswith("https://") for t in tools if t[3])
+    assert all(not t[2].startswith("http") for t in tools if not t[3])
+    assert {t[0]: t[2] for t in tools if t[0] in ("sims", "proof", "story")} == {"sims": "xp/#sims", "proof": "xp/#proof", "story": "xp/#decision"}
+    assert not (VIEWER / "frame.html").exists()
 
 
-def test_framed_address_asks_for_the_hangar_look_before_the_fragment():
-    frame = (VIEWER / "frame.js").as_uri()
-    code = (f"import {{ skinned }} from '{frame}';"
-            "console.log(JSON.stringify([skinned('https://x.test/site/#sims', 'light'), skinned('https://x.test/site/', 'dark'),"
-            "skinned('https://x.test/site/?a=1#p', 'anything')]));")
-    out = json.loads(subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
-    assert out == ["https://x.test/site/?skin=hangar&theme=light#sims", "https://x.test/site/?skin=hangar&theme=dark",
-                   "https://x.test/site/?a=1&skin=hangar&theme=dark#p"]
+def test_copied_explorer_sections_are_in_the_viewer_with_the_hangar_header():
+    page = (VIEWER / "xp" / "index.html").read_text(encoding="utf-8")
+    assert 'class="xp-bar"' in page and 'href="../home.html"' in page and "skin-hangar" in page
+    for view in ("decision", "sims", "proof"):
+        assert f'<section class="view" id="{view}" hidden>' in page
+    for f in ("xp.js", "xp.css", "site.js", "replay.js", "hangar-skin.css", "proofs/app.js", "proofs/data/graph.js", "assets/concept-a.opt.glb", "assets/sims3d/manifest.json"):
+        assert (VIEWER / "xp" / f).is_file(), f
 
 
 def test_viewer_loads_the_hangar_skin_after_its_own_stylesheet():
