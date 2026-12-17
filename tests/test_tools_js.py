@@ -112,8 +112,12 @@ def test_home_page_keeps_its_placeholder_words_unseen_until_it_is_filled_in():
     assert ".home-page:not(.filled) main" in css and "(scripting: enabled)" in css
     assert '<body class="home-page">' in (VIEWER / "home.html").read_text(encoding="utf-8")
     assert "init().finally(() => document.body.classList.add('filled'))" in (VIEWER / "home.js").read_text(encoding="utf-8")
-    for other in ("film.html", "limits.html", "pictures.html"):   # they load home.css too and must not be hidden by it
-        assert "home-page" not in (VIEWER / other).read_text(encoding="utf-8")
+    # the other pages load home.css too: they must not be hidden by the home rule, and each has its own rule and sets `filled` itself
+    for other in ("film", "limits", "pictures"):
+        assert "home-page" not in (VIEWER / f"{other}.html").read_text(encoding="utf-8")
+        assert 'class="film-page' in (VIEWER / f"{other}.html").read_text(encoding="utf-8")
+        assert "init().finally(() => document.body.classList.add('filled'))" in (VIEWER / f"{other}.js").read_text(encoding="utf-8")
+    assert ".film-page:not(.filled) main" in (VIEWER / "film.css").read_text(encoding="utf-8")
 
 
 def test_every_hangar_page_applies_the_saved_theme_before_its_stylesheets():
