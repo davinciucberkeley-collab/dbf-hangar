@@ -58,10 +58,13 @@ h1.long { font-size: clamp(30px, 3.6vw, 52px); line-height: 1; letter-spacing: -
 .g { position: relative; display: block; height: 4px; margin: 8px 0 7px; background: var(--track); border-radius: 2px; }
 .g-fill { position: absolute; inset: 0 auto 0 0; background: var(--ink); border-radius: 2px; }
 .g-tick { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--mark); }
-.film { position: relative; display: block; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); background: #101418; min-height: 96px; }
-.film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+/* The poster is a bright studio render: it is drawn in the card's own tones (grey, and inverted on dark) so the card sits with the ones beside it. */
+.film { position: relative; display: block; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); background: var(--chip); min-height: 96px; isolation: isolate; }
+.film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: .85; transition: transform .5s var(--ease); }
+:root[data-theme="dark"] .film img { filter: grayscale(1) invert(1) contrast(1.15); mix-blend-mode: screen; opacity: .7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .film img { filter: grayscale(1) invert(1) contrast(1.15); mix-blend-mode: screen; opacity: .7; } }
 .film:hover img { transform: scale(1.04); }
-.film span { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 9px; border-radius: 15px; background: #ffffff; color: #101418; font-weight: 700; font-size: 13px; }
+.film span { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 9px; border-radius: 15px; background: var(--ink); color: var(--on-ink); font-weight: 700; font-size: 13px; }
 @media (min-width: 721px) and (min-height: 621px) and (max-height: 1080px) { .dock { display: block; columns: 2; column-gap: 4px; overflow: visible; max-height: none; } .dock .grp { padding-top: 6px; } }
 @media (max-width: 1180px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fact:nth-child(n+4):not(.film) { display: none; } .film { display: none; } .spec { display: none; } }
 @media (max-width: 720px), (max-height: 620px) {
