@@ -1,6 +1,7 @@
 // One list of the places a person can go from the hangar: the home page dock and the Tools menu in the viewer both read it.
 // To add a tool, add one entry. `href` may use {d} for the selected design id; `only` limits an entry to the designs that have it;
-// `frame` is another site's page that frame.html shows under the hangar header (frame.html#<fragment> must match the entry's href).
+// `external` opens another site in a new tab: only the two entries under Tools do. xp/ holds the Explorer sections copied into the hangar
+// (simulations, proof chain, decision story; written by DBF-Combined redesign/site/make_hangar_sections.py, do not edit there).
 const EXPLORER = 'https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/';
 const A = ['concept-a-reborn', 'concept-a'];
 export const TOOLS = [
@@ -12,10 +13,10 @@ export const TOOLS = [
   { id: 'fly', group: 'Watch', label: 'Flight film', hint: 'Illustration of a flight', href: 'film.html#flight', only: A, icon: 'M3 14l18-7-6 13-3-6-9 0z' },
   { id: 'reel', group: 'Watch', label: 'Team reel', hint: 'The project in slides', href: 'reel/', icon: 'M12 4a8 8 0 100 16 8 8 0 000-16zm0 5a3 3 0 110 6 3 3 0 010-6z' },
   { id: 'limits', group: 'Prove', label: 'Limits', hint: 'Every claim against its limit', href: 'limits.html#d={d}', icon: 'M4 6h9M4 12h14M4 18h6M17 4v16' },
-  { id: 'sims', group: 'Prove', label: 'Simulations', hint: 'Flight, landing, linkage', href: 'frame.html#sims', only: A, frame: EXPLORER + '#sims', icon: 'M4 19V5m0 14h16M7 15l4-5 3 3 5-7' },
-  { id: 'proof', group: 'Prove', label: 'Proof chain', hint: 'Every claim and its source', href: 'frame.html#proof', only: A, frame: EXPLORER + '#proof', icon: 'M9 12l2 2 4-4M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z' },
-  { id: 'story', group: 'Prove', label: 'Decision story', hint: 'Why this design', href: 'frame.html#decision', only: A, frame: EXPLORER + '#decision', icon: 'M5 4v16M5 5h11l-2 3.5 2 3.5H5' },
-  { id: 'explorer', group: 'Tools', label: 'Explorer', hint: 'Concept A design record', href: 'frame.html#aircraft', only: A, frame: EXPLORER + '#aircraft', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm3.5 5.5l-2 5-5 2 2-5z' },
+  { id: 'sims', group: 'Prove', label: 'Simulations', hint: 'Flight, landing, linkage', href: 'xp/#sims', only: A, icon: 'M4 19V5m0 14h16M7 15l4-5 3 3 5-7' },
+  { id: 'proof', group: 'Prove', label: 'Proof chain', hint: 'Every claim and its source', href: 'xp/#proof', only: A, icon: 'M9 12l2 2 4-4M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z' },
+  { id: 'story', group: 'Prove', label: 'Decision story', hint: 'Why this design', href: 'xp/#decision', only: A, icon: 'M5 4v16M5 5h11l-2 3.5 2 3.5H5' },
+  { id: 'explorer', group: 'Tools', label: 'Explorer', hint: 'Concept A design record', href: EXPLORER, only: A, external: true, icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm3.5 5.5l-2 5-5 2 2-5z' },
   { id: 'cae', group: 'Tools', label: 'OpenCAE Studio', hint: 'Stress program (desktop)', href: 'https://github.com/davinciucberkeley-collab/OpenCAEModel', external: true, icon: 'M4 18l5-9 4 6 3-4 4 7zM4 6h4M4 10h2' },
 ];
 export const toolsFor = (designId) => TOOLS.filter((t) => !t.only || t.only.includes(designId)).map((t) => ({ ...t, href: t.href.replace('{d}', encodeURIComponent(designId || '')) }));
