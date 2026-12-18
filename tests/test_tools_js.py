@@ -214,3 +214,8 @@ def test_hangar_is_dark_unless_light_was_chosen():
     assert "setAttribute('data-theme', t === 'light' ? 'light' : 'dark')" in theme and "prefers-color-scheme" not in theme
     xp = (VIEWER / "xp" / "index.html").read_text(encoding="utf-8")
     assert "if(t!=='light')t='dark';d.setAttribute('data-theme',t);" in xp
+
+
+def test_home_headline_rule_does_not_reach_the_first_picture():
+    css = (VIEWER / "home.css").read_text(encoding="utf-8")   # pictures.js marks its first tile .lead too
+    assert ".home-page .lead { position: absolute;" in css and "\n.lead {" not in css
