@@ -41,7 +41,7 @@ header > * { pointer-events: auto; }
 .ok.bad { background: var(--mark); border-color: var(--mark); color: var(--on-mark); font-weight: 500; } .ok.bad i { background: var(--on-mark); }
 main { position: fixed; inset: 0; pointer-events: none; }
 main a, main nav { pointer-events: auto; }
-.lead { position: absolute; left: 54px; top: clamp(92px, 14.5vh, 122px); max-width: 62vw; }
+.home-page .lead { position: absolute; left: 54px; top: clamp(92px, 14.5vh, 122px); max-width: 62vw; }
 .home-page h1 { margin: 0; font-size: clamp(44px, min(6.9vw, 12.2vh), 104px); font-weight: 600; letter-spacing: -.04em; line-height: .96; }
 .home-page h1.long { font-size: clamp(30px, min(3.6vw, 7vh), 54px); line-height: 1; }
 .home-page h1 em { display: table; position: relative; margin: .05em 0 0 -.04em; font: italic 400 1.13em/.9 var(--serif); letter-spacing: -.03em; }
@@ -83,7 +83,7 @@ a.fact:hover .l span { color: var(--ink); }
 @media (max-width: 720px), (max-height: 560px) {
   body { overflow: auto; } #stage { position: relative; height: 46vh; min-height: 280px; margin-top: 56px; } #stage canvas { position: absolute; }
   header { position: absolute; left: 16px; right: 16px; top: 14px; flex-wrap: wrap; row-gap: 8px; } .brand { margin-right: auto; } .ok, .out + .ok { margin-left: 0; order: 9; font-size: 10.5px; }
-  main { position: static; padding: 0 16px 24px; } .lead { position: static; max-width: none; } .lede { margin-top: 18px; } .go { margin-top: 20px; }
+  main { position: static; padding: 0 16px 24px; } .home-page .lead { position: static; max-width: none; } .lede { margin-top: 18px; } .go { margin-top: 20px; }
   .dock { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 28px; gap: 7px; } .dock a { height: 40px; font-size: 15px; }
   .limits { position: static; margin-top: 30px; } .explode { position: static; transform: none; width: auto; margin: 4px 0 26px; }
   .facts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0; } .fact, .fact + .fact { padding: 12px 12px 14px 0; border-left: 0; border-top: 1px solid var(--line); } .fact.more { display: block; }
