@@ -308,6 +308,39 @@ def _wait_studio_idle(base, timeout=240):
     raise AssertionError("studio jobs did not finish")
 
 
+def test_home_labels_concept_a_extras_and_hides_them_for_other_designs(browser, concept_a_studio, pages_base):
+    # new function: no existing test opens the home page with tool lists
+    extras = ["sims", "proof", "story", "pictures", "film", "fly", "explorer", "reel"]
+    core = ["model", "build", "bom", "limits", "stress"]
+    page = browser.new_page()
+    errors = collect(page)
+    page.goto(concept_a_studio + "home.html#d=concept-a")
+    page.wait_for_selector('body[data-ready="1"]', timeout=60000)
+    for t in extras:
+        tile = page.locator(f'[data-testid="home-tool-{t}"]')
+        assert tile.count() == 1, t
+        assert "Concept A" in tile.text_content(), t
+    for t in core:
+        tile = page.locator(f'[data-testid="home-tool-{t}"]')
+        assert tile.count() == 1, t
+        assert tile.locator(".xtag").count() == 0, t
+    page.goto(pages_base + "home.html#d=mech-good")
+    page.wait_for_selector('body[data-ready="1"]', timeout=60000)
+    for t in extras:
+        assert page.locator(f'[data-testid="home-tool-{t}"]').count() == 0, t
+    assert page.locator('[data-testid="home-tool-model"]').count() == 1
+    page.goto(concept_a_studio + "index.html#m=designs&d=concept-a")
+    page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+    page.click("#tools-menu > summary")
+    assert "Concept A" in page.locator('[data-testid="tool-sims"]').text_content()
+    page.goto(pages_base + "index.html#m=designs&d=mech-good")
+    page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+    page.click("#tools-menu > summary")
+    assert page.locator('[data-testid="tool-reel"]').count() == 0
+    assert errors == []
+    page.close()
+
+
 def test_propose_link_survives_real_git_side_effects(browser, concept_a_studio, monkeypatch):
     # Real git does two things the mocked test above does not: switching back to main rewrites plane.yaml to
     # main's version (so the design changes on disk and gets re-checked), and gh prints progress before the URL.

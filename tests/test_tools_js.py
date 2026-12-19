@@ -28,7 +28,8 @@ def test_tools_for_filters_by_design_and_fills_the_design_id():
     a = _run("m.toolsFor('concept-a-reborn')")
     c = _run("m.toolsFor('c172-rc')")
     assert {"model", "film", "fly", "sims", "proof"} <= {t["id"] for t in a}
-    assert not {"film", "fly", "sims", "proof", "explorer"} & {t["id"] for t in c}
+    assert not {"film", "fly", "sims", "proof", "explorer", "reel"} & {t["id"] for t in c}
+    assert {"sims", "proof", "story", "pictures", "film", "fly", "reel", "explorer"} == {t["id"] for t in a if t.get("extra")}
     assert next(t for t in c if t["id"] == "model")["href"] == "index.html#m=designs&d=c172-rc"
     assert all("{d}" not in t["href"] for t in a + c)
     ids = [t["id"] for t in a]

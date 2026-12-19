@@ -12,6 +12,7 @@ const json = async (f) => { const r = await fetch('data/' + f, { cache: 'no-cach
 const num = (v, d = 0) => Number(v).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: 0 });
 const sig = (v) => { const a = Math.abs(v); return num(v, a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : 3); };
 // A model with real materials, where one is shipped; otherwise the design's own GLB from data/.
+// Concept A extra: a DBF-Combined export with materials (D173); other designs use the PDL GLB
 const HERO = { 'concept-a-reborn': 'reel/assets/concept-a.opt.glb', 'concept-a': 'reel/assets/concept-a.opt.glb' };
 const A_LEDE = 'Takes off on its fins, flies on its wing. Designed by an AI, to be built by four students. Every number behind it is here to check.';
 const LEDE = { 'concept-a-reborn': A_LEDE, 'concept-a': A_LEDE };
@@ -112,9 +113,10 @@ async function init() {
   $('pick-list').replaceChildren(...others.map((x) => el('a', { href: '#d=' + encodeURIComponent(x.id), 'aria-current': x.id === d.id ? 'true' : null }, (x.name || x.id).split(',')[0], el('small', {}, x.id))));
   addEventListener('hashchange', () => location.reload());
   // tools: numbered rounded bars; the two that leave the hangar go in the top bar
-  const tools = toolsFor(d.id), dock = $('dock'), inside = tools.filter((t) => !t.external);
-  dock.replaceChildren(...inside.map((t, i) => el('a', { href: t.href, title: t.hint, 'data-testid': 'home-tool-' + t.id }, el('span', { class: 'n', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')), t.label)));   // home-first.js may have put the last-seen copy here
-  $('out').replaceChildren(...tools.filter((t) => t.external).map((t) => el('a', { href: t.href, title: t.hint, 'data-testid': 'home-tool-' + t.id, target: '_blank', rel: 'noopener', 'aria-label': t.label + ', opens in a new tab' }, t.label + ' ↗')));
+  // the core tools come first, then the Concept A extras (tagged), in the order they are listed in tools.js
+  const tools = toolsFor(d.id), dock = $('dock'), inside = tools.filter((t) => !t.external).sort((a, b) => (a.extra ? 1 : 0) - (b.extra ? 1 : 0));
+  dock.replaceChildren(...inside.map((t, i) => el('a', { href: t.href, title: t.hint, 'data-testid': 'home-tool-' + t.id }, el('span', { class: 'n', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')), t.label, t.extra ? el('small', { class: 'xtag' }, 'Concept A') : null)));   // home-first.js may have put the last-seen copy here
+  $('out').replaceChildren(...tools.filter((t) => t.external).map((t) => el('a', { href: t.href, title: t.hint, 'data-testid': 'home-tool-' + t.id, target: '_blank', rel: 'noopener', 'aria-label': t.label + ', opens in a new tab' }, t.label + (t.extra ? ' (Concept A)' : '') + ' ↗')));
   $('go').href = inside.find((t) => t.id === 'model')?.href || 'index.html#m=designs';
   // facts: mass, parts, budget, then the claims closest to their limits
   const [mass, parts, bom, claims] = await Promise.all([d.mass && json(d.mass).catch(() => null), d.parts && json(d.parts).catch(() => null), d.bom && json(d.bom).catch(() => null), d.claims && json(d.claims).catch(() => null)]);
