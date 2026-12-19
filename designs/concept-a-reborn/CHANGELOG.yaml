@@ -2630,3 +2630,375 @@
     mass until the field is split into limit and design mass; flying limit is 2.163
     kg (CL-A-WINDOW-MASS); the 1.47 kg gate was retired (D-273); Dillon 2026-12-10'
   kind: modify
+- date: '2026-12-19T02:45:34Z'
+  key: bom.items[p01].verified
+  old:
+    by: DBF-Combined BOM-A.csv @ a77e7de4
+    date: '2026-11-21'
+    method: browser
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv
+      read 2026-12-18: 22.99 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by DBF-Combined BOM-A.csv @ a77e7de4 on 2026-11-21
+- date: '2026-12-19T02:45:40Z'
+  key: bom.items[p02].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings
+      read 2026-12-08: 9.40 USD, in stock'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings
+      read 2026-12-18: 9.40 USD, in stock (4 pc pack)'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:45:45Z'
+  key: bom.items[p04].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc
+      read 2026-12-08: 46.11 USD, in stock | NOTE (U20.13, D167): this check read
+      46.11 USD; the plan keeps Dillon''s DBF-Combined a77e7de4 price 45.66 USD, which
+      this record does not confirm'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc
+      read 2026-12-18: 46.11 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:45:56Z'
+  key: bom.items[w01].verified
+  old:
+    by: DBF-Combined BOM-A.csv @ a77e7de4
+    date: '2026-11-19'
+    method: browser
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.racedayquads.com/products/rdq-series-11-1v-4s-2800mah-100c-lipo-battery-xt60
+      read 2026-12-18: 54.99 USD sale price, in stock (1 pack; page regular price
+      shows $0.00)'
+  kind: modify
+  why: re-verified; replaces the record by DBF-Combined BOM-A.csv @ a77e7de4 on 2026-11-19
+- date: '2026-12-19T02:46:00Z'
+  key: bom.items[w02].unit_cost_usd
+  old: 63.34
+  new: 68.33
+  why: 'vendor page read 2026-12-18 by W36-S1 (plans/2026-11-20-standardization/u20.15/bom-check.md):
+    68.33 USD; old price from 2026-12-08 check (U20.15, D172)'
+  kind: modify
+- date: '2026-12-19T02:46:22Z'
+  key: bom.items[w02].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger
+      read 2026-12-08: 63.34 USD, backorder Dec 2026'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger
+      read 2026-12-18: 68.33 USD, in stock (was backorder Dec 2026 on 12-08)'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:46:33Z'
+  key: bom.items[w03].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/tbs-lipo-battery-bag read
+      2026-12-08: 7.61 USD, backorder Dec 2026'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/tbs-lipo-battery-bag read
+      2026-12-18: 7.61 USD, backorder Dec 2026'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:46:45Z'
+  key: bom.items[w08].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs
+      read 2026-12-08: 1.99 USD, in stock'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs
+      read 2026-12-18: 1.99 USD, only 7 left (2 pcs)'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:46:53Z'
+  key: bom.items[v01].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2
+      read 2026-12-08: 76.99 USD, in stock'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2
+      read 2026-12-18: 76.99 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:46:55Z'
+  key: bom.items[v02].unit_cost_usd
+  old: 22.83
+  new: 23.53
+  why: 'vendor page read 2026-12-18 by W36-S1 (plans/2026-11-20-standardization/u20.15/bom-check.md):
+    23.53 USD; old price from 2026-12-08 check (U20.15, D172)'
+  kind: modify
+- date: '2026-12-19T02:47:01Z'
+  key: bom.items[v02].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2
+      read 2026-12-08: 22.83 USD, in stock | NOTE (U20.13, D167): this check read
+      22.83 USD; the plan keeps Dillon''s DBF-Combined a77e7de4 price 23.08 USD, which
+      this record does not confirm'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2
+      read 2026-12-18: 23.53 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:47:03Z'
+  key: bom.items[v03].unit_cost_usd
+  old: 129.01
+  new: 134.17
+  why: 'vendor page read 2026-12-18 by W36-S1 (plans/2026-11-20-standardization/u20.15/bom-check.md):
+    134.17 USD; old price from 2026-12-08 check (U20.15, D172)'
+  kind: modify
+- date: '2026-12-19T02:47:09Z'
+  key: bom.items[v03].verified
+  old:
+    by: DBF-Combined BOM-A.csv @ a77e7de4
+    date: '2026-11-21'
+    method: browser
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/87185-holybro-kakute-h743-wing-flight-controller
+      read 2026-12-18: 134.17 USD, in stock (first read returned 503, second read
+      OK)'
+  kind: modify
+  why: re-verified; replaces the record by DBF-Combined BOM-A.csv @ a77e7de4 on 2026-11-21
+- date: '2026-12-19T02:47:16Z'
+  key: bom.items[v04].verified
+  old:
+    by: DBF-Combined BOM-A.csv @ a77e7de4
+    date: '2026-11-15'
+    method: browser
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86501-tbs-m10q-gps-receiver-with-glonass
+      read 2026-12-18: 19.76 USD, backorder Jan 2027 (QMC5883 listed)'
+  kind: modify
+  why: re-verified; replaces the record by DBF-Combined BOM-A.csv @ a77e7de4 on 2026-11-15
+- date: '2026-12-19T02:47:23Z'
+  key: bom.items[v05].verified
+  old:
+    by: DBF-Combined BOM-A.csv @ a77e7de4
+    date: '2026-11-14'
+    method: browser
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/rmrc-digital-air-speed-sensor-pixhawk-ii-2
+      read 2026-12-18: 59.99 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by DBF-Combined BOM-A.csv @ a77e7de4 on 2026-11-14
+- date: '2026-12-19T02:47:32Z'
+  key: bom.items[m01].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo
+      read 2026-12-08: 13.99 USD, in stock'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo
+      read 2026-12-18: 13.99 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:47:43Z'
+  key: bom.items[m02].verified
+  old:
+    by: DBF-Combined BOM-A.csv @ a77e7de4
+    date: '2026-12-02'
+    method: browser
+    evidence: 'NOTE (U20.13, D167): Dillon replaced this line (D-269, DuBro Kwik-Link
+      x2 at 1.89 USD, a77e7de4). Main''s check ''W35-S2 web check (U20.8)'' webfetch
+      2026-12-08 read 8.99 USD for the superseded RMRC 10 pc set https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn;
+      it does not apply to this line and is kept here for the record | main''s record
+      text: https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn
+      read 2026-12-08: 8.99 USD, in stock'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/dubro-kwik-link-on-12-2-56-rod-1-pkg-
+      read 2026-12-18: 1.89 USD, in stock (1 pc per pkg)'
+  kind: modify
+  why: re-verified; replaces the record by DBF-Combined BOM-A.csv @ a77e7de4 on 2026-12-02
+- date: '2026-12-19T02:47:55Z'
+  key: bom.items[r02].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long
+      read 2026-12-08: 27.46 USD, in stock (1 left)'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long
+      read 2026-12-18: 27.46 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:48:06Z'
+  key: bom.items[r08].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long
+      read 2026-12-08: 12.26 USD, in stock'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long
+      read 2026-12-18: 12.26 USD each, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:48:12Z'
+  key: bom.items[r07].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy
+      read 2026-12-08: 13.98 USD, in stock (M5T 8.49 + M1100G 5.49)'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy
+      read 2026-12-18: 8.49 + 5.49 = 13.98 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:48:21Z'
+  key: bom.items[g01].verified
+  old:
+    by: W35-S2 web check (U20.8)
+    date: '2026-12-08'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter
+      read 2026-12-08: 35.31 USD, in stock'
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter
+      read 2026-12-18: 35.31 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by W35-S2 web check (U20.8) on 2026-12-08
+- date: '2026-12-19T02:48:27Z'
+  key: bom.items[r12].verified
+  old:
+    by: DBF-Combined BOM-A.csv @ a77e7de4
+    date: '2026-12-08'
+    method: browser
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.amainhobbies.com/flash-point-silicone-differential-oil-75ml-40000cst-fpr040000/p577361?v=568456
+      read 2026-12-18: 10.99 USD, back order'
+  kind: modify
+  why: re-verified; replaces the record by DBF-Combined BOM-A.csv @ a77e7de4 on 2026-12-08
+- date: '2026-12-19T02:48:33Z'
+  key: bom.items[t5].verified
+  old:
+    by: DBF-Combined BOM-A.csv @ a77e7de4
+    date: '2026-11-20'
+    method: browser
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-strips
+      read 2026-12-18: 2.02 USD, in stock'
+  kind: modify
+  why: re-verified; replaces the record by DBF-Combined BOM-A.csv @ a77e7de4 on 2026-11-20
+- date: '2026-12-19T02:48:39Z'
+  key: bom.items[w10].verified
+  old:
+    by: DBF-Combined BOM-A.csv @ a77e7de4
+    date: '2026-11-21'
+    method: browser
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://www.readymaderc.com/products/details/86593-xt90-male-female-adapters-with-12awg-10cm-leads
+      read 2026-12-18: 12.99 USD, in stock (3 pairs)'
+  kind: modify
+  why: re-verified; replaces the record by DBF-Combined BOM-A.csv @ a77e7de4 on 2026-11-21
+- date: '2026-12-19T02:48:42Z'
+  key: bom.items[s2].unit_cost_usd
+  old: 5.37
+  new: 7.38
+  why: 'vendor page read 2026-12-18 by W36-S1 (plans/2026-11-20-standardization/u20.15/bom-check.md):
+    7.38 USD; old price from 2026-12-08 check (U20.15, D172)'
+  kind: modify
+- date: '2026-12-19T02:48:54Z'
+  key: bom.items[s2].verified
+  old:
+    by: DBF-Combined BOM-A.csv @ a77e7de4
+    date: '2026-12-08'
+    method: browser
+  new:
+    by: W36-S1
+    date: '2026-12-18'
+    method: webfetch
+    evidence: 'https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html
+      read 2026-12-18: 7.38 USD, in stock (schema InStock)'
+  kind: modify
+  why: re-verified; replaces the record by DBF-Combined BOM-A.csv @ a77e7de4 on 2026-12-08
