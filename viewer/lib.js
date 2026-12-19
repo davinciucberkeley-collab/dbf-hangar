@@ -39,11 +39,11 @@ export function claimStatus(c) {
   if (!comp) return { status: st, stored: null };
   return { status: comp, stored: st && st !== comp ? `stored: ${st}` : null };
 }
-// A design's links [{label, url}] for the header: href is set only for http(s) urls, anything else is shown as text (href null).
+// A design's links [{label, url}] for the header: href is set only for https urls, anything else is shown as text (href null).
 export function designLinks(links) {
   if (!Array.isArray(links)) return [];
   return links.filter((l) => l && typeof l === 'object' && typeof l.url === 'string' && l.url)
-    .map((l) => ({ label: typeof l.label === 'string' && l.label ? l.label : l.url, href: /^https?:\/\//i.test(l.url) ? l.url : null, text: l.url }));
+    .map((l) => ({ label: typeof l.label === 'string' && l.label ? l.label : l.url, href: /^https:\/\//i.test(l.url) ? l.url : null, text: l.url }));
 }
 export const $ = (id) => document.getElementById(id);
 export const fmt = (v, n = 1) => (v == null || Number.isNaN(v) ? '–' : Number(v).toFixed(n));

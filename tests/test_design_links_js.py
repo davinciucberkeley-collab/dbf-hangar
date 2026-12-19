@@ -18,7 +18,7 @@ def test_design_links_helper():
     out = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, check=True).stdout
     a, n, s, e = json.loads(out)
     assert a == [{"label": "Film", "href": "https://a.org/x", "text": "https://a.org/x"},
-                 {"label": "Old", "href": "http://a.org", "text": "http://a.org"},
+                 {"label": "Old", "href": None, "text": "http://a.org"},
                  {"label": "Bad", "href": None, "text": "javascript:alert(1)"},
                  {"label": "https://b.org", "href": "https://b.org", "text": "https://b.org"},
                  {"label": "https://c.org", "href": "https://c.org", "text": "https://c.org"}]
