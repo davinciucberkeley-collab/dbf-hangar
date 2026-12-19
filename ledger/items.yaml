@@ -8153,3 +8153,25 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-18'
+  - id: D173
+    kind: decision
+    text: Home page keeps the Concept A hero GLB with materials as a listed Concept A extra; other designs use the PDL GLB (default, conductor 2026-12-18)
+    source: plans/2026-11-20-standardization/briefs/U20.15-8-extras-and-hero.md
+    owner: Tristan
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-18'
+  - id: I26
+    kind: idea
+    text: PDL GLB export with materials/colours per part, so the home page hero model can come from plane build-index for every design (D173)
+    source: plans/2026-11-20-standardization/briefs/U20.15-8-extras-and-hero.md
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-18'

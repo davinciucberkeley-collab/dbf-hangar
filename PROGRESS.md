@@ -37,9 +37,9 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 |---|---|---|
 | Dillon | 35 | 2026-12-08 |
 | James | 1 | 2026-12-08 |
-| Tristan | 13 | 2026-12-15 |
+| Tristan | 14 | 2026-12-15 |
 | Vaibhav | 2 | - |
-| conductor | 24 | 2026-12-15 |
+| conductor | 25 | 2026-12-15 |
 | (unassigned) | 22 | - |
 
 ### Open items for teammates
@@ -262,8 +262,8 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 |---|---|---|---|---|---|---|
 | ruling | 5 | 41 | 9 | 1 | 0 | 56 |
 | task | 57 | 143 | 13 | 3 | 0 | 216 |
-| idea | 21 | 0 | 4 | 0 | 0 | 25 |
-| decision | 14 | 0 | 0 | 4 | 414 | 432 |
+| idea | 22 | 0 | 4 | 0 | 0 | 26 |
+| decision | 15 | 0 | 0 | 4 | 414 | 433 |
 
 ## Overdue
 
