@@ -6,7 +6,7 @@ Static site that displays every design in `designs/` with no per-design HTML. It
 
 ```
 plane build-index --out viewer/data
-python3 -m http.server -d viewer      # http://localhost:8000
+python3 -m http.server -d viewer      # http://localhost:8000  (opens the home page; the app is index.html#m=designs)
 ```
 
 `viewer/data/` is a build output (gitignored). Adding a design means adding `designs/<name>/plane.yaml` and re-running `build-index`; the viewer picks it up.
@@ -25,9 +25,22 @@ python3 -m http.server -d viewer      # http://localhost:8000
 - `branches.json` and `branches/<slug>/index.json`: read-only views of teammates' branches that change designs/ (written by `plane build-branches --out viewer/data`); absent when there are none.
 Branch designs (from branches.json) appear in the design popover under the Branch menu and in Compare as `<slug>:<design id>`; they are read-only, and Compare links accept `main:<id>` for main.
 
+## Home page and tools
+- A bare address (no `#`) opens `home.html`, the hangar home page, on the Pages root and on `plane studio`. A link with `#m=...` or `#d=...` opens the app, `index.html`.
+- The default design is `concept-a-reborn`; if it does not load, the first design that does.
+- Dark theme unless the visitor chose light with the switch (`theme.js`).
+- Every page reads the files from `plane build-index`: `data/index.json`, `<id>.glb`, `.mass.json`, `.parts.json`, `.bom.json`, `.claims.json`.
+- The home page shows each design's own GLB from `data/<id>.glb`. Concept A keeps its hero model with materials, `reel/assets/concept-a.opt.glb`, as a listed Concept A extra (D173).
+- The tool list is `viewer/tools.js`, one entry per tool. `{d}` is the design id and `only` limits an entry to some designs.
+- `extra: true` marks the Concept A extras: simulations, proof chain, decision story, pictures, build film, flight film, team reel and Explorer. They show only for `concept-a-reborn` and `concept-a`, tagged "Concept A". The other tools are core tools.
+- Stress analysis opens Studio's Stress mode (`index.html#m=stress`).
+- Film and pictures read `viewer/film/concept-a.json` and `viewer/pictures/concept-a.json`, which point at the DBF-Combined Pages site.
+- The home lede is fixed text for Concept A; the index has no description field.
+- `viewer/xp/` and `viewer/reel/` are copies from DBF-Combined; see `PROVENANCE.md`. Do not edit them by hand.
+
 ## Features
 One app, Plane Studio, with five tabs: Design (3D view with click-to-highlight, CG marker, scorecard with FAIL rows first; an Explode slider pulls the plane apart by assembly level, and designs with mechanisms get a timeline under the model that plays the sweep on the real parts, also while exploded; old `#m=physics` links open it; a Compare switch beside the tabs opens a split view (two viewports plus table of mass, CG, tiers and key numbers)), Analysis (per-part stress-check results; replaces the OpenCAE dashboard), BOM/Budget (priced rows tied to the parts, totals vs the program cap), Build (pick a stage with the slider or the list: parts added later are hidden, the stage's own parts are highlighted, with the stage's text, check and tools; from `assembly.sequence`, no drawings) and Ledger (filterable). Sidebar with text and VTOL-method filters. Deep links: `#m=<mode>&d=<id>` or `#m=compare&a=<id>&b=<id>` (`#d=<id>` and `#a=<id>&b=<id>` still work). Each mode is `modes/<id>.js`; shared helpers are in `lib.js`.
 
-`plane studio` serves this same page from your computer; `index.json` then has `"studio": true`, which loads `modes/edit.js` (new, copy, edit and save through `plane design set` with a kind and a why, validate, propose a PR, import, check, stress run, download) through a local API. The GitHub Pages copy is the same app without it: no element with `data-edit` exists there.
+`plane studio` serves this same page from your computer, and it opens the home page first; `index.json` then has `"studio": true`, which loads `modes/edit.js` (new, copy, edit and save through `plane design set` with a kind and a why, validate, propose a PR, import, check, stress run, download) through a local API. The GitHub Pages copy is the same app without it: no element with `data-edit` exists there.
 
 three.js 0.160.0 loads from cdn.jsdelivr.net, so the page needs network access. Deployed by `.github/workflows/pages.yml`.

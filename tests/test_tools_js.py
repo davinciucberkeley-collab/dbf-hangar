@@ -43,6 +43,10 @@ def test_local_tool_pages_exist():
             continue
         page = t["href"].split("#")[0]
         assert (VIEWER / page).exists() or (VIEWER / page / "index.html").exists(), t["href"]
+    readme = (VIEWER / "README.md").read_text(encoding="utf-8")
+    for word in ("home.html", "tools.js", "concept-a-reborn", "Concept A"):
+        assert word in readme, word
+    assert "home page" in (VIEWER.parent / "docs" / "quickstart.md").read_text(encoding="utf-8")
 
 
 def test_short_title_and_tightest():
