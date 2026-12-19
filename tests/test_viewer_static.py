@@ -190,7 +190,8 @@ def test_root_opens_home_and_hashed_links_open_the_app(browser, pages_base, stud
         page.click('[data-testid="home-go"]')
         page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
         assert "home.html" not in page.url
-        assert errors == []
+        # view-transition aborts on fast back-to-back navigations are a browser notice, not a page error (D174)
+        assert [e for e in errors if "Transition was aborted" not in e] == []
         page.close()
 
 
