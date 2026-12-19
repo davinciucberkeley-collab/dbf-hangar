@@ -8089,7 +8089,7 @@ items:
     updated: '2026-12-18'
   - id: T211
     kind: task
-    text: 'Viewer tests: replace the ~14 string-presence tests in tests/test_tools_js.py:84-221 and the two in tests/test_viewer_publish_safety.py with browser behaviour tests (page fills, theme, pill, no base override) (W36-R F1)'
+    text: "Viewer tests: replace the ~14 string-presence tests in tests/test_tools_js.py:84-221 and the two in tests/test_viewer_publish_safety.py with browser behaviour tests (page fills, theme, pill, no base override) (W36-R F1) [also (W36-R 4): narrow the guard test's console filter in tests/test_viewer_model.py from '500' to 'status of 500' plus '/api/design' (a fixture port containing 500 drops every console error)]"
     source: reviews/2026-12-18-w36.md
     owner: conductor
     status: open
@@ -8122,7 +8122,7 @@ items:
     updated: '2026-12-18'
   - id: T214
     kind: task
-    text: 'Docs: tag the design links field with a schema_version in docs/pdl/reference.md:11,53; describe home.html, tools.js and the defaults in viewer/README.md (W36-R F4, F6)'
+    text: "Docs: tag the design links field with a schema_version in docs/pdl/reference.md:11,53; describe home.html, tools.js and the defaults in viewer/README.md (W36-R F4, F6) [also (W36-R 4): viewer/README.md 'Every page reads' should say 'Every core page'; three.js version there is 0.160.0, index.html loads 0.180.0]"
     source: reviews/2026-12-18-w36.md
     owner: conductor
     status: open
@@ -8190,6 +8190,17 @@ items:
     kind: task
     text: "Studio: Update branches has no error handling (viewer/modes/edit.js:372 awaits api('branches') with no catch, so a failed call shows nothing); toast the error and add a browser test (W36-B3)"
     source: plans/2026-11-20-standardization/briefs/U20.15-7-skin-studio.md
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-18'
+  - id: I27
+    kind: idea
+    text: 'Home page lede from PDL data: carry a short design description in the build-index entry so home.js needs no hard-coded Concept A text (W36-R 4; needs an index or schema field)'
+    source: reviews/2026-12-18-w36.md
     owner: conductor
     status: open
     due: ''
