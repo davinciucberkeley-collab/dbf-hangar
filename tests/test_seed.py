@@ -31,6 +31,9 @@ def test_provenance_lists_every_imported_top_level_path():
     for p in ["core/", "schema/", "standards/", "tests/", "designs/", "knowledge/", "skills/", "viewer/", "docs/", ".github/"]:
         assert p in prov
     assert "f462468" in prov
+    for p in ["viewer/xp/", "viewer/xp/proofs/vendor/", "viewer/reel/", "viewer/film/concept-a.json", "viewer/pictures/concept-a.json", "9157cb07"]:
+        assert p in prov, p
+    assert not (REPO / "viewer" / "reel" / "img" / "opencae-bracket-von-mises.webp").exists()
 
 def test_meshes_are_lfs_tracked():
     attrs = (REPO / ".gitattributes").read_text(encoding="utf-8")
