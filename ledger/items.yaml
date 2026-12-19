@@ -8100,7 +8100,7 @@ items:
     updated: '2026-12-18'
   - id: T212
     kind: task
-    text: "Viewer hardening: home-first.js restores sessionStorage HTML shared across the org's Pages origin (rebuild from data or store text only); add SRI or self-host the jsDelivr/Google font CSS (W36-R F2, F5)"
+    text: "Viewer hardening: home-first.js restores sessionStorage HTML shared across the org's Pages origin (rebuild from data or store text only); add SRI or self-host the jsDelivr/Google font CSS (W36-R F2, F5) [also (W36-R2 6): CI run 50464261104 shard ubuntu 2 timed out loading the unchanged home.html (load event waits on the jsDelivr font CSS and CDN modules); self-hosting them removes this flake]"
     source: reviews/2026-12-18-w36.md
     owner: conductor
     status: open
@@ -8108,7 +8108,7 @@ items:
     units: []
     evidence: ''
     decided_in: ''
-    updated: '2026-12-18'
+    updated: '2026-12-19'
   - id: T213
     kind: task
     text: 'Viewer weight: add a *.mp4 LFS rule or stream the reel clips, ship the Concept A GLB once (xp and reel hold the same oid), drop the unused xp/viewer.js from the copy (W36-R F3)'
