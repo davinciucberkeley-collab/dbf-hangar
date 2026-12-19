@@ -39,7 +39,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | James | 1 | 2026-12-08 |
 | Tristan | 13 | 2026-12-15 |
 | Vaibhav | 2 | - |
-| conductor | 25 | 2026-12-15 |
+| conductor | 24 | 2026-12-15 |
 | (unassigned) | 22 | - |
 
 ### Open items for teammates
@@ -254,14 +254,14 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.12 | design set speed on the active designs (T182) | 2/2 | done | - |
 | U20.13 | Merge Dillon's PR #16 (concept-a-reborn re-import D-280/D-283) with nothing lost [hard] | 2/2 | done | - |
 | U20.14 | main red: pin manifold3d below 4 (D168) | 1/1 | done | - |
-| U20.15 | Merge Dillon's PR #23 (viewer front end, plus his PRs 17 to 22) [hard] | 1/4 | in progress | - |
+| U20.15 | Merge Dillon's PR #23 (viewer front end, plus his PRs 17 to 22) [hard] | 3/4 | in progress | - |
 
 ## Ledger
 
 | kind | open | done | dropped | superseded | decided | total |
 |---|---|---|---|---|---|---|
 | ruling | 5 | 41 | 9 | 1 | 0 | 56 |
-| task | 58 | 142 | 13 | 3 | 0 | 216 |
+| task | 57 | 143 | 13 | 3 | 0 | 216 |
 | idea | 21 | 0 | 4 | 0 | 0 | 25 |
 | decision | 14 | 0 | 0 | 4 | 414 | 432 |
 

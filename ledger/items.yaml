@@ -7836,15 +7836,15 @@ items:
     updated: '2026-12-07'
   - id: T204
     kind: task
-    text: 'On 2026-12-15 UTC: if concept-a / concept-a-reborn BOM lines left UNCONFIRMED or BLOCKED in u20.8/bom-check.md are still unverified, run plane baseline check --all; record the new stale T8.bom.verified rows with plane baseline update in a designs-only commit so main CI stays green (D158)'
+    text: 'On 2026-12-15 UTC: if concept-a / concept-a-reborn BOM lines left UNCONFIRMED or BLOCKED in u20.8/bom-check.md are still unverified, run plane baseline check --all; record the new stale T8.bom.verified rows with plane baseline update in a designs-only commit so main CI stays green (D158) [done late (12-18) inside U20.15: re-check plus baseline of the unconfirmable lines]'
     source: plans/2026-11-20-standardization/u20.8/bom-check.md
     owner: conductor
-    status: open
+    status: done
     due: '2026-12-15'
     units: []
-    evidence: ''
+    evidence: b15471c
     decided_in: ''
-    updated: '2026-12-07'
+    updated: '2026-12-18'
   - id: D159
     kind: decision
     text: 'D159: add --reverify to plane bom verify (core, own branch, old record named in CHANGELOG); no design set on verified fields'
