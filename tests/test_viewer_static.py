@@ -155,7 +155,7 @@ def test_pages_build_has_no_edit_controls(browser, pages_base, studio_base):
     page.goto(pages_base + "#m=designs")
     page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
     assert page.locator("[data-edit]").count() == 0
-    assert page.locator("#modes button").count() == 5
+    assert page.locator("#nav a[data-mode]").count() == 5
     assert "studio" not in page.evaluate("fetch('data/index.json').then(r => r.json())")
     assert not any("modes/edit.js" in u for u in requests)
     assert page.locator('[data-testid="btn-edit"], [data-testid="btn-validate"], [data-testid="btn-propose"], [data-testid="save"]').count() == 0
@@ -165,6 +165,99 @@ def test_pages_build_has_no_edit_controls(browser, pages_base, studio_base):
     page.wait_for_selector('[data-testid="btn-validate"]', timeout=30000)
     assert page.locator('[data-testid="btn-propose"]').count() == 1
     assert page.evaluate("document.title") == "Plane Studio"
+    page.close()
+
+
+def test_shell_is_his_top_bar_and_side_nav_and_old_hashes_still_resolve(browser, pages_base, studio_base, concept_a_studio):
+    # New function: no existing test covers the shell (top bar, grouped side-nav, mobile drawer); it needs both fixtures (U20.16-1).
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    errors = collect(page)
+    for base, did, other in ((pages_base, "mech-good", "example-tailsitter-wing"), (studio_base, "example-tailsitter-wing", "mech-good")):
+        page.set_viewport_size({"width": 1440, "height": 900})
+        page.goto(base + f"#m=designs&d={did}")
+        page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+        for sel in ("header.ds-topbar", "nav.side-nav#nav", '[data-testid="home-link"]', "#design-picker", '[data-testid="theme-toggle"]'):
+            assert page.is_visible(sel), sel
+        for sel in ("#topbar", "#modes", ".appname", "#tools-menu"):
+            assert page.locator(sel).count() == 0, sel
+        assert page.evaluate("document.title") == "Plane Studio"
+        assert page.evaluate("document.documentElement.dataset.theme") == "dark"
+        assert page.locator("#nav .ng:not([hidden]) .ngh").all_inner_texts() == ["Overview", "Prove", "The plan"]
+        assert page.locator("#nav a[data-mode]").all_inner_texts() == ["Aircraft", "Structures", "Build guide", "BOM", "Status"]
+        for mode in ("designs", "stress", "build", "bom", "ledger"):
+            assert page.locator(f'#nav a[data-mode="{mode}"]').get_attribute("data-testid") == "nav-" + mode
+        assert page.locator('#nav [aria-current="page"]').count() == 1
+        assert page.locator('[data-testid="nav-designs"]').get_attribute("aria-current") == "page"
+        for mode in ("designs", "stress", "build", "bom", "ledger"):
+            page.click(f'#nav a[data-mode="{mode}"]')
+            page.wait_for_selector(f"#mode-{mode}[data-ready]", timeout=60000)
+            assert page.evaluate("location.hash") == f"#m={mode}&d={did}"
+            assert page.evaluate("document.body.dataset.mode") == mode
+            for m in MODES:
+                assert page.is_visible(f"#mode-{m}") == (m == mode), (mode, m)
+            assert page.locator('#nav [aria-current="page"]').count() == 1
+            assert page.locator(f'[data-testid="nav-{mode}"]').get_attribute("aria-current") == "page"
+            assert page.is_visible("#compare-toggle") == (mode == "designs"), mode
+        page.click('[data-testid="nav-designs"]')
+        page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+        vp = page.locator("#vp-main").bounding_box()
+        nav = page.locator("#nav").bounding_box()
+        assert vp["width"] >= 300 and vp["height"] >= 300, vp
+        assert vp["x"] >= nav["x"] + nav["width"], (vp, nav)
+        assert vp["y"] < 450 and vp["y"] + vp["height"] <= 900, vp  # the viewport sits on the first screen, not pushed below the page head
+        page.click('[data-testid="compare-toggle"]')
+        page.wait_for_selector("#mode-compare[data-ready]", timeout=60000)
+        assert page.evaluate("location.hash").startswith("#m=compare&a=")
+        assert page.locator('[data-testid="nav-designs"]').get_attribute("aria-current") == "page"
+        for old, mode in ((f"#m=bom&d={did}", "bom"), (f"#m=physics&d={did}", "designs"), (f"#d={did}", "designs")):
+            page.goto(base + old)
+            page.reload()
+            page.wait_for_selector(f"#mode-{mode}[data-ready]", timeout=60000)
+            assert page.evaluate("document.body.dataset.mode") == mode, old
+            assert page.locator(f'[data-testid="nav-{mode}"]').get_attribute("aria-current") == "page", old
+        page.click('[data-testid="design-picker"]')
+        first = page.locator("#design-list li").first
+        assert first.is_visible()
+        box, vpt = first.bounding_box(), page.viewport_size
+        assert box["y"] >= 0 and box["x"] >= 0 and box["y"] + box["height"] <= vpt["height"] and box["x"] + box["width"] <= vpt["width"], box
+        before = page.locator("#design-picker").inner_text()
+        page.click(f'#design-list .design-item[data-id="{other}"]')
+        page.wait_for_function(f"location.hash.includes('d={other}')")
+        assert page.locator("#design-picker").inner_text() != before
+        for href in page.locator("#nav a[data-mode]").evaluate_all("els => els.map(e => e.getAttribute('href'))"):
+            assert f"d={other}" in href, href
+        if base == pages_base:
+            assert page.locator("[data-edit]").count() == 0
+            assert page.locator('[data-testid="btn-validate"], [data-testid="btn-propose"], [data-testid="btn-edit"], [data-testid="btn-review-apply"]').count() == 0
+        else:
+            page.goto(base + f"#m=designs&d={did}")
+            page.wait_for_selector('[data-testid="btn-validate"]', timeout=30000)
+            assert page.locator("[data-edit]").count() > 0
+            assert page.is_visible('#scorecard [data-testid="btn-validate"]')
+        page.click('[data-testid="theme-toggle"]')
+        assert page.evaluate("document.documentElement.dataset.theme") == "light"
+        assert page.is_visible("#nav")
+        page.click('[data-testid="theme-toggle"]')
+        page.set_viewport_size({"width": 390, "height": 800})
+        expect(page.locator("#nav")).to_be_hidden()
+        page.click("#menu")
+        expect(page.locator("#nav")).to_be_visible()
+        assert "nav-open" in page.evaluate("document.body.className")
+        page.click("#scrim", position={"x": 380, "y": 400})
+        expect(page.locator("#nav")).to_be_hidden()
+        assert errors == []
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(pages_base + "#m=designs&d=mech-good")
+    page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+    assert page.locator('[data-testid="tool-sims"]').count() == 0
+    page.goto(concept_a_studio + "#m=designs&d=concept-a")
+    page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+    assert page.locator("#nav .ng:not([hidden]) .ngh").all_inner_texts()[-1] == "Concept A"
+    for t in ("sims", "proof", "story", "film", "reel", "explorer"):
+        a = page.locator(f'#nav [data-testid="tool-{t}"]')
+        assert a.count() == 1 and a.is_visible(), t
+        assert "Concept A" in a.locator(".xtag").text_content(), t
+    assert errors == []
     page.close()
 
 
@@ -332,11 +425,9 @@ def test_home_labels_concept_a_extras_and_hides_them_for_other_designs(browser, 
     assert page.locator('[data-testid="home-tool-model"]').count() == 1
     page.goto(concept_a_studio + "index.html#m=designs&d=concept-a")
     page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
-    page.click("#tools-menu > summary")
     assert "Concept A" in page.locator('[data-testid="tool-sims"]').text_content()
     page.goto(pages_base + "index.html#m=designs&d=mech-good")
     page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
-    page.click("#tools-menu > summary")
     assert page.locator('[data-testid="tool-reel"]').count() == 0
     assert errors == []
     page.close()

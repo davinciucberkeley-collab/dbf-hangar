@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="skin-hangar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,11 +7,16 @@
 <link rel="icon" href="data:,">
 <script>if (!location.hash.slice(1)) location.replace('home.html');</script>
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="xp/site.css">
+<link rel="stylesheet" href="xp/app.css">
+<link rel="stylesheet" href="xp/explorer.css">
+<link rel="stylesheet" href="xp/hangar-skin.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="skin.css">
 <script type="importmap">
 { "imports": {
@@ -21,10 +26,17 @@
 </script>
 </head>
 <body>
-<div id="app">
-  <header id="topbar">
-    <h1 class="appname"><a href="home.html" data-testid="home-link" title="Hangar home">Plane Studio</a></h1>
-    <div class="picker-wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 4v16"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="7" r="2.2"/><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="2.2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</defs></svg>
+<a class="skip" href="#stage">Skip to content</a>
+<header class="ds-topbar app-bar">
+  <button class="menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
+  <a class="ds-brand" href="home.html" data-testid="home-link" title="Hangar home"><svg class="mark" aria-hidden="true"><use href="#i-brand"/></svg>Plane Studio</a>
+  <div class="picker-wrap">
       <button id="design-picker" class="btn" data-testid="design-picker" type="button" aria-haspopup="listbox" aria-expanded="false">Pick a design</button>
       <aside id="sidebar" class="popover" hidden>
         <header class="brand">
@@ -39,16 +51,29 @@
         <ul id="design-list" class="design-list"></ul>
         <footer class="muted small" id="generated"></footer>
       </aside>
-    </div>
-    <nav id="modes" class="seg" role="tablist"></nav>
-    <button id="compare-toggle" class="btn" data-testid="compare-toggle" type="button" aria-pressed="false" title="Compare two designs side by side">Compare</button>
-    <span id="mode-hint" class="muted small"></span>
-    <details id="tools-menu" class="menu" data-testid="tools-menu"><summary class="btn">Tools</summary><div id="tools-list" class="menu-list"></div></details>
-    <button id="theme-toggle" class="btn" data-testid="theme-toggle" type="button" title="Switch light / dark">Theme</button>
-  </header>
-
+  </div>
+  <span class="spacer"></span>
+  <button class="ds-iconbtn" id="theme-toggle" data-testid="theme-toggle" type="button" aria-label="Switch light or dark"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+</header>
+<div class="shell">
+  <div class="scrim" id="scrim" hidden></div>
+  <nav class="side-nav" id="nav" aria-label="Pages">
+    <div class="ng" role="group" aria-labelledby="ng-1"><p class="ngh" id="ng-1">Overview</p>
+      <a href="#m=designs" data-mode="designs" data-testid="nav-designs" title="3-D model of the aircraft with parts, joints and claims">Aircraft</a></div>
+    <div class="ng" role="group" aria-labelledby="ng-2"><p class="ngh" id="ng-2">Prove</p>
+      <a href="#m=stress" data-mode="stress" data-testid="nav-stress" title="Stress analysis of parts">Structures</a>
+      <a href="limits.html" data-testid="nav-limits" title="Every claim against its limit">Limits</a></div>
+    <div class="ng" role="group" aria-labelledby="ng-3"><p class="ngh" id="ng-3">The plan</p>
+      <a href="#m=build" data-mode="build" data-testid="nav-build" title="Build stages, step by step in 3-D">Build guide</a>
+      <a href="#m=bom" data-mode="bom" data-testid="nav-bom" title="Every line, priced, with its source">BOM</a>
+      <a href="#m=ledger" data-mode="ledger" data-testid="nav-ledger" title="Open work and decisions">Status</a></div>
+    <div class="ng" id="nav-extras" role="group" aria-labelledby="ng-4" hidden><p class="ngh" id="ng-4">Concept A</p></div>
+    <div class="navfoot"><a href="home.html" data-testid="nav-home">Hangar home</a></div>
+  </nav>
   <main id="stage">
-    <section id="mode-designs" class="mode inspect" hidden>
+    <header class="pagehead" id="pagehead"><p class="crumb">Overview</p><h1 class="ds-display">Aircraft</h1><p class="summary" id="mode-hint"></p><button id="compare-toggle" class="ds-btn" data-testid="compare-toggle" type="button" aria-pressed="false" title="Compare two designs side by side">Compare</button></header>
+
+    <section id="mode-designs" class="mode inspect view" hidden>
       <aside id="parts-tree" class="panel" data-testid="parts-tree"></aside>
       <div id="center-col"><div class="vp-wrap"><div id="vp-main" class="viewport"></div>
         <div id="vp-toolbar" class="vp-toolbar"><div id="tool-bar" class="view-bar"></div><div id="explode-bar" class="view-bar"></div><div id="see-inside" class="view-bar see-inside"></div><div id="view-bar" class="view-bar"></div><div id="colour-bar" class="view-bar"></div></div>
@@ -60,7 +85,7 @@
         </div>
     </section>
 
-    <section id="mode-compare" class="mode compare" hidden>
+    <section id="mode-compare" class="mode compare view" hidden>
       <div class="compare-views">
         <div class="vp-wrap"><div class="vp-head"><span class="slot">A</span><select id="sel-a" aria-label="Design in slot A"></select></div><div id="vp-a" class="viewport"></div></div>
         <div class="vp-wrap"><div class="vp-head"><span class="slot">B</span><select id="sel-b" aria-label="Design in slot B"></select></div><div id="vp-b" class="viewport"></div></div>
@@ -68,18 +93,18 @@
       <div id="compare-table" class="panel"></div>
     </section>
 
-    <section id="mode-bom" class="mode compare" hidden>
+    <section id="mode-bom" class="mode compare view" hidden>
       <div class="compare-views"><div class="vp-wrap"><div id="vp-bom" class="viewport"></div></div></div>
       <div id="bom-view" class="panel"></div>
     </section>
 
-    <section id="mode-build" class="mode compare" hidden>
+    <section id="mode-build" class="mode compare view" hidden>
       <div class="compare-views"><div class="vp-wrap"><div id="vp-build" class="viewport"></div></div></div>
       <div id="build-view" class="panel"></div>
     </section>
 
-    <section id="mode-stress" class="mode" hidden><div class="panel"></div></section>
-    <section id="mode-ledger" class="mode" hidden><div class="panel"></div></section>
+    <section id="mode-stress" class="mode view" hidden><div class="panel"></div></section>
+    <section id="mode-ledger" class="mode view" hidden><div class="panel"></div></section>
   </main>
 </div>
 <script type="module" src="app.js"></script>

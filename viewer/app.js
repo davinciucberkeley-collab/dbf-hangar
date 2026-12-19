@@ -6,12 +6,9 @@ import { syncTree } from './ui/tree.js';
 import { refreshInspector } from './ui/inspector.js';
 import { initApplyBar, bindApplyBar } from './ui/applybar.js';
 import { toolsFor, defaultDesign } from './tools.js';
-import { slidePill } from './pill.js';
 
 const DATA = 'data/';
 const MODES = ['designs', 'compare', 'stress', 'bom', 'build', 'ledger'];
-const TABS = MODES.filter((m) => m !== 'compare'); // compare is a view of Design, not a tab
-const LABELS = { designs: 'Design', stress: 'Analysis', bom: 'BOM/Budget', build: 'Build', ledger: 'Ledger' };
 const HINTS = { designs: 'Click a part, or a row in the list. Drag to orbit, scroll to zoom.', compare: 'Click designs in the list to fill slots A and B alternately.' };
 
 const state = { ref: 'main', branches: [], timelineOpen: false, index: null, selected: null, mode: 'designs', slotA: null, slotB: null, nextSlot: 'a', text: '', vtol: '' };
@@ -153,10 +150,24 @@ function setPicker(open) {
   pop.hidden = !open; btn.setAttribute('aria-expanded', String(open));
   if (open) $('filter-text').focus();
 }
+// The side-nav (his shell): mode links carry the open design; the Concept A extras of the selected design fill #nav-extras.
+function renderNav() {
+  const q = state.selected ? '&d=' + encodeURIComponent(state.selected) : '';
+  document.querySelectorAll('#nav a[data-mode]').forEach((a) => a.setAttribute('href', '#m=' + a.dataset.mode + q));
+  const extras = toolsFor(state.selected).filter((t) => t.extra), box = $('nav-extras');
+  box.querySelectorAll('a').forEach((a) => a.remove());
+  box.append(...extras.map((t) => h('a', { href: t.href, title: t.hint, 'data-testid': 'tool-' + t.id, ...(t.external ? { target: '_blank', rel: 'noopener' } : {}) }, t.label, h('small', { class: 'xtag' }, 'Concept A'))));
+  box.hidden = !extras.length;
+}
+function openNav() { setNav(true); }
+function closeNav() { setNav(false); }
+function setNav(open) {
+  document.body.classList.toggle('nav-open', open); $('menu').setAttribute('aria-expanded', String(open)); $('scrim').hidden = !open;
+}
 function updatePicker() {
   const btn = $('design-picker'), d = byId(state.selected);
   btn.replaceChildren(d ? (d.name || d.id) : 'Pick a design', ' ▾');
-  $('tools-list').replaceChildren(...toolsFor(state.selected).sort((a, b) => (a.extra ? 1 : 0) - (b.extra ? 1 : 0)).map((t) => h('a', { href: t.id === 'model' ? 'home.html#d=' + encodeURIComponent(state.selected || '') : t.href, onclick: t.id !== 'model' && /^index\.html#m=\w+/.test(t.href) ? (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); $('tools-menu').open = false; setMode(/#m=(\w+)/.exec(t.href)[1]); } : null, 'data-testid': 'tool-' + t.id, ...(t.external ? { target: '_blank', rel: 'noopener' } : {}) }, t.id === 'model' ? 'Home' : t.label, t.extra ? h('small', { class: 'xtag' }, 'Concept A') : null, h('span', {}, t.id === 'model' ? 'The aircraft and every tool' : t.hint))));
+  renderNav();
   if (state.index?.designs.some((x) => x.pending)) btn.append(' ', h('span', { class: 'badge pending', 'data-testid': 'picker-pending' }, 'checking...'));
 }
 function assign(slot, id) {
@@ -185,8 +196,9 @@ function setMode(id) {
   if (id !== state.mode && !confirmDiscard()) return;
   state.mode = id; document.body.dataset.mode = id;
   for (const m of MODES) $('mode-' + m).hidden = m !== id;
-  document.querySelectorAll('#modes button').forEach((b) => { const on = b.dataset.mode === (id === 'compare' ? 'designs' : id); b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
-  $('compare-toggle').setAttribute('aria-pressed', String(id === 'compare')); $('compare-toggle').hidden = id !== 'designs' && id !== 'compare';
+  document.querySelectorAll('#nav a[data-mode]').forEach((a) => { const on = a.dataset.mode === (id === 'compare' ? 'designs' : id); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('compare-toggle').setAttribute('aria-pressed', String(id === 'compare'));
+  $('pagehead').hidden = id !== 'designs' && id !== 'compare';
   $('mode-hint').textContent = HINTS[id] || '';
   if (id === 'compare') {
     if (!state.slotA) state.slotA = state.selected || state.index.designs[0]?.id;
@@ -215,8 +227,10 @@ async function init() {
     try { localStorage.setItem('plane-theme', next); } catch { /* ignore */ }
     setTimeout(() => Object.values(vps).forEach((v) => v.applyTheme()), 0);
   };
-  $('modes').append(...TABS.map((m) => h('button', { 'data-mode': m, role: 'tab', 'aria-selected': 'false', onclick: () => setMode(m) }, LABELS[m])));
-  slidePill($('modes'), (b) => b.classList.contains('active'));
+  $('nav').addEventListener('click', (e) => { const a = e.target.closest('a[data-mode]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); closeNav(); setMode(a.dataset.mode); });
+  $('menu').onclick = () => (document.body.classList.contains('nav-open') ? closeNav() : openNav());
+  $('scrim').onclick = closeNav;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) closeNav(); });
   $('compare-toggle').onclick = () => setMode(state.mode === 'compare' ? 'designs' : 'compare');
   $('view-bar').append(...[['iso', 'Iso'], ['front', 'Front'], ['top', 'Top'], ['side', 'Side']].map(([n, t]) => h('button', { type: 'button', 'data-testid': 'view-' + n, onclick: () => vps.main?.view(n) }, t)),
     h('button', { type: 'button', 'data-testid': 'view-fit', onclick: () => vps.main?.fitTo(highlightIds.size ? [...highlightIds] : [...(vps.main.ids || [])]) }, 'Fit'));

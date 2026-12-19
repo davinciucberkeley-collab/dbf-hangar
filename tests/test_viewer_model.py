@@ -38,7 +38,7 @@ def test_model_mode_has_one_canvas(browser, pages_base):
     page.click('[data-testid="compare-toggle"]')
     _ready(page, "designs")
     assert page.locator("canvas").count() == 1
-    page.click('#modes button[data-mode="stress"]')
+    page.click('#nav a[data-mode="stress"]')
     page.wait_for_selector("#mode-stress[data-ready]", state="attached", timeout=60000)
     assert page.locator("canvas").count() == 0
     assert errors == []
@@ -444,7 +444,7 @@ def test_old_physics_link_maps_to_model_with_timeline(browser, pages_base):
     _ready(page, "designs")
     assert page.evaluate("document.body.dataset.mode") == "designs"
     assert page.is_visible("#timeline")
-    assert "Physics" not in page.locator("#modes button").all_inner_texts()
+    assert "Physics" not in page.locator("#nav a[data-mode]").all_inner_texts()
     assert errors == []
     page.close()
 
@@ -1190,8 +1190,7 @@ def test_old_hashes_still_open_the_right_mode(browser, pages_base):
         page.reload()
         page.wait_for_selector(f"#mode-{mode}[data-ready]", state="attached", timeout=60000)
         assert page.evaluate("document.body.dataset.mode") == mode, hash_
-    names = page.locator("#modes button").all_inner_texts()
-    assert names == ["Design", "Analysis", "BOM/Budget", "Build", "Ledger"]
+    assert page.locator("#nav a[data-mode]").all_inner_texts() == ["Aircraft", "Structures", "Build guide", "BOM", "Status"]
     assert errors == []
     page.close()
 
@@ -1562,8 +1561,7 @@ def test_studio_controls_are_dark_by_default_and_readable_under_the_skin(browser
     page.wait_for_selector('[data-testid="btn-validate"]:not([disabled])', timeout=240000)
     page.wait_for_function("window.planeViewer.vp && window.planeViewer.vp.state().all.length > 0")
     assert page.evaluate("document.documentElement.dataset.theme") == "dark"
-    # #modes button.active is not measured: the pill (pill.js) fills it and its label uses mix-blend-mode, which computed colours cannot show
-    assert page.is_visible("#modes button.active")
+    assert page.is_visible('#nav a[data-mode="designs"][aria-current="page"]')
     main = ['[data-testid="btn-validate"]', '[data-testid="btn-propose"]', "#design-picker"]
     page.route("**/api/design?*", lambda r: r.fulfill(status=500, json={"error": "boom"}))
 
