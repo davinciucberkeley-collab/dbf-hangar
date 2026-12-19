@@ -205,6 +205,7 @@ def test_shell_is_his_top_bar_and_side_nav_and_old_hashes_still_resolve(browser,
         assert vp["width"] >= 300 and vp["height"] >= 300, vp
         assert vp["x"] >= nav["x"] + nav["width"], (vp, nav)
         assert vp["y"] < 450 and vp["y"] + vp["height"] <= 900, vp  # the viewport sits on the first screen, not pushed below the page head
+        assert all(h <= 32 for h in page.locator("#parts-tree .row-main").evaluate_all("els => els.map(e => e.getBoundingClientRect().height)")), "a parts-tree row wraps"
         # the floating toolbar takes at most two rows and leaves the view cube clickable (U20.16-1 fixes)
         assert page.locator("#vp-toolbar").bounding_box()["height"] <= 140, page.locator("#vp-toolbar").bounding_box()  # two rows
         cube = page.locator("#view-cube").bounding_box()
@@ -233,6 +234,8 @@ def test_shell_is_his_top_bar_and_side_nav_and_old_hashes_still_resolve(browser,
         assert page.locator("#design-picker").inner_text() != before
         for href in page.locator("#nav a[data-mode]").evaluate_all("els => els.map(e => e.getAttribute('href'))"):
             assert f"d={other}" in href, href
+        assert page.locator('[data-testid="home-link"]').get_attribute("href") == f"home.html#d={other}"
+        assert page.locator('[data-testid="nav-home"]').get_attribute("href") == f"home.html#d={other}"
         if base == pages_base:
             assert page.locator("[data-edit]").count() == 0
             assert page.locator('[data-testid="btn-validate"], [data-testid="btn-propose"], [data-testid="btn-edit"], [data-testid="btn-review-apply"]').count() == 0
@@ -244,11 +247,25 @@ def test_shell_is_his_top_bar_and_side_nav_and_old_hashes_still_resolve(browser,
         page.click('[data-testid="theme-toggle"]')
         assert page.evaluate("document.documentElement.dataset.theme") == "light"
         assert page.is_visible("#nav")
+        assert page.locator('[data-testid="theme-toggle"] use').get_attribute("href") == "#i-sun"
         page.click('[data-testid="theme-toggle"]')
+        assert page.locator('[data-testid="theme-toggle"] use').get_attribute("href") == "#i-moon"
+        page.set_viewport_size({"width": 1000, "height": 900})
+        cells = [page.locator(s).bounding_box() for s in ("#parts-tree", "#center-col", "#side-right")]
+        for c in cells:
+            assert c["x"] >= 0 and c["x"] + c["width"] <= 1000 and c["width"] >= 300, cells
+        for i, a in enumerate(cells):
+            for b in cells[i + 1:]:
+                assert a["y"] + a["height"] <= b["y"] + 1 or b["y"] + b["height"] <= a["y"] + 1 or a["x"] + a["width"] <= b["x"] + 1 or b["x"] + b["width"] <= a["x"] + 1, cells
+        assert page.evaluate("document.documentElement.scrollWidth") <= 1000
         page.set_viewport_size({"width": 390, "height": 800})
+        assert page.evaluate("document.documentElement.scrollWidth") <= 390
+        tb = page.locator("#theme-toggle").bounding_box()
+        assert tb["x"] >= 0 and tb["x"] + tb["width"] <= 390, tb
         expect(page.locator("#nav")).to_be_hidden()
         page.click("#menu")
         expect(page.locator("#nav")).to_be_visible()
+        expect(page.locator("#nav-close")).to_be_focused()
         assert "nav-open" in page.evaluate("document.body.className")
         assert page.is_visible("#nav-close")
         page.click("#nav-close")
