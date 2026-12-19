@@ -2718,10 +2718,7 @@ bom:
     - prp-006-lr
     - prp-006-ul
     - prp-006-ur
-    verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-21'
-      method: browser
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv read 2026-12-18: 22.99 USD, in stock"}
   - id: p02
     qty: 1
     supplier: RMRC
@@ -2733,11 +2730,7 @@ bom:
     - prp-002-lr
     - prp-002-ul
     - prp-002-ur
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings read 2026-12-08: 9.40 USD, in stock"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings read 2026-12-18: 9.40 USD, in stock (4 pc pack)"}
   - id: p04
     qty: 1
     supplier: RMRC
@@ -2746,11 +2739,7 @@ bom:
     url: https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc
     component_ids:
     - prp-003
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc read 2026-12-08: 46.11 USD, in stock | NOTE (U20.13, D167): this check read 46.11 USD; the plan keeps Dillon's DBF-Combined a77e7de4 price 45.66 USD, which this record does not confirm"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc read 2026-12-18: 46.11 USD, in stock"}
   - id: w01
     qty: 2
     supplier: RDQ
@@ -2759,32 +2748,21 @@ bom:
     url: https://www.racedayquads.com/products/rdq-series-11-1v-4s-2800mah-100c-lipo-battery-xt60
     component_ids:
     - pwr-001
-    verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-19'
-      method: browser
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.racedayquads.com/products/rdq-series-11-1v-4s-2800mah-100c-lipo-battery-xt60 read 2026-12-18: 54.99 USD sale price, in stock (1 pack; page regular price shows $0.00)"}
   - id: w02
     qty: 1
     supplier: RMRC
     part_number: ToolkitRC M6AC charger
-    unit_cost_usd: 63.34
+    unit_cost_usd: 68.33
     url: https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger read 2026-12-08: 63.34 USD, backorder Dec 2026"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger read 2026-12-18: 68.33 USD, in stock (was backorder Dec 2026 on 12-08)"}
   - id: w03
     qty: 2
     supplier: RMRC
     part_number: TBS LiPo bag
     unit_cost_usd: 7.61
     url: https://www.readymaderc.com/products/details/tbs-lipo-battery-bag
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/products/details/tbs-lipo-battery-bag read 2026-12-08: 7.61 USD, backorder Dec 2026"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/tbs-lipo-battery-bag read 2026-12-18: 7.61 USD, backorder Dec 2026"}
   - id: w04
     qty: 1
     supplier: Local
@@ -2832,11 +2810,7 @@ bom:
     url: https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs
     component_ids:
     - pwr-002
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs read 2026-12-08: 1.99 USD, in stock"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs read 2026-12-18: 1.99 USD, only 7 left (2 pcs)"}
   - id: w09
     qty: 1
     supplier: Amazon
@@ -2850,36 +2824,25 @@ bom:
     part_number: Radiomaster Pocket ELRS TX
     unit_cost_usd: 76.99
     url: https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2 read 2026-12-08: 76.99 USD, in stock"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2 read 2026-12-18: 76.99 USD, in stock"}
   - id: v02
     qty: 1
     supplier: RMRC
     part_number: Radiomaster RP3 V2 ELRS RX
-    unit_cost_usd: 22.83
+    unit_cost_usd: 23.53
     url: https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2
     component_ids:
     - avn-003
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2 read 2026-12-08: 22.83 USD, in stock | NOTE (U20.13, D167): this check read 22.83 USD; the plan keeps Dillon's DBF-Combined a77e7de4 price 23.08 USD, which this record does not confirm"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2 read 2026-12-18: 23.53 USD, in stock"}
   - id: v03
     qty: 1
     supplier: RMRC
     part_number: 'Holybro Kakute H743-Wing FC (kept by D-259 after the Lua drop: modelled in CAD; SD logging; 90 A sensor; replaces V03 F405 Wing Mini)'
-    unit_cost_usd: 129.01
+    unit_cost_usd: 134.17
     url: https://www.readymaderc.com/products/details/87185-holybro-kakute-h743-wing-flight-controller
     component_ids:
     - avn-002
-    verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-21'
-      method: browser
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/87185-holybro-kakute-h743-wing-flight-controller read 2026-12-18: 134.17 USD, in stock (first read returned 503, second read OK)"}
   - id: v04
     qty: 1
     supplier: RMRC
@@ -2888,10 +2851,7 @@ bom:
     url: https://www.readymaderc.com/products/details/86501-tbs-m10q-gps-receiver-with-glonass
     component_ids:
     - avn-004
-    verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-15'
-      method: browser
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/86501-tbs-m10q-gps-receiver-with-glonass read 2026-12-18: 19.76 USD, backorder Jan 2027 (QMC5883 listed)"}
   - id: v05
     qty: 1
     supplier: RMRC
@@ -2903,10 +2863,7 @@ bom:
     - avn-006
     - avn-009-s
     - avn-009-t
-    verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-14'
-      method: browser
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/rmrc-digital-air-speed-sensor-pixhawk-ii-2 read 2026-12-18: 59.99 USD, in stock"}
   - id: v06
     qty: 1
     supplier: RMRC
@@ -2937,11 +2894,7 @@ bom:
     - mec-001-r
     - mec-002-l
     - mec-002-r
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo read 2026-12-08: 13.99 USD, in stock"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo read 2026-12-18: 13.99 USD, in stock"}
   - id: m02
     qty: 2
     supplier: RMRC
@@ -2953,11 +2906,7 @@ bom:
     - mec-003-r
     - mec-005-l
     - mec-005-r
-    verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-12-02'
-      method: browser
-      evidence: "NOTE (U20.13, D167): Dillon replaced this line (D-269, DuBro Kwik-Link x2 at 1.89 USD, a77e7de4). Main's check 'W35-S2 web check (U20.8)' webfetch 2026-12-08 read 8.99 USD for the superseded RMRC 10 pc set https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn; it does not apply to this line and is kept here for the record | main's record text: https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn read 2026-12-08: 8.99 USD, in stock"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/dubro-kwik-link-on-12-2-56-rod-1-pkg- read 2026-12-18: 1.89 USD, in stock (1 pc per pkg)"}
   - id: r01
     qty: 1
     supplier: Local
@@ -2986,11 +2935,7 @@ bom:
     - cge-004
     - fin-001-l
     - fin-001-r
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long read 2026-12-08: 27.46 USD, in stock (1 left)"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long read 2026-12-18: 27.46 USD, in stock"}
   - id: r08
     qty: 2
     supplier: RMRC
@@ -3005,11 +2950,7 @@ bom:
     - cge-009-ul
     - cge-009-ur
     - wng-002
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long read 2026-12-08: 12.26 USD, in stock"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long read 2026-12-18: 12.26 USD each, in stock"}
   - id: r14
     qty: 1
     supplier: RMRC
@@ -3104,22 +3045,14 @@ bom:
     part_number: Mercury thin CA M5T 1 oz + gap-filling CA M1100G 1 oz
     unit_cost_usd: 13.98
     url: https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy read 2026-12-08: 13.98 USD, in stock (M5T 8.49 + M1100G 5.49)"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy read 2026-12-18: 8.49 + 5.49 = 13.98 USD, in stock"}
   - id: g01
     qty: 1
     supplier: RMRC
     part_number: ToolkitRC WM150 watt meter
     unit_cost_usd: 35.31
     url: https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter
-    verified:
-      by: "W35-S2 web check (U20.8)"
-      date: "2026-12-08"
-      method: webfetch
-      evidence: "https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter read 2026-12-08: 35.31 USD, in stock"
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter read 2026-12-18: 35.31 USD, in stock"}
   - id: g02
     qty: 1
     supplier: Amazon
@@ -3174,10 +3107,7 @@ bom:
     part_number: Silicone damping fluid 40,000 cSt, Flash Point Silicone Differential Oil 75 ml FPR040000 (RC diff-oil grade; was 35,000 cSt, a grade nobody sells) (2 hinge dampers, about 0.6 g fill each, plus coupon and refill spare), small bottle
     unit_cost_usd: 10.99
     url: https://www.amainhobbies.com/flash-point-silicone-differential-oil-75ml-40000cst-fpr040000/p577361?v=568456
-    verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-12-08'
-      method: browser
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.amainhobbies.com/flash-point-silicone-differential-oil-75ml-40000cst-fpr040000/p577361?v=568456 read 2026-12-18: 10.99 USD, back order"}
   - id: r13
     qty: 1
     supplier: Amazon
@@ -3229,10 +3159,7 @@ bom:
     part_number: CF strip 3 x 1 mm 1 m (cove strip)
     unit_cost_usd: 2.02
     url: https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-strips
-    verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-20'
-      method: browser
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-strips read 2026-12-18: 2.02 USD, in stock"}
   - id: t6
     qty: 1
     supplier: Amazon
@@ -3321,10 +3248,7 @@ bom:
     part_number: XT90 male + female pigtails, 12 AWG 10 cm, 3 pairs (aircraft battery tail, 2 packs, charge lead); A-P16 connector >= 1.25 x 72 A = 90 A
     unit_cost_usd: 12.99
     url: https://www.readymaderc.com/products/details/86593-xt90-male-female-adapters-with-12awg-10cm-leads
-    verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-11-21'
-      method: browser
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://www.readymaderc.com/products/details/86593-xt90-male-female-adapters-with-12awg-10cm-leads read 2026-12-18: 12.99 USD, in stock (3 pairs)"}
   - id: w11
     qty: 2
     supplier: RMRC
@@ -3359,12 +3283,9 @@ bom:
     qty: 1
     supplier: Amazon
     part_number: 'Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube (T-135 / N-C1: bonds the four silicone 30A pads to the PETG wedges and the carrier wedges after the tape-fixed trim, E3e; acetoxy cure, tack free 1 h, full cure 24 h)'
-    unit_cost_usd: 5.37
+    unit_cost_usd: 7.38
     url: https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html
-    verified:
-      by: DBF-Combined BOM-A.csv @ a77e7de4
-      date: '2026-12-08'
-      method: browser
+    verified: {by: "W36-S1", date: "2026-12-18", method: webfetch, evidence: "https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html read 2026-12-18: 7.38 USD, in stock (schema InStock)"}
 wiring:
   harnesses:
   - id: e-hrn-01
