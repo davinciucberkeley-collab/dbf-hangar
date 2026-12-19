@@ -8075,3 +8075,15 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-18'
+  - id: D172
+    kind: decision
+    text: 'Stale BOM verified records (red CI on main and PR #23): re-check vendor pages for every record stale or expiring before 2027-01-15, record with bom verify --reverify, baseline only what stays unconfirmable (default, conductor 2026-12-18)'
+    source: plans/2026-11-20-standardization/briefs/U20.15-2-bom-recheck.md
+    owner: Tristan
+    status: decided
+    due: ''
+    units:
+      - U20.15
+    evidence: plans/2026-11-20-standardization/briefs/U20.15-2-bom-recheck.md
+    decided_in: ''
+    updated: '2026-12-18'
