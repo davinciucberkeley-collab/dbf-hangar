@@ -1042,7 +1042,7 @@ def test_stacks_under_1100px(browser, pages_base):
     page, errors = _open_sized(browser, pages_base, 1000, 900)
     tree, cv, ins = _box(page, "#parts-tree"), _box(page, "#vp-main canvas"), _box(page, "#side-right")
     assert ins["y"] >= cv["y"] + cv["height"] - 2
-    assert tree["x"] + tree["width"] > cv["x"]
+    assert tree["x"] + tree["width"] <= cv["x"] + 2  # his two-column rule keeps the rail beside the stage (U20.16-2a)
     assert errors == []
     page.close()
 
@@ -1169,7 +1169,7 @@ def test_toolbar_groups_are_in_one_bar(browser, pages_base):
 
 def test_toolbar_does_not_overlap_at_1280(browser, pages_base):
     page, errors = _open_sized(browser, pages_base, 1280, 800)
-    boxes = page.evaluate("[...document.querySelectorAll('#vp-toolbar > .view-bar:not([hidden])')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })")
+    boxes = page.evaluate("[...document.querySelectorAll('#vp-toolbar > :not([hidden])')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })")
     assert len(boxes) >= 4
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:

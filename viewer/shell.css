@@ -1,24 +1,49 @@
-/* U20.16 Step 1: the Studio page sits on Dillon's shell (xp/*.css). This file undoes what his hangar skin hides and sizes the legacy mode sections. */
+/* U20.16 Step 1: the Studio page sits on Dillon's shell (xp/*.css). This file undoes what his hangar skin hides and sizes the legacy mode sections. Loaded last, after style.css and skin.css. */
 :root.skin-hangar { --topbar-h: 52px; }
 .skin-hangar .app-bar { display: flex; overflow: visible; background: var(--bg); border-bottom: 1px solid var(--line); }
 .skin-hangar .app-bar .ds-brand, .skin-hangar .app-bar #theme-toggle { display: inline-flex; }
 .shell { align-items: stretch; }
-main#stage { display: flex; flex-direction: column; min-width: 0; height: calc(100vh - var(--topbar-h)); }
+main#stage { display: flex; flex-direction: column; min-width: 0; height: calc(100vh - var(--topbar-h)); overflow-y: auto; } /* a page taller than the window scrolls here, not the body */
 .app-bar .picker-wrap { position: relative; }
 .app-bar #sidebar.popover { z-index: 60; }
-main#stage > .view.inspect { display: grid; } /* his `main > .view {display:block}` (app.css:40) would otherwise beat the legacy `.inspect` grid */
-@media (min-width: 769px) { .skin-hangar .side-nav { top: calc(var(--topbar-h) + 12px); height: calc(100vh - var(--topbar-h) - 24px); } } /* his skin sized the floating card for a page without the bar (hangar-skin.css:49-51) */
-/* the Aircraft page head as one slim row, so the legacy three-pane layout keeps its height and width until Step 2 restyles it */
-#pagehead { max-width: none; margin: 0; padding: 8px 16px; grid-template-columns: auto auto 1fr auto; align-items: baseline; gap: 4px 12px; }
-#pagehead .ds-display { font-size: var(--text-lg); margin: 0; }
-#pagehead .summary { margin: 0; }
-#pagehead .ds-btn { justify-self: end; }
-main#stage { overflow-y: auto; } /* below 700px of height the Aircraft page scrolls instead of squeezing the viewport over the timeline */
-main#stage > #mode-designs.inspect { min-height: 700px; }
-/* U20.16-1 fixes: narrower side columns and tighter toolbar gaps (two rows), the view cube below the toolbar's reach, the picker footer pinned inside the popover */
-main#stage > #mode-designs.inspect { grid-template-columns: 220px minmax(0, 1fr) 320px; }
-#mode-designs #vp-toolbar { gap: 4px 6px; }
-#mode-designs .view-cube { top: auto; bottom: 56px; }
+@media (min-width: 769px) { .skin-hangar .side-nav { top: calc(var(--topbar-h) + 12px); height: calc(100vh - var(--topbar-h) - 24px); } } /* his skin sized the floating card for a page without the bar (hangar-skin.css:51) */
 .app-bar #sidebar.popover footer { position: sticky; bottom: 0; background: var(--panel); }
 #nav-close { display: none; }
 @media (max-width: 768px) { #nav-close { display: inline-flex; align-self: flex-end; flex: none; } }
+
+/* U20.16 Step 2a: the Aircraft page. Head and status bar are his (explorer.css); the head stays one slim row so the model keeps the height (decision D-B). */
+#pagehead { flex: none; max-width: none; margin: 0; padding: 8px 16px; grid-template-columns: auto auto 1fr auto; align-items: baseline; gap: 4px 12px; }
+#pagehead .ds-display { font-size: var(--text-lg); margin: 0; }
+#pagehead .summary { margin: 0; }
+#pagehead .ds-btn { justify-self: end; }
+#statusbar { flex: none; }
+#mode-designs.view { flex: 1 0 auto; display: flex; flex-direction: column; min-height: 0; padding: 0; gap: 0; } /* skin.css:64 pads every non-.inspect mode */
+#explorer { flex: 1; height: auto; min-height: 0; } /* his height is calc(100vh - topbar): this page has a head and a status bar above it */
+#parts-tree, #side-right, #center-col { border-radius: 0; box-shadow: none; } /* skin.css:56 rounds and shadows the old cards; his panes sit flush */
+#center-col.v-stage { display: flex; flex-direction: column; }
+#vp-toolbar.v-toolbar { flex: none; position: static; pointer-events: auto; gap: var(--space-1) var(--space-2); padding: var(--space-1) var(--space-3); border-bottom: 1px solid var(--line); }
+#vp-toolbar .ds-seg, #vp-toolbar .v-grp { flex: none; height: 34px; align-items: center; background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line-2); border-radius: var(--radius-sm); font-size: var(--text-xs); }
+#vp-toolbar .ds-seg { padding: 3px; gap: 2px; flex-wrap: nowrap; }
+#vp-toolbar .v-grp { display: inline-flex; gap: var(--space-2); padding: 0 var(--space-2); }
+#vp-toolbar label { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+#vp-toolbar select, #vp-toolbar input[type="range"] { font-size: var(--text-xs); }
+#vp-toolbar input[type="range"] { width: 80px; accent-color: var(--accent); }
+#vp-toolbar input[type="checkbox"] { width: auto; margin: 0; }
+#vp-toolbar .ds-seg button:disabled { opacity: 0.4; cursor: default; }
+.vp-wrap { flex: 1; min-height: 0; position: relative; }
+#mode-designs .viewport { min-height: 0; } /* style.css:291 asked for 480px; the stage now gives the model what is left after the toolbar and timeline */
+#apply-bar { position: absolute; z-index: 3; top: var(--space-3); bottom: auto; width: max-content; max-width: calc(100% - 2 * var(--space-3)); white-space: nowrap; display: flex; } /* top centre: the cube is top right, the CG chip top left, the part card bottom left */
+#timeline { flex: none; max-height: 140px; overflow-y: auto; margin: var(--space-1) var(--space-2); border-radius: var(--radius-sm); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); padding: var(--space-1) var(--space-3); font-size: var(--text-xs); }
+#mode-hint.v-hint { position: absolute; right: var(--space-3); bottom: var(--space-3); max-width: 38%; }
+.vp-legend, .vp-legend2, .vp-overlay { background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--fg-2); }
+.vp-legend2 { top: auto; bottom: var(--space-3); left: var(--space-3); right: auto; }
+@media (min-width: 1280px) {
+  #mode-designs.view { flex: 1 1 0; }
+  #explorer { min-height: 520px; }
+}
+#view-cube { top: var(--space-5); right: var(--space-5); } /* the rotated faces reach past the 72px box */
+.vp-legend { top: var(--space-3); left: var(--space-3); right: auto; bottom: auto; }
+#timeline label { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+#timeline input[type="checkbox"] { width: auto; margin: 0; }
+#timeline input[type="range"] { width: 140px; }
+#timeline select { font-size: var(--text-xs); }
