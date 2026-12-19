@@ -4202,7 +4202,7 @@ items:
     updated: '2026-11-23'
   - id: T79
     kind: task
-    text: 'concept-a BOM: 16 lines not verified (b03 b04 g02-g05 r01 r05 r06 r09 r11-r14 w06 w09); run bom.verify against vendor pages (T8.bom.verified WARN) [U20.8 (D158): unconfirmed or blocked vendor pages in plans/2026-11-20-standardization/u20.8/bom-check.md: concept-a p01, v04, v05, w05, w07, w04 (blocked); reborn v04, v05, w05 (URL is a wire page, item is heat-shrink), w04 (blocked)] [concept-a-reborn lines outside U20.8 (p01, r03, r09, r10, r14, r15, t1-t12, v03, v06, v07, w01, w10, w11) go stale 2027-01-06 (W35-R 19)] [12-18 (P386): Tristan keeps the default; conductor baselines unconfirmable lines as they expire (D172); browser re-verification to be arranged with Dillon later; list in u20.15/bom-check.md]'
+    text: 'concept-a BOM: 16 lines not verified (b03 b04 g02-g05 r01 r05 r06 r09 r11-r14 w06 w09); run bom.verify against vendor pages (T8.bom.verified WARN) [U20.8 (D158): unconfirmed or blocked vendor pages in plans/2026-11-20-standardization/u20.8/bom-check.md: concept-a p01, v04, v05, w05, w07, w04 (blocked); reborn v04, v05, w05 (URL is a wire page, item is heat-shrink), w04 (blocked)] [concept-a-reborn lines outside U20.8 (p01, r03, r09, r10, r14, r15, t1-t12, v03, v06, v07, w01, w10, w11) go stale 2027-01-06 (W35-R 19)] [12-18 (P386): Tristan keeps the default; conductor baselines unconfirmable lines as they expire (D172); browser re-verification to be arranged with Dillon later; list in u20.15/bom-check.md] [W36-R 3: 7 lines baselined as known FAIL on 12-18 (concept-a p01/w04/w05/w07, reborn r14/w04/w05); re-verified lines expire 2027-01-17]'
     source: W4-G3c triage 2026-11-23 (U2.5d 3c, dbf8439)
     owner: Dillon
     status: open
@@ -8144,7 +8144,7 @@ items:
     updated: '2026-12-18'
   - id: T216
     kind: task
-    text: "concept-a-reborn BOM: record v07's 2026-12-09 browser read (23.97 USD) with plane bom verify; decide t3's unit basis (6.46 USD per yard vs a 3 yd line) (W36-R S2, W36-D1)"
+    text: "concept-a-reborn BOM: record v07's 2026-12-09 browser read (23.97 USD) with plane bom verify; decide t3's unit basis (6.46 USD per yard vs a 3 yd line) (W36-R S2, W36-D1) [also: e04c528 CHANGELOG why for reborn v03 says the old price was from the 2026-12-08 check; it was from 2026-11-21 (a77e7de4); add the OpenCAE picture's source commit and Vaibhav's written OK to PROVENANCE (W36-R 3)]"
     source: reviews/2026-12-18-w36.md
     owner: Dillon
     status: open
