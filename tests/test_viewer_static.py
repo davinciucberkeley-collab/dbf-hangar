@@ -152,20 +152,47 @@ def test_pages_build_has_no_edit_controls(browser, pages_base, studio_base):
     page = browser.new_page()
     requests = []
     page.on("request", lambda r: requests.append(r.url))
-    page.goto(pages_base)
+    page.goto(pages_base + "#m=designs")
     page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
     assert page.locator("[data-edit]").count() == 0
     assert page.locator("#modes button").count() == 5
     assert "studio" not in page.evaluate("fetch('data/index.json').then(r => r.json())")
     assert not any("modes/edit.js" in u for u in requests)
     assert page.locator('[data-testid="btn-edit"], [data-testid="btn-validate"], [data-testid="btn-propose"], [data-testid="save"]').count() == 0
-    page.goto(studio_base)
+    page.goto(studio_base + "#m=designs")
     page.wait_for_selector("[data-edit]", state="attached", timeout=30000)
     assert page.locator("[data-edit]").count() > 0
     page.wait_for_selector('[data-testid="btn-validate"]', timeout=30000)
     assert page.locator('[data-testid="btn-propose"]').count() == 1
     assert page.evaluate("document.title") == "Plane Studio"
     page.close()
+
+
+def test_root_opens_home_and_hashed_links_open_the_app(browser, pages_base, studio_base):
+    # new function: no existing test checks where the bare root leads, and it needs both fixtures
+    for base, did in ((pages_base, "mech-good"), (studio_base, "example-tailsitter-wing")):
+        page = browser.new_page()
+        errors = collect(page)
+        page.goto(base)
+        page.wait_for_url("**/home.html*", timeout=30000)
+        assert "#m=designs" in page.locator('[data-testid="home-go"]').get_attribute("href")
+        claims = page.locator('[data-testid="home-claims"]')
+        if claims.is_visible():
+            assert "#m=" in claims.get_attribute("href")
+        page.goto(f"{base}index.html#m=designs&d={did}")
+        page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+        assert "home.html" not in page.url
+        page.goto(f"{base}index.html#d={did}")
+        page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+        assert "home.html" not in page.url
+        page.goto(f"{base}index.html")
+        page.wait_for_url("**/home.html*", timeout=30000)
+        page.click('[data-testid="home-go"]')
+        page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+        assert "home.html" not in page.url
+        # view-transition aborts on fast back-to-back navigations are a browser notice, not a page error (D174)
+        assert [e for e in errors if "Transition was aborted" not in e] == []
+        page.close()
 
 
 def test_studio_edit_save_validate_propose(browser, studio_base, monkeypatch):
@@ -280,6 +307,39 @@ def _wait_studio_idle(base, timeout=240):
                 return
         time.sleep(0.3)
     raise AssertionError("studio jobs did not finish")
+
+
+def test_home_labels_concept_a_extras_and_hides_them_for_other_designs(browser, concept_a_studio, pages_base):
+    # new function: no existing test opens the home page with tool lists
+    extras = ["sims", "proof", "story", "pictures", "film", "fly", "explorer", "reel"]
+    core = ["model", "build", "bom", "limits", "stress"]
+    page = browser.new_page()
+    errors = collect(page)
+    page.goto(concept_a_studio + "home.html#d=concept-a")
+    page.wait_for_selector('body[data-ready="1"]', timeout=60000)
+    for t in extras:
+        tile = page.locator(f'[data-testid="home-tool-{t}"]')
+        assert tile.count() == 1, t
+        assert "Concept A" in tile.text_content(), t
+    for t in core:
+        tile = page.locator(f'[data-testid="home-tool-{t}"]')
+        assert tile.count() == 1, t
+        assert tile.locator(".xtag").count() == 0, t
+    page.goto(pages_base + "home.html#d=mech-good")
+    page.wait_for_selector('body[data-ready="1"]', timeout=60000)
+    for t in extras:
+        assert page.locator(f'[data-testid="home-tool-{t}"]').count() == 0, t
+    assert page.locator('[data-testid="home-tool-model"]').count() == 1
+    page.goto(concept_a_studio + "index.html#m=designs&d=concept-a")
+    page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+    page.click("#tools-menu > summary")
+    assert "Concept A" in page.locator('[data-testid="tool-sims"]').text_content()
+    page.goto(pages_base + "index.html#m=designs&d=mech-good")
+    page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+    page.click("#tools-menu > summary")
+    assert page.locator('[data-testid="tool-reel"]').count() == 0
+    assert errors == []
+    page.close()
 
 
 def test_propose_link_survives_real_git_side_effects(browser, concept_a_studio, monkeypatch):

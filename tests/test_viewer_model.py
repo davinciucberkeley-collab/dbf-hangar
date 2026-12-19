@@ -168,7 +168,7 @@ def _sel(page):
 def test_index_lists_parts_json(browser, pages_base):
     page = browser.new_page()
     errors = collect(page)
-    page.goto(pages_base)
+    page.goto(pages_base + "#m=designs")
     out = page.evaluate("""async () => {
       const idx = await (await fetch('data/index.json')).json();
       const e = idx.designs.find((d) => d.id === 'example-tailsitter-wing');
@@ -1518,7 +1518,7 @@ def test_studio_has_an_update_branches_button_that_posts_to_the_route(browser, s
         hits.append(route.request.method)
         route.fulfill(json={"id": "j1", "kind": "branches", "state": "queued"})
     page.route("**/api/branches", fake)
-    page.goto(studio_base)
+    page.goto(studio_base + "#m=designs")
     page.wait_for_selector('[data-testid="update-branches"]', state="attached", timeout=30000)
     page.click('[data-testid="design-picker"]')
     page.click('[data-testid="update-branches"]')
@@ -1526,3 +1526,70 @@ def test_studio_has_an_update_branches_button_that_posts_to_the_route(browser, s
     assert hits == ["POST"] and "branch" in page.inner_text("#toasts").lower()
     assert errors == []
     page.close()
+
+
+CONTRAST_JS = """(sel) => {
+  const rgb = (s) => { const m = s.match(/[\\d.]+/g).map(Number); return { c: m.slice(0, 3), a: m.length > 3 ? m[3] : 1 }; };
+  const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const el = document.querySelector(sel);
+  const fg = rgb(getComputedStyle(el).color).c;
+  let bg = null;
+  for (let n = el; n && !bg; n = n.parentElement) { const b = rgb(getComputedStyle(n).backgroundColor); if (b.a !== 0) bg = b.c; }
+  // the page background is a gradient of --bg (skin.css), so background-color is transparent all the way up: read --bg itself
+  if (!bg) { const p = document.createElement("div"); p.style.background = "var(--bg)"; document.body.append(p); bg = rgb(getComputedStyle(p).backgroundColor).c; p.remove(); }
+  const [hi, lo] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}"""
+
+
+def _ratios(page, sels):
+    for s in sels:
+        assert page.is_visible(s), s
+        r = page.evaluate(CONTRAST_JS, s)
+        assert r >= 4.5, f"{s} contrast {r:.2f}"
+
+
+# Guard only: passed before any change (toast 7.94 dark, 5.19 light on 2026-12-18); brief U20.15-7 premise was wrong (style.css:371).
+def test_studio_controls_are_dark_by_default_and_readable_under_the_skin(browser, studio_base):
+    # new function: no existing test measures rendered colours
+    ctx = browser.new_context()
+    page = ctx.new_page()
+    errors = collect(page)
+    page.goto(studio_base + "#m=designs&d=example-tailsitter-wing")
+    page.wait_for_selector("[data-edit]", state="attached", timeout=30000)
+    page.wait_for_selector('[data-testid="btn-validate"]', timeout=30000)
+    _ready(page, "designs")
+    page.wait_for_selector('[data-testid="btn-validate"]:not([disabled])', timeout=240000)
+    page.wait_for_function("window.planeViewer.vp && window.planeViewer.vp.state().all.length > 0")
+    assert page.evaluate("document.documentElement.dataset.theme") == "dark"
+    # #modes button.active is not measured: the pill (pill.js) fills it and its label uses mix-blend-mode, which computed colours cannot show
+    assert page.is_visible("#modes button.active")
+    main = ['[data-testid="btn-validate"]', '[data-testid="btn-propose"]', "#design-picker"]
+    page.route("**/api/design?*", lambda r: r.fulfill(status=500, json={"error": "boom"}))
+
+    def toast_ratio():
+        page.click('[data-testid="btn-edit"]')
+        page.wait_for_selector("#toasts .toast.err", timeout=30000)
+        r = page.evaluate(CONTRAST_JS, "#toasts .toast.err")
+        print("toast.err contrast", round(r, 2), page.evaluate("(() => { const s = getComputedStyle(document.querySelector('#toasts .toast.err')); return [s.color, s.backgroundColor, s.opacity]; })()"))
+        assert r >= 4.5, f"toast.err contrast {r:.2f}"
+
+    _ratios(page, main)
+    toast_ratio()
+    page.evaluate(f'{VPJ}.move("battery", [10, 0, 0])')
+    page.wait_for_selector('[data-testid="apply-count"]')
+    assert page.inner_text('[data-testid="apply-count"]').startswith("1 part moved")
+    assert page.is_visible("#apply-bar")
+    assert page.evaluate("getComputedStyle(document.querySelector('#apply-bar')).backgroundColor") not in ("rgba(0, 0, 0, 0)", "transparent")
+    _ratios(page, ["#apply-bar"])
+    page.evaluate("localStorage.setItem('plane-theme', 'light')")
+    page.reload()
+    page.wait_for_selector('[data-testid="btn-validate"]', timeout=30000)
+    _ready(page, "designs")
+    assert page.evaluate("document.documentElement.dataset.theme") == "light"
+    _ratios(page, main)
+    page.evaluate("document.querySelectorAll('#toasts .toast').forEach((t) => t.remove())")
+    toast_ratio()
+    # the 500 from the stubbed route is the one expected console error
+    assert [e for e in errors if "500" not in e] == []
+    ctx.close()

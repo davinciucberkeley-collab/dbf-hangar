@@ -121,3 +121,4 @@ textarea.yaml { border-radius: 12px; }
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .12s; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+#tools-list .xtag { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-left: 6px; }
