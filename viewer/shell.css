@@ -1,0 +1,24 @@
+/* U20.16 Step 1: the Studio page sits on Dillon's shell (xp/*.css). This file undoes what his hangar skin hides and sizes the legacy mode sections. */
+:root.skin-hangar { --topbar-h: 52px; }
+.skin-hangar .app-bar { display: flex; overflow: visible; background: var(--bg); border-bottom: 1px solid var(--line); }
+.skin-hangar .app-bar .ds-brand, .skin-hangar .app-bar #theme-toggle { display: inline-flex; }
+.shell { align-items: stretch; }
+main#stage { display: flex; flex-direction: column; min-width: 0; height: calc(100vh - var(--topbar-h)); }
+.app-bar .picker-wrap { position: relative; }
+.app-bar #sidebar.popover { z-index: 60; }
+main#stage > .view.inspect { display: grid; } /* his `main > .view {display:block}` (app.css:40) would otherwise beat the legacy `.inspect` grid */
+@media (min-width: 769px) { .skin-hangar .side-nav { top: calc(var(--topbar-h) + 12px); height: calc(100vh - var(--topbar-h) - 24px); } } /* his skin sized the floating card for a page without the bar (hangar-skin.css:49-51) */
+/* the Aircraft page head as one slim row, so the legacy three-pane layout keeps its height and width until Step 2 restyles it */
+#pagehead { max-width: none; margin: 0; padding: 8px 16px; grid-template-columns: auto auto 1fr auto; align-items: baseline; gap: 4px 12px; }
+#pagehead .ds-display { font-size: var(--text-lg); margin: 0; }
+#pagehead .summary { margin: 0; }
+#pagehead .ds-btn { justify-self: end; }
+main#stage { overflow-y: auto; } /* below 700px of height the Aircraft page scrolls instead of squeezing the viewport over the timeline */
+main#stage > #mode-designs.inspect { min-height: 700px; }
+/* U20.16-1 fixes: narrower side columns and tighter toolbar gaps (two rows), the view cube below the toolbar's reach, the picker footer pinned inside the popover */
+main#stage > #mode-designs.inspect { grid-template-columns: 220px minmax(0, 1fr) 320px; }
+#mode-designs #vp-toolbar { gap: 4px 6px; }
+#mode-designs .view-cube { top: auto; bottom: 56px; }
+.app-bar #sidebar.popover footer { position: sticky; bottom: 0; background: var(--panel); }
+#nav-close { display: none; }
+@media (max-width: 768px) { #nav-close { display: inline-flex; align-self: flex-end; flex: none; } }
