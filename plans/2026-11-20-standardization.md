@@ -991,6 +991,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W36-T1 | `tactician` | Sonnet | U20.15 Step 1: diagnose PR #23 red CI (baseline, validate shard 2); fix briefs | `briefs/U20.15-*.md` | each failing test named with cause; builder-ready bar |
 | W36-R | `reviewer` | Opus | U20.15 whole-PR review of PR #23, then re-reviews | `reviews/2026-12-18-w36.md` | verdict per area; licence, provenance, public-repo safety checked |
 | W36-B1 | `builder-plus` | Sonnet | U20.15 Step 2: fixes from the briefs and review on `std/integration-w36-1` | commits on top of 6bdc50a | brief pass checks; CI full-run green |
+| W36-A1 | `advisor` | Opus | U20.15 S1: concept-a-reborn `requirements.mtow_g` raised 1470 -> 1979 (= predicted mass); does it match intent (D-273, "fix the design, not the threshold")? | recommendation with options | one recommended option with evidence |
 | W35-T10 | `tactician` | Sonnet | U20.12 Step 1: profile design set on active designs; brief or drop (T182) | `u20.12/profile.md`, `briefs/U20.12-*.md` if worth it | numbers with commands; builder-ready bar if a brief |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
