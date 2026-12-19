@@ -8208,3 +8208,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-18'
+  - id: R57
+    kind: ruling
+    text: Studio becomes the collection of Dillon's pages in one interface; the Studio design is converted entirely to his; his data formats are adapted to the hangar's PDL data where needed (P390)
+    source: P390
+    owner: Tristan
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-18'
