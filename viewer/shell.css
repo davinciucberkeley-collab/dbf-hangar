@@ -10,6 +10,8 @@ main#stage { display: flex; flex-direction: column; min-width: 0; height: calc(1
 .app-bar #sidebar.popover footer { position: sticky; bottom: 0; background: var(--panel); }
 #nav-close { display: none; }
 @media (max-width: 768px) { #nav-close { display: inline-flex; align-self: flex-end; flex: none; } }
+#parts-tree .part-row .ptype { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 50%; }
+@media (max-width: 768px) { .app-bar .picker-wrap { min-width: 0; flex: 0 1 auto; } .app-bar #design-picker { max-width: 100%; min-width: 0; } .app-bar .ds-brand { flex: none; } }
 
 /* U20.16 Step 2a: the Aircraft page. Head and status bar are his (explorer.css); the head stays one slim row so the model keeps the height (decision D-B). */
 #pagehead { flex: none; max-width: none; margin: 0; padding: 8px 16px; grid-template-columns: auto auto 1fr auto; align-items: baseline; gap: 4px 12px; }
