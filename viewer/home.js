@@ -13,7 +13,7 @@ const num = (v, d = 0) => Number(v).toLocaleString('en-US', { maximumFractionDig
 const sig = (v) => { const a = Math.abs(v); return num(v, a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : 3); };
 // A model with real materials, where one is shipped; otherwise the design's own GLB from data/.
 const HERO = { 'concept-a-reborn': 'reel/assets/concept-a.opt.glb', 'concept-a': 'reel/assets/concept-a.opt.glb' };
-const A_LEDE = 'Takes off on its fins, flies on its wing. Designed by an AI and built by four students. Every number behind it is here to check.';
+const A_LEDE = 'Takes off on its fins, flies on its wing. Designed by an AI, to be built by four students. Every number behind it is here to check.';
 const LEDE = { 'concept-a-reborn': A_LEDE, 'concept-a': A_LEDE };
 const COUNT = { 2: 'twin', 3: 'tri', 4: 'quad', 6: 'hex', 8: 'octo' };
 // The line under the name: what kind of aircraft it is, from the design's own morphology; else the rest of its name.
