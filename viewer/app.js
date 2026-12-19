@@ -201,7 +201,7 @@ function setMode(id) {
   document.querySelectorAll('#nav a[data-mode]').forEach((a) => { const on = a.dataset.mode === (id === 'compare' ? 'designs' : id); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('compare-toggle').setAttribute('aria-pressed', String(id === 'compare'));
   $('pagehead').hidden = id !== 'designs' && id !== 'compare';
-  $('mode-hint').textContent = HINTS[id] || '';
+  $('mode-hint').textContent = HINTS[id] || ''; $('design-summary').textContent = id === 'compare' ? HINTS.compare : ''; $('statusbar').hidden = id !== 'designs';
   if (id === 'compare') {
     if (!state.slotA) state.slotA = state.selected || state.index.designs[0]?.id;
     if (!state.slotB) state.slotB = selectable().find((d) => d.id !== state.slotA)?.id ?? null;
@@ -241,7 +241,7 @@ async function init() {
     h('button', { type: 'button', 'data-testid': 'view-fit', onclick: () => vps.main?.fitTo(highlightIds.size ? [...highlightIds] : [...(vps.main.ids || [])]) }, 'Fit'));
   const si = $('see-inside'), q = (t) => si.querySelector(`[data-testid="${t}"]`);
   const sec = () => { const ax = q('section-axis').value; q('section-slider').disabled = ax === 'off'; vps.main?.section(ax === 'off' ? null : ax, q('section-slider').value / 1000, q('section-flip').checked); };
-  const xb = h('button', { type: 'button', 'data-testid': 'btn-xray', 'aria-pressed': 'false', onclick: () => { const on = xb.getAttribute('aria-pressed') !== 'true'; xb.setAttribute('aria-pressed', String(on)); vps.main?.xray(on); } }, 'X-ray');
+  const xb = h('button', { type: 'button', class: 'ds-btn v-small', 'data-testid': 'btn-xray', 'aria-pressed': 'false', onclick: () => { const on = xb.getAttribute('aria-pressed') !== 'true'; xb.setAttribute('aria-pressed', String(on)); vps.main?.xray(on); } }, 'X-ray');
   si.append(xb,
     h('select', { 'data-testid': 'section-axis', 'aria-label': 'Section axis', onchange: sec }, ['off', 'x', 'y', 'z'].map((a) => h('option', { value: a }, a))),
     h('input', { type: 'range', min: '0', max: '1000', value: '500', disabled: true, 'data-testid': 'section-slider', 'aria-label': 'Section position', oninput: sec }),
@@ -253,9 +253,9 @@ async function init() {
   const tMeasure = h('button', { type: 'button', 'data-testid': 'tool-measure', 'aria-pressed': 'false', title: 'Measure between two points (d)', onclick: () => pick('measure') }, 'Measure');
   const att = h('input', { type: 'checkbox', checked: true, 'data-testid': 'move-with-attached', onchange: () => vps.main?.setAttached(att.checked) });
   attachedOn = () => att.checked;
-  tb.append(tSel, tMove, tMeasure, h('label', { title: 'Parts attached below the moved part move with it' }, att, 'with attached parts'));
+  tb.append(tSel, tMove, tMeasure, h('label', { class: 'ds-label', title: 'Parts attached below the moved part move with it' }, att, 'with attached parts'));
   const colourSel = h('select', { 'data-testid': 'colour-by', 'aria-label': 'Colour by', onchange: () => vps.main?.colourBy(colourSel.value) }, ['type', 'status', 'mass'].map((m) => h('option', { value: m }, m)));
-  $('colour-bar').append(h('label', { class: 'colour-by' }, 'Colour by ', colourSel));
+  $('colour-bar').append(h('label', { class: 'ds-label' }, 'Colour by ', colourSel));
   syncTool = () => {
     const s = vps.main?.state(); if (!s) return;
     colourSel.value = s.colourBy;

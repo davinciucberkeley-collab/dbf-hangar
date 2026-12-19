@@ -15,9 +15,9 @@
 <link rel="stylesheet" href="xp/app.css">
 <link rel="stylesheet" href="xp/explorer.css">
 <link rel="stylesheet" href="xp/hangar-skin.css">
-<link rel="stylesheet" href="shell.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="skin.css">
+<link rel="stylesheet" href="shell.css">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
@@ -73,18 +73,37 @@
     <div class="navfoot"><a href="home.html" data-testid="nav-home">Hangar home</a></div>
   </nav>
   <main id="stage">
-    <header class="pagehead" id="pagehead"><p class="crumb">Overview</p><h1 class="ds-display">Aircraft</h1><p class="summary" id="mode-hint"></p><button id="compare-toggle" class="ds-btn" data-testid="compare-toggle" type="button" aria-pressed="false" title="Compare two designs side by side">Compare</button></header>
+    <header class="pagehead" id="pagehead"><p class="crumb">Overview</p><h1 class="ds-display">Aircraft</h1><p class="summary" id="design-summary"></p><button id="compare-toggle" class="ds-btn" data-testid="compare-toggle" type="button" aria-pressed="false" title="Compare two designs side by side">Compare</button></header>
 
-    <section id="mode-designs" class="mode inspect view" hidden>
-      <aside id="parts-tree" class="panel" data-testid="parts-tree"></aside>
-      <div id="center-col"><div class="vp-wrap"><div id="vp-main" class="viewport"></div>
-        <div id="vp-toolbar" class="vp-toolbar"><div id="tool-bar" class="view-bar"></div><div id="explode-bar" class="view-bar"></div><div id="see-inside" class="view-bar see-inside"></div><div id="view-bar" class="view-bar"></div><div id="colour-bar" class="view-bar"></div></div>
-        <div id="apply-bar" class="view-bar" hidden></div>
-        <div id="view-cube" class="view-cube" data-testid="view-cube"><div class="cube-inner" id="view-cube-inner"><button type="button" class="cube-face" data-testid="cube-front" data-view="front">Front</button><button type="button" class="cube-face" data-testid="cube-back" data-view="back">Back</button><button type="button" class="cube-face" data-testid="cube-top" data-view="top">Top</button><button type="button" class="cube-face" data-testid="cube-bottom" data-view="bottom">Bottom</button><button type="button" class="cube-face" data-testid="cube-left" data-view="left">Left</button><button type="button" class="cube-face" data-testid="cube-right" data-view="right">Right</button></div></div></div>
-        <div id="timeline" class="timeline" data-testid="timeline" hidden></div></div>
-      <div id="side-right"><div id="inspector" class="panel" data-testid="inspector"></div>
-        <aside id="scorecard" class="panel"></aside>
+    <div class="statusbar" id="statusbar" role="group" aria-label="Model status" hidden>
+      <span class="sb"><span class="sbk">Parts mass</span><span class="sbv" data-testid="sb-mass">-</span></span>
+      <span class="sb"><span class="sbk">CG x</span><span class="sbv" data-testid="sb-cg">-</span></span>
+      <span class="sb"><span class="sbk">Claims</span><span class="sbv" data-testid="sb-claims">-</span></span>
+      <span class="sb"><span class="sbk">Parts</span><span class="sbv" data-testid="sb-parts">-</span></span>
+      <span class="sb"><span class="sbk">Checks</span><span class="sbv" data-testid="sb-checks">-</span></span>
+    </div>
+    <section id="mode-designs" class="mode view" hidden>
+      <div class="explorer" id="explorer">
+        <aside id="parts-tree" class="panel v-side ds-panel" data-testid="parts-tree"></aside>
+        <section class="v-stage" id="center-col" aria-label="3-D model">
+          <div id="vp-toolbar" class="v-toolbar">
+            <div id="tool-bar" class="ds-seg"></div>
+            <div id="explode-bar" class="ds-panel v-grp"></div>
+            <div id="see-inside" class="ds-panel v-grp"></div>
+            <div id="view-bar" class="ds-seg"></div>
+            <div id="colour-bar" class="ds-panel v-grp"></div>
+          </div>
+          <div class="vp-wrap"><div id="vp-main" class="viewport"></div>
+            <div id="apply-bar" class="ds-panel v-grp" hidden></div>
+            <div id="view-cube" class="view-cube" data-testid="view-cube"><div class="cube-inner" id="view-cube-inner"><button type="button" class="cube-face" data-testid="cube-front" data-view="front">Front</button><button type="button" class="cube-face" data-testid="cube-back" data-view="back">Back</button><button type="button" class="cube-face" data-testid="cube-top" data-view="top">Top</button><button type="button" class="cube-face" data-testid="cube-bottom" data-view="bottom">Bottom</button><button type="button" class="cube-face" data-testid="cube-left" data-view="left">Left</button><button type="button" class="cube-face" data-testid="cube-right" data-view="right">Right</button></div></div>
+            <div id="mode-hint" class="v-hint ds-meta"></div>
+          </div>
+          <div id="timeline" class="timeline ds-panel" data-testid="timeline" hidden></div>
+        </section>
+        <div id="side-right" class="v-insp"><div id="inspector" class="panel" data-testid="inspector"></div>
+          <aside id="scorecard" class="panel"></aside>
         </div>
+      </div>
     </section>
 
     <section id="mode-compare" class="mode compare view" hidden>

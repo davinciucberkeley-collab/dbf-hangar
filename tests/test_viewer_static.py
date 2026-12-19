@@ -252,8 +252,8 @@ def test_shell_is_his_top_bar_and_side_nav_and_old_hashes_still_resolve(browser,
         assert page.locator('[data-testid="theme-toggle"] use').get_attribute("href") == "#i-moon"
         page.set_viewport_size({"width": 1000, "height": 900})
         cells = [page.locator(s).bounding_box() for s in ("#parts-tree", "#center-col", "#side-right")]
-        for c in cells:
-            assert c["x"] >= 0 and c["x"] + c["width"] <= 1000 and c["width"] >= 300, cells
+        for k, c in enumerate(cells):  # the rail is 232 px beside the stage in his two-column rule (xp/explorer.css), so it needs 200, not 300 (U20.16-2a)
+            assert c["x"] >= 0 and c["x"] + c["width"] <= 1000 and c["width"] >= (200 if k == 0 else 300), cells
         for i, a in enumerate(cells):
             for b in cells[i + 1:]:
                 assert a["y"] + a["height"] <= b["y"] + 1 or b["y"] + b["height"] <= a["y"] + 1 or a["x"] + a["width"] <= b["x"] + 1 or b["x"] + b["width"] <= a["x"] + 1, cells

@@ -309,10 +309,6 @@ table.bom tr.active { background: var(--panel-2); outline: 2px solid var(--accen
 #compare-table { max-height: 38vh; overflow: auto; }
 table.cmp thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
 @media (max-width: 1100px) {
-  #mode-designs.inspect { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(480px, auto) 200px minmax(320px, auto); }
-  #center-col { order: 1; }
-  #parts-tree { order: 2; max-height: 200px; border-right: 0; }
-  #side-right { order: 3; border-left: 0; border-top: 1px solid var(--border); }
   #topbar { flex-wrap: wrap; }
   #mode-hint { flex-basis: 100%; order: 9; }
 }
