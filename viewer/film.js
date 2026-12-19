@@ -18,7 +18,7 @@ async function init() {
     ...toolsFor(design).filter((t) => t.id !== 'film' && t.id !== 'fly').map((t) => el('a', { href: t.href, target: t.external ? '_blank' : null, rel: t.external ? 'noopener' : null }, icon(t.icon), t.label)));
   let idx;
   try { const r = await fetch(FILMS[design], { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); idx = await r.json(); } catch (e) { $('film-msg').textContent = `Could not load the film list (${e.message}).`; $('film-msg').hidden = false; return; }
-  const v = $('player'), url = (p) => (q.get('base') || idx.base) + p, stages = idx.build.stages || [];
+  const v = $('player'), url = (p) => idx.base + p, stages = idx.build.stages || [];
   v.addEventListener('error', () => { if (v.getAttribute('src')) { $('film-msg').textContent = 'The film could not be loaded. Check the connection and reload.'; $('film-msg').hidden = false; } });
   v.addEventListener('playing', () => { $('film-msg').hidden = true; });
   // stages: a time line whose segments are as wide as each stage is long, and a card per stage

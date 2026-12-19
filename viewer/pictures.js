@@ -14,7 +14,7 @@ async function init() {
     ...toolsFor(design).filter((t) => t.id !== 'pictures').map((t) => el('a', { href: t.href, target: t.external ? '_blank' : null, rel: t.external ? 'noopener' : null }, icon(t.icon), t.label)));
   let list;
   try { const r = await fetch(LISTS[design], { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); list = await r.json(); } catch (e) { $('pic-msg').textContent = `Could not load the picture list (${e.message}).`; $('pic-msg').hidden = false; return; }
-  const pics = list.pictures || [], url = (p) => (q.get('base') || list.base) + p.src, dlg = $('viewer'); let at = 0;
+  const pics = list.pictures || [], url = (p) => list.base + p.src, dlg = $('viewer'); let at = 0;
   const show = (i) => { at = (i + pics.length) % pics.length; const p = pics[at]; $('lb-img').src = url(p); $('lb-img').alt = p.title; $('lb-cap').textContent = p.caption; const s = new URLSearchParams(location.hash.slice(1)); s.set('p', String(at + 1)); history.replaceState(null, '', '#' + s); };
   const open = (i) => { show(i); if (!dlg.open) dlg.showModal(); };
   $('lb-close').onclick = () => dlg.close(); $('lb-prev').onclick = () => show(at - 1); $('lb-next').onclick = () => show(at + 1);
