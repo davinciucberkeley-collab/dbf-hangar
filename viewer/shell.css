@@ -14,11 +14,13 @@ main#stage > .view.inspect { display: grid; } /* his `main > .view {display:bloc
 #pagehead .summary { margin: 0; }
 #pagehead .ds-btn { justify-self: end; }
 main#stage { overflow-y: auto; } /* below 700px of height the Aircraft page scrolls instead of squeezing the viewport over the timeline */
-main#stage > #mode-designs.inspect { min-height: 700px; }
+@media (min-width: 1101px) { main#stage > #mode-designs.inspect { min-height: 700px; } }
 /* U20.16-1 fixes: narrower side columns and tighter toolbar gaps (two rows), the view cube below the toolbar's reach, the picker footer pinned inside the popover */
-main#stage > #mode-designs.inspect { grid-template-columns: 220px minmax(0, 1fr) 320px; }
+@media (min-width: 1101px) { main#stage > #mode-designs.inspect { grid-template-columns: 220px minmax(0, 1fr) 320px; } } /* above the legacy stack breakpoint (style.css:311) only */
 #mode-designs #vp-toolbar { gap: 4px 6px; }
 #mode-designs .view-cube { top: auto; bottom: 56px; }
 .app-bar #sidebar.popover footer { position: sticky; bottom: 0; background: var(--panel); }
 #nav-close { display: none; }
 @media (max-width: 768px) { #nav-close { display: inline-flex; align-self: flex-end; flex: none; } }
+#parts-tree .part-row .ptype { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 50%; }
+@media (max-width: 768px) { .app-bar .picker-wrap { min-width: 0; flex: 0 1 auto; } .app-bar #design-picker { max-width: 100%; min-width: 0; } .app-bar .ds-brand { flex: none; } }

@@ -154,12 +154,14 @@ function setPicker(open) {
 function renderNav() {
   const q = state.selected ? '&d=' + encodeURIComponent(state.selected) : '';
   document.querySelectorAll('#nav a[data-mode]').forEach((a) => a.setAttribute('href', '#m=' + a.dataset.mode + q));
+  document.querySelectorAll('[data-testid="home-link"], [data-testid="nav-home"]').forEach((a) => a.setAttribute('href', 'home.html' + (state.selected ? '#d=' + encodeURIComponent(state.selected) : '')));
   const extras = toolsFor(state.selected).filter((t) => t.extra), box = $('nav-extras');
   box.querySelectorAll('a').forEach((a) => a.remove());
   box.append(...extras.map((t) => h('a', { href: t.href, title: t.hint, 'data-testid': 'tool-' + t.id, ...(t.external ? { target: '_blank', rel: 'noopener' } : {}) }, t.label, h('small', { class: 'xtag' }, 'Concept A'))));
   box.hidden = !extras.length;
 }
-function openNav() { setNav(true); }
+const setThemeIcon = () => $('theme-toggle').querySelector('use').setAttribute('href', document.documentElement.dataset.theme === 'light' ? '#i-sun' : '#i-moon');
+function openNav() { setNav(true); $('nav-close').focus(); }
 function closeNav() { setNav(false); }
 function setNav(open) {
   document.body.classList.toggle('nav-open', open); $('menu').setAttribute('aria-expanded', String(open)); $('scrim').hidden = !open;
@@ -219,11 +221,13 @@ async function init() {
   (function loop() { requestAnimationFrame(loop); Object.values(vps).forEach((v) => v.tick()); })();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => setTimeout(() => Object.values(vps).forEach((v) => v.applyTheme()), 0));
   try { const t = localStorage.getItem('plane-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* ignore */ }
+  setThemeIcon();
   $('theme-toggle').onclick = () => {
     const root = document.documentElement;
     const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     const next = cur === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
+    setThemeIcon();
     try { localStorage.setItem('plane-theme', next); } catch { /* ignore */ }
     setTimeout(() => Object.values(vps).forEach((v) => v.applyTheme()), 0);
   };
