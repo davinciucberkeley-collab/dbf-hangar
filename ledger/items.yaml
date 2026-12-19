@@ -8066,7 +8066,7 @@ items:
     updated: '2026-12-18'
   - id: T210
     kind: task
-    text: 'concept-a-reborn: re-import at DBF-Combined a1648312 or later (D-286), stop mapping req.mass_gate_kg to requirements.mtow_g in importers/dbf.py:502-506, register stall_pred, fix the generated line-21 comment, then set mtow_g to the value Tristan chooses (flying limit or 25 kg cap) (D171, W36-A1)'
+    text: "concept-a-reborn: re-import at DBF-Combined a1648312 or later (D-286), stop mapping req.mass_gate_kg to requirements.mtow_g in importers/dbf.py:502-506, register stall_pred, fix the generated line-21 comment, then set mtow_g to the value Tristan chooses (flying limit or 25 kg cap) (D171, W36-A1) [Tristan 12-18 (P388): final mtow_g stays Dillon's 1979; the task keeps only the re-import at or after D-286, the mass_gate_kg decoupling, stall_pred and the generated comment]"
     source: reviews/2026-12-18-w36.md
     owner: conductor
     status: open
