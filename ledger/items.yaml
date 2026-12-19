@@ -8040,3 +8040,15 @@ items:
     evidence: ledger/prompts.jsonl
     decided_in: ''
     updated: '2026-12-18'
+  - id: D170
+    kind: decision
+    text: "Dillon's PR #23 viewer design is the hangar default (home landing, skin, dark) for Pages and Studio; the PDL data layer stays uniform underneath: pages read plane build-index JSON, designs change only via the plane CLI (Tristan 2026-12-18, P385)"
+    source: ledger/prompts.jsonl P385
+    owner: Tristan
+    status: decided
+    due: ''
+    units:
+      - U20.15
+    evidence: ledger/prompts.jsonl
+    decided_in: ''
+    updated: '2026-12-18'

@@ -254,7 +254,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.12 | design set speed on the active designs (T182) | 2/2 | done | - |
 | U20.13 | Merge Dillon's PR #16 (concept-a-reborn re-import D-280/D-283) with nothing lost [hard] | 2/2 | done | - |
 | U20.14 | main red: pin manifold3d below 4 (D168) | 1/1 | done | - |
-| U20.15 | Merge Dillon's PR #23 (viewer front end, plus his PRs 17 to 22) [hard] | 0/3 | not started | - |
+| U20.15 | Merge Dillon's PR #23 (viewer front end, plus his PRs 17 to 22) [hard] | 0/4 | not started | - |
 
 ## Ledger
 
@@ -263,7 +263,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | ruling | 5 | 41 | 9 | 1 | 0 | 56 |
 | task | 51 | 142 | 13 | 3 | 0 | 209 |
 | idea | 21 | 0 | 4 | 0 | 0 | 25 |
-| decision | 14 | 0 | 0 | 4 | 411 | 429 |
+| decision | 14 | 0 | 0 | 4 | 412 | 430 |
 
 ## Overdue
 
