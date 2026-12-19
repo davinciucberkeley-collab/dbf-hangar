@@ -8052,3 +8052,26 @@ items:
     evidence: ledger/prompts.jsonl
     decided_in: ''
     updated: '2026-12-18'
+  - id: D171
+    kind: decision
+    text: 'PR #23: keep concept-a-reborn requirements.mtow_g = 1979 (D-286 shim) for the merge; decouple mtow_g from mass_gate_kg later (T210) (default, conductor 2026-12-18; advisor W36-A1)'
+    source: reviews/2026-12-18-w36.md
+    owner: Tristan
+    status: decided
+    due: ''
+    units:
+      - U20.15
+    evidence: reviews/2026-12-18-w36.md
+    decided_in: ''
+    updated: '2026-12-18'
+  - id: T210
+    kind: task
+    text: 'concept-a-reborn: re-import at DBF-Combined a1648312 or later (D-286), stop mapping req.mass_gate_kg to requirements.mtow_g in importers/dbf.py:502-506, register stall_pred, fix the generated line-21 comment, then set mtow_g to the value Tristan chooses (flying limit or 25 kg cap) (D171, W36-A1)'
+    source: reviews/2026-12-18-w36.md
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-18'
