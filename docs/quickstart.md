@@ -80,7 +80,7 @@ It commits only that design folder on a new branch `design/<id>/<slug>`, pushes 
 plane studio
 ```
 
-It serves the app at http://127.0.0.1:8765 and opens your browser (`--no-browser` keeps it closed, `--port` changes the port). It caches results in `.studio/`.
+It serves the app at http://127.0.0.1:8765 and opens your browser (`--no-browser` keeps it closed, `--port` changes the port). It caches results in `.studio/`. It opens the home page; the Plane Studio app is one click away (Tools, or the "Open the 3-D model" button).
 
 First clicks, on the Design tab (the default):
 

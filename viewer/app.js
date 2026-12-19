@@ -156,7 +156,7 @@ function setPicker(open) {
 function updatePicker() {
   const btn = $('design-picker'), d = byId(state.selected);
   btn.replaceChildren(d ? (d.name || d.id) : 'Pick a design', ' ▾');
-  $('tools-list').replaceChildren(...toolsFor(state.selected).map((t) => h('a', { href: t.id === 'model' ? 'home.html#d=' + encodeURIComponent(state.selected || '') : t.href, onclick: t.id !== 'model' && /^index\.html#m=\w+/.test(t.href) ? (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); $('tools-menu').open = false; setMode(/#m=(\w+)/.exec(t.href)[1]); } : null, 'data-testid': 'tool-' + t.id, ...(t.external ? { target: '_blank', rel: 'noopener' } : {}) }, t.id === 'model' ? 'Home' : t.label, h('span', {}, t.id === 'model' ? 'The aircraft and every tool' : t.hint))));
+  $('tools-list').replaceChildren(...toolsFor(state.selected).sort((a, b) => (a.extra ? 1 : 0) - (b.extra ? 1 : 0)).map((t) => h('a', { href: t.id === 'model' ? 'home.html#d=' + encodeURIComponent(state.selected || '') : t.href, onclick: t.id !== 'model' && /^index\.html#m=\w+/.test(t.href) ? (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); $('tools-menu').open = false; setMode(/#m=(\w+)/.exec(t.href)[1]); } : null, 'data-testid': 'tool-' + t.id, ...(t.external ? { target: '_blank', rel: 'noopener' } : {}) }, t.id === 'model' ? 'Home' : t.label, t.extra ? h('small', { class: 'xtag' }, 'Concept A') : null, h('span', {}, t.id === 'model' ? 'The aircraft and every tool' : t.hint))));
   if (state.index?.designs.some((x) => x.pending)) btn.append(' ', h('span', { class: 'badge pending', 'data-testid': 'picker-pending' }, 'checking...'));
 }
 function assign(slot, id) {
