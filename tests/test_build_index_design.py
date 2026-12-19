@@ -246,7 +246,7 @@ def test_claims_json_carries_graph_numbers():
         assert c["status"] == g.nodes[cid].get("status")   # stored status kept separate
         assert c["unit"] == g.nodes[cid].get("unit", "")
     c = out["CL-A-MASS-PRED"]
-    assert c["limit"]["op"] == "<=" and isinstance(c["limit"]["value"], (int, float)) and c["unit"] == "kg"   # no fixed limit or sign: both changed with the PR #16 re-import
+    assert c["limit"]["op"] == "<=" and isinstance(c["limit"]["value"], (int, float)) and c["unit"] == "kg"   # no fixed limit or sign: both moved with the PR #16 re-import and with mtow_g 1470 -> 1979 (dde1797, D171)
 
 
 def test_design_links_exported_unchanged_or_none(tmp_path):

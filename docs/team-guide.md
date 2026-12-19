@@ -214,7 +214,7 @@ Use this to make a design, change it, compare it and hand it over.
 - A rejected value (wrong type or key) leaves the file untouched. Claude should say so and fix the value.
 - Setup A only: after review feedback, do not open a second PR. Ask: "Update my open PR." Claude switches to the PR branch `design/<id>/<slug>`, makes the change, commits and pushes to the same branch.
 - Red flags, stop and ask Tristan: Claude committed design edits on local `main`, edited a file by hand, used `save_design`, edited `designs/concept-a/plane.yaml` directly, touched `core/` in the same commit, or says a change is "merged" when only a PR is open.
-- Not every key moves the numbers. `requirements.mtow_g` is a requirement, so sweeping it gives identical results. Use a key that drives the physics, such as `flight.cl_max`.
+- Not every key moves the numbers. `requirements.mtow_g` does not change the geometry, but it moves the mass check (T3.mass) and every claim computed at that mass (for example CL-A-MASS-PRED on concept-a-reborn). To see the physics move, use a key that drives it, such as `flight.cl_max`.
 - Never update a baseline to hide a regression. Update it only when you fixed rows or created the design.
 
 ### Starting a new concept
