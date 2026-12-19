@@ -8219,3 +8219,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-18'
+  - id: D175
+    kind: decision
+    text: 'U20.16 defaults: reference app.html with hangar-skin; client-side adapter only; picker in top bar; Compare under Aircraft; Concept A pages stay tagged extras (default, conductor 2026-12-18)'
+    source: plans/2026-11-20-standardization.md
+    owner: Tristan
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-18'

@@ -28,8 +28,8 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | W17 Sourced gates (D88) | 1 | 1 |
 | W18 Physics checks (D89) | 4 | 4 |
 | W19 Studio UI and 3D viewer (D92) | 1 | 1 |
-| Other (no wave row) | 19 | 16 |
-| **all** | 93 | 88 |
+| Other (no wave row) | 20 | 17 |
+| **all** | 94 | 89 |
 
 ### Open ledger items by owner
 
@@ -37,7 +37,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 |---|---|---|
 | Dillon | 35 | 2026-12-08 |
 | James | 1 | 2026-12-08 |
-| Tristan | 15 | 2026-12-15 |
+| Tristan | 16 | 2026-12-15 |
 | Vaibhav | 2 | - |
 | conductor | 28 | 2026-12-15 |
 | (unassigned) | 22 | - |
@@ -254,7 +254,8 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.12 | design set speed on the active designs (T182) | 2/2 | done | - |
 | U20.13 | Merge Dillon's PR #16 (concept-a-reborn re-import D-280/D-283) with nothing lost [hard] | 2/2 | done | - |
 | U20.14 | main red: pin manifold3d below 4 (D168) | 1/1 | done | - |
-| U20.15 | Merge Dillon's PR #23 (viewer front end, plus his PRs 17 to 22) [hard] | 3/4 | in progress | - |
+| U20.15 | Merge Dillon's PR #23 (viewer front end, plus his PRs 17 to 22) [hard] | 4/4 | done | - |
+| U20.16 | Studio becomes Dillon's interface (R57; D175, D176) [hard] | 0/9 | not started | - |
 
 ## Ledger
 
@@ -263,7 +264,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | ruling | 6 | 41 | 9 | 1 | 0 | 57 |
 | task | 58 | 143 | 13 | 3 | 0 | 217 |
 | idea | 23 | 0 | 4 | 0 | 0 | 27 |
-| decision | 16 | 0 | 0 | 4 | 414 | 434 |
+| decision | 17 | 0 | 0 | 4 | 414 | 435 |
 
 ## Overdue
 
