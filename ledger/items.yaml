@@ -8028,3 +8028,15 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-09'
+  - id: D169
+    kind: decision
+    text: 'PR #23 merge: merge commit via std/integration-w36-1 (main + his head), fixes on top, designs-with-core rule waived for this PR, copied files need PROVENANCE, nothing licensed or GPL may ship (default, conductor 2026-12-18)'
+    source: ledger/prompts.jsonl P384
+    owner: Tristan
+    status: decided
+    due: ''
+    units:
+      - U20.15
+    evidence: ledger/prompts.jsonl
+    decided_in: ''
+    updated: '2026-12-18'

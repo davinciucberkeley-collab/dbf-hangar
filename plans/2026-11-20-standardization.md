@@ -451,6 +451,7 @@ Each has a default the plan uses if nobody answers by the date. **Standing rule 
 | D166 | U20.1 brief 2 after Q-V1 = NO (W35-S4 `u20.1/q-v1.md`: no shared parts on concept-a, different load cases and SF, new route crashes on concept-a) | brief 2 is not built: keep the old fea.py route as the source of per-part stress; Analysis keeps both until OpenCAE structure covers the printed parts with landing + thrust loads; fix the new-route crash on concept-a separately (T206) | Tristan | 12-08 | decided (default, conductor 2026-12-08) |
 | D167 | PR #16 conflicts with main on concept-a-reborn (baselines, BOM re-verify, build stage text) and fails 10 claims on missing calc inputs | Dillon's re-import is the source for imported data (geometry, masses, prices, claims, parameters); hangar-side additions survive on top (BOM verification records, 43 build stage tool/note values, CHANGELOG history from both sides); where a price differs, his a77e7de4 value wins and the verification record is kept with a note that it predates the price; core calc gains v_limit/v_sag_rest so the claims recompute rather than baselining the FAILs; baselines refreshed only in a designs-only commit after the core fix; merged through an integration branch containing PR #16's commits | Tristan | 12-09 | decided (default, conductor 2026-12-09) |
 | D168 | manifold3d 4.0.0 breaks every geometry CI job (FillRule removed) | pin `manifold3d>=3.5,<4` in pyproject.toml now (local envs are 3.5.5); adapt to 4.x later (T209) | Tristan | 12-09 | decided (default, conductor 2026-12-09) |
+| D169 | How to merge PR #23 (red CI; mixes designs/, core/, schema/ and viewer/ across commits; copies Explorer pages) | merge commit, never squash; integrate on `std/integration-w36-1` from main + his head, fixes as new commits on top; the designs-with-core rule is waived for this PR because its design commit (prices) and core commits are separate commits from his closed PRs 17 to 22 (Tristan asked for one merge); copied files need a PROVENANCE row; nothing licensed (GrabCAD, parts-cad) or GPL (OpenCAE code) may ship: a finding there blocks | Tristan | 12-18 | decided (default, conductor 2026-12-18) |
 
 Ruling 2026-11-20 (Tristan): D1–D9 take the default above; D10 is decided once v1.0 is done.
 
@@ -981,6 +982,14 @@ W4 wave rules (W3 lessons T41–T43):
 | W35-B30 | `builder-plus` | Sonnet | U20.13 `briefs/U20.13-1-calc-inputs.md` (hard, core) | branch `std/u20-13-1-calc-inputs` | brief pass check; CI green |
 | W35-B31 | `builder-plus` | Sonnet | U20.13 `briefs/U20.13-2-merge-resolution.md` (hard, designs; after -1 merges) | branch `std/integration-w35-12` | keep-list check OK; CI full-run green |
 | W35-B32 | `builder` | Haiku | U20.14 pin manifold3d<4 (inline brief) | branch `std/u20-14-pin-manifold` | CI full-run green |
+
+### 6p. Agent table for W36 (U20.15: Dillon's PR #23; at most two agents at a time, P368)
+
+| Id | Role | Model | Task | Output | Done when |
+|---|---|---|---|---|---|
+| W36-T1 | `tactician` | Sonnet | U20.15 Step 1: diagnose PR #23 red CI (baseline, validate shard 2); fix briefs | `briefs/U20.15-*.md` | each failing test named with cause; builder-ready bar |
+| W36-R | `reviewer` | Opus | U20.15 whole-PR review of PR #23, then re-reviews | `reviews/2026-12-18-w36.md` | verdict per area; licence, provenance, public-repo safety checked |
+| W36-B1 | `builder-plus` | Sonnet | U20.15 Step 2: fixes from the briefs and review on `std/integration-w36-1` | commits on top of 6bdc50a | brief pass checks; CI full-run green |
 | W35-T10 | `tactician` | Sonnet | U20.12 Step 1: profile design set on active designs; brief or drop (T182) | `u20.12/profile.md`, `briefs/U20.12-*.md` if worth it | numbers with commands; builder-ready bar if a brief |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
@@ -1478,6 +1487,14 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 **Scope:** manifold3d 4.0.0 (unpinned in `pyproject.toml:10`) drops `FillRule`; `core/hangar/importers/dbf_geometry.py:197-199` calls `m.FillRule.EvenOdd`, so every CI job that builds geometry fails (main validate 48355795280 on 7343caf). Pin `manifold3d>=3.5,<4` now; adapting to 4.x is a later task (T209).
 
 - [x] **Step 1: Build** (builder, inline brief) and review; merge *(W35-B32 2d4a082, W35-R 31 ACCEPT; with U20.13-1 on integration W35-12a c631f0f full-run green; merged 578d521)*
+
+### Unit U20.15: Merge Dillon's PR #23 (viewer front end, plus his PRs 17 to 22) [hard]
+
+**Scope (Tristan 12-18, P384: "cool ui stuff about the hangar, merge it well"):** PR #23 (`std/dillon-ui` @ 6bdc50a, 88 commits, 149 files, +29,733) adds a viewer home page, tool list, films, pictures, limits and framed pages, the copied Explorer sections (`viewer/xp/`), a team reel (`viewer/reel/`), an OpenCAE page, a UI accessibility pass, and PRs 17 to 22 (BOM verified column, joint and claim detail in the inspector, design links in the schema, p04/v02/v07 prices). Its CI is red (both baseline jobs, validate shard 2). D169.
+
+- [ ] **Step 1: Diagnose and review in parallel** (tactician: why CI is red, fix briefs; reviewer W36-R: whole-PR review incl. licence and provenance of copied files, public-repo safety, schema change)
+- [ ] **Step 2: Fix** (builder / builder-plus) on an integration branch on top of his head, never rewriting his commits; re-review
+- [ ] **Step 3: Merge** with a merge commit once full-run is green; PR #23 shows MERGED
 
 ## 8. Not doing for v1.0 (YAGNI; ledger status `dropped` with this file as `decided_in`)
 
