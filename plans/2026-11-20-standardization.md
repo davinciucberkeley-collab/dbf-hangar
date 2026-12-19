@@ -992,7 +992,7 @@ W4 wave rules (W3 lessons T41–T43):
 |---|---|---|---|---|---|
 | W36-T1 | `tactician` | Sonnet | U20.15 Step 1: diagnose PR #23 red CI (baseline, validate shard 2); fix briefs | `briefs/U20.15-*.md` | each failing test named with cause; builder-ready bar |
 | W36-R | `reviewer` | Opus | U20.15 whole-PR review of PR #23, then re-reviews | `reviews/2026-12-18-w36.md` | verdict per area; licence, provenance, public-repo safety checked |
-| W36-B1 | `builder-plus` | Sonnet | U20.15 Step 2: fixes from the briefs and review on `std/integration-w36-1` | commits on top of 6bdc50a | brief pass checks; CI full-run green |
+| W36-B1 | `builder` | Haiku | U20.15 Step 2: `briefs/U20.15-4-review-fixes.md` then `-5-provenance.md` (both easy, W36-T2 db0dfc9) on `std/integration-w36-1` | commits on top of 17fe134 | brief pass checks; CI full-run green |
 | W36-A1 | `advisor` | Opus | U20.15 S1: concept-a-reborn `requirements.mtow_g` raised 1470 -> 1979 (= predicted mass); does it match intent (D-273, "fix the design, not the threshold")? | recommendation with options | one recommended option with evidence |
 | W36-B2 | `builder` | Haiku | U20.15 `briefs/U20.15-1-param-test-date-proof.md` (creates `std/integration-w36-1`), later `-3-baseline-refresh.md` | commits on the integration branch | brief pass checks |
 | W36-S1 | `scout` | Haiku | U20.15 `briefs/U20.15-2-bom-recheck.md` part 1: open each vendor page (D172 scope: stale or expiring before 2027-01-15) | `u20.15/bom-check.md` | every line has a page read or a recorded failure; only opened sources cited |
