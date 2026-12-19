@@ -4202,7 +4202,7 @@ items:
     updated: '2026-11-23'
   - id: T79
     kind: task
-    text: 'concept-a BOM: 16 lines not verified (b03 b04 g02-g05 r01 r05 r06 r09 r11-r14 w06 w09); run bom.verify against vendor pages (T8.bom.verified WARN) [U20.8 (D158): unconfirmed or blocked vendor pages in plans/2026-11-20-standardization/u20.8/bom-check.md: concept-a p01, v04, v05, w05, w07, w04 (blocked); reborn v04, v05, w05 (URL is a wire page, item is heat-shrink), w04 (blocked)] [concept-a-reborn lines outside U20.8 (p01, r03, r09, r10, r14, r15, t1-t12, v03, v06, v07, w01, w10, w11) go stale 2027-01-06 (W35-R 19)]'
+    text: 'concept-a BOM: 16 lines not verified (b03 b04 g02-g05 r01 r05 r06 r09 r11-r14 w06 w09); run bom.verify against vendor pages (T8.bom.verified WARN) [U20.8 (D158): unconfirmed or blocked vendor pages in plans/2026-11-20-standardization/u20.8/bom-check.md: concept-a p01, v04, v05, w05, w07, w04 (blocked); reborn v04, v05, w05 (URL is a wire page, item is heat-shrink), w04 (blocked)] [concept-a-reborn lines outside U20.8 (p01, r03, r09, r10, r14, r15, t1-t12, v03, v06, v07, w01, w10, w11) go stale 2027-01-06 (W35-R 19)] [12-18 (P386): Tristan keeps the default; conductor baselines unconfirmable lines as they expire (D172); browser re-verification to be arranged with Dillon later; list in u20.15/bom-check.md]'
     source: W4-G3c triage 2026-11-23 (U2.5d 3c, dbf8439)
     owner: Dillon
     status: open
@@ -4210,7 +4210,7 @@ items:
     units: []
     evidence: ''
     decided_in: ''
-    updated: '2026-12-08'
+    updated: '2026-12-18'
   - id: T80
     kind: task
     text: concept-a packed airframe OBB [438, 478, 900] mm exceeds transport box [1200, 500, 400] by 38 mm (T7.transport.packed-airframe WARN); repack or split
