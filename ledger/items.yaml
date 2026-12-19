@@ -8230,3 +8230,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-18'
+  - id: D176
+    kind: decision
+    text: Studio becomes the collection of Dillon's pages in one interface; design converted entirely to his; his data formats adapted to the hangar's (Tristan 2026-12-18, P390; ruling R57)
+    source: P390
+    owner: Tristan
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-18'
