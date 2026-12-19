@@ -34,7 +34,7 @@ main#stage { display: flex; flex-direction: column; min-width: 0; height: calc(1
 #vp-toolbar .ds-seg button:disabled { opacity: 0.4; cursor: default; }
 .vp-wrap { flex: 1; min-height: 0; position: relative; }
 #mode-designs .viewport { min-height: 0; } /* style.css:291 asked for 480px; the stage now gives the model what is left after the toolbar and timeline */
-#apply-bar { position: absolute; z-index: 3; top: var(--space-3); bottom: auto; width: max-content; max-width: calc(100% - 2 * var(--space-3)); white-space: nowrap; display: flex; } /* top centre: the cube is top right, the CG chip top left, the part card bottom left */
+#apply-bar { position: absolute; z-index: 3; top: 48px; bottom: auto; left: var(--space-3); transform: none; width: max-content; max-width: calc(100% - 2 * var(--space-3)); white-space: nowrap; display: flex; } /* top left under the CG chip: the cube is top right, the part card bottom left, the hint bottom right */
 #timeline { flex: none; max-height: 140px; overflow-y: auto; margin: var(--space-1) var(--space-2); border-radius: var(--radius-sm); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); padding: var(--space-1) var(--space-3); font-size: var(--text-xs); }
 #mode-hint.v-hint { position: absolute; right: var(--space-3); bottom: var(--space-3); max-width: 38%; }
 .vp-legend, .vp-legend2, .vp-overlay { background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--fg-2); }
