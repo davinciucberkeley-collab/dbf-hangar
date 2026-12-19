@@ -205,6 +205,11 @@ def test_shell_is_his_top_bar_and_side_nav_and_old_hashes_still_resolve(browser,
         assert vp["width"] >= 300 and vp["height"] >= 300, vp
         assert vp["x"] >= nav["x"] + nav["width"], (vp, nav)
         assert vp["y"] < 450 and vp["y"] + vp["height"] <= 900, vp  # the viewport sits on the first screen, not pushed below the page head
+        # the floating toolbar takes at most two rows and leaves the view cube clickable (U20.16-1 fixes)
+        assert page.locator("#vp-toolbar").bounding_box()["height"] <= 140, page.locator("#vp-toolbar").bounding_box()  # two rows
+        cube = page.locator("#view-cube").bounding_box()
+        assert page.evaluate("([x, y]) => !!document.elementFromPoint(x, y).closest('#view-cube')", [cube["x"] + cube["width"] / 2, cube["y"] + cube["height"] / 2])
+        assert cube["y"] >= page.locator("#vp-main").bounding_box()["y"] and cube["y"] + cube["height"] <= 900
         page.click('[data-testid="compare-toggle"]')
         page.wait_for_selector("#mode-compare[data-ready]", timeout=60000)
         assert page.evaluate("location.hash").startswith("#m=compare&a=")
@@ -218,6 +223,8 @@ def test_shell_is_his_top_bar_and_side_nav_and_old_hashes_still_resolve(browser,
         page.click('[data-testid="design-picker"]')
         first = page.locator("#design-list li").first
         assert first.is_visible()
+        gen, pop = page.locator("#generated").bounding_box(), page.locator("#sidebar").bounding_box()
+        assert gen["y"] + gen["height"] <= pop["y"] + pop["height"] + 0.5, ("picker footer cut off", gen, pop)
         box, vpt = first.bounding_box(), page.viewport_size
         assert box["y"] >= 0 and box["x"] >= 0 and box["y"] + box["height"] <= vpt["height"] and box["x"] + box["width"] <= vpt["width"], box
         before = page.locator("#design-picker").inner_text()
@@ -243,6 +250,12 @@ def test_shell_is_his_top_bar_and_side_nav_and_old_hashes_still_resolve(browser,
         page.click("#menu")
         expect(page.locator("#nav")).to_be_visible()
         assert "nav-open" in page.evaluate("document.body.className")
+        assert page.is_visible("#nav-close")
+        page.click("#nav-close")
+        expect(page.locator("#nav")).to_be_hidden()
+        assert "nav-open" not in page.evaluate("document.body.className")
+        page.click("#menu")
+        expect(page.locator("#nav")).to_be_visible()
         page.click("#scrim", position={"x": 380, "y": 400})
         expect(page.locator("#nav")).to_be_hidden()
         assert errors == []

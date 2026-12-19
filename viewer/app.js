@@ -230,6 +230,7 @@ async function init() {
   $('nav').addEventListener('click', (e) => { const a = e.target.closest('a[data-mode]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); closeNav(); setMode(a.dataset.mode); });
   $('menu').onclick = () => (document.body.classList.contains('nav-open') ? closeNav() : openNav());
   $('scrim').onclick = closeNav;
+  $('nav-close').onclick = closeNav;
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) closeNav(); });
   $('compare-toggle').onclick = () => setMode(state.mode === 'compare' ? 'designs' : 'compare');
   $('view-bar').append(...[['iso', 'Iso'], ['front', 'Front'], ['top', 'Top'], ['side', 'Side']].map(([n, t]) => h('button', { type: 'button', 'data-testid': 'view-' + n, onclick: () => vps.main?.view(n) }, t)),

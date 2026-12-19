@@ -15,3 +15,10 @@ main#stage > .view.inspect { display: grid; } /* his `main > .view {display:bloc
 #pagehead .ds-btn { justify-self: end; }
 main#stage { overflow-y: auto; } /* below 700px of height the Aircraft page scrolls instead of squeezing the viewport over the timeline */
 main#stage > #mode-designs.inspect { min-height: 700px; }
+/* U20.16-1 fixes: narrower side columns and tighter toolbar gaps (two rows), the view cube below the toolbar's reach, the picker footer pinned inside the popover */
+main#stage > #mode-designs.inspect { grid-template-columns: 220px minmax(0, 1fr) 320px; }
+#mode-designs #vp-toolbar { gap: 4px 6px; }
+#mode-designs .view-cube { top: auto; bottom: 56px; }
+.app-bar #sidebar.popover footer { position: sticky; bottom: 0; background: var(--panel); }
+#nav-close { display: none; }
+@media (max-width: 768px) { #nav-close { display: inline-flex; align-self: flex-end; flex: none; } }
