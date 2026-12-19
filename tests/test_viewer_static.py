@@ -152,20 +152,46 @@ def test_pages_build_has_no_edit_controls(browser, pages_base, studio_base):
     page = browser.new_page()
     requests = []
     page.on("request", lambda r: requests.append(r.url))
-    page.goto(pages_base)
+    page.goto(pages_base + "#m=designs")
     page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
     assert page.locator("[data-edit]").count() == 0
     assert page.locator("#modes button").count() == 5
     assert "studio" not in page.evaluate("fetch('data/index.json').then(r => r.json())")
     assert not any("modes/edit.js" in u for u in requests)
     assert page.locator('[data-testid="btn-edit"], [data-testid="btn-validate"], [data-testid="btn-propose"], [data-testid="save"]').count() == 0
-    page.goto(studio_base)
+    page.goto(studio_base + "#m=designs")
     page.wait_for_selector("[data-edit]", state="attached", timeout=30000)
     assert page.locator("[data-edit]").count() > 0
     page.wait_for_selector('[data-testid="btn-validate"]', timeout=30000)
     assert page.locator('[data-testid="btn-propose"]').count() == 1
     assert page.evaluate("document.title") == "Plane Studio"
     page.close()
+
+
+def test_root_opens_home_and_hashed_links_open_the_app(browser, pages_base, studio_base):
+    # new function: no existing test checks where the bare root leads, and it needs both fixtures
+    for base, did in ((pages_base, "mech-good"), (studio_base, "example-tailsitter-wing")):
+        page = browser.new_page()
+        errors = collect(page)
+        page.goto(base)
+        page.wait_for_url("**/home.html*", timeout=30000)
+        assert "#m=designs" in page.locator('[data-testid="home-go"]').get_attribute("href")
+        claims = page.locator('[data-testid="home-claims"]')
+        if claims.is_visible():
+            assert "#m=" in claims.get_attribute("href")
+        page.goto(f"{base}index.html#m=designs&d={did}")
+        page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+        assert "home.html" not in page.url
+        page.goto(f"{base}index.html#d={did}")
+        page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+        assert "home.html" not in page.url
+        page.goto(f"{base}index.html")
+        page.wait_for_url("**/home.html*", timeout=30000)
+        page.click('[data-testid="home-go"]')
+        page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
+        assert "home.html" not in page.url
+        assert errors == []
+        page.close()
 
 
 def test_studio_edit_save_validate_propose(browser, studio_base, monkeypatch):

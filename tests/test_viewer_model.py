@@ -168,7 +168,7 @@ def _sel(page):
 def test_index_lists_parts_json(browser, pages_base):
     page = browser.new_page()
     errors = collect(page)
-    page.goto(pages_base)
+    page.goto(pages_base + "#m=designs")
     out = page.evaluate("""async () => {
       const idx = await (await fetch('data/index.json')).json();
       const e = idx.designs.find((d) => d.id === 'example-tailsitter-wing');
@@ -1518,7 +1518,7 @@ def test_studio_has_an_update_branches_button_that_posts_to_the_route(browser, s
         hits.append(route.request.method)
         route.fulfill(json={"id": "j1", "kind": "branches", "state": "queued"})
     page.route("**/api/branches", fake)
-    page.goto(studio_base)
+    page.goto(studio_base + "#m=designs")
     page.wait_for_selector('[data-testid="update-branches"]', state="attached", timeout=30000)
     page.click('[data-testid="design-picker"]')
     page.click('[data-testid="update-branches"]')

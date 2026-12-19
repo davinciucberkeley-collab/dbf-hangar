@@ -115,7 +115,7 @@ async function init() {
   const tools = toolsFor(d.id), dock = $('dock'), inside = tools.filter((t) => !t.external);
   dock.replaceChildren(...inside.map((t, i) => el('a', { href: t.href, title: t.hint, 'data-testid': 'home-tool-' + t.id }, el('span', { class: 'n', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')), t.label)));   // home-first.js may have put the last-seen copy here
   $('out').replaceChildren(...tools.filter((t) => t.external).map((t) => el('a', { href: t.href, title: t.hint, 'data-testid': 'home-tool-' + t.id, target: '_blank', rel: 'noopener', 'aria-label': t.label + ', opens in a new tab' }, t.label + ' ↗')));
-  $('go').href = inside.find((t) => t.id === 'model')?.href || 'index.html';
+  $('go').href = inside.find((t) => t.id === 'model')?.href || 'index.html#m=designs';
   // facts: mass, parts, budget, then the claims closest to their limits
   const [mass, parts, bom, claims] = await Promise.all([d.mass && json(d.mass).catch(() => null), d.parts && json(d.parts).catch(() => null), d.bom && json(d.bom).catch(() => null), d.claims && json(d.claims).catch(() => null)]);
   const facts = $('facts'), to = (id) => inside.find((t) => t.id === id)?.href;
