@@ -8175,3 +8175,25 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-18'
+  - id: D174
+    kind: decision
+    text: 'U20.15-7: no skin fix needed, test kept as a guard; landing test ignores view-transition abort notices (default, conductor 2026-12-18)'
+    source: plans/2026-11-20-standardization/briefs/U20.15-7-skin-studio.md
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-18'
+  - id: T217
+    kind: task
+    text: "Studio: Update branches has no error handling (viewer/modes/edit.js:372 awaits api('branches') with no catch, so a failed call shows nothing); toast the error and add a browser test (W36-B3)"
+    source: plans/2026-11-20-standardization/briefs/U20.15-7-skin-studio.md
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-18'
