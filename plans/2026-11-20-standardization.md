@@ -1003,6 +1003,7 @@ W4 wave rules (W3 lessons T41–T43):
 | W36-T3 | `tactician` | Sonnet | U20.15 Step 4 briefs (D170): landing, skin, extras, docs | `briefs/U20.15-6..9-*.md` | builder-ready bar |
 | W36-B3 | `builder-plus` | Sonnet | U20.15 `briefs/U20.15-6-landing.md` (hard), then `-7-skin-studio.md` (hard) | branches `std/u20-15-6-landing`, `std/u20-15-7-skin` | brief pass checks; CI green |
 | W36-B4 | `builder` | Haiku | U20.15 `briefs/U20.15-8-extras-and-hero.md` (easy, D173 amendment), then `-9-docs.md` (easy) | branches `std/u20-15-8-extras`, `std/u20-15-9-docs` | brief pass checks; CI green |
+| W36-A2 | `advisor` | Opus | U20.15 Step 4: does the Studio app match Dillon's design (P389)? Render, compare, recommend | report to conductor; screenshots in the scratchpad | evidence per screen; options ordered subtract-first |
 | W35-T10 | `tactician` | Sonnet | U20.12 Step 1: profile design set on active designs; brief or drop (T182) | `u20.12/profile.md`, `briefs/U20.12-*.md` if worth it | numbers with commands; builder-ready bar if a brief |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
