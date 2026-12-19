@@ -276,6 +276,29 @@
     "files": {
       "$ref": "#/$defs/files"
     },
+    "links": {
+      "description": "Optional (T-194). External pages the hangar deliberately does not hold (build film, drawings sheet, simulation replays, FEA maps), shown as links in the viewer. https only.",
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    },
     "bom": {
       "$ref": "#/$defs/bom"
     },

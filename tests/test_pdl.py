@@ -349,3 +349,15 @@ def test_migrate_op_moves_a_1_0_design_to_1_1_and_logs_it(tmp_path):
     assert load_design(d / "plane.yaml").data["schema_version"] == "1.3"
     last = yaml.safe_load((d / "CHANGELOG.yaml").read_text(encoding="utf-8"))[-1]
     assert (last["key"], last["old"], last["new"]) == ("schema_version", "1.0", "1.3")
+
+
+def test_links_field_takes_https_label_url_pairs_only():
+    """T-194: optional design-level links [{label, url}] for material the hangar does not hold; https only."""
+    data = _example_data()
+    data["links"] = [{"label": "Build film", "url": "https://example.org/film"}]
+    assert tier0_schema(Design(data, EXAMPLE)).status == "PASS"
+    for bad in ([{"label": "x", "url": "http://example.org"}], [{"label": "x", "url": "javascript:alert(1)"}],
+                [{"label": "", "url": "https://example.org"}], [{"url": "https://example.org"}],
+                [{"label": "x", "url": "https://example.org", "extra": 1}], "https://example.org"):
+        data["links"] = bad
+        assert tier0_schema(Design(data, EXAMPLE)).status == "FAIL", bad

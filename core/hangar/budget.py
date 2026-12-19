@@ -27,6 +27,11 @@ def is_reusable(item_id: str) -> bool:
     return item_id in REUSABLE_IDS or (item_id[:1] != "" and item_id[:1] in REUSABLE_PREFIXES)
 
 
+def _ok_number(v) -> bool:
+    """A usable quantity or price: a real, finite, non-negative number (bool and strings are not)."""
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= 0
+
+
 def summarize(items: list[dict], cap_usd: float | None) -> dict:
     rows, unpriced = [], []
     sub: dict[str, float] = {}
@@ -35,9 +40,14 @@ def summarize(items: list[dict], cap_usd: float | None) -> dict:
         iid = str(it["id"])
         qty = it.get("qty") or 0
         unit = it.get("unit_cost_usd")
-        cost = qty * unit if unit is not None else 0
-        if unit is None:
+        if unit is None or not _ok_number(unit) or not _ok_number(qty):
+            # missing, non-numeric or negative price or qty: listed as unpriced, never raises
             unpriced.append(iid)
+            cost = 0
+            unit = unit if _ok_number(unit) else None
+            qty = qty if _ok_number(qty) else 0
+        else:
+            cost = qty * unit
         key, re_ = subsystem_of(iid), is_reusable(iid)
         sub[key] = sub.get(key, 0.0) + cost
         if re_:
@@ -46,7 +56,8 @@ def summarize(items: list[dict], cap_usd: float | None) -> dict:
             consumable += cost
         rows.append({"id": iid, "subsystem": key, "qty": qty, "unit_cost_usd": unit, "cost_usd": round(cost, 2),
                      "reusable": re_, "part_number": it.get("part_number"), "supplier": it.get("supplier"),
-                     "url": it.get("url"), "component_ids": list(it.get("component_ids") or [])})
+                     "url": it.get("url"), "component_ids": list(it.get("component_ids") or []),
+                     "verified": it.get("verified")})
     total = round(sum(sub.values()), 2)
     reusable, consumable = round(reusable, 2), round(consumable, 2)
     if cap_usd is None:
@@ -64,4 +75,5 @@ def summarize(items: list[dict], cap_usd: float | None) -> dict:
                   for k in order if k in sub]
     return {"cap_usd": cap_usd, "total_usd": total, "mvp_usd": total, "reusable_usd": reusable,
             "consumable_usd": consumable, "remaining_usd": remaining, "attempts": attempts,
-            "unpriced": unpriced, "rule": RULE, "subsystems": subsystems, "rows": rows}
+            "unpriced": unpriced, "verified_count": sum(1 for r in rows if r["verified"]),
+            "unverified_count": sum(1 for r in rows if not r["verified"]), "rule": RULE, "subsystems": subsystems, "rows": rows}

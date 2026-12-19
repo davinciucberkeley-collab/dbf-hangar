@@ -12,7 +12,7 @@ export default async function render({ state, el, h, getJSON, byId, vp }) {
   const slider = h('input', { type: 'range', min: 0, max: st.length - 1, value: 0, 'data-testid': 'build-slider', 'aria-label': 'Build stage', oninput: () => go(+slider.value) });
   const next = h('button', { class: 'btn', type: 'button', 'data-testid': 'build-next', onclick: () => go(k + 1) }, 'Next');
   const label = h('b', { 'data-testid': 'build-current' });
-  const items = st.map((s, i) => h('li', { 'data-testid': 'build-stage', 'data-step': String(s.step), tabindex: 0, onclick: () => go(i), onkeydown: (e) => { if (e.key === 'Enter') go(i); } },
+  const items = st.map((s, i) => h('li', { 'data-testid': 'build-stage', 'data-step': String(s.step), tabindex: 0, onclick: () => go(i), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i); } } },
     h('b', {}, (s.id ?? s.step) + ' '), s.title,
     s.line ? h('div', { class: 'small' }, s.line) : '',
     s.check ? h('div', { class: 'muted small' }, 'Check: ' + s.check) : '',

@@ -5,6 +5,8 @@ import { Viewport } from './vp/scene.js';
 import { syncTree } from './ui/tree.js';
 import { refreshInspector } from './ui/inspector.js';
 import { initApplyBar, bindApplyBar } from './ui/applybar.js';
+import { toolsFor, defaultDesign } from './tools.js';
+import { slidePill } from './pill.js';
 
 const DATA = 'data/';
 const MODES = ['designs', 'compare', 'stress', 'bom', 'build', 'ledger'];
@@ -128,7 +130,7 @@ function renderSidebar() {
       : h('span', { class: 'badge ' + (d.accepted ? 'accepted' : 'rejected') }, d.accepted ? 'accepted' : 'rejected');
     const tags = Object.entries(d.morphology || {}).map(([k, v]) => h('span', { class: 'tag', title: k }, String(v)));
     const pills = TIERS.map((t) => { const s = d.tiers?.[t] ?? 'NONE'; return h('span', { class: 'pill ' + s, title: `Tier ${t}: ${s}` }, 'T' + t); });
-    const li = h('li', { class: 'design-item' + (sel ? ' selected' : ''), tabindex: 0, 'data-id': d.id, onclick: () => choose(d.id), onkeydown: (e) => { if (e.key === 'Enter') choose(d.id); } },
+    const li = h('li', { class: 'design-item' + (sel ? ' selected' : ''), tabindex: 0, 'data-id': d.id, role: 'button', onclick: () => choose(d.id), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { if (e.target !== e.currentTarget) return; e.preventDefault(); choose(d.id); } } },
       h('div', { class: 'row1' }, h('div', {}, h('div', { class: 'name' }, d.name || d.id), h('div', { class: 'id' }, d.id)), badge),
       h('div', { class: 'tags' }, h('span', { class: 'tag status' }, d.status), tags),
       h('div', { class: 'pills' }, pills),
@@ -154,6 +156,7 @@ function setPicker(open) {
 function updatePicker() {
   const btn = $('design-picker'), d = byId(state.selected);
   btn.replaceChildren(d ? (d.name || d.id) : 'Pick a design', ' ▾');
+  $('tools-list').replaceChildren(...toolsFor(state.selected).map((t) => h('a', { href: t.id === 'model' ? 'home.html#d=' + encodeURIComponent(state.selected || '') : t.href, onclick: t.id !== 'model' && /^index\.html#m=\w+/.test(t.href) ? (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); $('tools-menu').open = false; setMode(/#m=(\w+)/.exec(t.href)[1]); } : null, 'data-testid': 'tool-' + t.id, ...(t.external ? { target: '_blank', rel: 'noopener' } : {}) }, t.id === 'model' ? 'Home' : t.label, h('span', {}, t.id === 'model' ? 'The aircraft and every tool' : t.hint))));
   if (state.index?.designs.some((x) => x.pending)) btn.append(' ', h('span', { class: 'badge pending', 'data-testid': 'picker-pending' }, 'checking...'));
 }
 function assign(slot, id) {
@@ -182,7 +185,7 @@ function setMode(id) {
   if (id !== state.mode && !confirmDiscard()) return;
   state.mode = id; document.body.dataset.mode = id;
   for (const m of MODES) $('mode-' + m).hidden = m !== id;
-  document.querySelectorAll('#modes button').forEach((b) => b.classList.toggle('active', b.dataset.mode === (id === 'compare' ? 'designs' : id)));
+  document.querySelectorAll('#modes button').forEach((b) => { const on = b.dataset.mode === (id === 'compare' ? 'designs' : id); b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
   $('compare-toggle').setAttribute('aria-pressed', String(id === 'compare')); $('compare-toggle').hidden = id !== 'designs' && id !== 'compare';
   $('mode-hint').textContent = HINTS[id] || '';
   if (id === 'compare') {
@@ -212,7 +215,8 @@ async function init() {
     try { localStorage.setItem('plane-theme', next); } catch { /* ignore */ }
     setTimeout(() => Object.values(vps).forEach((v) => v.applyTheme()), 0);
   };
-  $('modes').append(...TABS.map((m) => h('button', { 'data-mode': m, role: 'tab', onclick: () => setMode(m) }, LABELS[m])));
+  $('modes').append(...TABS.map((m) => h('button', { 'data-mode': m, role: 'tab', 'aria-selected': 'false', onclick: () => setMode(m) }, LABELS[m])));
+  slidePill($('modes'), (b) => b.classList.contains('active'));
   $('compare-toggle').onclick = () => setMode(state.mode === 'compare' ? 'designs' : 'compare');
   $('view-bar').append(...[['iso', 'Iso'], ['front', 'Front'], ['top', 'Top'], ['side', 'Side']].map(([n, t]) => h('button', { type: 'button', 'data-testid': 'view-' + n, onclick: () => vps.main?.view(n) }, t)),
     h('button', { type: 'button', 'data-testid': 'view-fit', onclick: () => vps.main?.fitTo(highlightIds.size ? [...highlightIds] : [...(vps.main.ids || [])]) }, 'Fit'));
@@ -281,7 +285,7 @@ async function init() {
   fillSels();
 
   const p = new URLSearchParams(location.hash.slice(1)); const sd = byId(p.get('d')); state.ref = sd?.ref || 'main'; fillRefs();
-  state.selected = sd ? sd.id : visible().find((d) => !d.error && !d.archived)?.id ?? visible()[0]?.id ?? null;
+  state.selected = sd ? sd.id : defaultDesign(visible());
   state.slotA = byId(p.get('a'))?.id ?? null; state.slotB = byId(p.get('b'))?.id ?? null;
   if (p.get('m') === 'physics') { state.timelineOpen = true; p.set('m', 'designs'); } // old Physics links open the model with the timeline
   setMode(MODES.includes(p.get('m')) ? p.get('m') : p.has('a') || p.has('b') ? 'compare' : 'designs');

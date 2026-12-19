@@ -1,0 +1,70 @@
+/* Hangar skin for the Explorer (T-230, AM-313). Active only when the page is opened with ?skin=hangar, which the
+   hangar's frame.html adds: the head script then puts class "skin-hangar" on <html>. Without the class nothing here
+   applies and the Explorer looks as before. Values only: palette, type and shapes of ../../../dbf-hangar/viewer/home.css.
+   No content, number or layout grid is changed. */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/index.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css");
+
+:root.skin-hangar {
+  --font-sans: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+  --font-head: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px; --radius-lg: 8px;
+  --hg-mark: #d1006b; --hg-wall-2: #f4f3ef; --hg-shadow: 0 0 0 1px #cfcec8;
+}
+:root.skin-hangar, :root.skin-hangar[data-theme="light"] {
+  --bg: #f4f3ef; --panel: #ffffff; --panel-2: #e9e8e3; --panel-3: #d9d8d2;
+  --line: #d9d8d2; --line-2: #cfcec8; --line-3: #8f8e89;
+  --fg: #0a0a0c; --fg-2: #3e3e42; --fg-3: #66656a; --fg-inverse: #f4f3ef;
+  --accent: #0a0a0c; --accent-hover: #3e3e42; --accent-wash: #d9d8d2; --accent-line: #cfcec8; --on-accent: #f4f3ef;
+  --stage-top: #f4f3ef; --stage-bottom: #e9e8e3; --stage-grid: #cfcec8;
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--hg-mark);
+}
+:root.skin-hangar[data-theme="dark"] {
+  --bg: #08080a; --panel: #111114; --panel-2: #1f1f24; --panel-3: #2a2a30;
+  --line: #2a2a30; --line-2: #3a3a40; --line-3: #8f8e89;
+  --fg: #f4f3ef; --fg-2: #b0afaa; --fg-3: #8f8e89; --fg-inverse: #08080a;
+  --accent: #f4f3ef; --accent-hover: #ffffff; --accent-wash: #2a2a30; --accent-line: #3a3a40; --on-accent: #08080a;
+  --stage-top: #111114; --stage-bottom: #08080a; --stage-grid: #2a2a30;
+  --hg-mark: #ff2d8a; --hg-wall-2: #08080a; --hg-shadow: 0 0 0 1px #2e2e34;
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--hg-mark);
+}
+
+.skin-hangar body { background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 54%, var(--hg-wall-2) 100%) fixed; }
+.skin-hangar ::selection { background: var(--fg); color: var(--fg-inverse); }
+.skin-hangar h1, .skin-hangar .ds-display, .skin-hangar .ds-h1 { font-weight: 600; letter-spacing: -.035em; }
+.skin-hangar h2, .skin-hangar h3, .skin-hangar .ds-h2, .skin-hangar .md-h2 { font-weight: 600; letter-spacing: -.02em; }
+.skin-hangar b, .skin-hangar strong { font-weight: 700; }
+.skin-hangar .ds-label { font-weight: 400; }
+
+/* the hangar header already carries the brand and the light / dark switch */
+.skin-hangar .app-bar .ds-brand, .skin-hangar .app-bar #theme { display: none; }
+.skin-hangar .app-bar { background: transparent; border-bottom: 0; }
+@media (min-width: 769px) {
+  :root.skin-hangar { --topbar-h: 0px; }
+  .skin-hangar .app-bar { display: none; }
+}
+
+/* page list at the side: a floating card with pill rows, as the home page tool list */
+@media (min-width: 769px) {
+  .skin-hangar .side-nav { margin: 12px 0 12px 14px; height: calc(100vh - 24px); top: 12px; padding: 8px; border: 0; border-radius: 16px; background: var(--panel); box-shadow: var(--hg-shadow); }
+}
+.skin-hangar .side-nav a { border-left: 0; margin-left: 0; border-radius: 10px; font-weight: 600; }
+.skin-hangar .side-nav a[aria-current="page"] { background: var(--fg); color: var(--fg-inverse); }
+.skin-hangar .side-nav .navfoot a { color: var(--fg); background: none; border-radius: 0; }
+
+/* panels and controls */
+.skin-hangar .ds-panel { border-color: transparent; box-shadow: var(--hg-shadow); }
+.skin-hangar a:not([class]) { text-underline-offset: 2px; }
+.skin-hangar button, .skin-hangar .ds-btn, .skin-hangar .ds-chip, .skin-hangar .ds-badge, .skin-hangar input, .skin-hangar select { font-weight: 600; }
+
+/* review T-231 */
+.skin-hangar :is(.ngh, .lab, .ds-label, .rail h2, .rp-chip-h, .ds-table th, .ds-kit h3, .ds-kit h4, .ds-trade th, .ds-part h3, .ds-part h4, .ds-rowlabel, .morph-ctl .lab) { text-transform: none; letter-spacing: 0; }
+.skin-hangar button { font-family: inherit; }
+.skin-hangar .ds-seg { border-color: transparent; border-radius: 18px; box-shadow: var(--hg-shadow); }
+.skin-hangar .ds-seg button { border-radius: 15px; }
+.skin-hangar .ds-seg button[aria-pressed="true"] { background: var(--fg); color: var(--fg-inverse); box-shadow: none; }
+.skin-hangar .ds-btn, .skin-hangar .ds-chip, .skin-hangar .ds-iconbtn { border-radius: 18px; }
+:root.skin-hangar[data-theme="dark"] { --fg-3: #8f8e89; }
+/* the Explorer's menu button stays on narrow screens; its brand and theme button are the hangar header's */

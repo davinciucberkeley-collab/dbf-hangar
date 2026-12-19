@@ -36,6 +36,10 @@ def dumps(obj) -> str:
     return json.dumps(obj, indent=2, default=_jsonable)
 
 
+# Joint fields copied from each attachment exactly as the design holds them (None when absent); rated_load_n is in N.
+JOINT_FIELDS = ("method", "rated_load_n", "rating_basis", "connection", "seat")
+
+
 def parts_json(design) -> dict:
     """The part tree the viewer draws: parent, depth and flags per component, plus every attachment label.
 
@@ -79,7 +83,8 @@ def parts_json(design) -> dict:
                       "articulated": False, "position_mm": [float(x) for x in v.point_mm], "position_expr": False,
                       "has_cavities": False, "visual_only": True, "local_only": False})
     return {"design": str(design.data.get("id", design.base_dir.name)), "root": root, "parts": parts,
-            "attachments": [{"label": att_label(a), "parent": a["parent"], "child": a["child"]} for a in atts]}
+            "attachments": [{"label": att_label(a), "parent": a["parent"], "child": a["child"],
+                            **{k: a.get(k) for k in JOINT_FIELDS}} for a in atts]}
 
 
 def mechanism_sweeps(design) -> dict | None:
@@ -242,8 +247,18 @@ def claims_json(design) -> dict | None:
         g = load_claims(design)
     except ClaimGraphError:
         return None
-    claims = [{"id": n["id"], "title": n.get("title", ""), "status": n.get("status"), "parts": list(n["parts"])}
-              for n in g.nodes.values() if n["type"] == "claim" and n.get("parts")]
+    try:
+        res = {r.id: r for r in g.recompute()}
+    except ClaimGraphError:
+        res = {}
+    claims = []
+    for n in g.nodes.values():
+        if n["type"] != "claim" or not n.get("parts"):
+            continue
+        r = res.get(n["id"])   # the graph's own numbers and the status of that same run, exported as they are (None when absent)
+        claims.append({"id": n["id"], "title": n.get("title", ""), "status": n.get("status"), "parts": list(n["parts"]),
+                       "value": r.value if r else None, "limit": r.limit if r else None, "margin": r.margin if r else None,
+                       "margin_abs": r.margin_abs if r else None, "computed_status": r.status if r else None, "unit": n.get("unit", "")})
     if not claims:
         return None
     return {"design": str(design.data.get("id", design.base_dir.name)), "claims": claims}
@@ -296,6 +311,7 @@ def design_entry(design, out_dir: Path, file_id: str | None = None) -> dict:
         "mass": f"{fid}.mass.json",
         "parts": f"{fid}.parts.json",
         "tiers": {str(t["tier"]): t["status"] for t in card_dict["tiers"]},
+        "links": meta.get("links"),
         "error": None,
         **extra,
     }
@@ -327,5 +343,6 @@ def error_entry(did: str, message: str, meta: dict | None = None) -> dict:
         "bom": None,
         "claims": None,
         "build": None,
+        "links": None,
         "error": message,
     }

@@ -165,14 +165,14 @@ def test_bom_json_concept_a_reborn_numbers():
     assert b["cap_usd"] == 2000
     assert len(b["rows"]) == 57
     assert b["unpriced"] == []
-    assert b["total_usd"] == 1408.12  # U20.13: PR #16 re-import prices (D167)
-    assert b["mvp_usd"] == 1408.12  # U20.13: PR #16 re-import prices (D167)
-    assert b["reusable_usd"] == 877.15  # U20.13: PR #16 re-import prices (D167)
+    assert b["total_usd"] == 1408.30  # P04 / V02 / V07 page reads of 2026-12-09 (DBF-Combined D-284, D-285)
+    assert b["mvp_usd"] == 1408.30  # P04 / V02 / V07 page reads of 2026-12-09 (DBF-Combined D-284, D-285)
+    assert b["reusable_usd"] == 877.33  # after the P04 / V02 / V07 page reads (D-284, D-285)
     assert b["consumable_usd"] == 530.97
-    assert b["remaining_usd"] == 591.88  # U20.13: PR #16 re-import prices (D167)
+    assert b["remaining_usd"] == 591.70  # after the P04 / V02 / V07 page reads (D-284, D-285)
     assert b["attempts"] == 2
     assert {s["key"]: s["cost_usd"] for s in b["subsystems"]} == {
-        "p": 147.02, "w": 246.78, "v": 347.81, "m": 31.76, "r": 250.83, "t": 224.92, "g": 118.45, "b": 24.99, "other": 15.56}  # U20.13: PR #16 re-import prices (D167)
+        "p": 147.47, "w": 246.78, "v": 347.54, "m": 31.76, "r": 250.83, "t": 224.92, "g": 118.45, "b": 24.99, "other": 15.56}  # p and v after the P04 / V02 / V07 page reads (D-284, D-285)
     assert round(sum(s["cost_usd"] for s in b["subsystems"]), 2) == b["total_usd"]
     by = {r["id"]: r for r in b["rows"]}
     for i in ("p01", "w01", "t9"):
@@ -217,12 +217,48 @@ def test_claims_json_lists_claims_with_parts():
     from hangar.design import load_design, DESIGNS_DIR
     import hangar.index as index_mod
     r = index_mod.claims_json(load_design(MINI))
-    assert r == {"design": "claims-mini", "claims": [{"id": "CL-MASS-GATE", "title": "Primary mass within cap", "status": None, "parts": ["center_body", "wing", "battery"]}]}
+    c0 = r["claims"][0]
+    assert r["design"] == "claims-mini" and len(r["claims"]) == 1
+    assert (c0["id"], c0["title"], c0["status"], c0["parts"]) == ("CL-MASS-GATE", "Primary mass within cap", None, ["center_body", "wing", "battery"])
+    assert c0["limit"] == {"op": "<=", "value": 500} and c0["margin_abs"] is False and c0["margin"] == pytest.approx(-0.1)
+    assert c0["computed_status"] == "FAIL"   # T-201: the status of the same recompute run as the numbers; stored status stays None
     assert index_mod.claims_json(_tailsitter()) is None
     r = index_mod.claims_json(load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml"))
     assert r is not None
     assert all(c["parts"] for c in r["claims"])
     assert any("wng-001" in c["parts"] for c in r["claims"])
+
+
+def test_claims_json_carries_graph_numbers():
+    """T-194: each exported claim carries the claims graph's value, limit, margin, margin_abs and unit unchanged."""
+    from hangar.design import load_design, DESIGNS_DIR
+    from hangar.claims.graph import load_claims
+    import hangar.index as index_mod
+    d = load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml")
+    g = load_claims(d)
+    res = {r.id: r for r in g.recompute()}
+    out = {c["id"]: c for c in index_mod.claims_json(d)["claims"]}
+    assert out
+    for cid, c in out.items():
+        r = res[cid]
+        assert (c["value"], c["limit"], c["margin"], c["margin_abs"]) == (r.value, r.limit, r.margin, r.margin_abs)
+        assert c["computed_status"] == r.status   # T-201: same run as the numbers
+        assert c["status"] == g.nodes[cid].get("status")   # stored status kept separate
+        assert c["unit"] == g.nodes[cid].get("unit", "")
+    c = out["CL-A-MASS-PRED"]
+    assert c["limit"]["op"] == "<=" and isinstance(c["limit"]["value"], (int, float)) and c["unit"] == "kg"   # no fixed limit or sign: both changed with the PR #16 re-import
+
+
+def test_design_links_exported_unchanged_or_none(tmp_path):
+    """T-194: index entries carry the design's links list as written, None when it has none."""
+    from hangar.design import Design
+    import hangar.index as index_mod
+    d = _tailsitter()
+    assert index_mod.design_entry(d, tmp_path)["links"] is None
+    links = [{"label": "Build film", "url": "https://example.org/film"}]
+    d2 = Design({**d.data, "links": links}, d.path)
+    assert index_mod.design_entry(d2, tmp_path)["links"] == links
+    assert index_mod.error_entry("x", "boom")["links"] is None
 
 
 def test_claims_key_in_entries(tmp_path):
