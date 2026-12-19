@@ -195,7 +195,8 @@ def test_no_swept_pose_failures_remain(pd, ad):
     """U16.2: the pockets follow the swept poses, so concept-a-param fails nothing that concept-a does not."""
     from collections import Counter
     rp, ra = _rows(validate(pd)), _rows(validate(ad))
-    extra = Counter(r.check_id for r in rp if r.status == "FAIL") - Counter(r.check_id for r in ra if r.status == "FAIL")
+    # BOM verification age depends on today's date; it is not a swept-pose residue (U20.15)
+    extra = Counter(r.check_id for r in rp if r.status == "FAIL" and not r.check_id.startswith("T8.bom.verified.")) - Counter(r.check_id for r in ra if r.status == "FAIL" and not r.check_id.startswith("T8.bom.verified."))
     assert not extra, extra
     assert not [r.message for r in rp if r.status == "FAIL"
                 and any(k in r.message or k in r.check_id for k in ("wng-007", "mec-002", "T6.mechanism.elevon"))]
