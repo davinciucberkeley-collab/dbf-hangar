@@ -11,7 +11,7 @@ export const TOOLS = [
   { id: 'limits', group: 'Prove', label: 'Limits', hint: 'Every claim against its limit', href: 'limits.html#d={d}', icon: 'M4 6h9M4 12h14M4 18h6M17 4v16' },
   { id: 'sims', group: 'Prove', label: 'Simulations', hint: 'Flight, landing, linkage', href: 'xp/#sims', only: A, icon: 'M4 19V5m0 14h16M7 15l4-5 3 3 5-7' },
   { id: 'proof', group: 'Prove', label: 'Proof chain', hint: 'Every claim and its source', href: 'xp/#proof', only: A, icon: 'M9 12l2 2 4-4M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z' },
-  { id: 'stress', group: 'Prove', label: 'Stress analysis', hint: 'OpenCAE Studio, not added yet', href: 'cae.html#d={d}', icon: 'M4 18l5-9 4 6 3-4 4 7zM4 6h4M4 10h2' },
+  { id: 'stress', group: 'Prove', label: 'Stress analysis', hint: 'Stress results per part', href: 'index.html#m=stress&d={d}', icon: 'M4 18l5-9 4 6 3-4 4 7zM4 6h4M4 10h2' },
   { id: 'story', group: 'Prove', label: 'Decision story', hint: 'Why this design', href: 'xp/#decision', only: A, icon: 'M5 4v16M5 5h11l-2 3.5 2 3.5H5' },
   { id: 'pictures', group: 'Watch', label: 'Pictures', hint: 'Renders of the current design', href: 'pictures.html', only: A, icon: 'M4 5h16v14H4zM4 15l4.5-4.5 4 4 2.5-2.5 5 5M15.5 9.5h.01' },
   { id: 'film', group: 'Watch', label: 'Build film', hint: 'The whole build, stage by stage', href: 'film.html#build', only: A, icon: 'M4 5h16v14H4zM10 9.5v5l4.5-2.5z' },

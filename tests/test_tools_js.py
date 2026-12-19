@@ -79,6 +79,7 @@ def test_only_the_two_entries_under_tools_leave_the_hangar():
     assert all(not t[2].startswith("http") for t in tools if not t[3])
     assert {t[0]: t[2] for t in tools if t[0] in ("sims", "proof", "story")} == {"sims": "xp/#sims", "proof": "xp/#proof", "story": "xp/#decision"}
     assert not (VIEWER / "frame.html").exists()
+    assert ["stress", "Prove", "index.html#m=stress&d={d}", False] in tools
 
 
 def test_copied_explorer_sections_are_in_the_viewer_with_the_hangar_header():
@@ -194,14 +195,6 @@ def test_home_has_an_exploded_view_slider():
 def test_proof_chain_bar_sits_below_the_hangar_bar():
     css = (VIEWER / "xp" / "xp.css").read_text(encoding="utf-8")
     assert "html.in-hangar #proofapp { margin-top:" in css   # its Guide / Requirements / Overview switch was hidden behind the hangar bar
-
-
-def test_opencae_has_a_place_in_the_hangar_that_claims_nothing():
-    page = (VIEWER / "cae.html").read_text(encoding="utf-8")
-    assert "Not in the hangar yet" in page and 'data-testid="cae-slot"' in page and "home-page" not in page
-    assert "init().finally(() => document.body.classList.add('filled'))" in (VIEWER / "cae.js").read_text(encoding="utf-8")
-    tools = _run("m.TOOLS.map((t) => [t.id, t.href, !!t.external])")
-    assert ["stress", "cae.html#d={d}", False] in tools
 
 
 def test_home_model_goes_back_and_turns_again_when_left_alone():
