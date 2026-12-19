@@ -1,1 +1,4 @@
 data/
+# the copied Explorer sections keep their own data files; these are sources, not build output
+!xp/data/
+!xp/proofs/data/

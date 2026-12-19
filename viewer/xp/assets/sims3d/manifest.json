@@ -1,0 +1,404 @@
+{
+ "version": "20261202a",
+ "note": "Playback of recorded simulation output (not a new simulation).",
+ "source": "redesign/qp/A/sims3d/out/",
+ "flight": [
+  {
+   "id": "D272_T074",
+   "file": "flight_D272_T074.json",
+   "label": "Current design D-272, hard case T-074 (D-272), without Lua",
+   "short": "current D-272, hard T-074",
+   "kb": 106.1,
+   "default": true
+  },
+  {
+   "id": "D272_Z5",
+   "file": "flight_D272_Z5.json",
+   "label": "Current design D-272, full flight Z5 (D-272), without Lua",
+   "short": "current D-272, full flight Z5",
+   "kb": 258.9,
+   "default": false
+  },
+  {
+   "id": "D272_RQ4",
+   "file": "flight_D272_RQ4.json",
+   "label": "Current design D-272, cruise, worst 3 m/s gust + 30 deg bank reversal (D-272), without Lua",
+   "short": "current D-272, gust + roll",
+   "kb": 114.3,
+   "default": false
+  },
+  {
+   "id": "T109W10_T074",
+   "file": "flight_T109W10_T074.json",
+   "label": "D-267 before D-272 (record), hard case T-074 (T-109), without Lua",
+   "short": "D-267 (record), hard T-074",
+   "kb": 106.2,
+   "default": false
+  },
+  {
+   "id": "T109W10_Z5",
+   "file": "flight_T109W10_Z5.json",
+   "label": "D-267 before D-272 (record), full flight Z5 (T-109), without Lua",
+   "short": "D-267 (record), full flight Z5",
+   "kb": 261.8,
+   "default": false
+  },
+  {
+   "id": "T109W10_RQ4",
+   "file": "flight_T109W10_RQ4.json",
+   "label": "D-267 before D-272 (record), cruise, worst 3 m/s gust + 30 deg bank reversal (T-109), without Lua",
+   "short": "D-267 (record), gust + roll",
+   "kb": 114.0,
+   "default": false
+  },
+  {
+   "id": "AM077_T074",
+   "file": "flight_AM077_T074.json",
+   "label": "D-262 before D-267 (record), hard case T-074 (AM-077), without Lua",
+   "short": "D-262 (record), hard T-074",
+   "kb": 104.9,
+   "default": false
+  },
+  {
+   "id": "AM077_Z5",
+   "file": "flight_AM077_Z5.json",
+   "label": "D-262 before D-267 (record), full flight Z5 (AM-077), without Lua",
+   "short": "D-262 (record), full flight Z5",
+   "kb": 252.7,
+   "default": false
+  },
+  {
+   "id": "AM077RQ4_T074",
+   "file": "flight_AM077RQ4_T074.json",
+   "label": "D-262 before D-267, gust + roll (record), hard case T-074 (AM-077), without Lua",
+   "short": "D-262, gust + roll (record), hard T-074",
+   "kb": 113.0,
+   "default": false
+  },
+  {
+   "id": "T101A1_T074",
+   "file": "flight_T101A1_T074.json",
+   "label": "Adopted design D-255, hard case T-074 (D-255), without Lua",
+   "short": "adopted D-255, hard T-074",
+   "kb": 104.7,
+   "default": false
+  },
+  {
+   "id": "T101A1_T074_lua",
+   "file": "flight_T101A1_T074_lua.json",
+   "label": "Adopted design D-255, hard case T-074 (D-255), with Lua motor cap and battery monitor",
+   "short": "adopted D-255, hard T-074, Lua",
+   "kb": 105.3,
+   "default": false
+  },
+  {
+   "id": "T101A1_Z5",
+   "file": "flight_T101A1_Z5.json",
+   "label": "Adopted design D-255, full flight Z5 (D-255), without Lua",
+   "short": "adopted D-255, full flight Z5",
+   "kb": 252.7,
+   "default": false
+  },
+  {
+   "id": "T101A1_Z5_lua",
+   "file": "flight_T101A1_Z5_lua.json",
+   "label": "Adopted design D-255, full flight Z5 (D-255), with Lua motor cap and battery monitor",
+   "short": "adopted D-255, full flight Z5, Lua",
+   "kb": 253.8,
+   "default": false
+  },
+  {
+   "id": "T101A1RQ4_T074",
+   "file": "flight_T101A1RQ4_T074.json",
+   "label": "Adopted design, gust + roll reversal, hard case T-074 (D-255), without Lua",
+   "short": "adopted, gust + roll, hard T-074",
+   "kb": 112.8,
+   "default": false
+  },
+  {
+   "id": "T101C3_T074",
+   "file": "flight_T101C3_T074.json",
+   "label": "Controls fix C3 (record), hard case T-074 (T-101), without Lua",
+   "short": "C3 (record), hard T-074",
+   "kb": 104.7,
+   "default": false
+  },
+  {
+   "id": "T101C3_T074_lua",
+   "file": "flight_T101C3_T074_lua.json",
+   "label": "Controls fix C3 (record), hard case T-074 (T-101), with Lua motor cap and battery monitor",
+   "short": "C3 (record), hard T-074, Lua",
+   "kb": 105.5,
+   "default": false
+  },
+  {
+   "id": "T101C3_Z5",
+   "file": "flight_T101C3_Z5.json",
+   "label": "Controls fix C3 (record), full flight Z5 (T-101), without Lua",
+   "short": "C3 (record), full flight Z5",
+   "kb": 251.1,
+   "default": false
+  },
+  {
+   "id": "T101C3_Z5_lua",
+   "file": "flight_T101C3_Z5_lua.json",
+   "label": "Controls fix C3 (record), full flight Z5 (T-101), with Lua motor cap and battery monitor",
+   "short": "C3 (record), full flight Z5, Lua",
+   "kb": 253.6,
+   "default": false
+  },
+  {
+   "id": "T101C1_T074",
+   "file": "flight_T101C1_T074.json",
+   "label": "Controls fix C1, hard case T-074 (T-101), without Lua",
+   "short": "fix C1, hard T-074",
+   "kb": 104.9,
+   "default": false
+  },
+  {
+   "id": "T101C1_T074_lua",
+   "file": "flight_T101C1_T074_lua.json",
+   "label": "Controls fix C1, hard case T-074 (T-101), with Lua motor cap and battery monitor",
+   "short": "fix C1, hard T-074, Lua",
+   "kb": 105.4,
+   "default": false
+  },
+  {
+   "id": "T101C1_Z5",
+   "file": "flight_T101C1_Z5.json",
+   "label": "Controls fix C1, full flight Z5 (T-101), without Lua",
+   "short": "fix C1, full flight Z5",
+   "kb": 251.4,
+   "default": false
+  },
+  {
+   "id": "T101C1_Z5_lua",
+   "file": "flight_T101C1_Z5_lua.json",
+   "label": "Controls fix C1, full flight Z5 (T-101), with Lua motor cap and battery monitor",
+   "short": "fix C1, full flight Z5, Lua",
+   "kb": 253.3,
+   "default": false
+  },
+  {
+   "id": "T101C2_T074",
+   "file": "flight_T101C2_T074.json",
+   "label": "Controls fix C2, hard case T-074 (T-101), without Lua",
+   "short": "fix C2, hard T-074",
+   "kb": 104.8,
+   "default": false
+  },
+  {
+   "id": "T101C2_T074_lua",
+   "file": "flight_T101C2_T074_lua.json",
+   "label": "Controls fix C2, hard case T-074 (T-101), with Lua motor cap and battery monitor",
+   "short": "fix C2, hard T-074, Lua",
+   "kb": 105.5,
+   "default": false
+  },
+  {
+   "id": "T101C2_Z5",
+   "file": "flight_T101C2_Z5.json",
+   "label": "Controls fix C2, full flight Z5 (T-101), without Lua",
+   "short": "fix C2, full flight Z5",
+   "kb": 251.6,
+   "default": false
+  },
+  {
+   "id": "T101C2_Z5_lua",
+   "file": "flight_T101C2_Z5_lua.json",
+   "label": "Controls fix C2, full flight Z5 (T-101), with Lua motor cap and battery monitor",
+   "short": "fix C2, full flight Z5, Lua",
+   "kb": 253.3,
+   "default": false
+  },
+  {
+   "id": "T097_T074",
+   "file": "flight_T097_T074.json",
+   "label": "Baseline 1.881 kg, hard case T-074 (T-097), without Lua",
+   "short": "baseline, hard T-074",
+   "kb": 107.7,
+   "default": false
+  },
+  {
+   "id": "T097_T074_lua",
+   "file": "flight_T097_T074_lua.json",
+   "label": "Baseline 1.881 kg, hard case T-074 (T-097), with Lua motor cap and battery monitor",
+   "short": "baseline, hard T-074, Lua",
+   "kb": 108.4,
+   "default": false
+  },
+  {
+   "id": "T097_Z5",
+   "file": "flight_T097_Z5.json",
+   "label": "Baseline 1.881 kg, full flight Z5 (T-097), without Lua",
+   "short": "baseline, full flight Z5",
+   "kb": 251.2,
+   "default": false
+  },
+  {
+   "id": "T097_Z5_lua",
+   "file": "flight_T097_Z5_lua.json",
+   "label": "Baseline 1.881 kg, full flight Z5 (T-097), with Lua motor cap and battery monitor",
+   "short": "baseline, full flight Z5, Lua",
+   "kb": 252.1,
+   "default": false
+  }
+ ],
+ "landing": [
+  {
+   "id": "hard_level",
+   "file": "landing_hard_level.json",
+   "label": "Hard level landing, 1.2 m/s sink",
+   "short": "Hard, level, 1.2 m/s sink",
+   "case": "hard level",
+   "kb": 49.7
+  },
+  {
+   "id": "hard_10_narrow",
+   "file": "landing_hard_10_narrow.json",
+   "label": "Hard landing leaning 10 deg, narrow axis",
+   "short": "Hard, 10 deg lean, narrow axis",
+   "case": "hard 10 narrow",
+   "kb": 50.1
+  },
+  {
+   "id": "hard_10_narrow_neg",
+   "file": "landing_hard_10_narrow_neg.json",
+   "label": "Hard landing leaning 10 deg the other way, narrow axis",
+   "short": "Hard, 10 deg lean the other way",
+   "case": "hard 10 narrow neg",
+   "kb": 49.5
+  },
+  {
+   "id": "hard_10_narrow_plus_drift_p5",
+   "file": "landing_hard_10_narrow_plus_drift_p5.json",
+   "label": "Hard landing leaning 10 deg, narrow axis, drifting 0.5 m/s (tightest case)",
+   "short": "Hard, 10 deg narrow, drift 0.5 m/s",
+   "case": "hard 10 narrow + drift .5",
+   "kb": 49.2
+  },
+  {
+   "id": "hard_10_wide",
+   "file": "landing_hard_10_wide.json",
+   "label": "Hard landing leaning 10 deg, wide axis",
+   "short": "Hard, 10 deg lean, wide axis",
+   "case": "hard 10 wide",
+   "kb": 49.3
+  },
+  {
+   "id": "hard_10_wide_plus_drift_p5_y",
+   "file": "landing_hard_10_wide_plus_drift_p5_y.json",
+   "label": "Hard landing leaning 10 deg, wide axis, drifting 0.5 m/s sideways",
+   "short": "Hard, 10 deg wide, drift 0.5 m/s",
+   "case": "hard 10 wide + drift .5 y",
+   "kb": 49.6
+  },
+  {
+   "id": "hard_7-7_combo",
+   "file": "landing_hard_7-7_combo.json",
+   "label": "Hard landing leaning 7 deg on both axes",
+   "short": "Hard, 7 deg lean on both axes",
+   "case": "hard 7/7 combo",
+   "kb": 49.0
+  },
+  {
+   "id": "normal_level_p5",
+   "file": "landing_normal_level_p5.json",
+   "label": "Normal level landing, 0.5 m/s sink",
+   "short": "Normal, level, 0.5 m/s sink",
+   "case": "normal level .5",
+   "kb": 49.1
+  },
+  {
+   "id": "normal_10_narrow_p5",
+   "file": "landing_normal_10_narrow_p5.json",
+   "label": "Normal landing leaning 10 deg, narrow axis, 0.5 m/s sink",
+   "short": "Normal, 10 deg lean, narrow, 0.5 m/s",
+   "case": "normal 10 narrow .5",
+   "kb": 48.7
+  },
+  {
+   "id": "normal_10_wide_p5_plus_drift",
+   "file": "landing_normal_10_wide_p5_plus_drift.json",
+   "label": "Normal landing leaning 10 deg, wide axis, drifting 0.5 m/s",
+   "short": "Normal, 10 deg wide, drift 0.5 m/s",
+   "case": "normal 10 wide .5 + drift",
+   "kb": 48.6
+  }
+ ],
+ "linkage": {
+  "file": "linkage.json",
+  "kb": 89.5
+ },
+ "glb": {
+  "file": "../concept-a.opt.glb",
+  "kb": 2569.3
+ },
+ "total_kb": 5708.0,
+ "props": {
+  "UL": {
+   "center": [
+    -0.1271,
+    -0.2376,
+    0.142
+   ],
+   "axis": [
+    -0.95675,
+    -0.16559,
+    -0.23919
+   ],
+   "dir": 1
+  },
+  "UR": {
+   "center": [
+    -0.1401,
+    0.2184,
+    0.17
+   ],
+   "axis": [
+    -0.95675,
+    -0.16559,
+    0.23919
+   ],
+   "dir": -1
+  },
+  "LL": {
+   "center": [
+    -0.1401,
+    -0.2184,
+    -0.17
+   ],
+   "axis": [
+    -0.95675,
+    0.16559,
+    -0.23919
+   ],
+   "dir": -1
+  },
+  "LR": {
+   "center": [
+    -0.1271,
+    0.2376,
+    -0.142
+   ],
+   "axis": [
+    -0.95675,
+    0.16559,
+    0.23919
+   ],
+   "dir": 1
+  }
+ },
+ "th_to_prop": [
+  "LR",
+  "UL",
+  "LL",
+  "UR"
+ ],
+ "pad_order": [
+  "UR",
+  "LR",
+  "UL",
+  "LL"
+ ]
+}

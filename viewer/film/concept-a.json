@@ -1,0 +1,120 @@
+{
+ "design": "concept-a-reborn",
+ "base": "https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation/",
+ "source": "DBF-Combined redesign/showcase/concept-a/animation/a-build.json",
+ "build": {
+  "title": "Build film",
+  "clip": "build/a-build.mp4",
+  "poster": "build/a-build-poster.webp",
+  "seconds": 1026.2,
+  "steps": 77,
+  "stages": [
+   {
+    "n": 1,
+    "title": "Wing core and spar",
+    "detail": "Wing core with bulkheads, plates and skin plies (T-077 p8)",
+    "steps": 1,
+    "seconds": 24.9,
+    "start": 0.0,
+    "clip": "build/a-stage-01.mp4",
+    "poster": "build/a-stage-01.webp"
+   },
+   {
+    "n": 2,
+    "title": "Cage frame, motors, props",
+    "detail": "Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar",
+    "steps": 27,
+    "seconds": 313.5,
+    "start": 24.9,
+    "clip": "build/a-stage-02.mp4",
+    "poster": "build/a-stage-02.webp"
+   },
+   {
+    "n": 3,
+    "title": "Raceways, pack tray, dampers",
+    "detail": "Phase-lead raceways, pack tray, hinge dampers",
+    "steps": 8,
+    "seconds": 102.1,
+    "start": 338.5,
+    "clip": "build/a-stage-03.mp4",
+    "poster": "build/a-stage-03.webp"
+   },
+   {
+    "n": 4,
+    "title": "Fin ribs and fairings",
+    "detail": "Fin ribs (25x23) and rib fairings",
+    "steps": 3,
+    "seconds": 42.2,
+    "start": 440.6,
+    "clip": "build/a-stage-04.mp4",
+    "poster": "build/a-stage-04.webp"
+   },
+   {
+    "n": 5,
+    "title": "Elevons and balance strips",
+    "detail": "Elevons, balance strips, lens caps",
+    "steps": 4,
+    "seconds": 64.2,
+    "start": 482.8,
+    "clip": "build/a-stage-05.mp4",
+    "poster": "build/a-stage-05.webp"
+   },
+   {
+    "n": 6,
+    "title": "Fins: fairings, blocks, tubes",
+    "detail": "Fins: fairings, root blocks, tubes",
+    "steps": 4,
+    "seconds": 61.9,
+    "start": 547.1,
+    "clip": "build/a-stage-06.mp4",
+    "poster": "build/a-stage-06.webp"
+   },
+   {
+    "n": 7,
+    "title": "Landing feet",
+    "detail": "Landing feet",
+    "steps": 3,
+    "seconds": 37.7,
+    "start": 609.0,
+    "clip": "build/a-stage-07.mp4",
+    "poster": "build/a-stage-07.webp"
+   },
+   {
+    "n": 8,
+    "title": "Servos, pushrods, horns",
+    "detail": "Servos, pushrods, horns, lead threading",
+    "steps": 8,
+    "seconds": 99.7,
+    "start": 646.7,
+    "clip": "build/a-stage-08.mp4",
+    "poster": "build/a-stage-08.webp"
+   },
+   {
+    "n": 9,
+    "title": "Avionics: pitot, ESC, FC",
+    "detail": "Avionics: pitot, R2 bosses, ESC, FC, leads",
+    "steps": 10,
+    "seconds": 153.8,
+    "start": 746.4,
+    "clip": "build/a-stage-09.mp4",
+    "poster": "build/a-stage-09.webp"
+   },
+   {
+    "n": 10,
+    "title": "Pack, strap, bay cover",
+    "detail": "Pack, XT90, strap, phase leads, bay cover",
+    "steps": 9,
+    "seconds": 120.0,
+    "start": 900.2,
+    "clip": "build/a-stage-10.mp4",
+    "poster": "build/a-stage-10.webp"
+   }
+  ]
+ },
+ "flight": {
+  "title": "Flight film",
+  "clip": "a-how-it-flies.mp4",
+  "poster": "a-poster.webp",
+  "note": "Phase timing is illustrative."
+ }
+}

@@ -1,5 +1,5 @@
 // Designs mode: 3D view plus scorecard (tiers, FAIL rows first).
-import { TIERS } from '../lib.js';
+import { designLinks, TIERS } from '../lib.js';
 import { renderTree } from '../ui/tree.js';
 import { renderInspector, setInspectorScorecard } from '../ui/inspector.js';
 import { rowParts, partStatus } from '../vp/status.js';
@@ -29,13 +29,16 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
   vp.main.setStatus(new Map());
   if (!d) { box.append(h('p', { class: 'muted' }, 'Select a design from the list.')); return; }
   box.append(h('h2', {}, d.name || d.id), h('div', { class: 'sub id' }, `${d.id} · ${d.status}`));
+  const links = designLinks(d.links);
+  if (links.length) box.append(h('div', { class: 'small', 'data-testid': 'design-links' }, links.flatMap((l, i) => [i ? ' · ' : null,
+    l.href ? h('a', { href: l.href, target: '_blank', rel: 'noopener', 'data-testid': 'design-link' }, l.label) : h('span', { 'data-testid': 'design-link-text', title: l.text }, `${l.label}: ${l.text}`)])));
   window.planeViewer?.onScorecard?.(box, d);
   if (d.pending) { box.append(h('p', { class: 'muted' }, 'Running the checks on this design. This can take up to a minute for a detailed model.')); return; }
   if (d.error) { box.append(h('div', { class: 'errbox' }, d.error)); return; }
   box.append(h('div', { class: 'summary' },
     h('span', { class: 'badge ' + (d.accepted ? 'accepted' : 'rejected') }, d.accepted ? 'accepted' : 'rejected'),
     h('span', { class: 'pills' }, TIERS.map((t) => h('span', { class: 'pill ' + (d.tiers?.[t] ?? 'NONE') }, 'T' + t)))),
-    h('div', { class: 'kv' }, h('span', {}, h('b', {}, 'mass '), `${fmt(d.mass_g, 0)} g`),
+    h('div', { class: 'kv' }, h('span', {}, h('b', { title: 'Sum of the drawn parts, with no allowance for glue, paint or build overrun' }, 'parts mass '), `${fmt(d.mass_g, 0)} g`),
       h('span', {}, h('b', {}, 'cg '), (d.cg_mm || []).map((v) => fmt(v, 0)).join(', ') + ' mm')));
   let sc;
   try { sc = await getJSON(d.scorecard); } catch (e) { box.append(h('div', { class: 'errbox' }, 'Scorecard unavailable: ' + e.message)); return; }
@@ -55,14 +58,14 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
     const go = () => { const v = vp.main; if (v.focusKey === ids.join('|')) v.clearFocus(); else v.focusParts(ids); };
     const attrs = { class: `result ${r.status}` + (has ? ' has-parts' : ''), 'data-testid': 'check-row', 'data-check-id': r.check_id, 'data-parts': has ? ids.join('|') : null,
       tabindex: has ? 0 : null, role: has ? 'button' : null, title: r.check_id,
-      onclick: has ? go : null, onkeydown: has ? (ev) => { if (ev.key === 'Enter') go(); } : null };
+      onclick: has ? go : null, onkeydown: has ? (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { if (ev.target !== ev.currentTarget) return; ev.preventDefault(); go(); } } : null };
     if (text.fallback) {
       return h('div', attrs,
         h('div', { class: 'top' }, badge(r.status), h('span', { class: 'cid' }, r.check_id),
           has ? h('span', { class: 'partshint' }, 'show ' + ids.slice(0, 3).join(' + ') + (ids.length > 3 ? ` + ${ids.length - 3} more` : '')) : null),
         h('div', { class: 'msg' }, r.message), r.criterion ? h('div', { class: 'crit' }, r.criterion) : null);
     }
-    const chips = text.parts.map((p) => h('span', { class: 'chip', onclick: has ? (ev) => { ev.stopPropagation(); go(); } : null }, p.label));
+    const chips = text.parts.map((p) => h('span', Object.assign({ class: 'chip', onclick: has ? (ev) => { ev.stopPropagation(); go(); } : null }, has ? { tabindex: 0, role: 'button', onkeydown: (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); go(); } } } : {}), p.label));
     return h('div', attrs,
       h('div', { class: 'top' }, badge(r.status), h('span', { class: 'title' }, text.title), chips,
         text.report_only ? h('span', { class: 'rtag' }, 'report-only' + (text.would_be ? ` (would be ${text.would_be})` : '')) : null),

@@ -1,0 +1,123 @@
+/* Hangar skin for the viewer (std/dillon-ui). Loaded after style.css: it only overrides values, so removing
+   the <link> in index.html gives the earlier look back. Palette, type and shapes come from home.css. */
+:root, :root[data-theme="light"] {
+  --bg: #f4f3ef; --panel: #ffffff; --panel-2: #e9e8e3; --text: #0a0a0c; --muted: #66656a;
+  --border: #cfcec8; --accent: #0a0a0c; --accent-soft: #d9d8d2; --on-accent: #f4f3ef; --moved: #d1006b; --skip: #66656a;
+  --vp-bg: #e9e8e3; --edge: #2a2a30; --mark: #d1006b; --wall-2: #f4f3ef;
+  --shadow: 0 0 0 1px #cfcec8;
+  --sans: "Archivo Variable", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --text-xs: 11.5px; --text-sm: 12.5px; --text-md: 13.5px; --text-lg: 16px;
+  --radius-sm: 8px; --radius: 10px; --radius-lg: 14px; --control-h: 28px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #08080a; --panel: #111114; --panel-2: #1f1f24; --text: #f4f3ef; --muted: #8f8e89;
+  --border: #2e2e34; --accent: #f4f3ef; --accent-soft: #2a2a30; --on-accent: #08080a; --moved: #ff2d8a;
+  --vp-bg: #0d0d10; --edge: #c9c8c3; --mark: #ff2d8a; --wall-2: #08080a;
+  --shadow: 0 0 0 1px #2e2e34; } }
+:root[data-theme="dark"] {
+  --bg: #08080a; --panel: #111114; --panel-2: #1f1f24; --text: #f4f3ef; --muted: #8f8e89;
+  --border: #2e2e34; --accent: #f4f3ef; --accent-soft: #2a2a30; --on-accent: #08080a; --moved: #ff2d8a;
+  --vp-bg: #0d0d10; --edge: #c9c8c3; --mark: #ff2d8a; --wall-2: #08080a;
+  --shadow: 0 0 0 1px #2e2e34; }
+
+body { font: 13.5px/1.45 var(--sans); background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 54%, var(--wall-2) 100%) fixed; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--text); color: var(--on-accent); }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; }
+input:focus, select:focus, button:focus-visible,
+:is(a, summary, [tabindex], [role="tab"], [role="treeitem"]):focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+
+/* top bar: chips on the wall, as on the home page */
+#topbar { background: transparent; border-bottom: 0; padding: 16px 20px 10px; gap: 10px 12px; }
+#topbar .appname { font: 600 15px var(--mono); letter-spacing: .3em; text-transform: uppercase; }
+#topbar .appname a::before { display: none !important; }
+#topbar .appname a::before { content: ""; display: inline-block; width: 17px; height: 17px; margin-right: 8px; vertical-align: -2px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M9 20v-6h6v6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M9 20v-6h6v6'/%3E%3C/svg%3E") center / contain no-repeat; }
+#topbar .btn, #tools-menu > summary { height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: none; box-shadow: var(--shadow); font: 400 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; display: inline-flex; align-items: center; }
+#topbar .btn:hover, #tools-menu > summary:hover { background: var(--panel-2); }
+#topbar .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+#modes.seg { border: 0; padding: 3px; gap: 2px; border-radius: 18px; background: none; box-shadow: var(--shadow); overflow: visible; }
+#modes.seg button { height: 30px; padding: 0 14px; border-radius: 15px; font-weight: 600; color: var(--muted); }
+#modes.seg button:hover { color: var(--text); }
+#modes.seg button.active { background: var(--accent); color: var(--on-accent); }
+#mode-hint { font-weight: 500; }
+.menu-list, #sidebar.popover { border: 0; border-radius: 8px; box-shadow: var(--shadow); padding: 6px; }
+.menu-list a { border-radius: 9px; font-weight: 600; } .menu-list a span { font-weight: 500; }
+#sidebar { border: 0; }
+.design-item { border-radius: 10px; }
+.design-item.selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.design-item.selected .id, .design-item.selected .muted { color: inherit; opacity: .75; }
+input, select { border-radius: 10px; background: var(--panel-2); border-color: transparent; }
+.filters, #sidebar footer { border-color: var(--border); }
+
+/* the three panes become cards on the wall */
+#mode-designs.inspect { gap: 10px; padding: 4px 14px 14px; }
+#parts-tree, #side-right, #center-col { border: 0; border-radius: 8px; background: var(--panel); box-shadow: var(--shadow); overflow: hidden; }
+#parts-tree { overflow-y: auto; padding: 10px; }
+#side-right > .panel { background: transparent; }
+#inspector { border-bottom-color: var(--border); }
+.panel { background: var(--panel); border-color: var(--border); }
+.panel h2 { font-size: 17px; line-height: 1.2; }
+#inspector h3 { font-weight: 800; }
+.viewport { background: var(--vp-bg); }
+.mode.compare, .mode:not(.inspect):not(.compare) { padding: 4px 14px 14px; gap: 10px; }
+.mode.compare { display: flex; flex-direction: column; }
+.mode.compare[hidden] { display: none; }
+.compare-views { background: transparent; gap: 10px; flex: none; }
+.compare-views > .vp-wrap, #compare-table, #bom-view, #build-view, .mode > .panel { border: 0; border-radius: 8px; background: var(--panel); box-shadow: var(--shadow); overflow: hidden; }
+#compare-table, #bom-view, #build-view { overflow: auto; }
+.vp-head { background: transparent; border-bottom-color: var(--border); }
+
+/* controls */
+.btn, .dlg button, .group-by button, .ab button { border-color: var(--border); border-radius: 10px; font-weight: 600; }
+.btn:hover, .dlg button:hover { border-color: var(--text); }
+.vp-toolbar { border-radius: 8px; box-shadow: var(--shadow); padding: 5px 8px; }
+.view-bar button { border-radius: 9px; border-color: transparent; background: var(--panel-2); font-weight: 600; }
+.see-inside button[aria-pressed="true"], #tool-bar button[aria-pressed="true"], .ab button.on { background: var(--accent); color: var(--on-accent); }
+.group-by button.active { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.vp-legend, .vp-legend2, .vp-overlay, #apply-bar { border: 0; border-radius: 12px; box-shadow: var(--shadow); }
+.cube-face { border-radius: 4px; }
+.part-row > .row-main { border-radius: 8px; }
+.part-row[aria-selected="true"] > .row-main { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.part-row[aria-selected="true"] .muted { color: inherit; opacity: .75; }
+.part-group > .group-head, table.cmp tr.sect td { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 700; }
+.badge, .pill { border-radius: 9px; }
+.tag { border-color: transparent; }
+.chip { border-color: var(--muted); color: var(--text); font-weight: 600; }
+.result, details.tier, details.fold, .studio-result, .errbox { border-radius: 12px; }
+.result { border-left-width: 3px; }
+.result .partshint, a.filelink, .delta.pos { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.result.has-parts:hover, .result.active, ol.build-stages li.active, table.bom tr.active, .timeline.open { outline-color: var(--text); }
+.timeline { background: transparent; border-top-color: var(--border); }
+
+/* tables and lists */
+table.cmp th { font-weight: 700; color: var(--muted); }
+table.cmp th, table.cmp td { border-bottom-color: var(--border); padding: 6px 10px; }
+table.cmp thead th, table.edit th { background: var(--panel); }
+.bom-summary { gap: 10px 22px; font-size: 13.5px; }
+.bom-summary b, .bom-summary strong { font-weight: 800; }
+ol.build-stages li { border-radius: 10px; border-bottom: 0; padding: 7px 10px; }
+ol.build-stages li.active { background: var(--panel-2); }
+.toast { border-radius: 12px; font-weight: 600; }
+.dlg { border: 0; border-radius: 18px; box-shadow: var(--shadow); }
+textarea.yaml { border-radius: 12px; }
+.spin { border-color: var(--text); border-right-color: transparent; }
+@media (max-width: 1100px) { #mode-designs.inspect { padding: 4px 10px 10px; } #topbar { padding: 12px 12px 8px; } }
+@media (prefers-reduced-motion: no-preference) { #topbar .btn, #modes.seg button, .view-bar button, .part-row > .row-main { transition: background .15s var(--ease), color .15s var(--ease); } }
+#mode-hint { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tools-menu { margin-left: 0; }
+/* review T-231: the mode tabs scroll inside their pill instead of widening the page on narrow screens */
+#modes.seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+#modes.seg button { flex: none; }
+/* sliding pill (pill.js): the marker carries the fill; each label takes the opposite tone of what is behind it, so it reads on the bar and on the pill */
+#modes.has-pill { position: relative; isolation: isolate; }
+#modes.has-pill > button.active { background: none; }
+.pill-ind { position: absolute; z-index: -1; transform-origin: 0 50%; will-change: transform; border-radius: 15px; background: var(--accent); pointer-events: none; }
+.has-pill .pill-t { mix-blend-mode: difference; color: #98a2ad; transition: color .18s; }
+.has-pill > :hover .pill-t, .has-pill > .active .pill-t { color: #fff; }
+@media (forced-colors: active) { .pill-ind { background: Highlight; } .has-pill .pill-t { mix-blend-mode: normal; color: inherit; } }
+/* page changes inside the hangar cross-fade (browsers with cross-document view transitions): the page you leave stays on screen and fades into the next one, so no empty frame shows in between */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .12s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }

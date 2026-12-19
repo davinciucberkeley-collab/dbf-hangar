@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pictures · Hangar</title>
+<link rel="icon" href="data:,">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="film.css">
+<!-- in the head and render-blocking: the browser keeps the page you came from on screen until this page is filled in, so no empty page shows in between -->
+<script type="module" blocking="render" src="pictures.js"></script>
+</head>
+<body class="film-page pictures-page">
+<a class="skip" href="#gallery">Skip to the pictures</a>
+<header>
+  <a class="brand" href="home.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l9-6 9 6v10M7 20v-7h10v7"/></svg>Hangar</a>
+  <span class="here">Pictures</span>
+  <details class="pick tools" data-testid="pictures-tools">
+    <summary>Tools<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div id="tools-list" class="pick-list"></div>
+  </details>
+  <button id="theme-toggle" class="chip" type="button" aria-label="Switch light or dark">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+  </button>
+</header>
+<main>
+  <div id="gallery" data-testid="pictures-gallery"></div>
+  <p id="pic-msg" class="sub" role="status" hidden></p>
+</main>
+<dialog id="viewer" class="lightbox" data-testid="pictures-viewer" aria-label="Picture">
+  <button id="lb-close" class="chip" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button id="lb-prev" class="chip" type="button" aria-label="Previous picture"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="lb-next" class="chip" type="button" aria-label="Next picture"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+</dialog>
+</body>
+</html>

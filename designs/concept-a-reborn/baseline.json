@@ -1443,12 +1443,6 @@
       "status": "SKIP"
     },
     {
-      "check_id": "T3.mass",
-      "example": "1714 g vs MTOW 1470 g",
-      "key": "T3.mass|# g vs MTOW # g|{\"band\":\"above\"}",
-      "status": "FAIL"
-    },
-    {
       "check_id": "T3.spar_bending",
       "example": "no main wing found (needs a lifting_surface or a wing_panel generator)",
       "key": "T3.spar_bending|no main wing found (needs a lifting_surface or a wing_panel generator)",
@@ -1641,9 +1635,27 @@
       "status": "FAIL"
     },
     {
+      "check_id": "T8.bom.verified.r14",
+      "example": "r14: verified 31 days ago by DBF-Combined BOM-A.csv @ a77e7de4 (limit 30 days)",
+      "key": "T8.bom.verified.r14|r14: verified # days ago by DBF-Combined BOM-A.csv @ a77e7de4 (limit # days)|{\"parts\":[\"cge-010-c\",\"cge-010-ll\",\"cge-010-lr\",\"cge-010-ul\",\"cge-010-ur\"]}",
+      "status": "FAIL"
+    },
+    {
       "check_id": "T8.bom.verified.t10",
       "example": "t10: not verified",
       "key": "T8.bom.verified.t10|t10: not verified|{\"parts\":[]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.w04",
+      "example": "w04: verified 34 days ago by DBF-Combined BOM-A.csv @ a77e7de4 (limit 30 days)",
+      "key": "T8.bom.verified.w04|w04: verified # days ago by DBF-Combined BOM-A.csv @ a77e7de4 (limit # days)|{\"parts\":[]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.w05",
+      "example": "w05: verified 33 days ago by DBF-Combined BOM-A.csv @ a77e7de4 (limit 30 days)",
+      "key": "T8.bom.verified.w05|w05: verified # days ago by DBF-Combined BOM-A.csv @ a77e7de4 (limit # days)|{\"parts\":[\"hrn-002\"]}",
       "status": "FAIL"
     },
     {

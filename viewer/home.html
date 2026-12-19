@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangar</title>
+<link rel="icon" href="data:,">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="home.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+} }
+</script>
+<!-- in the head and render-blocking: the browser keeps the page you came from on screen until this page is filled in, so no empty page shows in between -->
+<script type="module" blocking="render" src="home.js"></script>
+</head>
+<body class="home-page">
+<a class="skip" href="#dock">Skip to the tools</a>
+<div id="stage" data-testid="home-stage" aria-label="Live 3-D model. Drag to turn."></div>
+<p id="stage-msg" class="stage-msg" role="status" hidden>The 3-D model could not be loaded. The tools below still work.</p>
+<header>
+  <a class="brand" href="home.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l9-6 9 6v10M7 20v-7h10v7"/></svg>Hangar</a>
+  <details class="pick" data-testid="home-picker">
+    <summary><span id="pick-name">Design</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div id="pick-list" class="pick-list"></div>
+  </details>
+  <nav id="out" class="out" aria-label="Other sites"></nav>
+  <a id="claims" class="ok" href="index.html" data-testid="home-claims" hidden><i aria-hidden="true"></i><span id="claims-n"></span></a>
+  <button id="theme-toggle" class="chip" type="button" data-testid="home-theme" aria-label="Switch light or dark">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+  </button>
+</header>
+<main>
+  <label class="explode" data-testid="home-explode"><span>Assembled</span><input id="explode" type="range" min="0" max="100" value="0" aria-label="Exploded view: how far the parts are moved apart"><span>Exploded</span></label>
+  <div class="lead">
+    <h1 id="name" data-testid="home-name">Hangar</h1>
+    <p id="lede" class="lede"></p>
+    <a id="go" class="go" href="index.html" data-testid="home-go"><span aria-hidden="true">→</span>Open the 3-D model</a>
+  </div>
+  <nav id="dock" class="dock" aria-label="Tools" data-testid="home-dock"></nav>
+  <section class="limits" aria-labelledby="facts-h">
+    <h2 id="facts-h" hidden>Figures</h2>
+    <div id="facts" class="facts" data-testid="home-spec"></div>
+  </section>
+</main>
+<script src="home-first.js"></script>
+</body>
+</html>

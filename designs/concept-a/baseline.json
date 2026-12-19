@@ -1311,6 +1311,12 @@
       "status": "FAIL"
     },
     {
+      "check_id": "T8.bom.verified.p01",
+      "example": "p01: verified 34 days ago by DBF-Combined BOM-A.csv @ a93f14da (limit 30 days)",
+      "key": "T8.bom.verified.p01|p01: verified # days ago by DBF-Combined BOM-A.csv @ a93f14da (limit # days)|{\"parts\":[\"prp-001-ll\",\"prp-001-lr\",\"prp-001-ul\",\"prp-001-ur\",\"prp-004-ll\",\"prp-004-lr\",\"prp-004-ul\",\"prp-004-ur\",\"prp-005-ll\",\"prp-005-lr\",\"prp-005-ul\",\"prp-005-ur\"]}",
+      "status": "FAIL"
+    },
+    {
       "check_id": "T8.bom.verified.r01",
       "example": "r01: not verified",
       "key": "T8.bom.verified.r01|r01: not verified|{\"parts\":[\"fin-004-l\",\"fin-004-r\",\"fin-006-l\",\"fin-006-r\",\"wng-001\",\"wng-006-l\",\"wng-006-r\"]}",
@@ -1359,9 +1365,27 @@
       "status": "FAIL"
     },
     {
+      "check_id": "T8.bom.verified.w04",
+      "example": "w04: verified 34 days ago by DBF-Combined BOM-A.csv @ a93f14da (limit 30 days)",
+      "key": "T8.bom.verified.w04|w04: verified # days ago by DBF-Combined BOM-A.csv @ a93f14da (limit # days)|{\"parts\":[]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.w05",
+      "example": "w05: verified 33 days ago by DBF-Combined BOM-A.csv @ a93f14da (limit 30 days)",
+      "key": "T8.bom.verified.w05|w05: verified # days ago by DBF-Combined BOM-A.csv @ a93f14da (limit # days)|{\"parts\":[\"hrn-002\"]}",
+      "status": "FAIL"
+    },
+    {
       "check_id": "T8.bom.verified.w06",
       "example": "w06: not verified",
       "key": "T8.bom.verified.w06|w06: not verified|{\"parts\":[]}",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "T8.bom.verified.w07",
+      "example": "w07: verified 33 days ago by DBF-Combined BOM-A.csv @ a93f14da (limit 30 days)",
+      "key": "T8.bom.verified.w07|w07: verified # days ago by DBF-Combined BOM-A.csv @ a93f14da (limit # days)|{\"parts\":[\"hrn-001\"]}",
       "status": "FAIL"
     },
     {

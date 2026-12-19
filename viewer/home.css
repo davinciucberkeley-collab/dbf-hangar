@@ -1,0 +1,99 @@
+/* Hangar home (std/dillon-ui). Own stylesheet: the viewer's style.css is not loaded here. Black and white with one magenta accent (design E, AM-364). */
+:root { --is-dark: 0; --wall-1: #f4f3ef; --wall-2: #f4f3ef; --chip: #ffffff; --chip-2: #e9e8e3; --ink: #0a0a0c; --ink-2: #3e3e42; --ink-3: #66656a; --track: #d9d8d2; --line: #cfcec8; --mark: #d1006b; --on-mark: #ffffff; --on-ink: #f4f3ef;
+  --good: var(--mark); --shadow: 0 0 0 1px var(--line);
+  --sans: "Archivo Variable", "Segoe UI", system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace; --ease: cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --is-dark: 1; --wall-1: #08080a; --wall-2: #08080a; --chip: #141417; --chip-2: #1f1f24; --ink: #f4f3ef; --ink-2: #b0afaa; --ink-3: #85847f; --track: #2a2a30; --line: #2e2e34; --mark: #ff2d8a; --on-mark: #17000b; --on-ink: #08080a; } }
+:root[data-theme="dark"] { --is-dark: 1; --wall-1: #08080a; --wall-2: #08080a; --chip: #141417; --chip-2: #1f1f24; --ink: #f4f3ef; --ink-2: #b0afaa; --ink-3: #85847f; --track: #2a2a30; --line: #2e2e34; --mark: #ff2d8a; --on-mark: #17000b; --on-ink: #08080a; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+html { color-scheme: light dark; scrollbar-color: var(--ink-3) transparent; }
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }   /* the browser's own blank page between two pages follows the choice too */
+body { color: var(--ink); font: 15px/1.5 var(--sans); background: var(--wall-1); overflow: hidden; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--mark); color: var(--on-mark); }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; border-radius: 4px; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 9; background: var(--ink); color: var(--on-ink); padding: 8px 12px; border-radius: 8px; }
+.skip:focus { top: 12px; }
+#stage, #stage canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#stage { cursor: grab; touch-action: pan-y; } #stage:active { cursor: grabbing; }
+.stage-msg { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; color: var(--ink-2); text-align: center; max-width: 40ch; }
+header { position: fixed; z-index: 3; left: 54px; right: 54px; top: 26px; display: flex; align-items: center; gap: 12px; pointer-events: none; }
+header > * { pointer-events: auto; }
+.brand { display: flex; align-items: center; font: 600 15px var(--mono); letter-spacing: .3em; text-transform: uppercase; margin-right: 10px; }
+.brand svg { display: none; }
+.chip, .pick > summary { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 18px; background: none; color: var(--ink); font: 400 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: border-color .15s var(--ease), background .15s var(--ease); }
+.chip { padding: 0; width: 36px; justify-content: center; }
+.chip:hover, .pick > summary:hover { border-color: var(--ink); }
+.pick { position: relative; } .pick > summary { list-style: none; } .pick > summary::-webkit-details-marker { display: none; }
+.pick[open] > summary svg { transform: rotate(180deg); }
+.pick-list { position: absolute; z-index: 5; left: 0; top: 42px; min-width: 240px; padding: 6px; background: var(--chip); border: 1px solid var(--line); border-radius: 12px; display: grid; }
+.pick-list a { display: grid; padding: 8px 10px; border-radius: 7px; font-weight: 600; }
+.pick-list a small { color: var(--ink-3); font: 400 11px var(--mono); letter-spacing: .06em; }
+.pick-list a:hover { background: var(--chip-2); } .pick-list a[aria-current] { background: var(--ink); color: var(--on-ink); } .pick-list a[aria-current] small { color: inherit; opacity: .75; }
+.out { margin-left: auto; display: flex; gap: 26px; margin-right: 14px; font: 400 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.out a:hover { color: var(--ink); }
+/* claims count: outlined with a magenta dot when nothing fails, a ring when some are not confirmed, filled magenta when one fails */
+.ok { margin-left: auto; display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); font: 400 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.out + .ok { margin-left: 0; }
+.ok:hover { border-color: var(--ink); }
+.ok i { width: 8px; height: 8px; border-radius: 50%; background: var(--mark); } .ok.open i { background: none; box-shadow: inset 0 0 0 2px var(--mark); }
+.ok.bad { background: var(--mark); border-color: var(--mark); color: var(--on-mark); font-weight: 500; } .ok.bad i { background: var(--on-mark); }
+main { position: fixed; inset: 0; pointer-events: none; }
+main a, main nav { pointer-events: auto; }
+.home-page .lead { position: absolute; left: 54px; top: clamp(92px, 14.5vh, 122px); max-width: 62vw; }
+.home-page h1 { margin: 0; font-size: clamp(44px, min(6.9vw, 12.2vh), 104px); font-weight: 600; letter-spacing: -.04em; line-height: .96; }
+.home-page h1.long { font-size: clamp(30px, min(3.6vw, 7vh), 54px); line-height: 1; }
+.home-page h1 em { display: table; position: relative; margin: .05em 0 0 -.04em; font: italic 400 1.13em/.9 var(--serif); letter-spacing: -.03em; }
+.squig { position: absolute; left: 0; bottom: -.17em; width: 100%; height: .16em; overflow: visible; } .squig path { stroke: var(--mark); stroke-width: 5; fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.lede { margin: clamp(20px, 4.6vh, 40px) 0 0; max-width: 21.5em; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+.go { margin-top: clamp(16px, 4.4vh, 38px); display: inline-flex; align-items: center; gap: 14px; font-weight: 600; font-size: 16px; }
+.go span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--mark); color: var(--on-mark); font-size: 20px; transition: transform .2s var(--ease); }
+.go:hover span { transform: translateX(4px); }
+/* the tools: rounded bars, each as wide as its words, lined up on the right edge */
+.dock { position: absolute; right: 54px; top: clamp(84px, 12.4vh, 100px); display: flex; flex-direction: column; align-items: flex-end; gap: clamp(3px, .8vh, 7px); }
+.dock a { display: inline-flex; align-items: center; gap: 14px; height: clamp(27px, 4.55vh, 39px); padding: 0 18px 0 15px; border: 1px solid var(--line); border-radius: 99px; font-weight: 500; font-size: 16px; letter-spacing: -.01em; white-space: nowrap; background: color-mix(in srgb, var(--wall-1) 70%, transparent); transition: border-color .15s var(--ease), background .15s var(--ease), color .15s var(--ease); }
+.dock .n { font: 400 11px var(--mono); letter-spacing: .08em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.dock a:hover { border-color: var(--mark); } .dock a:hover .n { color: var(--mark); }
+.dock a:active { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+/* exploded view: one slider under the aircraft */
+.explode { position: absolute; left: 50%; bottom: 152px; transform: translateX(-46%); width: min(30vw, 440px); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; pointer-events: auto; color: var(--ink-2); font: 400 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.explode input { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 0; background: none; cursor: pointer; }
+.explode input::-webkit-slider-runnable-track { height: 2px; background: var(--ink-3); }
+.explode input::-moz-range-track { height: 2px; background: var(--ink-3); }
+.explode input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -8px; border: 0; border-radius: 50%; background: var(--mark); }
+.explode input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--mark); }
+/* figures row: claims, the ones closest to their limits, mass, budget */
+.limits { position: absolute; left: 54px; right: 54px; bottom: 30px; }
+.facts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid var(--ink); }
+.fact { display: block; min-width: 0; padding: 12px 22px 0 0; } .fact + .fact { padding-left: 22px; border-left: 1px solid var(--line); }
+.fact .l { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-3); font: 400 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.fact .l span { overflow: hidden; text-overflow: ellipsis; } 
+.fact .v { display: block; margin-top: 3px; font-size: clamp(24px, 2.4vw, 34px); font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fact .v small { margin-left: 6px; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+.fact .lim { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-3); font: 400 11px var(--mono); letter-spacing: .04em; white-space: nowrap; font-variant-numeric: tabular-nums; } .fact .lim span { overflow: hidden; text-overflow: ellipsis; } .fact .lim b { font-weight: 400; color: var(--mark); }
+.fact.fails .v { color: var(--mark); }
+a.fact:hover .l span { color: var(--ink); }
+.g { position: relative; display: block; height: 2px; margin: 9px 0 6px; background: var(--track); }
+.g-fill { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+.g-tick { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--mark); }
+@media (max-width: 1699px) { .fact.more { display: none; } }
+@media (max-width: 1180px) { .out { display: none; } .out + .ok { margin-left: auto; } }
+@media (max-height: 700px) { .explode { bottom: 136px; } }
+@media (max-width: 720px), (max-height: 560px) {
+  body { overflow: auto; } #stage { position: relative; height: 46vh; min-height: 280px; margin-top: 56px; } #stage canvas { position: absolute; }
+  header { position: absolute; left: 16px; right: 16px; top: 14px; flex-wrap: wrap; row-gap: 8px; } .brand { margin-right: auto; } .ok, .out + .ok { margin-left: 0; order: 9; font-size: 10.5px; }
+  main { position: static; padding: 0 16px 24px; } .home-page .lead { position: static; max-width: none; } .lede { margin-top: 18px; } .go { margin-top: 20px; }
+  .dock { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 28px; gap: 7px; } .dock a { height: 40px; font-size: 15px; }
+  .limits { position: static; margin-top: 30px; } .explode { position: static; transform: none; width: auto; margin: 4px 0 26px; }
+  .facts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0; } .fact, .fact + .fact { padding: 12px 12px 14px 0; border-left: 0; border-top: 1px solid var(--line); } .fact.more { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* until home.js has filled the page in, its placeholder words stay unseen (they used to flash by on every visit); with scripts off they show */
+@media (scripting: enabled) { .home-page:not(.filled) main, .home-page:not(.filled) header .pick { opacity: 0; animation: show-anyway 0s linear .7s forwards; } }
+@keyframes show-anyway { to { opacity: 1; } }   /* safety: if `filled` never comes (a browser holding an older copy of the page program, or a failed one), the page shows itself after 0.7 s */
+/* no fade-in: with the render-blocking page program the first frame drawn is already the filled page, and a fade would put an empty frame back */
+/* page changes inside the hangar cross-fade (browsers with cross-document view transitions): the page you leave stays on screen and fades into the next one, so no empty frame shows in between */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .12s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }

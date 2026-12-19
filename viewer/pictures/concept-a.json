@@ -1,0 +1,97 @@
+{
+ "design": "concept-a-reborn",
+ "base": "https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/",
+ "source": "DBF-Combined redesign/site/app.html",
+ "pictures": [
+  {
+   "group": "Whole aircraft",
+   "src": "renders/a-hero-iso.webp",
+   "title": "Concept A in cruise attitude",
+   "caption": "Concept A in cruise attitude: a 0.95 m flying wing with two fins and a four-arm motor cage carrying four APC 9x4.5MR props."
+  },
+  {
+   "group": "Whole aircraft",
+   "src": "renders/a-hover-pose.webp",
+   "title": "Standing nose-up on its four fin-tip feet",
+   "caption": "Standing nose-up on its four fin-tip feet (take-off and landing pose)."
+  },
+  {
+   "group": "Whole aircraft",
+   "src": "renders/a-exploded.webp",
+   "title": "Exploded view",
+   "caption": "Exploded view, labelled by subsystem."
+  },
+  {
+   "group": "Whole aircraft",
+   "src": "renders/a-front.webp",
+   "title": "Front view",
+   "caption": "Front view (orthographic)."
+  },
+  {
+   "group": "Whole aircraft",
+   "src": "renders/a-side.webp",
+   "title": "Left side view",
+   "caption": "Left side view (orthographic)."
+  },
+  {
+   "group": "Whole aircraft",
+   "src": "renders/a-top.webp",
+   "title": "Top view",
+   "caption": "Top view (orthographic), nose up."
+  },
+  {
+   "group": "Whole aircraft",
+   "src": "renders/a-cutaway-xray.webp",
+   "title": "X-ray",
+   "caption": "X-ray: cage, pack tray, 4S pack, flight controller, ESC and the harness; wing core and fairings ghosted."
+  },
+  {
+   "group": "Close up",
+   "src": "renders/a-detail-wing.webp",
+   "title": "Wing",
+   "caption": "Wing: XPS core (ghosted), carbon spar, plugs, two elevons, balance strips and hinge dampers."
+  },
+  {
+   "group": "Close up",
+   "src": "renders/a-detail-hub.webp",
+   "title": "Hub and cage",
+   "caption": "Hub and cage: machined 6061-T6 hub (D-220), CF arms, bridge tube, V struts and the pack tray."
+  },
+  {
+   "group": "Close up",
+   "src": "renders/a-detail-propulsion.webp",
+   "title": "Propulsion station",
+   "caption": "Propulsion station, current design (D-227): SunnySky X2216 V3 880KV on a canted cup, APC 9x4.5MRP prop, adapter and M5 nyloc nut."
+  },
+  {
+   "group": "Close up",
+   "src": "renders/a-detail-linkage.webp",
+   "title": "Elevon linkage",
+   "caption": "Elevon linkage: servo, arm, pushrod, horn, balance lead strip and hinge damper."
+  },
+  {
+   "group": "Close up",
+   "src": "renders/a-detail-avionics.webp",
+   "title": "Avionics plate",
+   "caption": "Avionics plate, 4-in-1 ESC and pack in the tray."
+  },
+  {
+   "group": "Close up",
+   "src": "renders/a-detail-fin.webp",
+   "title": "Fin",
+   "caption": "Fin: carbon tube, rib tube to the CF fin node on the spar, machined root fitting, fairing, shoes and pads."
+  },
+  {
+   "group": "Close up",
+   "src": "renders/a-detail-foot.webp",
+   "title": "Landing foot",
+   "caption": "Landing foot: printed shoe and EVA/PE pad on the fin tube end."
+  },
+  {
+   "group": "Close up",
+   "src": "renders/a-detail-harness.webp",
+   "title": "Harness",
+   "caption": "Harness: ESC phase leads along each arm, servo leads along the wing, XT90 and 12 AWG from the pack through the FC to the ESC (D-262)."
+  }
+ ]
+}
