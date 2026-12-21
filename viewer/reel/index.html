@@ -168,17 +168,17 @@ if(ok){d.classList.add("try3d");setTimeout(function(){if(!d.classList.contains("
 </section>
 
 <!-- 10 -->
-<!-- 114 claims, 0 fail at predicted mass 1.979 kg EST: CLAUDE.md (run_all 2026-12-09 after D-286). Margins: stall 17.95 vs 18 m/s (+0.28 %), cruise 231.6 vs 201.6 s (+14.9 %, run_all 2026-12-21 after D-288), cold-servo factor 1.544 vs 1.5 (+2.9 %), gain margin 2.13 vs 2.0 (graph.json CL-A-VIB-GM: value 2.13, limit 2.0, margin 0.065 = +6.5 %; the unrounded refined value 2.119 gives +6.0 %, D286_sims/t152_rollgain_d286_stdout.txt): CLAUDE.md status paragraph. 11 claims under 5 % margin: docs/audits/2026-12-21-sensitivity.md. Unmeasured: max lift (TP-11), FC pad bench test (TP-10b), motor weights (W-1). -->
+<!-- 114 claims, 0 fail at predicted mass 1.979 kg EST: CLAUDE.md (run_all 2026-12-09 after D-286). Margins: stall 17.95 vs 18 m/s (+0.28 %), cruise 231.6 vs 201.6 s (+14.9 %, run_all 2026-12-21 after D-288), cold-servo factor 1.544 vs 1.5 (+2.9 %), gain margin 2.13 vs 2.0 (graph.json CL-A-VIB-GM: value 2.13, limit 2.0, margin 0.065 = +6.5 %; the unrounded refined value 2.119 gives +6.0 %, D286_sims/t152_rollgain_d286_stdout.txt): CLAUDE.md status paragraph. 11 claims under 5 % margin: docs/audits/2026-12-21-sensitivity.md. Slide rows (AM-410): stall, propeller speed (graph.json CL-A-PROP-RPM: 11,523.7 against 11,667 rpm, margin 0.01228 = +1.2 %, bar 1.228 x 12.5), cold-servo torque: three of the 11 claims under 5 %, not the three thinnest (docs/audits/2026-12-21-sensitivity.md s3); the gain margin (+6.5 %) is no longer shown. Unmeasured: max lift (TP-11), FC pad bench test (TP-10b), motor weights (W-1). -->
 <section class="slide has-stat" id="s10" aria-label="Slide 10: checked before built" data-dur="11">
   <header class="head">
     <p class="label">Checked before we build</p>
     <h2 class="h">We checked 114 claims against their limits. None fail, but stall speed passes by only 0.28 %</h2>
   </header>
-  <div class="body rank thin" role="img" aria-label="Thinnest margins: stall speed plus 0.28 percent, cold servo torque plus 2.9 percent, control gain margin plus 6.5 percent">
-    <p class="rank-h"><span>Thinnest margins</span><span>Margin</span></p>
+  <div class="body rank thin" role="img" aria-label="Margins we are watching: stall speed plus 0.28 percent, propeller speed plus 1.2 percent, cold servo torque plus 2.9 percent">
+    <p class="rank-h"><span>Margins we are watching</span><span>Margin</span></p>
     <div class="row win rv"><span class="nm">Stall speed<small>17.95 against 18 m/s</small></span><span class="track"><i style="--v:3.5"></i></span><span class="val">+0.28 %</span></div>
+    <div class="row rv"><span class="nm">Propeller speed<small>11,524 against 11,667 rpm</small></span><span class="track"><i style="--v:15.35"></i></span><span class="val">+1.2 %</span></div>
     <div class="row rv"><span class="nm">Cold-servo torque<small>1.544 against 1.5</small></span><span class="track"><i style="--v:36.25"></i></span><span class="val">+2.9 %</span></div>
-    <div class="row rv"><span class="nm">Control gain margin<small>2.13 against 2.0</small></span><span class="track"><i style="--v:81.25"></i></span><span class="val">+6.5 %</span></div>
   </div>
   <aside class="stat rv">
     <p class="n"><span data-count="0">0</span> <small>of 114</small></p>
