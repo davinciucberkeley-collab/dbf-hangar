@@ -168,40 +168,39 @@ if(ok){d.classList.add("try3d");setTimeout(function(){if(!d.classList.contains("
 </section>
 
 <!-- 10 -->
-<!-- 114 claims, 0 fail at predicted mass 1.979 kg EST: CLAUDE.md (run_all 2026-12-09 after D-286). Margins: stall 17.95 vs 18 m/s (+0.28 %), cruise 203.4 vs 201.6 s (+0.88 %), cold-servo factor 1.544 vs 1.5 (+2.9 %), gain margin 2.13 vs 2.0 (2.12696 / 2 = +6.3 %; D286_sims/REPORT.md): CLAUDE.md status paragraph. 12 claims under 5 % margin: docs/audits/2026-12-08-sensitivity.md. Unmeasured: max lift (TP-11), FC pad bench test (TP-10b), motor weights (W-1). -->
+<!-- 114 claims, 0 fail at predicted mass 1.979 kg EST: CLAUDE.md (run_all 2026-12-09 after D-286). Margins: stall 17.95 vs 18 m/s (+0.28 %), cruise 231.6 vs 201.6 s (+14.9 %, run_all 2026-12-21 after D-288), cold-servo factor 1.544 vs 1.5 (+2.9 %), gain margin 2.13 vs 2.0 (graph.json CL-A-VIB-GM: value 2.13, limit 2.0, margin 0.065 = +6.5 %; the unrounded refined value 2.119 gives +6.0 %, D286_sims/t152_rollgain_d286_stdout.txt): CLAUDE.md status paragraph. 11 claims under 5 % margin: docs/audits/2026-12-21-sensitivity.md. Unmeasured: max lift (TP-11), FC pad bench test (TP-10b), motor weights (W-1). -->
 <section class="slide has-stat" id="s10" aria-label="Slide 10: checked before built" data-dur="11">
   <header class="head">
     <p class="label">Checked before we build</p>
     <h2 class="h">We checked 114 claims against their limits. None fail, but stall speed passes by only 0.28 %</h2>
   </header>
-  <div class="body rank thin" role="img" aria-label="Thinnest margins: stall speed plus 0.28 percent, cruise time plus 0.88 percent, cold servo torque plus 2.9 percent, control gain margin plus 6.3 percent">
+  <div class="body rank thin" role="img" aria-label="Thinnest margins: stall speed plus 0.28 percent, cold servo torque plus 2.9 percent, control gain margin plus 6.5 percent">
     <p class="rank-h"><span>Thinnest margins</span><span>Margin</span></p>
     <div class="row win rv"><span class="nm">Stall speed<small>17.95 against 18 m/s</small></span><span class="track"><i style="--v:3.5"></i></span><span class="val">+0.28 %</span></div>
-    <div class="row rv"><span class="nm">Cruise time<small>203.4 against 201.6 s</small></span><span class="track"><i style="--v:11"></i></span><span class="val">+0.88 %</span></div>
     <div class="row rv"><span class="nm">Cold-servo torque<small>1.544 against 1.5</small></span><span class="track"><i style="--v:36.25"></i></span><span class="val">+2.9 %</span></div>
-    <div class="row rv"><span class="nm">Control gain margin<small>2.13 against 2.0</small></span><span class="track"><i style="--v:78.75"></i></span><span class="val">+6.3 %</span></div>
+    <div class="row rv"><span class="nm">Control gain margin<small>2.13 against 2.0</small></span><span class="track"><i style="--v:81.25"></i></span><span class="val">+6.5 %</span></div>
   </div>
   <aside class="stat rv">
     <p class="n"><span data-count="0">0</span> <small>of 114</small></p>
     <p class="k">Claims failing</p>
-    <p class="s">At the predicted mass of 1.979 kg (estimate). 12 claims pass by less than 5 %.</p>
+    <p class="s">At the predicted mass of 1.979 kg (estimate). 11 claims pass by less than 5 %.</p>
   </aside>
   <p class="fine warn rv">These are predictions. We have not yet measured max lift, bench-tested the flight-controller pads or weighed the motors.</p>
 </section>
 
 <!-- 11 -->
-<!-- $1,982.94 total, margin $17.06, 11 unverified lines; one aircraft: spend 1,634.47, reserve 365.53: CLAUDE.md (D-285, bom_a.py); 58 data rows of BOM-A.csv -->
+<!-- $1,983.71 total, margin $16.29, 11 unverified lines; one aircraft: spend 1,635.24, reserve 364.76: CLAUDE.md (D-287, bom_a.py, 2026-12-21); 58 data rows of BOM-A.csv -->
 <section class="slide has-stat" id="s11" aria-label="Slide 11: budget" data-dur="9">
   <header class="head">
     <p class="label">Budget</p>
-    <h2 class="h">Buying everything new comes to $1,982.94, which leaves $17 of our $2,000</h2>
+    <h2 class="h">Buying everything new comes to $1,983.71, which leaves $16 of our $2,000</h2>
   </header>
   <div class="body bars">
-    <div class="rv"><div class="bar-l"><span>Whole bill of materials</span><span class="num">$1,982.94 of $2,000</span></div><div class="bar" role="img" aria-label="Bill of materials 1,982.94 dollars of a 2,000 dollar limit"><i class="a" style="--v:99.147"></i></div></div>
-    <div class="rv"><div class="bar-l"><span>One aircraft: spend, then reserve</span><span class="num">$1,634.47 + $365.53</span></div><div class="bar" role="img" aria-label="One aircraft: spend 1,634.47 dollars plus reserve 365.53 dollars"><i class="a" style="--v:81.7235"></i><i class="b" style="--v:18.2765"></i></div></div>
+    <div class="rv"><div class="bar-l"><span>Whole bill of materials</span><span class="num">$1,983.71 of $2,000</span></div><div class="bar" role="img" aria-label="Bill of materials 1,983.71 dollars of a 2,000 dollar limit"><i class="a" style="--v:99.1855"></i></div></div>
+    <div class="rv"><div class="bar-l"><span>One aircraft: spend, then reserve</span><span class="num">$1,635.24 + $364.76</span></div><div class="bar" role="img" aria-label="One aircraft: spend 1,635.24 dollars plus reserve 364.76 dollars"><i class="a" style="--v:81.762"></i><i class="b" style="--v:18.238"></i></div></div>
   </div>
   <aside class="stat rv">
-    <p class="n">$<span data-count="1982.94" data-dec="2">1,982.94</span></p>
+    <p class="n">$<span data-count="1983.71" data-dec="2">1,983.71</span></p>
     <p class="k">Of the $2,000 limit</p>
     <p class="s">A second airframe does not fit.</p>
   </aside>
@@ -216,8 +215,8 @@ if(ok){d.classList.add("try3d");setTimeout(function(){if(!d.classList.contains("
   </header>
   <div class="body tl-wrap">
     <ol class="tl">
-      <!-- Order 1 $925.73 ON HOLD (AM-140): CLAUDE.md -->
-      <li class="rv"><span class="d">Now</span><span class="t">Order 1 on hold</span><span class="n">$925.73. We are holding it for now</span></li>
+      <!-- Order 1 $926.51 ON HOLD (AM-140): CLAUDE.md -->
+      <li class="rv"><span class="d">Now</span><span class="t">Order 1 on hold</span><span class="n">$926.51. We are holding it for now</span></li>
       <!-- no fabrication before Jacobs reopens (AM-037): CLAUDE.md -->
       <li class="rv"><span class="d">Spring 2027</span><span class="t">Makerspace reopens</span><span class="n">No date published yet. Bench work starts then</span></li>
       <!-- go/no-go Fri 2027-01-29 (D-248): CLAUDE.md -->
