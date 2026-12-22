@@ -400,14 +400,14 @@ def test_home_late_error_wording_does_not_depend_on_the_design_name(browser, pag
     def named_hangar(route):
         index = route.fetch().json()
         for d in index["designs"]:
-            d["name"] = "Hangar"; d["claims"] = "bad.claims.json"
+            d["name"] = "Hangar"; d["morphology"] = {}; d["claims"] = "bad.claims.json"   # no kind line, so the heading reads exactly "Hangar"
         route.fulfill(json=index)
     page.route("**/data/index.json", named_hangar)
     page.route("**/data/bad.claims.json", lambda r: r.fulfill(json={"claims": [None]}))
     page.goto(pages_base + "home.html")
     msg = page.locator("#stage-msg")
     expect(msg).to_have_text("Some of this page could not load. Reload to try again.", timeout=30000)
-    assert page.locator("#name").text_content().strip().startswith("Hangar")
+    assert page.locator("#name").text_content().strip() == "Hangar"
     page.close()
 
 
