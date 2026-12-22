@@ -144,4 +144,4 @@ async function init() {
   } catch { /* storage full or blocked: the page still works, it just fills from the files each time */ }
 }
 // The page ships with placeholder words ("Hangar", "Design"); home.css keeps them unseen until `filled` is set, so nobody sees them flash by.
-if (typeof document !== 'undefined') await init().finally(() => document.body.classList.add('filled'));
+if (typeof document !== 'undefined') await init().finally(() => document.body.classList.add('filled')).catch((e) => { if (globalThis.homeLoadFailed) globalThis.homeLoadFailed(); throw e; });   // an error while filling the page: show the load message (home-first.js), keep the error in the console
