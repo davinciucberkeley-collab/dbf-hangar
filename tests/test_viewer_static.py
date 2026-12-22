@@ -361,6 +361,38 @@ def test_home_says_so_when_it_cannot_load(browser, pages_base, case):
     page.close()
 
 
+def test_home_keeps_its_specific_message_when_the_index_is_missing(browser, pages_base):
+    # new function: the general load message must not replace the one that names the missing file
+    page = browser.new_page()
+    page.route("**/data/index.json", lambda r: r.abort())
+    page.goto(pages_base + "home.html")
+    msg = page.locator("#stage-msg")
+    expect(msg).to_be_visible(timeout=30000)
+    expect(msg).to_contain_text("Could not load data/index.json")
+    assert msg.get_attribute("role") == "status"
+    page.close()
+
+
+def test_home_late_error_says_part_is_missing_and_outlasts_the_design_note(browser, pages_base):
+    # new function: an error after the design name is up, with the "No design" note and its 6 s timer running
+    page = browser.new_page()
+    def with_bad_claims(route):
+        index = route.fetch().json()
+        for d in index["designs"]:
+            d["claims"] = "bad.claims.json"   # every design points at a claims file that breaks the page while it fills
+        route.fulfill(json=index)
+    page.route("**/data/index.json", with_bad_claims)
+    page.route("**/data/bad.claims.json", lambda r: r.fulfill(json={"claims": [None]}))
+    page.goto(pages_base + "home.html#d=no-such-design")
+    msg = page.locator("#stage-msg")
+    expect(msg).to_have_text("Some of this page could not load. Reload to try again.", timeout=30000)
+    assert msg.get_attribute("role") == "alert"
+    assert page.locator("#name").text_content().strip() != "Hangar"
+    page.wait_for_timeout(6500)
+    expect(msg).to_be_visible()
+    page.close()
+
+
 def test_home_shows_no_load_message_when_it_loads(browser, pages_base):
     # new function: the other half of the case above, a normal load keeps the message slot hidden
     page = browser.new_page()
