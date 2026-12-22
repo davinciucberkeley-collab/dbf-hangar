@@ -466,7 +466,7 @@ def test_home_model_failure_does_not_replace_a_load_failure_message(browser, pag
         route.fulfill(json=index)
     page.route("**/data/index.json", with_bad_claims)
     page.route("**/data/bad.claims.json", lambda r: r.fulfill(json={"claims": [None]}))
-    page.route("**/*.glb", held.append)
+    page.route("**/*.glb", lambda r: held.append(r))
     page.goto(pages_base + "home.html")
     msg = page.locator("#stage-msg")
     expect(msg).to_have_text("Some of this page could not load. Reload to try again.", timeout=30000)
