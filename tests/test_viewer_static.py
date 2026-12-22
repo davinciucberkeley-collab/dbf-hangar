@@ -421,7 +421,7 @@ def test_home_says_a_saved_copy_is_shown_when_fresh_data_cannot_load(browser, pa
     page.route("**/home.js", lambda r: r.abort())
     page.reload()
     msg = page.locator("#stage-msg")
-    expect(msg).to_have_text("This is a saved copy. Reload to get fresh data.", timeout=30000)
+    expect(msg).to_have_text("Saved copy: parts of it do not work. Reload to try again.", timeout=30000)
     assert msg.get_attribute("role") == "alert"
     assert page.locator("#name").text_content().strip() == name
     page.close()
@@ -452,6 +452,30 @@ def test_home_model_failure_outlasts_the_design_note(browser, pages_base):
     page.clock.fast_forward(6500)
     expect(msg).to_be_visible()
     assert msg.get_attribute("role") == "status"
+    page.close()
+
+
+def test_home_model_failure_does_not_replace_a_load_failure_message(browser, pages_base):
+    # new function: the page has already said that part of it could not load when the model then fails; the first message stays
+    import time
+    page = browser.new_page()
+    def with_bad_claims(route):
+        index = route.fetch().json()
+        for d in index["designs"]:
+            d["claims"] = "bad.claims.json"
+        route.fulfill(json=index)
+    def late_abort(route):
+        time.sleep(2)   # the claims error comes first
+        route.abort()
+    page.route("**/data/index.json", with_bad_claims)
+    page.route("**/data/bad.claims.json", lambda r: r.fulfill(json={"claims": [None]}))
+    page.route("**/*.glb", late_abort)
+    page.goto(pages_base + "home.html")
+    msg = page.locator("#stage-msg")
+    expect(msg).to_have_text("Some of this page could not load. Reload to try again.", timeout=30000)
+    page.wait_for_selector('#stage[data-ready="error"]', timeout=30000)
+    expect(msg).to_have_text("Some of this page could not load. Reload to try again.")
+    assert msg.get_attribute("role") == "alert"
     page.close()
 
 
