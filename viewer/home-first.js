@@ -23,6 +23,6 @@ window.homeLoadFailed = function () {
   // Before that, what is on screen is either nothing or the copy saved on the last visit (put back above).
   var drawn = document.body.dataset.drawn === '1';
   m.setAttribute('role', 'alert'); m.hidden = false;
-  m.textContent = drawn ? 'Some of this page could not load. Reload to try again.' : window.homeSnap ? 'This is a saved copy. Reload to get fresh data.' : 'This page could not load. Reload to try again.';
+  m.textContent = drawn ? 'Some of this page could not load. Reload to try again.' : window.homeSnap ? 'Saved copy: parts of it do not work. Reload to try again.' : 'This page could not load. Reload to try again.';
 };
 if (window.homeFailed) window.homeLoadFailed();
