@@ -342,6 +342,35 @@ def test_home_labels_concept_a_extras_and_hides_them_for_other_designs(browser, 
     page.close()
 
 
+@pytest.mark.parametrize("case", ["home.js not fetched", "imported file not fetched", "error while filling"])
+def test_home_says_so_when_it_cannot_load(browser, pages_base, case):
+    # new function: no existing test opens the home page with its program or its data broken
+    page = browser.new_page()
+    if case == "home.js not fetched":
+        page.route("**/home.js", lambda r: r.abort())
+    elif case == "imported file not fetched":
+        page.route("**/tools.js", lambda r: r.abort())
+    else:
+        page.route("**/data/index.json", lambda r: r.fulfill(json={"designs": [None]}))
+    page.goto(pages_base + "home.html")
+    msg = page.locator("#stage-msg")
+    expect(msg).to_be_visible(timeout=30000)
+    expect(msg).to_have_text("This page could not load. Reload to try again.")
+    assert msg.get_attribute("role") == "alert"
+    assert page.locator('[data-testid="home-go"]').is_visible()
+    page.close()
+
+
+def test_home_shows_no_load_message_when_it_loads(browser, pages_base):
+    # new function: the other half of the case above, a normal load keeps the message slot hidden
+    page = browser.new_page()
+    page.goto(pages_base + "home.html")
+    page.wait_for_selector("body.filled", timeout=60000)
+    assert page.locator("#stage-msg").get_attribute("role") == "status"
+    assert not page.locator("#stage-msg").is_visible()
+    page.close()
+
+
 def test_propose_link_survives_real_git_side_effects(browser, concept_a_studio, monkeypatch):
     # Real git does two things the mocked test above does not: switching back to main rewrites plane.yaml to
     # main's version (so the design changes on disk and gets re-checked), and gh prints progress before the URL.
