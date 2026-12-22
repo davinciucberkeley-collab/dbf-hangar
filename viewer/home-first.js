@@ -16,3 +16,9 @@
     document.title = snap.title; document.body.classList.add('filled');
   } catch (e) { /* no storage, or a copy that does not parse: the page fills itself as before */ }
 })();
+// home.html notes when home.js (or a file it imports) could not be fetched; say so in the message slot instead of leaving an empty shell.
+window.homeLoadFailed = function () {
+  var m = document.getElementById('stage-msg'); if (!m) return;
+  m.textContent = 'This page could not load. Check the connection and reload, or open the 3-D model.'; m.hidden = false;
+};
+if (window.homeFailed) window.homeLoadFailed();
