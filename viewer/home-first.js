@@ -19,6 +19,7 @@
 // home.html notes when home.js (or a file it imports) could not be fetched; say so in the message slot instead of leaving an empty shell.
 window.homeLoadFailed = function () {
   var m = document.getElementById('stage-msg'); if (!m) return;
-  m.setAttribute('role', 'alert'); m.textContent = 'This page could not load. Reload to try again.'; m.hidden = false;
+  var n = document.getElementById('name'), some = n && n.textContent.trim() !== 'Hangar';   // the design name is already up: only part of the page is missing
+  m.setAttribute('role', 'alert'); m.textContent = (some ? 'Some of this page' : 'This page') + ' could not load. Reload to try again.'; m.hidden = false;
 };
 if (window.homeFailed) window.homeLoadFailed();

@@ -98,7 +98,7 @@ async function init() {
   try { index = await json('index.json'); } catch (e) { $('stage-msg').textContent = `Could not load data/index.json (${e.message}). Run: plane build-index --out viewer/data`; $('stage-msg').hidden = false; return; }
   const designs = index.designs || [], want = new URLSearchParams(location.hash.slice(1)).get('d');
   const d = designs.find((x) => x.id === want && !x.error) || designs.find((x) => x.id === defaultDesign(designs));
-  if (want && d && d.id !== want) { $('stage-msg').textContent = `No design "${want}" here. Showing ${d.id}.`; $('stage-msg').hidden = false; setTimeout(() => { $('stage-msg').hidden = true; }, 6000); }
+  if (want && d && d.id !== want) { const note = `No design "${want}" here. Showing ${d.id}.`; $('stage-msg').textContent = note; $('stage-msg').hidden = false; setTimeout(() => { if ($('stage-msg').textContent === note) $('stage-msg').hidden = true; }, 6000); }   // only this note times out, not a failure message that replaced it
   if (!d) { $('stage-msg').textContent = 'No design in data/index.json.'; $('stage-msg').hidden = false; return; }
   const name = (d.name || d.id).split(',')[0];
   document.title = `${name} · Hangar`; const k = kind(d), em = k ? el('em', {}, k) : null; if (em) em.insertAdjacentHTML('beforeend', SQUIG);
