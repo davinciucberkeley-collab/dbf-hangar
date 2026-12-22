@@ -19,6 +19,7 @@ const LEDE = { 'concept-a-reborn': A_LEDE, 'concept-a': A_LEDE };
 const COUNT = { 2: 'twin', 3: 'tri', 4: 'quad', 6: 'hex', 8: 'octo' };
 // The line under the name: what kind of aircraft it is, from the design's own morphology; else the rest of its name.
 const kind = (d) => { const m = d.morphology || {}; if (m.vtol_method && m.vtol_method !== 'none') return [COUNT[m.propulsion_count], m.vtol_method].filter(Boolean).join(' '); return (d.name || '').split(',').slice(1).join(',').split(' (')[0].trim(); };
+const MODEL_MSG = 'The 3-D model could not be loaded. The tools below still work.';   // the same words as in home.html, put back if a note replaced them
 const IDLE_MS = 5000;   // how long the model is left alone before it goes back to its starting view
 const SQUIG = '<svg class="squig" viewBox="0 0 440 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C70 4 120 20 190 11 S320 5 436 12"/></svg>';
 
@@ -86,7 +87,7 @@ function stage(host, file) {
       camera.position.sub(mid).setLength(d0 * (1 + 0.12 * x)).add(mid);
     };
     homeDir = camera.position.clone().sub(mid).normalize(); explode(pending); host.dataset.ready = '1';
-  }, undefined, () => { host.dataset.ready = 'error'; $('stage-msg').hidden = false; });
+  }, undefined, () => { host.dataset.ready = 'error'; const m = $('stage-msg'); if (m.getAttribute('role') !== 'alert') m.textContent = MODEL_MSG; m.hidden = false; });   // a load-failure alert already up says more, so it stays
   renderer.setAnimationLoop(() => { goHome(); controls.update(); renderer.render(scene, camera); host.dataset.view = goingHome ? 'returning' : controls.autoRotate ? 'turning' : 'held'; });
   return { theme, explode: (x) => { pending = x; explode(x); } };
 }
@@ -102,7 +103,7 @@ async function init() {
   if (!d) { $('stage-msg').textContent = 'No design in data/index.json.'; $('stage-msg').hidden = false; return; }
   const name = (d.name || d.id).split(',')[0];
   document.title = `${name} · Hangar`; const k = kind(d), em = k ? el('em', {}, k) : null; if (em) em.insertAdjacentHTML('beforeend', SQUIG);
-  $('name').replaceChildren(name, em || ''); $('name').classList.toggle('long', name.length > 14); $('pick-name').textContent = name;
+  $('name').replaceChildren(name, em || ''); $('name').classList.toggle('long', name.length > 14); $('pick-name').textContent = name; document.body.dataset.drawn = '1';   // home-first.js reads this to word a later failure
   $('lede').textContent = LEDE[d.id] || ''; $('lede').hidden = !LEDE[d.id];
   const s3d = stage($('stage'), HERO[d.id] || 'data/' + d.glb);
   $('theme-toggle').onclick = () => { const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), next = cur === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; try { localStorage.setItem('plane-theme', next); } catch { /* ignore */ } s3d.theme(); };

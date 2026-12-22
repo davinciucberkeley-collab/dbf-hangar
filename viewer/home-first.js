@@ -13,13 +13,16 @@
       n.className = snap.attrs[id].cls; n.hidden = snap.attrs[id].hidden;
       if (snap.attrs[id].href) n.setAttribute('href', snap.attrs[id].href);
     });
-    document.title = snap.title; document.body.classList.add('filled');
+    document.title = snap.title; document.body.classList.add('filled'); window.homeSnap = true;
   } catch (e) { /* no storage, or a copy that does not parse: the page fills itself as before */ }
 })();
 // home.html notes when home.js (or a file it imports) could not be fetched; say so in the message slot instead of leaving an empty shell.
 window.homeLoadFailed = function () {
   var m = document.getElementById('stage-msg'); if (!m) return;
-  var n = document.getElementById('name'), some = n && n.textContent.trim() !== 'Hangar';   // the design name is already up: only part of the page is missing
-  m.setAttribute('role', 'alert'); m.textContent = (some ? 'Some of this page' : 'This page') + ' could not load. Reload to try again.'; m.hidden = false;
+  // home.js marks the body once it has drawn the design's name from fresh data: then only part of the page is missing.
+  // Before that, what is on screen is either nothing or the copy saved on the last visit (put back above).
+  var drawn = document.body.dataset.drawn === '1';
+  m.setAttribute('role', 'alert'); m.hidden = false;
+  m.textContent = drawn ? 'Some of this page could not load. Reload to try again.' : window.homeSnap ? 'This is a saved copy. Reload to get fresh data.' : 'This page could not load. Reload to try again.';
 };
 if (window.homeFailed) window.homeLoadFailed();
