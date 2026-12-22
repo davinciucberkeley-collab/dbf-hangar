@@ -383,13 +383,75 @@ def test_home_late_error_says_part_is_missing_and_outlasts_the_design_note(brows
         route.fulfill(json=index)
     page.route("**/data/index.json", with_bad_claims)
     page.route("**/data/bad.claims.json", lambda r: r.fulfill(json={"claims": [None]}))
+    page.clock.install()   # the page's 6 s timer is then stepped past instead of waited for
     page.goto(pages_base + "home.html#d=no-such-design")
     msg = page.locator("#stage-msg")
     expect(msg).to_have_text("Some of this page could not load. Reload to try again.", timeout=30000)
     assert msg.get_attribute("role") == "alert"
     assert page.locator("#name").text_content().strip() != "Hangar"
-    page.wait_for_timeout(6500)
+    page.clock.fast_forward(6500)
     expect(msg).to_be_visible()
+    page.close()
+
+
+def test_home_late_error_wording_does_not_depend_on_the_design_name(browser, pages_base):
+    # new function: a design that is itself named "Hangar" still gets the "some of this page" wording
+    page = browser.new_page()
+    def named_hangar(route):
+        index = route.fetch().json()
+        for d in index["designs"]:
+            d["name"] = "Hangar"; d["claims"] = "bad.claims.json"
+        route.fulfill(json=index)
+    page.route("**/data/index.json", named_hangar)
+    page.route("**/data/bad.claims.json", lambda r: r.fulfill(json={"claims": [None]}))
+    page.goto(pages_base + "home.html")
+    msg = page.locator("#stage-msg")
+    expect(msg).to_have_text("Some of this page could not load. Reload to try again.", timeout=30000)
+    assert page.locator("#name").text_content().strip().startswith("Hangar")
+    page.close()
+
+
+def test_home_says_a_saved_copy_is_shown_when_fresh_data_cannot_load(browser, pages_base):
+    # new function: the copy from the last visit is on screen and the program cannot be fetched again
+    page = browser.new_page()
+    page.goto(pages_base + "home.html")
+    page.wait_for_selector("body.filled", timeout=60000)
+    page.wait_for_function("Object.keys(sessionStorage).some((k) => k.startsWith('hangar-home:'))", timeout=30000)
+    name = page.locator("#name").text_content().strip()
+    page.route("**/home.js", lambda r: r.abort())
+    page.reload()
+    msg = page.locator("#stage-msg")
+    expect(msg).to_have_text("This is a saved copy. Reload to get fresh data.", timeout=30000)
+    assert msg.get_attribute("role") == "alert"
+    assert page.locator("#name").text_content().strip() == name
+    page.close()
+
+
+def test_home_design_note_shows_then_goes(browser, pages_base):
+    # new function: the "No design" note by itself, with nothing else failing
+    page = browser.new_page()
+    page.clock.install()
+    page.goto(pages_base + "home.html#d=no-such-design")
+    msg = page.locator("#stage-msg")
+    expect(msg).to_contain_text('No design "no-such-design" here. Showing ', timeout=30000)
+    assert msg.get_attribute("role") == "status"
+    page.wait_for_selector("body.filled", timeout=60000)
+    page.clock.fast_forward(6500)
+    expect(msg).to_be_hidden()
+    page.close()
+
+
+def test_home_model_failure_outlasts_the_design_note(browser, pages_base):
+    # new function: the model cannot be fetched while the "No design" note is up; the model message replaces it and stays
+    page = browser.new_page()
+    page.route("**/*.glb", lambda r: r.abort())
+    page.clock.install()
+    page.goto(pages_base + "home.html#d=no-such-design")
+    msg = page.locator("#stage-msg")
+    expect(msg).to_have_text("The 3-D model could not be loaded. The tools below still work.", timeout=30000)
+    page.clock.fast_forward(6500)
+    expect(msg).to_be_visible()
+    assert msg.get_attribute("role") == "status"
     page.close()
 
 
