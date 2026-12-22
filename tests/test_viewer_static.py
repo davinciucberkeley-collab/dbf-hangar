@@ -457,22 +457,22 @@ def test_home_model_failure_outlasts_the_design_note(browser, pages_base):
 
 def test_home_model_failure_does_not_replace_a_load_failure_message(browser, pages_base):
     # new function: the page has already said that part of it could not load when the model then fails; the first message stays
-    import time
     page = browser.new_page()
+    held = []   # the model request is kept waiting, so the claims error comes first
     def with_bad_claims(route):
         index = route.fetch().json()
         for d in index["designs"]:
             d["claims"] = "bad.claims.json"
         route.fulfill(json=index)
-    def late_abort(route):
-        time.sleep(2)   # the claims error comes first
-        route.abort()
     page.route("**/data/index.json", with_bad_claims)
     page.route("**/data/bad.claims.json", lambda r: r.fulfill(json={"claims": [None]}))
-    page.route("**/*.glb", late_abort)
+    page.route("**/*.glb", held.append)
     page.goto(pages_base + "home.html")
     msg = page.locator("#stage-msg")
     expect(msg).to_have_text("Some of this page could not load. Reload to try again.", timeout=30000)
+    assert held and page.locator("#stage").get_attribute("data-ready") != "error"
+    for route in held:
+        route.abort()
     page.wait_for_selector('#stage[data-ready="error"]', timeout=30000)
     expect(msg).to_have_text("Some of this page could not load. Reload to try again.")
     assert msg.get_attribute("role") == "alert"
