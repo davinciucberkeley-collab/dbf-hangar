@@ -13,7 +13,7 @@ main#stage { display: flex; flex-direction: column; min-width: 0; height: calc(1
 @media (max-width: 768px) { .app-bar .picker-wrap { min-width: 0; flex: 0 1 auto; } .app-bar #design-picker { max-width: 100%; min-width: 0; } .app-bar .ds-brand { flex: none; } }
 
 /* U20.16 Step 2a: the Aircraft page. Head and status bar are his (explorer.css); the head stays one slim row so the model keeps the height (decision D-B). */
-#pagehead { flex: none; max-width: none; margin: 0; padding: 8px 16px; grid-template-columns: auto auto 1fr auto; align-items: baseline; gap: 4px 12px; }
+#pagehead { flex: none; max-width: none; margin: 0; padding: 8px 16px; }
 #pagehead .ds-display { font-size: var(--text-lg); margin: 0; }
 #pagehead .summary { margin: 0; }
 #pagehead .ds-btn { justify-self: end; }
@@ -65,7 +65,7 @@ main#stage { display: flex; flex-direction: column; min-width: 0; height: calc(1
 .row-main.v-row:hover { background: var(--panel-2); }
 .row-main.v-row[aria-current="true"] { background: var(--accent-wash); color: var(--fg); box-shadow: inset 0 0 0 1px var(--accent-line); }
 .part-row[data-hidden="1"] > .row-main { opacity: .45; }
-#side-right { display: block; overflow-y: auto; overflow-x: hidden; }
+#side-right { display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
 #inspector.ds-part { max-width: none; padding: 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); background: transparent; overflow: visible; }
 #inspector.ds-part > p { padding: var(--space-3); margin: 0; }
 #inspector .nudge { margin: 0; font-size: var(--text-xs); }
@@ -89,3 +89,29 @@ details.v-more { position: static; align-self: stretch; }
 details.v-more > summary .ds-btn { height: 34px; }
 details.v-more[open] > .v-more-panel { right: var(--space-2); }
 .row-main.v-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* U20.16 Step 2c-1: Studio actions in the page head, Part | Checks tabs, inspector section headings */
+#pagehead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
+#pagehead .summary { flex: 1 1 160px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+#page-actions:empty { display: none; }
+#page-actions details.ds-menu { position: relative; }
+#page-actions details.ds-menu > summary { list-style: none; cursor: pointer; }
+#page-actions details.ds-menu > summary::-webkit-details-marker { display: none; }
+#page-actions .v-menu-panel { position: absolute; top: calc(100% + 4px); right: 0; z-index: 40; display: grid; gap: var(--space-1); min-width: 220px; padding: var(--space-2); background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius-md); box-shadow: var(--hg-shadow); }
+.v-menu-panel a { display: grid; padding: 7px 9px; border-radius: var(--radius-sm); color: var(--fg); text-decoration: none; }
+.v-menu-panel a:hover, .v-menu-panel button:hover { background: var(--panel-2); }
+.v-menu-panel a span { font-size: var(--text-xs); color: var(--fg-3); }
+.v-menu-panel button { justify-content: flex-start; }
+#side-tabs { position: sticky; top: 0; z-index: 2; flex: none; margin: var(--space-2) var(--space-3); align-self: flex-start; }
+#side-tabs .ds-meta { margin-left: 6px; }
+#inspector[hidden], #scorecard[hidden] { display: none; }
+#inspector h4 { margin: 0 0 var(--space-2); font: var(--weight-semibold) var(--text-sm)/1.3 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--fg); }
+#inspector h4 .ds-meta { margin-left: 6px; font-weight: var(--weight-regular); color: var(--fg-3); }
+#inspector section { border-bottom: 1px solid var(--line); }
+#inspector section:last-child { border-bottom: 0; }
+@media (max-width: 768px) {
+  #page-actions { position: relative; }
+  #page-actions details.ds-menu { position: static; }
+  #page-actions .v-menu-panel { left: 0; right: auto; max-width: calc(100vw - 2 * var(--space-3)); }
+}

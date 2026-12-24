@@ -248,7 +248,7 @@ async function feaDialog(id) {
   dlg.classList.add('wide');
 }
 
-// ---------- action bar on the scorecard ----------
+// ---------- action bar in the page head ----------
 const EXPORTS = [
   ['glb', '3D model (.glb)', 'Opens in Windows 3D Viewer, Blender, web viewers'],
   ['stl', 'Parts for printing (.stl, zipped)', 'One file per part, in mm'],
@@ -277,7 +277,7 @@ function renderResults(box, d) {
   const pr = r.pr ? h('div', { class: 'studio-result', tabindex: -1, 'data-edit': true, 'data-testid': 'pr-result' }, prPanel(r.pr)) : null;
   if (pr) panels.push(pr);
   if (r.validate) panels.push(h('div', { class: 'studio-result', 'data-edit': true, 'data-testid': 'validate-result' }, validatePanel(r.validate)));
-  box.querySelector('.studio-bar')?.after(...panels);
+  box.querySelector('.sub')?.after(...panels);
   if (r.focus) { delete r.focus; pr?.scrollIntoView({ block: 'center' }); pr?.focus(); }
 }
 async function validate(id, btn) {
@@ -306,19 +306,20 @@ function proposeDialog(id) {
 }
 
 function actionBar(box, d) {
-  const exp = h('details', { class: 'menu' }, h('summary', { class: 'btn' }, 'Download ▾'),
-    h('div', { class: 'menu-list' }, EXPORTS.map(([f, label, hint]) =>
+  const exp = h('details', { class: 'ds-menu', 'data-edit': true }, h('summary', {}, h('span', { class: 'ds-btn' }, 'Download ▾')),
+    h('div', { class: 'ds-panel v-menu-panel' }, EXPORTS.map(([f, label, hint]) =>
       h('a', { href: `api/export?id=${encodeURIComponent(d.id)}&format=${f}`, download: '', onclick: () => toast('Preparing the download…') },
         h('b', {}, label), hint ? h('span', {}, hint) : null))));
-  const bar = h('div', { class: 'studio-bar', 'data-edit': true },
-    h('button', { class: 'btn', disabled: d.pending, onclick: async () => { await api('check', { id: d.id }); toast(`Checking ${d.id}…`); } }, d.pending ? 'Checking…' : 'Check again'),
-    h('button', { class: 'btn', 'data-testid': 'btn-edit', onclick: () => editDialog(d.id).catch((e) => toast(e.message, 'err')) }, 'Edit design'),
-    h('button', { class: 'btn', 'data-testid': 'btn-validate', 'data-edit': true, disabled: d.pending || d.error, title: 'Run all checks on the saved file and show the scorecard', onclick: (e) => validate(d.id, e.currentTarget) }, 'Validate'),
-    h('button', { class: 'btn', 'data-testid': 'btn-propose', 'data-edit': true, title: 'Commit the saved changes on a new branch and open a pull request', onclick: () => proposeDialog(d.id) }, 'Propose change'),
-    h('button', { class: 'btn', onclick: () => newDesignDialog(d.id) }, 'Make a copy'),
-    h('button', { class: 'btn', onclick: () => feaDialog(d.id).catch((e) => toast(e.message, 'err')) }, 'Stress check'),
-    d.error || d.pending ? null : exp);
-  box.querySelector('.sub')?.after(bar);
+  const more = h('details', { class: 'ds-menu', 'data-edit': true }, h('summary', {}, h('span', { class: 'ds-btn' }, 'More actions')),
+    h('div', { class: 'ds-panel v-menu-panel' },
+      h('button', { class: 'ds-btn', type: 'button', disabled: d.pending, onclick: async () => { await api('check', { id: d.id }); toast(`Checking ${d.id}…`); } }, d.pending ? 'Checking…' : 'Check again'),
+      h('button', { class: 'ds-btn', type: 'button', onclick: () => newDesignDialog(d.id) }, 'Make a copy'),
+      h('button', { class: 'ds-btn', type: 'button', onclick: () => feaDialog(d.id).catch((e) => toast(e.message, 'err')) }, 'Stress check')));
+  document.getElementById('page-actions')?.replaceChildren(
+    h('button', { class: 'ds-btn', type: 'button', 'data-edit': true, 'data-testid': 'btn-edit', onclick: () => editDialog(d.id).catch((e) => toast(e.message, 'err')) }, 'Edit design'),
+    h('button', { class: 'ds-btn primary', type: 'button', 'data-testid': 'btn-validate', 'data-edit': true, disabled: d.pending || d.error, title: 'Run all checks on the saved file and show the scorecard', onclick: (e) => validate(d.id, e.currentTarget) }, 'Validate'),
+    h('button', { class: 'ds-btn', type: 'button', 'data-testid': 'btn-propose', 'data-edit': true, title: 'Commit the saved changes on a new branch and open a pull request', onclick: () => proposeDialog(d.id) }, 'Propose change'),
+    more, d.error || d.pending ? null : exp);
   renderResults(box, d);
 }
 

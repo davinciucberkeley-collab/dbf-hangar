@@ -243,7 +243,7 @@ def test_shell_is_his_top_bar_and_side_nav_and_old_hashes_still_resolve(browser,
             page.goto(base + f"#m=designs&d={did}")
             page.wait_for_selector('[data-testid="btn-validate"]', timeout=30000)
             assert page.locator("[data-edit]").count() > 0
-            assert page.is_visible('#scorecard [data-testid="btn-validate"]')
+            assert page.is_visible('#page-actions [data-testid="btn-validate"]')
         page.click('[data-testid="theme-toggle"]')
         assert page.evaluate("document.documentElement.dataset.theme") == "light"
         assert page.is_visible("#nav")
