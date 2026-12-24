@@ -246,6 +246,12 @@ def test_bom_geometry(browser, pages_base, w, h):
     if w >= 1280:
         assert max(g["rows"]) <= 60, max(g["rows"])
     assert g["h1"]["h"] > 0
+    if w >= 1280:
+        left = page.evaluate("() => [...document.querySelectorAll('#bom-page .ds-metric')].map(c => getComputedStyle(c).borderLeftWidth)")
+        assert left[0] == "0px" and left[3] == "0px", ("a row start has a left divider", left)  # the first card of row two had 1px
+    if w == 1440:
+        assert max(g["rows"]) <= 40, ("a BOM row wraps", max(g["rows"]))
+        assert page.evaluate("() => getComputedStyle(document.querySelector('#bom-table tbody tr td:nth-child(8)')).whiteSpace") == "nowrap"
     cards = page.evaluate("() => [...document.querySelectorAll('#bom-page .ds-metric')].map(c => { const v = c.querySelector('.v'); return [c.getBoundingClientRect().top, v.getBoundingClientRect().height, parseFloat(getComputedStyle(v).fontSize)]; })")
     for _top, vh, fs in cards:
         assert vh <= 1.6 * fs, ("metric value wraps", vh, fs)  # one line
@@ -292,9 +298,22 @@ def test_bom_sort_headers_by_keyboard(browser, pages_base):
 
 
 def test_nav_extra_tags_are_set_off_from_their_labels(browser, pages_base):
-    page, errors = _open(browser, pages_base)
+    def index(route):
+        r = route.fetch()
+        j = r.json()
+        base = next(d for d in j["designs"] if d["id"] == "mech-good")
+        j["designs"].append({**base, "id": "concept-a-reborn", "name": "Concept A"})  # the extras show for this id (tools.js A)
+        route.fulfill(response=r, json=j)
+
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    errors = collect(page)
+    page.route("**/data/index.json", index)
+    page.goto(pages_base + "#m=bom&d=concept-a-reborn")
     _ready(page)
-    margin = page.evaluate("() => { const a = document.createElement('a'); a.innerHTML = 'Simulations<small class=\"xtag\">Concept A</small>'; document.getElementById('nav-extras').append(a); return parseFloat(getComputedStyle(a.querySelector('.xtag')).marginLeft); }")
+    assert page.locator("#nav-extras").is_visible()
+    tags = page.locator("#nav .xtag")
+    assert tags.count() >= 1
+    margin = tags.first.evaluate("e => parseFloat(getComputedStyle(e).marginLeft)")
     assert margin >= 4, margin
     assert errors == []
     page.close()
