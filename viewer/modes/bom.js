@@ -21,7 +21,7 @@ export default async function render({ state, el, h, fmt, getJSON, byId, vp, set
     card('One build (MVP)', 'bom-mvp', usd(data.mvp_usd), `re-used ${usd(data.reusable_usd)}, re-made ${usd(data.consumable_usd)}`),
     card('Left under cap', 'bom-remaining', usd(data.remaining_usd)),
     card('Build attempts', 'bom-attempts', data.attempts == null ? '-' : String(data.attempts)),
-    card('Verified', 'bom-verified-count', `${verifiedCount} of ${data.rows.length} lines verified`, `${unverified} unverified`)));
+    card('Verified', 'bom-verified-count', `${verifiedCount} of ${data.rows.length}`, `lines verified, ${unverified} unverified`)));
   const labelOf = Object.fromEntries(data.subsystems.map((s) => [s.key, s.label]));
   box.append(h('h2', { class: 'ds-h1' }, 'Where the money goes'),
     h('div', { class: 'bom-bars' }, data.subsystems.map((s) => {
@@ -30,9 +30,10 @@ export default async function render({ state, el, h, fmt, getJSON, byId, vp, set
         h('span', {}, s.label), h('i', { style: `--v: ${pct}%` }), h('b', {}, `${usd(s.cost_usd)} · ${share(s.cost_usd)} of cap`));
     })));
   const search = h('input', { type: 'search', placeholder: 'Search lines', 'aria-label': 'Search BOM lines', 'data-testid': 'bom-search' });
+  const searchBox = h('label', { class: 'ds-search' }, search);
   const group = h('select', { 'aria-label': 'Group', 'data-testid': 'bom-group' }, h('option', { value: '' }, 'All groups'), data.subsystems.map((s) => h('option', { value: s.key }, s.label)));
   const count = h('span', { class: 'ds-meta', 'data-testid': 'bom-count' });
-  box.append(h('div', { class: 'bom-filters' }, search, group, count));
+  box.append(h('div', { class: 'bom-filters' }, searchBox, group, count));
   const verifiedCell = (r) => {
     const m = verifiedMark(r.verified);
     return h('span', { class: 'ds-badge', 'data-testid': 'bom-verified', 'data-status': m.verified ? 'VERIFIED' : 'UNVERIFIED', title: m.title }, m.verified ? 'Verified' : 'Unverified');
@@ -45,8 +46,8 @@ export default async function render({ state, el, h, fmt, getJSON, byId, vp, set
     const pn = r.part_number == null ? '-' : String(r.part_number);
     const attrs = { 'data-testid': 'bom-row', 'data-id': r.id };
     if (r.component_ids.length) Object.assign(attrs, { 'data-parts': r.component_ids.join('|'), tabindex: 0, onclick: () => pick(r), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r); } } });
-    const tr = h('tr', attrs, h('td', { class: 'mono' }, r.id), h('td', { title: pn }, pn.length > 70 ? pn.slice(0, 70) + '...' : pn),
-      h('td', {}, labelOf[r.subsystem] ?? '-'), h('td', {}, vendorCell(r)), h('td', { class: 'num' }, String(r.qty)),
+    const tr = h('tr', attrs, h('td', { class: 'mono' }, r.id), h('td', { title: pn }, h('span', { class: 'bom-item' }, pn)),
+      h('td', {}, h('span', { class: 'bom-group', title: labelOf[r.subsystem] ?? '' }, labelOf[r.subsystem] ?? '-')), h('td', {}, vendorCell(r)), h('td', { class: 'num' }, String(r.qty)),
       h('td', { class: 'num' }, usd(r.unit_cost_usd)), h('td', { class: 'num' }, usd(r.cost_usd)),
       h('td', {}, r.reusable ? 're-used' : 're-made'), h('td', {}, verifiedCell(r)));
     return { tr, r };
@@ -57,7 +58,7 @@ export default async function render({ state, el, h, fmt, getJSON, byId, vp, set
   const num = (s) => { const v = parseFloat(String(s).replace(/[$,]/g, '')); return Number.isNaN(v) ? -Infinity : v; };
   let sort = null;
   const headers = ['Line', 'Item', 'Group', 'Vendor', 'Qty', 'Unit', 'Cost', 'Use', 'Verified'];
-  const thead = h('thead', {}, h('tr', {}, headers.map((t, i) => h('th', { onclick: () => sortBy(i) }, t))));
+  const thead = h('thead', {}, h('tr', {}, headers.map((t, i) => h('th', {}, h('button', { type: 'button', onclick: () => sortBy(i) }, t)))));
   const sortBy = (i) => {
     const dir = sort?.i === i && sort.dir === 'ascending' ? 'descending' : 'ascending';
     sort = { i, dir };
@@ -72,7 +73,7 @@ export default async function render({ state, el, h, fmt, getJSON, byId, vp, set
     tbody.append(...trs);
   };
   const table = h('table', { id: 'bom-table', class: 'ds-table sortable' }, thead, tbody,
-    h('tfoot', {}, h('tr', { class: 'total' }, h('td', { colspan: 6 }, 'Total'), h('td', { class: 'num' }, usd(data.total_usd)), h('td', { colspan: 2 }, ''))));
+    h('tfoot', {}, h('tr', { class: 'total' }, h('td', {}), h('td', {}, 'Total'), h('td', {}), h('td', {}), h('td', {}), h('td', {}), h('td', { class: 'num' }, usd(data.total_usd)), h('td', {}), h('td', {}))));
   const apply = () => {
     const q = search.value.trim().toLowerCase(), g = group.value;
     let shown = 0, subtotal = 0;
