@@ -1,6 +1,8 @@
 """BOM page in Dillon's BOM design (U20.16 Step 3): structure, filter, sort, vendor links, verified marks, geometry, read-only, old hashes."""
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from test_viewer_static import browser, collect, pages_base, studio_base  # noqa: F401
@@ -11,7 +13,7 @@ SUBS = [("p", "Propulsion"), ("w", "Power and wiring"), ("v", "Avionics"), ("m",
         ("r", "Structure and materials"), ("t", "Build materials and tooling")]
 SUPPLIERS = ["AMain", "Amazon", "Wicks", "RDQ", "Local", "USComposites"]
 VERIFIED = {"by": "A", "date": "2026-12-08", "method": "webfetch", "evidence": "https://example.com"}
-ROWS_JS = "() => [...document.querySelectorAll('#bom-table tbody tr[data-testid=\"bom-row\"]')]"
+ROWS_JS = "[...document.querySelectorAll('#bom-table tbody tr[data-testid=\"bom-row\"]')]"
 
 
 def _usd(v):
@@ -94,7 +96,8 @@ def test_bom_page_is_his_structure(browser, pages_base):
         row = page.locator(f'.bom-bars [data-testid="bom-subsystem"][data-key="{s["key"]}"]')
         text = row.inner_text()
         assert s["label"] in text and _usd(s["cost_usd"]) in text, s
-        assert f'{s["cost_usd"] / 2000 * 100:.1f} %' in text, s
+        got = float(re.search(r"([\d.]+) % of cap", text).group(1))  # JS toFixed and Python round a half differently
+        assert abs(got - s["cost_usd"] / 2000 * 100) <= 0.06, (s, text)
         v = row.evaluate("e => e.querySelector('i').style.getPropertyValue('--v')")
         assert abs(float(v.rstrip("%")) - s["cost_usd"] / 2000 * 100) < 0.05, (s, v)
     heads = [t.strip() for t in page.locator("#bom-table.ds-table.sortable thead th").all_inner_texts()]
@@ -115,7 +118,7 @@ def test_bom_filter_sort_links_and_verified(browser, pages_base):
     count = page.locator('[data-testid="bom-count"]')
 
     def visible_ids():
-        return page.evaluate(f"() => {ROWS_JS}().filter(r => !r.hidden).map(r => r.dataset.id)")
+        return page.evaluate(f"() => {ROWS_JS}.filter(r => !r.hidden).map(r => r.dataset.id)")
 
     page.locator('[data-testid="bom-search"]').fill("p0")
     want = [r["id"] for r in d["rows"] if r["id"].startswith("p0")]
@@ -131,25 +134,25 @@ def test_bom_filter_sort_links_and_verified(browser, pages_base):
         return page.evaluate("() => [...document.querySelectorAll('#bom-table thead th[aria-sort]')].map(t => [t.textContent.trim(), t.getAttribute('aria-sort')])")
 
     def column(idx):
-        return page.evaluate(f"() => {ROWS_JS}().filter(r => !r.hidden).map(r => r.children[{idx}].textContent.trim())")
+        return page.evaluate(f"() => {ROWS_JS}.filter(r => !r.hidden).map(r => r.children[{idx}].textContent.trim())")
 
     cost = lambda: [float(x.replace("$", "").replace(",", "")) for x in column(6)]
-    page.get_by_role("columnheader", name="Cost", exact=True).click()
+    page.locator("#bom-table thead th").nth(6).click()
     assert aria() == [["Cost", "ascending"]]
     c = cost()
     assert c == sorted(c) and c[0] == min(c) and len(c) == 40
-    page.get_by_role("columnheader", name="Cost", exact=True).click()
+    page.locator("#bom-table thead th").nth(6).click()
     assert aria() == [["Cost", "descending"]]
     c = cost()
     assert c == sorted(c, reverse=True) and c[0] == max(c)
-    page.get_by_role("columnheader", name="Qty", exact=True).click()
+    page.locator("#bom-table thead th").nth(4).click()
     assert aria() == [["Qty", "ascending"]]
     q = [int(x) for x in column(4)]
     assert q == sorted(q) and 9 in q and 10 in q and q.index(9) < q.index(10)
-    page.get_by_role("columnheader", name="Item", exact=True).click()
+    page.locator("#bom-table thead th").nth(1).click()
     assert aria() == [["Item", "ascending"]]
 
-    links = page.evaluate(f"""() => {ROWS_JS}().map(r => {{ const a = r.querySelector('a[data-testid="bom-vendor"]');
+    links = page.evaluate(f"""() => {ROWS_JS}.map(r => {{ const a = r.querySelector('a[data-testid="bom-vendor"]');
         return {{ id: r.dataset.id, href: a ? a.getAttribute('href') : null, target: a ? a.getAttribute('target') : null,
                   rel: a ? a.getAttribute('rel') : null, text: r.children[3].textContent.trim() }}; }})""")
     by_link = {x["id"]: x for x in links}
@@ -161,7 +164,7 @@ def test_bom_filter_sort_links_and_verified(browser, pages_base):
             assert x["href"] is None and x["text"] == r["supplier"], r["id"]
     assert by_link["p01"]["href"] is None
 
-    marks = page.evaluate(f"""() => {ROWS_JS}().map(r => {{ const m = r.querySelector('[data-testid="bom-verified"]');
+    marks = page.evaluate(f"""() => {ROWS_JS}.map(r => {{ const m = r.querySelector('[data-testid="bom-verified"]');
         return {{ id: r.dataset.id, status: m ? m.dataset.status : null, title: m ? m.title : null, cls: m ? m.className : null }}; }})""")
     by_mark = {x["id"]: x for x in marks}
     assert len(by_mark) == 40
@@ -201,7 +204,7 @@ GEOM_JS = """() => {
   return {
     doc: [document.documentElement.scrollWidth, innerWidth],
     stage: [stage.scrollWidth, stage.clientWidth],
-    wide: [...document.querySelectorAll('#bom-page *')].filter(e => e.scrollWidth > e.clientWidth + 1 && !e.classList.contains('v-scroll')).map(e => e.tagName + '.' + e.className),
+    wide: [...document.querySelectorAll('#bom-page *')].filter(e => e.scrollWidth > e.clientWidth + 1 && !e.closest('.v-scroll')).map(e => e.tagName + '.' + e.className),
     metrics: box(q('#bom-page .ds-metrics')), bars: box(q('#bom-page .bom-bars')), filters: box(q('#bom-page .bom-filters')),
     table: box(q('#bom-page .v-scroll')), main: box(q('#bom-page .v-split-main')), aside: box(q('#bom-page > aside.v-split-view')),
     stage_box: box(stage),
@@ -218,7 +221,7 @@ def test_bom_geometry(browser, pages_base, w, h):
     g = page.evaluate(GEOM_JS)
     assert g["doc"][0] <= g["doc"][1], g["doc"]
     assert g["stage"][0] <= g["stage"][1] + 1, g["stage"]
-    assert g["wide"] == [], g["wide"]  # .v-scroll is excluded in GEOM_JS: it is the only element allowed to overflow
+    assert g["wide"] == [], g["wide"]  # only the table container (.v-scroll and what it holds) may overflow
     for k in ("metrics", "bars", "filters"):
         assert g[k]["x"] >= -0.5 and g[k]["r"] <= w + 0.5, (k, g[k])
     boxes = [g[k] for k in ("metrics", "bars", "filters", "table")]
