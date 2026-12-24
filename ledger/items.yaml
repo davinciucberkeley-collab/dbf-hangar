@@ -8241,3 +8241,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-18'
+  - id: T218
+    kind: task
+    text: 'Main red since 12-20: 13+ BOM verified records (concept-a-reborn r03, r10, r15, t1-t4, t6-t9, t11, t12, and any others) passed 30 days; baseline the unconfirmable ones (D172, P386) in a designs-only commit'
+    source: validate run 51308601584
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-23'
