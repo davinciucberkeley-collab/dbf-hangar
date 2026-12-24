@@ -99,7 +99,7 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
         const nfail = g.entries.filter((e) => e.row.status === 'FAIL').length;
         const det = h('details', { class: 'tier v-group' },
           h('summary', {}, h('span', { class: 'pill ' + g.status }, g.key), h('span', { class: 'tname', 'data-testid': 'group-title' }, g.title.replace(/^T\d+ /, '')),
-            nfail ? h('span', { class: 'muted small' }, `${nfail} failing`) : h('span', { class: 'muted small' }, `${g.entries.length} checks`),
+            nfail ? h('span', { class: 'muted small' }, `${nfail} failing`) : h('span', { class: 'muted small' }, `${g.entries.length} ${g.entries.length === 1 ? 'check' : 'checks'}`),
             badge(g.status)),
           h('div', { class: 'results' }, g.entries.map(entry)));
         if (g.status === 'FAIL' || g.status === 'WARN' || g.entries.some((e) => e.row.status === 'FAIL' || e.row.status === 'WARN')) det.open = true;

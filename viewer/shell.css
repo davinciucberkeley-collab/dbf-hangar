@@ -205,3 +205,10 @@ li.pc .ds-source { font-size: var(--text-xs); }
 .v-checks-summary .ds-badge.outline { background: transparent; }
 @media (max-width: 768px) { #pagehead { padding-top: 4px; padding-bottom: 4px; } }
 .result details.raw > div { overflow-wrap: anywhere; min-width: 0; }
+
+/* U20.16 Step 2c-2b */
+details.v-group > summary { list-style: none; }
+details.v-group > summary::-webkit-details-marker { display: none; }
+details.v-group > summary::before { content: "▸"; width: 1em; color: var(--fg-3); flex: none; }
+details.v-group[open] > summary::before { content: "▾"; }
+.result .crit { margin-top: 2px; font: var(--weight-regular) calc(var(--text-xs) - 1px)/1.4 var(--font-mono); color: var(--fg-3); overflow-wrap: anywhere; }
