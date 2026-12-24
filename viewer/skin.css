@@ -90,8 +90,6 @@ input, select { border-radius: 10px; background: var(--panel-2); border-color: t
 table.cmp th { font-weight: 700; color: var(--muted); }
 table.cmp th, table.cmp td { border-bottom-color: var(--border); padding: 6px 10px; }
 table.cmp thead th, table.edit th { background: var(--panel); }
-.bom-summary { gap: 10px 22px; font-size: 13.5px; }
-.bom-summary b, .bom-summary strong { font-weight: 800; }
 ol.build-stages li { border-radius: 10px; border-bottom: 0; padding: 7px 10px; }
 ol.build-stages li.active { background: var(--panel-2); }
 .toast { border-radius: 12px; font-weight: 600; }
