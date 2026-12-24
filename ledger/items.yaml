@@ -8285,3 +8285,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-23'
+  - id: T221
+    kind: task
+    text: "U20.16: Compare table (table.cmp) in Dillon's ds-table with section rows, his badges and number formatting, slot selects in his style, and a 390 px layout (W36-R2 12; not in briefs 2c-2a or 2c-2b)"
+    source: reviews/2026-12-18-w36.md
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-23'
