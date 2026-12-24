@@ -88,10 +88,12 @@
         <section class="v-stage" id="center-col" aria-label="3-D model">
           <div id="vp-toolbar" class="v-toolbar">
             <div id="tool-bar" class="ds-seg"></div>
-            <div id="explode-bar" class="ds-panel v-grp"></div>
-            <div id="see-inside" class="ds-panel v-grp"></div>
             <div id="view-bar" class="ds-seg"></div>
+            <div id="xray-bar" class="ds-seg"></div>
+            <div id="explode-bar" class="ds-panel v-grp"></div>
             <div id="colour-bar" class="ds-panel v-grp"></div>
+            <details class="v-more"><summary aria-label="More"><span class="ds-btn v-small">More</span></summary>
+              <div class="v-more-panel"><div id="see-inside" class="v-grp"></div></div></details>
           </div>
           <div class="vp-wrap"><div id="vp-main" class="viewport"></div>
             <div id="apply-bar" class="ds-panel v-grp" hidden></div>
@@ -100,7 +102,7 @@
           </div>
           <div id="timeline" class="timeline ds-panel" data-testid="timeline" hidden></div>
         </section>
-        <div id="side-right" class="v-insp"><div id="inspector" class="panel" data-testid="inspector"></div>
+        <div id="side-right" class="v-insp"><div id="inspector" class="panel ds-part" data-testid="inspector"></div>
           <aside id="scorecard" class="panel"></aside>
         </div>
       </div>

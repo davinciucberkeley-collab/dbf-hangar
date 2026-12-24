@@ -21,6 +21,12 @@ def pick_design(page, did):
     page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
 
 
+def _more(page):
+    """Open the toolbar's More panel (section controls, explode strategy) if it is closed."""
+    if not page.evaluate("document.querySelector('#vp-toolbar details.v-more').open"):
+        page.click('#vp-toolbar details.v-more > summary')
+
+
 def _ready(page, mode, timeout=60000):
     page.wait_for_selector(f'#mode-{mode}[data-ready="1"]', timeout=timeout)
 
@@ -388,6 +394,7 @@ def test_section_clips_and_unclips(browser, pages_base):
 
 def test_section_controls_drive_the_hook(browser, pages_base):
     page, errors = _open_tree(browser, pages_base)
+    _more(page)
     page.select_option('[data-testid="section-axis"]', "y")
     page.fill('[data-testid="section-slider"]', "700")
     page.check('[data-testid="section-flip"]')
@@ -504,6 +511,7 @@ def test_explode_controls_drive_the_hook(browser, pages_base):
     assert page.evaluate("window.planeViewer.vp.state().explode.t") == 0.5
     page.select_option('[data-testid="explode-level"]', "1")
     assert page.evaluate("window.planeViewer.vp.state().explode.level") == 1
+    _more(page)
     page.select_option('[data-testid="explode-strategy"]', "radial")
     assert page.evaluate("window.planeViewer.vp.state().explode.strategy") == "radial"
     assert errors == []
@@ -1038,7 +1046,7 @@ def test_three_panes_side_by_side_on_a_wide_screen(browser, pages_base):
     page.close()
 
 
-def test_stacks_under_1100px(browser, pages_base):
+def test_rail_sits_beside_the_stage_and_inspector_below_under_1100px(browser, pages_base):
     page, errors = _open_sized(browser, pages_base, 1000, 900)
     tree, cv, ins = _box(page, "#parts-tree"), _box(page, "#vp-main canvas"), _box(page, "#side-right")
     assert ins["y"] >= cv["y"] + cv["height"] - 2
@@ -1158,7 +1166,7 @@ def test_inspector_shows_vendor_link_and_claims(browser, pages_base):
 
 def test_toolbar_groups_are_in_one_bar(browser, pages_base):
     page, errors = _open_sized(browser, pages_base, 1400, 900)
-    order = ["tool-select", "tool-move", "explode-slider", "btn-xray", "section-axis", "view-iso", "colour-by"]
+    order = ["tool-select", "tool-move", "view-iso", "btn-xray", "explode-slider", "colour-by", "section-axis"]
     for t in order:
         assert page.locator(f'#vp-toolbar [data-testid="{t}"]').count() == 1, t
     ok = page.evaluate("(ids) => { const els = ids.map(t => document.querySelector('[data-testid=\"' + t + '\"]')); return els.every((e, i) => i === 0 || (els[i - 1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0); }", order)

@@ -5,7 +5,7 @@ export function renderStatusbar({ el, fmt }, d, parts, claims) {
   const cl = claims?.claims || [], fail = cl.filter((c) => (c.computed_status || c.status) === 'FAIL').length;
   set('sb-mass', usable && d.mass_g != null ? `${fmt(d.mass_g, 0)} g` : '-');
   set('sb-cg', usable && d.cg_mm ? `${fmt(d.cg_mm[0], 0)} mm` : '-');
-  set('sb-claims', !usable ? '-' : cl.length ? `${fail} of ${cl.length} failing` : 'no claims');
+  set('sb-claims', !usable ? '-' : cl.length ? `${fail} of ${cl.length} failing` : d.claims ? '0 claims' : 'no claims file');
   set('sb-parts', parts?.parts ? String(parts.parts.length) : '-');
   set('sb-checks', !d ? '-' : d.pending ? 'checking' : d.error ? 'error' : d.accepted ? 'accepted' : 'rejected');
 }
