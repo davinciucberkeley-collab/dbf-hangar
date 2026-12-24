@@ -4,6 +4,7 @@ import { h, $, fmt, getJSON, cache, TIERS } from './lib.js';
 import { Viewport } from './vp/scene.js';
 import { syncTree } from './ui/tree.js';
 import { refreshInspector } from './ui/inspector.js';
+import { initSideTabs, syncSideTab } from './ui/sidetabs.js';
 import { initApplyBar, bindApplyBar } from './ui/applybar.js';
 import { toolsFor, defaultDesign } from './tools.js';
 
@@ -65,7 +66,7 @@ function markBomRows() { document.querySelectorAll('#bom-view tr[data-parts]').f
 // The main viewport reports every selection or visibility change here.
 function onViewportChange(selection) {
   highlightIds = new Set(selection);
-  markActiveRows(); syncTree(); refreshInspector();
+  syncSideTab(selection); markActiveRows(); syncTree(); refreshInspector();
 }
 function onPick(id, vp, e) {
   const multi = !!(e && (e.ctrlKey || e.metaKey));
@@ -281,8 +282,10 @@ async function init() {
   };
   eb.append(h('label', {}, 'Explode ', slider), lvl);
   $('see-inside').after(h('label', { class: 'v-grp' }, 'Explode strategy ', strat)); // the strategy lives in the More panel
-  document.addEventListener('keydown', (e) => { const m = document.querySelector('details.v-more[open]'); if (e.key === 'Escape' && m) { m.open = false; m.querySelector('summary').focus(); } });
-  document.addEventListener('click', (e) => { const m = document.querySelector('details.v-more[open]'); if (m && !m.contains(e.target)) m.open = false; });
+  initSideTabs();
+  const MENUS = 'details.v-more[open], #page-actions details[open]'; // Escape closes an open menu first and does not also clear the selection
+  document.addEventListener('keydown', (e) => { const m = document.querySelector(MENUS); if (e.key === 'Escape' && m) { m.open = false; m.querySelector('summary').focus(); e.stopImmediatePropagation(); } }, true);
+  document.addEventListener('click', (e) => { const m = document.querySelector(MENUS); if (m && !m.contains(e.target)) m.open = false; });
   $('design-picker').onclick = () => setPicker($('sidebar').hidden);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sidebar').hidden) { setPicker(false); $('design-picker').focus(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener('click', (e) => { if (!$('sidebar').hidden && !e.composedPath().some((n) => n.classList?.contains('picker-wrap'))) setPicker(false); });

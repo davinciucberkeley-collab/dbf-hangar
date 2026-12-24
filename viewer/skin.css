@@ -42,8 +42,7 @@ input:focus, select:focus, button:focus-visible,
 #modes.seg button:hover { color: var(--text); }
 #modes.seg button.active { background: var(--accent); color: var(--on-accent); }
 #mode-hint { font-weight: 500; }
-.menu-list, #sidebar.popover { border: 0; border-radius: 8px; box-shadow: var(--shadow); padding: 6px; }
-.menu-list a { border-radius: 9px; font-weight: 600; } .menu-list a span { font-weight: 500; }
+#sidebar.popover { border: 0; border-radius: 8px; box-shadow: var(--shadow); padding: 6px; }
 #sidebar { border: 0; }
 .design-item { border-radius: 10px; }
 .design-item.selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }

@@ -73,7 +73,7 @@
     <div class="navfoot"><a href="home.html" data-testid="nav-home">Hangar home</a></div>
   </nav>
   <main id="stage">
-    <header class="pagehead" id="pagehead"><p class="crumb">Overview</p><h1 class="ds-display">Aircraft</h1><p class="summary" id="design-summary"></p><button id="compare-toggle" class="ds-btn" data-testid="compare-toggle" type="button" aria-pressed="false" title="Compare two designs side by side">Compare</button></header>
+    <header class="pagehead" id="pagehead"><p class="crumb">Overview</p><h1 class="ds-display">Aircraft</h1><p class="summary" id="design-summary"></p><div class="v-actions" id="page-actions" role="toolbar" aria-label="Design actions"></div><button id="compare-toggle" class="ds-btn" data-testid="compare-toggle" type="button" aria-pressed="false" title="Compare two designs side by side">Compare</button></header>
 
     <div class="statusbar" id="statusbar" role="group" aria-label="Model status" hidden>
       <span class="sb"><span class="sbk">Parts mass</span><span class="sbv" data-testid="sb-mass">-</span></span>
@@ -102,8 +102,13 @@
           </div>
           <div id="timeline" class="timeline ds-panel" data-testid="timeline" hidden></div>
         </section>
-        <div id="side-right" class="v-insp"><div id="inspector" class="panel ds-part" data-testid="inspector"></div>
-          <aside id="scorecard" class="panel"></aside>
+        <div id="side-right" class="v-insp">
+          <div class="ds-seg v-tabs" id="side-tabs" role="tablist" aria-label="Part or design checks">
+            <button type="button" role="tab" id="tab-part" aria-controls="inspector" aria-selected="false" tabindex="-1" data-testid="tab-part">Part</button>
+            <button type="button" role="tab" id="tab-checks" aria-controls="scorecard" aria-selected="true" data-testid="tab-checks">Checks</button>
+          </div>
+          <div id="inspector" class="panel ds-part" role="tabpanel" aria-labelledby="tab-part" data-testid="inspector" hidden></div>
+          <aside id="scorecard" class="panel" role="tabpanel" aria-labelledby="tab-checks"></aside>
         </div>
       </div>
     </section>

@@ -6,13 +6,14 @@ import { rowParts, partStatus } from '../vp/status.js';
 import { renderTimeline } from '../ui/timeline.js';
 import { renderStatusbar } from '../ui/statusbar.js';
 import { alignTexts, groupRows } from '../ui/scorecard_rows.js';
+import { showSideTab, holdTab, setChecksCount } from '../ui/sidetabs.js';
 
 const view = { mode: 'problem' }; // the group switch survives a design change
 
 export default async function render(ctx) {
   const { state, el, byId, vp } = ctx;
   const d = byId(state.selected);
-  ctx.setHighlight([]);
+  ctx.setHighlight([]); showSideTab('checks'); setChecksCount(0);
   await vp.main.show(d);
   const usable = d && !d.pending && !d.error;
   const parts = usable && d.parts ? await ctx.getJSON(d.parts).catch(() => null) : null;
@@ -49,6 +50,7 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
   if (d.rows) try { rowsJson = await getJSON(d.rows); } catch { rowsJson = null; }
   if (state.selected !== d.id) return;
   const texts = alignTexts(sc, rowsJson);
+  setChecksCount(sc.tiers.flatMap((t) => t.results).filter((r) => r.status === 'FAIL').length);
   sc.tiers.forEach((t, i) => t.results.forEach((r, j) => { r.text = texts[i][j]; }));
   vp.main.setStatus(partStatus(sc, parts)); setInspectorScorecard(sc);
   const hasRows = !!rowsJson;
@@ -57,7 +59,7 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
   const row = (e) => {
     const r = e.row, text = e.text;
     const ids = rowParts(r, parts), has = ids.length > 0;
-    const go = () => { const v = vp.main; if (v.focusKey === ids.join('|')) v.clearFocus(); else v.focusParts(ids); };
+    const go = () => holdTab('checks', () => { const v = vp.main; if (v.focusKey === ids.join('|')) v.clearFocus(); else v.focusParts(ids); });
     const attrs = { class: `result ${r.status}` + (has ? ' has-parts' : ''), 'data-testid': 'check-row', 'data-check-id': r.check_id, 'data-parts': has ? ids.join('|') : null,
       tabindex: has ? 0 : null, role: has ? 'button' : null, title: r.check_id,
       onclick: has ? go : null, onkeydown: has ? (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { if (ev.target !== ev.currentTarget) return; ev.preventDefault(); go(); } } : null };

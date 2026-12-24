@@ -147,21 +147,28 @@ def test_inspector_and_checks_are_both_readable(browser, pages_base, w, h):
     first = box(page, '[data-testid="part-checks"] li.pc')
     assert first["y"] >= side["y"] and first["y"] + first["h"] <= side["y"] + side["h"] + 1, (first, side)
     assert all(b >= 40 for b in page.evaluate("[...document.querySelectorAll('li.pc')].map(e => e.getBoundingClientRect().height)"))
-    assert cs("#side-right", "overflowY") == "auto" and cs("#scorecard", "overflowY") == "visible"
-    assert box(page, "#scorecard")["y"] >= box(page, "#inspector")["y"] + box(page, "#inspector")["h"] - 1
+    assert cs("#side-right", "overflowY") == "auto"
+    assert page.get_attribute('[data-testid="tab-part"]', "aria-selected") == "true"  # 2c-1: a selected part shows the Part tab
+    assert page.get_attribute("#scorecard", "hidden") is not None
+    page.click('[data-testid="tab-checks"]')
+    assert cs("#scorecard", "overflowY") == "visible"
+    assert box(page, "#scorecard")["y"] >= box(page, "#side-tabs")["y"] + box(page, "#side-tabs")["h"] - 1
     page.evaluate("document.querySelector('#side-right').scrollTop = 1e6")
     last = page.evaluate("(() => { const r = document.querySelector('#scorecard .rows-area')?.lastElementChild; if (!r) return null; const b = r.getBoundingClientRect(), s = document.querySelector('#side-right').getBoundingClientRect(); return b.bottom <= s.bottom + 1; })()")
     assert last in (True, None)
     page.evaluate("document.querySelector('#side-right').scrollTop = 0")
+    page.click('[data-testid="tab-part"]')
     page.click('[data-testid="part-checks"] li.pc')
     page.wait_for_selector("#scorecard .result.active")
+    assert page.get_attribute('[data-testid="tab-checks"]', "aria-selected") == "true"
     a = box(page, "#scorecard .result.active")
     s = box(page, "#side-right")
     assert a["y"] >= s["y"] - 1 and a["y"] + a["h"] <= s["y"] + s["h"] + 1, (a, s)
     page.evaluate(f"{VPJ}.select([])")
     page.wait_for_function("!document.querySelector('#inspector').dataset.id")
-    gap = box(page, "#scorecard")["y"] - (box(page, "#inspector")["y"] + box(page, "#inspector")["h"])
-    assert gap < 60, gap
+    assert page.get_attribute('[data-testid="tab-checks"]', "aria-selected") == "true"
+    gap = box(page, "#scorecard")["y"] - (box(page, "#side-tabs")["y"] + box(page, "#side-tabs")["h"])
+    assert gap <= 24, gap
     assert errors == []
     page.close()
 

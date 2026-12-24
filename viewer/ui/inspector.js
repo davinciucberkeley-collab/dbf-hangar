@@ -1,6 +1,7 @@
 // Inspector (right column of Designs mode): facts about the selected part(s).
 import { h, fmt, jointsOf, claimNumbers, claimStatus } from '../lib.js';
 import { partChecks } from '../vp/status.js';
+import { showSideTab } from './sidetabs.js';
 
 const cur = { ctx: null, parts: null, mass: null, vp: null, scorecard: null, bom: null, claims: null };
 
@@ -16,8 +17,9 @@ function checksList(ctx, sc, parts, id) {
   const rows = partChecks(sc, parts, id);
   const find = (cid) => { const all = [...ctx.el.querySelectorAll('#scorecard [data-check-id]')].filter((x) => x.dataset.checkId === cid);
     return all.find((x) => (x.dataset.parts || '').split('|').includes(id)) || all[0]; }; // prefer the row naming this part
-  return h('section', { class: 'part-checks' }, h('h4', {}, `Checks (${rows.length})`),
+  return h('section', { class: 'part-checks' }, h('h4', {}, 'Checks ', h('span', { class: 'ds-meta' }, String(rows.length))),
     h('ul', { 'data-testid': 'part-checks' }, rows.map((r) => { const text = r.text; const jump = () => {
+      showSideTab('checks'); // the scorecard has to be visible to scroll to its row
       let sel = find(r.check_id);
       if (!sel) { ctx.el.querySelector('#scorecard [data-testid="group-tier"]')?.click(); sel = find(r.check_id); } // the row is not in this view (a PASS row under Part): show every row
       if (!sel) return;
@@ -63,7 +65,7 @@ export function refreshInspector() {
   ...(p.visual_only ? [] : [h('section', {}, nudge(vp, id, pend?.delta_mm ?? [0, 0, 0], lock))]),
   ...(cur.scorecard ? [checksList(ctx, cur.scorecard, parts, id)] : []),
   ...(joints.length ? [jointRows(joints)] : []),
-  ...(cl.length ? [h('section', { class: 'part-claims' }, h('h4', {}, `Claims (${cl.length})`), h('ul', { 'data-testid': 'part-claims' }, cl.map((c) => h('li', { 'data-testid': 'part-claim', title: c.id }, h('span', { class: 'cid' }, c.id), ' ', c.title, claimStatusText(c), claimCells(c)))))] : []));
+  ...(cl.length ? [h('section', { class: 'part-claims' }, h('h4', {}, 'Claims ', h('span', { class: 'ds-meta' }, String(cl.length))), h('ul', { 'data-testid': 'part-claims' }, cl.map((c) => h('li', { 'data-testid': 'part-claim', title: c.id }, h('span', { class: 'cid' }, c.id), ' ', c.title, claimStatusText(c), claimCells(c)))))] : []));
 }
 
 // Numeric nudge: the three inputs show the part's pending offset (mm); typing one moves the part to that offset.
@@ -80,7 +82,7 @@ function nudge(vp, id, delta, lock) {
 
 // One row per joint the part sits in: the label the inspector already shows, then method, rating (N), connection and seat where the design records them.
 function jointRows(joints) {
-  return h('section', { class: 'part-claims part-joints' }, h('h4', {}, `Joints (${joints.length})`), h('ul', { 'data-testid': 'part-joints' }, joints.map((j) => {
+  return h('section', { class: 'part-claims part-joints' }, h('h4', {}, 'Joints ', h('span', { class: 'ds-meta' }, String(joints.length))), h('ul', { 'data-testid': 'part-joints' }, joints.map((j) => {
     const cell = (id, name, v) => v == null ? null : h('span', { 'data-testid': 'joint-' + id }, `${name} ${v}`);
     const bits = [cell('method', 'method', j.method), cell('rating', 'rating', j.rating), cell('connection', 'connection', j.connection), cell('seat', 'seat', j.seat)].filter(Boolean);
     return h('li', { 'data-testid': 'part-joint', title: `${j.label} (${j.role} of ${j.other})` }, h('span', { class: 'cid', 'data-testid': 'joint-label' }, j.label), ' ',
