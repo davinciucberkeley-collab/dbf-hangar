@@ -59,7 +59,6 @@ input, select { border-radius: 10px; background: var(--panel-2); border-color: t
 #inspector { border-bottom-color: var(--border); }
 .panel { background: var(--panel); border-color: var(--border); }
 .panel h2 { font-size: 17px; line-height: 1.2; }
-#inspector h3 { font-weight: 800; }
 .viewport { background: var(--vp-bg); }
 .mode.compare, .mode:not(.inspect):not(.compare) { padding: 4px 14px 14px; gap: 10px; }
 .mode.compare { display: flex; flex-direction: column; }
@@ -78,9 +77,6 @@ input, select { border-radius: 10px; background: var(--panel-2); border-color: t
 .group-by button.active { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .vp-legend, .vp-legend2, .vp-overlay, #apply-bar { border: 0; border-radius: 12px; box-shadow: var(--shadow); }
 .cube-face { border-radius: 4px; }
-.part-row > .row-main { border-radius: 8px; }
-.part-row[aria-selected="true"] > .row-main { background: var(--accent); color: var(--on-accent); box-shadow: none; }
-.part-row[aria-selected="true"] .muted { color: inherit; opacity: .75; }
 .part-group > .group-head, table.cmp tr.sect td { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 700; }
 .badge, .pill { border-radius: 9px; }
 .tag { border-color: transparent; }

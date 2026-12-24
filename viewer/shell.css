@@ -1,0 +1,91 @@
+/* U20.16 Step 1: the Studio page sits on Dillon's shell (xp/*.css). This file undoes what his hangar skin hides and sizes the legacy mode sections. Loaded last, after style.css and skin.css. */
+:root.skin-hangar { --topbar-h: 52px; }
+.skin-hangar .app-bar { display: flex; overflow: visible; background: var(--bg); border-bottom: 1px solid var(--line); }
+.skin-hangar .app-bar .ds-brand, .skin-hangar .app-bar #theme-toggle { display: inline-flex; }
+.shell { align-items: stretch; }
+main#stage { display: flex; flex-direction: column; min-width: 0; height: calc(100vh - var(--topbar-h)); overflow-y: auto; } /* a page taller than the window scrolls here, not the body */
+.app-bar .picker-wrap { position: relative; }
+.app-bar #sidebar.popover { z-index: 60; }
+@media (min-width: 769px) { .skin-hangar .side-nav { top: calc(var(--topbar-h) + 12px); height: calc(100vh - var(--topbar-h) - 24px); } } /* his skin sized the floating card for a page without the bar (hangar-skin.css:51) */
+.app-bar #sidebar.popover footer { position: sticky; bottom: 0; background: var(--panel); }
+#nav-close { display: none; }
+@media (max-width: 768px) { #nav-close { display: inline-flex; align-self: flex-end; flex: none; } }
+@media (max-width: 768px) { .app-bar .picker-wrap { min-width: 0; flex: 0 1 auto; } .app-bar #design-picker { max-width: 100%; min-width: 0; } .app-bar .ds-brand { flex: none; } }
+
+/* U20.16 Step 2a: the Aircraft page. Head and status bar are his (explorer.css); the head stays one slim row so the model keeps the height (decision D-B). */
+#pagehead { flex: none; max-width: none; margin: 0; padding: 8px 16px; grid-template-columns: auto auto 1fr auto; align-items: baseline; gap: 4px 12px; }
+#pagehead .ds-display { font-size: var(--text-lg); margin: 0; }
+#pagehead .summary { margin: 0; }
+#pagehead .ds-btn { justify-self: end; }
+#statusbar { flex: none; }
+#mode-designs.view { flex: 1 0 auto; display: flex; flex-direction: column; min-height: 0; padding: 0; gap: 0; } /* skin.css:64 pads every non-.inspect mode */
+#explorer { flex: 1; height: auto; min-height: 0; } /* his height is calc(100vh - topbar): this page has a head and a status bar above it */
+#parts-tree, #side-right, #center-col { border-radius: 0; box-shadow: none; } /* skin.css:56 rounds and shadows the old cards; his panes sit flush */
+#center-col.v-stage { display: flex; flex-direction: column; }
+#vp-toolbar.v-toolbar { flex: none; position: static; pointer-events: auto; gap: var(--space-1) var(--space-2); padding: var(--space-1) var(--space-3); border-bottom: 1px solid var(--line); }
+#vp-toolbar .ds-seg, #vp-toolbar .v-grp { flex: none; height: 34px; align-items: center; background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line-2); border-radius: var(--radius-sm); font-size: var(--text-xs); }
+#vp-toolbar .ds-seg { padding: 3px; gap: 2px; flex-wrap: nowrap; }
+#vp-toolbar .v-grp { display: inline-flex; gap: var(--space-2); padding: 0 var(--space-2); }
+#vp-toolbar label { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+#vp-toolbar select, #vp-toolbar input[type="range"] { font-size: var(--text-xs); }
+#vp-toolbar input[type="range"] { width: 80px; accent-color: var(--accent); }
+#vp-toolbar input[type="checkbox"] { width: auto; margin: 0; }
+#vp-toolbar .ds-seg button:disabled { opacity: 0.4; cursor: default; }
+.vp-wrap { flex: 1; min-height: 0; position: relative; }
+#mode-designs .viewport { min-height: 0; } /* style.css:291 asked for 480px; the stage now gives the model what is left after the toolbar and timeline */
+#apply-bar { position: absolute; z-index: 3; top: 48px; bottom: auto; left: var(--space-3); transform: none; width: max-content; max-width: calc(100% - 2 * var(--space-3)); white-space: nowrap; display: flex; } /* top left under the CG chip: the cube is top right, the part card bottom left, the hint bottom right */
+#timeline { flex: none; max-height: 140px; overflow-y: auto; margin: var(--space-1) var(--space-2); border-radius: var(--radius-sm); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); padding: var(--space-1) var(--space-3); font-size: var(--text-xs); }
+#mode-hint.v-hint { position: absolute; right: var(--space-3); bottom: var(--space-3); max-width: 38%; }
+.vp-legend, .vp-legend2, .vp-overlay { background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--fg-2); }
+.vp-legend2 { top: auto; bottom: var(--space-3); left: var(--space-3); right: auto; }
+@media (min-width: 1280px) {
+  #mode-designs.view { flex: 1 1 0; }
+  #explorer { min-height: 520px; }
+}
+#view-cube { top: var(--space-5); right: var(--space-5); } /* the rotated faces reach past the 72px box */
+.vp-legend { top: var(--space-3); left: var(--space-3); right: auto; bottom: auto; }
+#timeline label { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+#timeline input[type="checkbox"] { width: auto; margin: 0; }
+#timeline input[type="range"] { width: 140px; }
+#timeline select { font-size: var(--text-xs); }
+
+/* U20.16 Step 2b: rail, inspector and toolbar in his components */
+#parts-tree { padding: 0; display: flex; flex-direction: column; min-height: 0; overflow: hidden; font-size: var(--text-sm); }
+#parts-tree .tree-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); margin: 0; }
+#parts-tree .v-search { flex: 1; min-width: 0; margin: 0; width: auto; }
+#parts-tree .v-tree { flex: 1; min-height: 0; overflow-y: auto; padding: 0 var(--space-2) var(--space-3); }
+#parts-tree ul { list-style: none; margin: 0; padding: 0 0 0 var(--space-3); }
+#parts-tree ul.tree-top { padding-left: 0; }
+#parts-tree .v-foot { padding: var(--space-2) var(--space-3); }
+.row-main.v-row { display: flex; align-items: center; gap: 4px; padding: 2px 6px; min-height: 28px; width: 100%; border-radius: var(--radius-sm); }
+.row-main .pid { flex: 0 0 auto; max-width: 100%; overflow: visible; white-space: nowrap; color: var(--fg); font-size: var(--text-xs); }
+.row-main .ptype { flex: 1 1 0; min-width: 0; margin-left: auto; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: none; color: var(--fg-3); font-size: var(--text-xs); }
+.row-main .caret, .row-main .eye, .row-main .ghost { width: 16px; min-height: 0; flex: none; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; }
+.row-main .moved-tag { white-space: nowrap; flex: none; }
+.row-main.v-row:hover { background: var(--panel-2); }
+.row-main.v-row[aria-current="true"] { background: var(--accent-wash); color: var(--fg); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.part-row[data-hidden="1"] > .row-main { opacity: .45; }
+#side-right { display: block; overflow-y: auto; overflow-x: hidden; }
+#inspector.ds-part { max-width: none; padding: 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); background: transparent; overflow: visible; }
+#inspector.ds-part > p { padding: var(--space-3); margin: 0; }
+#inspector .nudge { margin: 0; font-size: var(--text-xs); }
+#inspector .nudge input { width: 64px; }
+#inspector .part-checks ul, #inspector .part-claims ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+#inspector li.pc { min-height: 40px; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
+#scorecard { overflow: visible; flex: none; }
+#vp-toolbar { padding-left: var(--space-2); padding-right: var(--space-2); }
+#vp-toolbar .ds-seg button { padding: 6px; }
+#vp-toolbar select { width: auto; height: 26px; padding: 0 var(--space-1); }
+#vp-toolbar .ds-label { text-transform: none; letter-spacing: 0; font-size: var(--text-xs); }
+#vp-toolbar input[type="range"] { width: 64px; }
+
+details.v-more > summary { list-style: none; cursor: pointer; }
+details.v-more > summary::-webkit-details-marker { display: none; }
+details.v-more[open] > .v-more-panel { position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; display: grid; gap: var(--space-2); padding: var(--space-3); min-width: 240px; background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius-md); box-shadow: var(--hg-shadow); }
+details.v-more:not([open]) > .v-more-panel { display: none; }
+.v-more-panel .v-grp, #vp-toolbar .v-more-panel .v-grp { height: auto; padding: 0; border: 0; background: none; flex-wrap: wrap; }
+#vp-toolbar.v-toolbar { position: relative; inset: auto; } /* the More panel anchors to the toolbar, so it stays inside the stage at any width */
+details.v-more { position: static; align-self: stretch; }
+details.v-more > summary .ds-btn { height: 34px; }
+details.v-more[open] > .v-more-panel { right: var(--space-2); }
+.row-main.v-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }

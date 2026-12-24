@@ -24,7 +24,7 @@ export async function renderTimeline(ctx, d) {
   const loop = h('input', { type: 'checkbox', 'data-testid': 'tl-loop' });
   const input = h('span', { 'data-testid': 'tl-input' }), drv = h('span', { 'data-driver': true });
   const fol = h('div', { class: 'kv' });
-  const play = h('button', { class: 'btn', 'data-testid': 'tl-play', type: 'button', onclick: () => (raf ? stop() : start()) }, 'Play');
+  const play = h('button', { class: 'ds-btn v-small', 'data-testid': 'tl-play', type: 'button', onclick: () => (raf ? stop() : start()) }, 'Play');
   const clear = () => { if (!vp.dead && vp.transforms) for (const id of touched) vp.transforms.setMech(id, null); };
   const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; play.textContent = 'Play'; };
   const frame = (now) => {

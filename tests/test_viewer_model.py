@@ -21,6 +21,12 @@ def pick_design(page, did):
     page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
 
 
+def _more(page):
+    """Open the toolbar's More panel (section controls, explode strategy) if it is closed."""
+    if not page.evaluate("document.querySelector('#vp-toolbar details.v-more').open"):
+        page.click('#vp-toolbar details.v-more > summary')
+
+
 def _ready(page, mode, timeout=60000):
     page.wait_for_selector(f'#mode-{mode}[data-ready="1"]', timeout=timeout)
 
@@ -38,7 +44,7 @@ def test_model_mode_has_one_canvas(browser, pages_base):
     page.click('[data-testid="compare-toggle"]')
     _ready(page, "designs")
     assert page.locator("canvas").count() == 1
-    page.click('#modes button[data-mode="stress"]')
+    page.click('#nav a[data-mode="stress"]')
     page.wait_for_selector("#mode-stress[data-ready]", state="attached", timeout=60000)
     assert page.locator("canvas").count() == 0
     assert errors == []
@@ -388,6 +394,7 @@ def test_section_clips_and_unclips(browser, pages_base):
 
 def test_section_controls_drive_the_hook(browser, pages_base):
     page, errors = _open_tree(browser, pages_base)
+    _more(page)
     page.select_option('[data-testid="section-axis"]', "y")
     page.fill('[data-testid="section-slider"]', "700")
     page.check('[data-testid="section-flip"]')
@@ -444,7 +451,7 @@ def test_old_physics_link_maps_to_model_with_timeline(browser, pages_base):
     _ready(page, "designs")
     assert page.evaluate("document.body.dataset.mode") == "designs"
     assert page.is_visible("#timeline")
-    assert "Physics" not in page.locator("#modes button").all_inner_texts()
+    assert "Physics" not in page.locator("#nav a[data-mode]").all_inner_texts()
     assert errors == []
     page.close()
 
@@ -504,6 +511,7 @@ def test_explode_controls_drive_the_hook(browser, pages_base):
     assert page.evaluate("window.planeViewer.vp.state().explode.t") == 0.5
     page.select_option('[data-testid="explode-level"]', "1")
     assert page.evaluate("window.planeViewer.vp.state().explode.level") == 1
+    _more(page)
     page.select_option('[data-testid="explode-strategy"]', "radial")
     assert page.evaluate("window.planeViewer.vp.state().explode.strategy") == "radial"
     assert errors == []
@@ -1038,11 +1046,11 @@ def test_three_panes_side_by_side_on_a_wide_screen(browser, pages_base):
     page.close()
 
 
-def test_stacks_under_1100px(browser, pages_base):
+def test_rail_sits_beside_the_stage_and_inspector_below_under_1100px(browser, pages_base):
     page, errors = _open_sized(browser, pages_base, 1000, 900)
     tree, cv, ins = _box(page, "#parts-tree"), _box(page, "#vp-main canvas"), _box(page, "#side-right")
     assert ins["y"] >= cv["y"] + cv["height"] - 2
-    assert tree["x"] + tree["width"] > cv["x"]
+    assert tree["x"] + tree["width"] <= cv["x"] + 2  # his two-column rule keeps the rail beside the stage (U20.16-2a)
     assert errors == []
     page.close()
 
@@ -1158,7 +1166,7 @@ def test_inspector_shows_vendor_link_and_claims(browser, pages_base):
 
 def test_toolbar_groups_are_in_one_bar(browser, pages_base):
     page, errors = _open_sized(browser, pages_base, 1400, 900)
-    order = ["tool-select", "tool-move", "explode-slider", "btn-xray", "section-axis", "view-iso", "colour-by"]
+    order = ["tool-select", "tool-move", "view-iso", "btn-xray", "explode-slider", "colour-by", "section-axis"]
     for t in order:
         assert page.locator(f'#vp-toolbar [data-testid="{t}"]').count() == 1, t
     ok = page.evaluate("(ids) => { const els = ids.map(t => document.querySelector('[data-testid=\"' + t + '\"]')); return els.every((e, i) => i === 0 || (els[i - 1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0); }", order)
@@ -1169,7 +1177,7 @@ def test_toolbar_groups_are_in_one_bar(browser, pages_base):
 
 def test_toolbar_does_not_overlap_at_1280(browser, pages_base):
     page, errors = _open_sized(browser, pages_base, 1280, 800)
-    boxes = page.evaluate("[...document.querySelectorAll('#vp-toolbar > .view-bar:not([hidden])')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })")
+    boxes = page.evaluate("[...document.querySelectorAll('#vp-toolbar > :not([hidden])')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })")
     assert len(boxes) >= 4
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:
@@ -1190,8 +1198,7 @@ def test_old_hashes_still_open_the_right_mode(browser, pages_base):
         page.reload()
         page.wait_for_selector(f"#mode-{mode}[data-ready]", state="attached", timeout=60000)
         assert page.evaluate("document.body.dataset.mode") == mode, hash_
-    names = page.locator("#modes button").all_inner_texts()
-    assert names == ["Design", "Analysis", "BOM/Budget", "Build", "Ledger"]
+    assert page.locator("#nav a[data-mode]").all_inner_texts() == ["Aircraft", "Structures", "Build guide", "BOM", "Status"]
     assert errors == []
     page.close()
 
@@ -1562,8 +1569,7 @@ def test_studio_controls_are_dark_by_default_and_readable_under_the_skin(browser
     page.wait_for_selector('[data-testid="btn-validate"]:not([disabled])', timeout=240000)
     page.wait_for_function("window.planeViewer.vp && window.planeViewer.vp.state().all.length > 0")
     assert page.evaluate("document.documentElement.dataset.theme") == "dark"
-    # #modes button.active is not measured: the pill (pill.js) fills it and its label uses mix-blend-mode, which computed colours cannot show
-    assert page.is_visible("#modes button.active")
+    assert page.is_visible('#nav a[data-mode="designs"][aria-current="page"]')
     main = ['[data-testid="btn-validate"]', '[data-testid="btn-propose"]', "#design-picker"]
     page.route("**/api/design?*", lambda r: r.fulfill(status=500, json={"error": "boom"}))
 
