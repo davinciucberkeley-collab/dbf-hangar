@@ -8274,3 +8274,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-23'
+  - id: D177
+    kind: decision
+    text: 'U20.16: a hand pick in the rail or model always shows the Part tab; Checks tab count labelled as failing; apply bar clear of the cube under 768 px; all built in 2c-2 (default, conductor 2026-12-23)'
+    source: reviews/2026-12-18-w36.md
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-23'
