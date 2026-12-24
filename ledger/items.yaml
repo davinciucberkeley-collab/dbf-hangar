@@ -8263,3 +8263,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-23'
+  - id: T220
+    kind: task
+    text: 'Viewer parts tree: role=tree without arrow keys (viewer/ui/tree.js); add Up/Down/Left/Right per the ARIA tree pattern, or drop the roles; and a test that a one-shot mechanism sweep returns to Play by itself (W36-R2 8)'
+    source: reviews/2026-12-18-w36.md
+    owner: conductor
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-23'
