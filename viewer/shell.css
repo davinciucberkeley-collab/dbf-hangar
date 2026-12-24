@@ -168,3 +168,4 @@ li.pc .ds-source { font-size: var(--text-xs); }
 @media (max-width: 768px) { #apply-bar { max-width: calc(100% - var(--space-3) - 100px); white-space: normal; flex-wrap: wrap; } }
 .v-checks-summary .ds-badge { height: 22px; padding: 0 8px; background: var(--st-w); box-shadow: inset 0 0 0 1px var(--st-l); border-radius: var(--radius-xs); }
 .v-checks-summary .ds-badge.outline { background: transparent; }
+@media (max-width: 768px) { #pagehead { padding-top: 4px; padding-bottom: 4px; } }
