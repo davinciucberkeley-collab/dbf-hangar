@@ -8252,3 +8252,14 @@ items:
     evidence: ''
     decided_in: ''
     updated: '2026-12-23'
+  - id: T219
+    kind: task
+    text: Regenerate viewer/xp from DBF-Combined redesign/v1 at 54a66da9 or later so the Explorer shows the D-287/D-288 figures (BOM 1,983.71, Order 1 926.51, cruise 231.6 s) like the reel; keep the cmd_file strip (W37-R 3)
+    source: reviews/2026-12-23-w37.md
+    owner: Dillon
+    status: open
+    due: ''
+    units: []
+    evidence: ''
+    decided_in: ''
+    updated: '2026-12-23'

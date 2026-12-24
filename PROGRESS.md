@@ -35,7 +35,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 
 | owner | open | next due |
 |---|---|---|
-| Dillon | 35 | 2026-12-08 |
+| Dillon | 36 | 2026-12-08 |
 | James | 1 | 2026-12-08 |
 | Tristan | 17 | 2026-12-15 |
 | Vaibhav | 2 | - |
@@ -54,7 +54,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 - T75 (Dillon, due 2026-12-08): concept-a T2.sim_rest FAIL: tailsitter tips 81 deg on its gear; widen the gear footprint or lower...
 - T76 (Dillon, due 2026-12-08): concept-a T3.static_margin FAIL 16.4% MAC (CG x=21 mm); move CG or confirm the target band
 - T77 (Dillon, due 2026-12-08): concept-a harnesses e-hrn-01 and e-hrn-14 have no gauge_awg (T7.electrical_rating WARN); set gauge...
-- and 28 more in `ledger/items.yaml`
+- and 29 more in `ledger/items.yaml`
 
 ## Units by wave
 
@@ -262,7 +262,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | kind | open | done | dropped | superseded | decided | total |
 |---|---|---|---|---|---|---|
 | ruling | 6 | 41 | 9 | 1 | 0 | 57 |
-| task | 59 | 143 | 13 | 3 | 0 | 218 |
+| task | 60 | 143 | 13 | 3 | 0 | 219 |
 | idea | 23 | 0 | 4 | 0 | 0 | 27 |
 | decision | 18 | 0 | 0 | 4 | 414 | 436 |
 
