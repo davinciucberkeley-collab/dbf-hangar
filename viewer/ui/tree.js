@@ -26,7 +26,8 @@ const icon = (shapes, dashed = false) => {
   }
   return svg;
 };
-const eyeIcon = () => icon([['path', { d: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z' }], ['circle', { cx: 12, cy: 12, r: 3 }]]);
+const eyeIcon = () => { const s = icon([['path', { d: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z' }], ['circle', { cx: 12, cy: 12, r: 3 }]]); s.dataset.state = 'on'; return s; };
+const eyeOffIcon = () => { const s = icon([['path', { d: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z' }], ['circle', { cx: 12, cy: 12, r: 3 }], ['line', { x1: 3, y1: 3, x2: 21, y2: 21 }]]); s.dataset.state = 'off'; return s; };
 const ghostIcon = () => icon([['circle', { cx: 12, cy: 12, r: 8 }]], true);
 
 export function renderTree(ctx, d, parts) {
@@ -140,7 +141,7 @@ export function syncTree() {
     li.dataset.ghost = gh.has(li.dataset.id) ? '1' : '0';
     li.dataset.moved = mv.has(li.dataset.id) ? '1' : '0';
     const eb = li.querySelector(':scope > .row-main > .eye'), gb = li.querySelector(':scope > .row-main > .ghost');
-    if (eb) eb.setAttribute('aria-pressed', String(hid.has(li.dataset.id))); if (gb) gb.setAttribute('aria-pressed', String(gh.has(li.dataset.id)));
+    if (eb) { const off = hid.has(li.dataset.id); eb.setAttribute('aria-pressed', String(off)); if ((eb.firstElementChild?.dataset.state === 'off') !== off) eb.replaceChildren(off ? eyeOffIcon() : eyeIcon()); } if (gb) gb.setAttribute('aria-pressed', String(gh.has(li.dataset.id)));
     const ps = stat[li.dataset.id] ?? '';
     li.dataset.status = ps;
     const dot = li.querySelector(':scope > .row-main > .status-dot'); if (dot) dot.dataset.status = ps;

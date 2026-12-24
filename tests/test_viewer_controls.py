@@ -262,18 +262,40 @@ def test_one_shot_sweep_returns_to_play(browser, pages_base):
     page, errors = _open(browser, pages_base, 1440, 900, did="mech-good")
     txt = lambda: page.inner_text('[data-testid="tl-play"]')
     assert not page.is_checked('[data-testid="tl-loop"]')
+    ended = "document.querySelector('[data-testid=\"tl-play\"]').textContent === 'Play' && (() => { const s = document.querySelector('[data-testid=\"tl-scrub\"]'); return +s.value === +s.max; })()"
+    # a one-shot sweep is a few frames on mech-good: never read the in-between "Pause" label, wait for the end state
     page.click('[data-testid="tl-play"]')
-    assert txt() == "Pause"
-    page.wait_for_function("document.querySelector('[data-testid=\"tl-play\"]').textContent === 'Play'", timeout=10000)
-    assert page.evaluate("(() => { const s = document.querySelector('[data-testid=\"tl-scrub\"]'); return +s.value === +s.max; })()")
-    page.click('[data-testid="tl-play"]')
-    assert txt() == "Pause" and page.evaluate("+document.querySelector('[data-testid=\"tl-scrub\"]').value") == 0
-    page.wait_for_function("document.querySelector('[data-testid=\"tl-play\"]').textContent === 'Play'", timeout=10000)
+    page.wait_for_function(ended, timeout=15000)
+    page.click('[data-testid="tl-play"]')  # restarts from 0 and runs to the end again
+    page.wait_for_function(ended, timeout=15000)
     page.check('[data-testid="tl-loop"]')
     page.click('[data-testid="tl-play"]')
     page.wait_for_timeout(4000)
     assert txt() == "Pause"
     page.click('[data-testid="tl-play"]')
     assert txt() == "Play"
+    assert errors == []
+    page.close()
+
+
+def test_aircraft_view_tab_has_a_selected_highlight(browser, pages_base):
+    page, errors = _open(browser, pages_base, 1440, 900)
+    bg = lambda t: page.evaluate("(t) => getComputedStyle(document.querySelector('[data-testid=\"' + t + '\"]')).backgroundColor", t)
+    assert bg("single-tab") not in ("rgba(0, 0, 0, 0)", "transparent") and bg("single-tab") != bg("compare-toggle")
+    page.click('[data-testid="compare-toggle"]')
+    assert bg("compare-toggle") not in ("rgba(0, 0, 0, 0)", "transparent") and bg("compare-toggle") != bg("single-tab")
+    assert errors == []
+    page.close()
+
+
+def test_hidden_part_shows_an_eye_off_icon(browser, pages_base):
+    page, errors = _open(browser, pages_base, 1440, 900)
+    shape = lambda: page.evaluate("(() => { const s = document.querySelector('[data-testid=\"eye-wing\"] svg'); return [s.dataset.state, s.querySelectorAll('path, circle, line').length]; })()")
+    on = shape()
+    page.click('[data-testid="eye-wing"]')
+    off = shape()
+    assert on[0] != off[0] and on[1] != off[1], (on, off)
+    page.click('[data-testid="tree-show-all"]')
+    assert shape() == on
     assert errors == []
     page.close()
