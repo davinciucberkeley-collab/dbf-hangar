@@ -169,4 +169,5 @@ li.v-step.active { background: var(--accent-wash); box-shadow: inset 0 0 0 1px v
 li.v-step h3 { margin: 0 0 var(--space-1); }
 li.v-step p { margin: 0 0 var(--space-1); }
 li.v-step code { overflow-wrap: anywhere; }
+#build-page .pagehead { max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
 .v-split .md-toc .md-toc-h { margin: 0 var(--space-2) 0 0; padding-left: 0; align-self: center; }

@@ -170,6 +170,8 @@ def test_build_geometry(browser, pages_base, w, h):
     if w >= 1100:
         assert g["aside"]["x"] >= g["main"]["r"] - 1, (g["aside"], g["main"])
         assert g["aside"]["w"] >= 340 and g["aside"]["h"] >= 300, g["aside"]
+        head = page.evaluate("() => [document.querySelector('#build-page .pagehead').getBoundingClientRect().left, document.querySelector('#build-view').getBoundingClientRect().left]")
+        assert abs(head[0] - head[1]) <= 1, ("page head is not on the panel's left edge", head)
         page.evaluate("document.getElementById('stage').scrollTop = 800")
         page.wait_for_function("document.getElementById('stage').scrollTop >= 700")
         s = page.evaluate(GEOM_JS)
