@@ -17,7 +17,7 @@ export default async function render({ state, el, h, getJSON, byId, vp }) {
   const next = h('button', { class: 'ds-btn', type: 'button', 'data-testid': 'build-next', onclick: () => go(k + 1) }, 'Next');
   const label = h('b', { 'data-testid': 'build-current' });
   const controls = h('div', { class: 'v-build-controls ds-row' }, prev, slider, next, label);
-  const items = st.map((s, i) => h('li', { class: 'v-step', 'data-testid': 'build-stage', 'data-step': String(s.step), tabindex: 0, onclick: () => go(i), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i); } } },
+  const items = st.map((s, i) => h('li', { class: 'v-step', 'data-testid': 'build-stage', 'data-step': String(s.step), tabindex: 0, onclick: () => go(i), onkeydown: (e) => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i); } } },  // keys from the Parts summary belong to it
     h('h3', { class: 'md-h3' }, h('b', {}, (s.id ?? s.step) + ' '), s.title),
     s.line ? h('p', {}, s.line) : null,
     s.check ? h('p', { class: 'md-meta' }, 'Check: ' + s.check) : null,

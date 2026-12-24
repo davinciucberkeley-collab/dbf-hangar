@@ -11,7 +11,7 @@ pytestmark = pytest.mark.slow
 
 SUBS = [("p", "Propulsion"), ("w", "Power and wiring"), ("v", "Avionics"), ("m", "Control surfaces"),
         ("r", "Structure and materials"), ("t", "Build materials and tooling")]
-SUPPLIERS = ["AMain", "Amazon", "Wicks", "RDQ", "Local", "USComposites"]
+SUPPLIERS = ["AMain", "Amazon", "Carbonwebshop", "Wicks", "RDQ", "Local", "USComposites"]
 VERIFIED = {"by": "A", "date": "2026-12-08", "method": "webfetch", "evidence": "https://example.com"}
 ROWS_JS = "[...document.querySelectorAll('#bom-table tbody tr[data-testid=\"bom-row\"]')]"
 
@@ -275,7 +275,8 @@ def test_bom_geometry(browser, pages_base, w, h):
             left, right = vis["heads"][name]
             assert left >= vis["scroller"][0] - 1 and right <= vis["scroller"][1] + 1, (name, vis)
         if w == 1440:
-            assert vis["scrollW"] <= vis["clientW"] + 1, ("table is wider than its scroller", vis)
+            content = page.evaluate("() => { const t = document.getElementById('bom-table'); t.style.width = 'max-content'; const w = t.getBoundingClientRect().width; t.style.width = ''; return w; }")
+            assert content <= vis["clientW"] - 6, ("the table's content is wider than its scroller less 6 px (real data and fonts are wider)", content, vis)
     assert errors == []
     page.close()
 

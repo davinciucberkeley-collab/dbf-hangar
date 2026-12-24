@@ -206,3 +206,47 @@ def test_build_old_hash(browser, pages_base):
     assert page.evaluate("document.body.dataset.mode") == "build"
     assert page.locator('[data-testid="nav-build"]').get_attribute("aria-current") == "page"
     page.close()
+
+
+def test_build_parts_list_opens_by_keyboard(browser, pages_base):
+    page, errors = _open(browser, pages_base, _build())
+    _ready(page)
+    summary = page.locator('[data-testid="build-stage"][data-step="2"] summary')
+    det = page.locator('[data-testid="build-stage"][data-step="2"] details')
+    summary.focus()
+    page.keyboard.press("Enter")
+    assert det.evaluate("e => e.open") is True, "Enter on the Parts summary does not open the list"
+    page.keyboard.press("Space")
+    assert det.evaluate("e => e.open") is False, "Space on the Parts summary does not close the list"
+    assert errors == []
+    page.close()
+
+
+EXAMPLE_PARTS = ["center_body", "wing", "mount_l", "mount_r", "motor_l", "motor_r", "prop_l", "prop_r", "fin_l", "fin_r", "battery", "flight_controller"]
+
+
+@pytest.mark.parametrize("w,h", [(1440, 900), (390, 800)])
+def test_build_part_overlay_fits_the_view(browser, pages_base, w, h):
+    build = {"design": "example-tailsitter-wing", "stages": [{"step": 1, "id": "A1", "title": "Every part", "line": None, "check": None, "tool": None, "parts": EXAMPLE_PARTS}]}
+
+    def index(route):
+        r = route.fetch()
+        j = r.json()
+        for d in j["designs"]:
+            if d["id"] == "example-tailsitter-wing":
+                d["build"] = "example-tailsitter-wing.build.json"
+        route.fulfill(response=r, json=j)
+
+    page = browser.new_page(viewport={"width": w, "height": h})
+    errors = collect(page)
+    page.route("**/data/index.json", index)
+    page.route("**/data/example-tailsitter-wing.build.json", lambda route: route.fulfill(json=build))
+    page.goto(pages_base + "#m=build&d=example-tailsitter-wing")
+    _ready(page)
+    page.wait_for_function("window.planeViewer.vp.state().selection.length >= 10")
+    ov = page.locator("#vp-build .vp-overlay").bounding_box()
+    vp = page.locator("#vp-build").bounding_box()
+    assert ov is not None and ov["y"] >= vp["y"] - 1 and ov["y"] + ov["height"] <= vp["y"] + vp["height"] + 1, (ov, vp)
+    assert ov["height"] <= 0.4 * vp["height"] + 1, ("the part list covers the model", ov, vp)
+    assert errors == []
+    page.close()

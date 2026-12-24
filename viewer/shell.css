@@ -139,8 +139,9 @@ details.v-more[open] > .v-more-panel { right: var(--space-2); }
 #bom-table th[aria-sort="descending"] button::after { content: " \25BC"; }
 #bom-table th { white-space: nowrap; }
 #bom-table th, #bom-table td { padding-left: 8px; padding-right: 8px; }
+#bom-table th:nth-child(9), #bom-table td:nth-child(9) { padding-right: 6px; }
 #bom-table .bom-group { display: inline-block; max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
-#bom-table .bom-item { display: inline-block; max-width: 20ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+#bom-table .bom-item { display: inline-block; max-width: 18ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 #bom-page .ds-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #bom-page .ds-metric:nth-child(3n) { border-right: 0; }
 #bom-page .ds-metric:nth-child(3n+1) { border-left: 0; }
@@ -150,7 +151,7 @@ details.v-more[open] > .v-more-panel { right: var(--space-2); }
 #bom-view { display: flex; flex-direction: column; gap: var(--space-4); }
 #bom-page .pagehead { max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
 #bom-table thead th button { display: block; width: 100%; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
-@media (max-width: 1299px) { #bom-table th:nth-child(3), #bom-table td:nth-child(3), #bom-table th:nth-child(8), #bom-table td:nth-child(8) { display: none; } #bom-table .bom-item { max-width: 20ch; } }
+@media (max-width: 1299px) { #bom-table th:nth-child(3), #bom-table td:nth-child(3), #bom-table th:nth-child(8), #bom-table td:nth-child(8) { display: none; } #bom-table .bom-item { max-width: 19ch; } }
 #bom-page .ds-search { width: min(300px, 100%); height: 34px; box-sizing: border-box; }
 #bom-page .ds-search input { flex: 1 1 auto; min-width: 0; width: 100%; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
 #bom-page .bom-filters select { height: 34px; min-height: 34px; box-sizing: border-box; width: 200px; }
@@ -169,5 +170,6 @@ li.v-step.active { background: var(--accent-wash); box-shadow: inset 0 0 0 1px v
 li.v-step h3 { margin: 0 0 var(--space-1); }
 li.v-step p { margin: 0 0 var(--space-1); }
 li.v-step code { overflow-wrap: anywhere; }
+#vp-build .vp-overlay { max-height: 40%; overflow: auto; }
 #build-page .pagehead { max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
 .v-split .md-toc .md-toc-h { margin: 0 var(--space-2) 0 0; padding-left: 0; align-self: center; }
