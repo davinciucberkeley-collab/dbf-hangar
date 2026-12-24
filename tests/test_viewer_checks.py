@@ -306,3 +306,25 @@ def test_apply_bar_clear_of_the_cube_on_a_phone(browser, studio_base, w, h):
     page.click('[data-testid="btn-review-apply"]', timeout=5000, trial=True)
     assert errors == []
     page.close()
+
+
+def test_check_groups_show_open_state_crit_style_and_singular(browser, pages_base):
+    """2c-2a follow-ups (W36-R2 12): group marker, criterion line style, singular count."""
+    page, errors = _open(browser, pages_base, 1440, 900)
+    marker = "(s) => getComputedStyle(document.querySelector(s), '::before').content"
+    g = "#scorecard details.v-group > summary"
+    closed = page.evaluate("() => { const d = document.querySelector('#scorecard details.v-group'); d.open = false; return d.querySelector(':scope > summary') && 1; }")
+    c = page.evaluate(marker, g)
+    page.evaluate("document.querySelector('#scorecard details.v-group').open = true")
+    o = page.evaluate(marker, g)
+    assert closed and c != o and c not in ("none", "normal") and o not in ("none", "normal"), (c, o)
+    sizes = page.evaluate("""() => { const r = document.createElement('div'); r.className = 'result FAIL';
+        r.innerHTML = '<div class="msg">m</div><div class="crit">c</div>'; document.querySelector('#scorecard').append(r);
+        const f = (e) => parseFloat(getComputedStyle(r.querySelector(e)).fontSize), w = getComputedStyle(r.querySelector('.crit')); const out = [f('.crit'), f('.msg'), w.overflowWrap, w.color]; r.remove(); return out; }""")
+    assert sizes[0] < sizes[1] and sizes[2] in ("anywhere", "break-word"), sizes
+    page.click('[data-testid="group-tier"]')
+    texts = page.evaluate("[...document.querySelectorAll('#scorecard details.tier > summary')].map(e => e.textContent)")
+    assert any(re.search(r"(?<!\d)1 check(?!s)", t) for t in texts), texts
+    assert not any(re.search(r"(?<!\d)1 checks", t) for t in texts), texts
+    assert errors == []
+    page.close()

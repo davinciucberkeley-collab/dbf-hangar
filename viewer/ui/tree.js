@@ -14,6 +14,21 @@ const searchIcon = () => {
   return svg;
 };
 
+// Eye and ghost glyphs, drawn in the style of his symbols (24 grid, 1.75 stroke, currentColor).
+const icon = (shapes, dashed = false) => {
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
+  for (const [tag, attrs] of shapes) {
+    const el = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if (dashed) el.setAttribute('stroke-dasharray', '3 3');
+    svg.append(el);
+  }
+  return svg;
+};
+const eyeIcon = () => icon([['path', { d: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z' }], ['circle', { cx: 12, cy: 12, r: 3 }]]);
+const ghostIcon = () => icon([['circle', { cx: 12, cy: 12, r: 8 }]], true);
+
 export function renderTree(ctx, d, parts) {
   const box = ctx.el.querySelector('#parts-tree'); box.replaceChildren();
   cur.ctx = ctx; cur.vp = null; cur.root = box;
@@ -35,10 +50,10 @@ export function renderTree(ctx, d, parts) {
     const caret = kids.length
       ? h('button', { class: 'caret', type: 'button', 'aria-label': 'Expand or collapse', 'aria-expanded': 'true', onclick: (e) => { e.stopPropagation(); ul.hidden = !ul.hidden; caret.textContent = ul.hidden ? '▸' : '▾'; caret.setAttribute('aria-expanded', String(!ul.hidden)); li.setAttribute('aria-expanded', String(!ul.hidden)); } })
       : h('span', { class: 'caret-gap' });
-    const eye = h('button', { class: 'eye', type: 'button', 'data-testid': 'eye-' + p.id, title: 'Hide or show', 'aria-label': 'Hide or show', disabled: mesh.has(p.id) ? null : true,
-      onclick: (e) => { e.stopPropagation(); vp.setHidden([p.id], !vp.hidden.has(p.id)); } }, h('span', { 'aria-hidden': 'true' }, '◉'));
-    const ghost = h('button', { class: 'ghost', type: 'button', 'data-testid': 'ghost-' + p.id, title: 'Ghost or solid', 'aria-label': 'Ghost or solid', disabled: mesh.has(p.id) ? null : true,
-      onclick: (e) => { e.stopPropagation(); vp.setGhost([p.id], !vp.state().ghosted.includes(p.id)); } }, h('span', { 'aria-hidden': 'true' }, '\u25cc'));
+    const eye = h('button', { class: 'ds-iconbtn v-icon eye', type: 'button', 'aria-pressed': 'false', 'data-testid': 'eye-' + p.id, title: 'Hide or show', 'aria-label': 'Hide or show', disabled: mesh.has(p.id) ? null : true,
+      onclick: (e) => { e.stopPropagation(); vp.setHidden([p.id], !vp.hidden.has(p.id)); } }, eyeIcon());
+    const ghost = h('button', { class: 'ds-iconbtn v-icon ghost', type: 'button', 'aria-pressed': 'false', 'data-testid': 'ghost-' + p.id, title: 'Ghost or solid', 'aria-label': 'Ghost or solid', disabled: mesh.has(p.id) ? null : true,
+      onclick: (e) => { e.stopPropagation(); vp.setGhost([p.id], !vp.state().ghosted.includes(p.id)); } }, ghostIcon());
     const pick = (e) => {
         const sel = vp.state().selection;
         if (e.ctrlKey || e.metaKey) ctx.setHighlight(sel.includes(p.id) ? sel.filter((i) => i !== p.id) : [...sel, p.id]);
@@ -49,7 +64,7 @@ export function renderTree(ctx, d, parts) {
       onclick: pick,
       onkeydown: (e) => { if (e.target === main && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(e); } },
       ondblclick: () => { ctx.setHighlight([p.id]); vp.fitTo([p.id]); } },
-    caret, eye, ghost, h('span', { class: 'status-dot', 'data-status': '' }), h('span', { class: 'pid id', title: p.id }, p.id), h('span', { class: 'ptype muted small' }, p.type ?? ''), h('span', { class: 'tag moved-tag' }, 'moved'));
+    caret, eye, ghost, h('span', { class: 'status-dot', 'data-status': '' }), h('span', { class: 'pid id', title: p.id }, p.id), h('span', { class: 'ptype muted small' }, p.type ?? ''), h('span', { class: 'ds-badge outline moved-tag', 'data-status': 'UNVERIFIED' }, 'moved'));
     li.append(main);
     if (kids.length) {
       ul.append(...kids.map(row));
@@ -60,6 +75,22 @@ export function renderTree(ctx, d, parts) {
     return li;
   };
   const top = h('ul', { class: 'tree-top', role: 'tree', 'aria-label': 'Parts' });
+  // ARIA tree keys on the focused row (each row keeps its own tab stop, decision D-X)
+  top.addEventListener('keydown', (e) => {
+    const rm = e.target; if (!rm.classList?.contains('row-main') || e.ctrlKey || e.metaKey || e.altKey) return;
+    const li = rm.parentElement, rows = [...top.querySelectorAll('li.part-row')].filter((x) => x.offsetParent !== null), i = rows.indexOf(li);
+    const focus = (x) => x?.querySelector(':scope > .row-main')?.focus();
+    const caret = li.querySelector(':scope > .row-main > .caret'), open = li.getAttribute('aria-expanded') === 'true';
+    let handled = true;
+    if (e.key === 'ArrowDown') focus(rows[Math.min(i + 1, rows.length - 1)]);
+    else if (e.key === 'ArrowUp') focus(rows[Math.max(i - 1, 0)]);
+    else if (e.key === 'Home') focus(rows[0]);
+    else if (e.key === 'End') focus(rows[rows.length - 1]);
+    else if (e.key === 'ArrowRight') { if (caret && !open) caret.click(); else if (caret && open) focus(rows[i + 1]); else handled = false; }
+    else if (e.key === 'ArrowLeft') { if (caret && open) caret.click(); else focus(li.parentElement.closest('li.part-row')); }
+    else handled = false;
+    if (handled) e.preventDefault();
+  });
   const rootPart = parts.parts.find((p) => p.id === parts.root);
   if (rootPart) top.append(row(rootPart));
   const group = (name, items) => h('li', { class: 'part-group', role: 'presentation', 'data-group': name },
@@ -108,6 +139,8 @@ export function syncTree() {
     li.dataset.hidden = hid.has(li.dataset.id) ? '1' : '0';
     li.dataset.ghost = gh.has(li.dataset.id) ? '1' : '0';
     li.dataset.moved = mv.has(li.dataset.id) ? '1' : '0';
+    const eb = li.querySelector(':scope > .row-main > .eye'), gb = li.querySelector(':scope > .row-main > .ghost');
+    if (eb) eb.setAttribute('aria-pressed', String(hid.has(li.dataset.id))); if (gb) gb.setAttribute('aria-pressed', String(gh.has(li.dataset.id)));
     const ps = stat[li.dataset.id] ?? '';
     li.dataset.status = ps;
     const dot = li.querySelector(':scope > .row-main > .status-dot'); if (dot) dot.dataset.status = ps;
