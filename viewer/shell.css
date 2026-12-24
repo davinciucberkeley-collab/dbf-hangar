@@ -155,3 +155,18 @@ details.v-more[open] > .v-more-panel { right: var(--space-2); }
 #bom-page .ds-search input { flex: 1 1 auto; min-width: 0; width: 100%; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
 #bom-page .bom-filters select { height: 34px; min-height: 34px; box-sizing: border-box; width: 200px; }
 #nav .xtag { margin-left: var(--space-2); }
+
+/* U20.16 Step 4: Build page */
+#build-view { padding: 0; border: 0; background: transparent; box-shadow: none; overflow: visible; }
+.v-build-controls { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.v-build-controls input[type="range"] { flex: 1; min-width: 80px; accent-color: var(--accent); }
+.v-split .md-wrap { display: block; }
+.v-split .md-toc { position: static; flex-direction: row; flex-wrap: wrap; margin: var(--space-3) 0; max-height: none; overflow: visible; }
+.v-split .md { max-width: none; }
+ol.v-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+li.v-step { padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--panel); cursor: pointer; }
+li.v-step.active { background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--accent-line); }
+li.v-step h3 { margin: 0 0 var(--space-1); }
+li.v-step p { margin: 0 0 var(--space-1); }
+li.v-step code { overflow-wrap: anywhere; }
+.v-split .md-toc .md-toc-h { margin: 0 var(--space-2) 0 0; padding-left: 0; align-self: center; }

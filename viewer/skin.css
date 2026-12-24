@@ -83,15 +83,13 @@ input, select { border-radius: 10px; background: var(--panel-2); border-color: t
 .result, details.tier, details.fold, .studio-result, .errbox { border-radius: 12px; }
 .result { border-left-width: 3px; }
 .result .partshint, a.filelink, .delta.pos { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
-.result.has-parts:hover, .result.active, ol.build-stages li.active, table.bom tr.active, .timeline.open { outline-color: var(--text); }
+.result.has-parts:hover, .result.active, table.bom tr.active, .timeline.open { outline-color: var(--text); }
 .timeline { background: transparent; border-top-color: var(--border); }
 
 /* tables and lists */
 table.cmp th { font-weight: 700; color: var(--muted); }
 table.cmp th, table.cmp td { border-bottom-color: var(--border); padding: 6px 10px; }
 table.cmp thead th, table.edit th { background: var(--panel); }
-ol.build-stages li { border-radius: 10px; border-bottom: 0; padding: 7px 10px; }
-ol.build-stages li.active { background: var(--panel-2); }
 .toast { border-radius: 12px; font-weight: 600; }
 .dlg { border: 0; border-radius: 18px; box-shadow: var(--shadow); }
 textarea.yaml { border-radius: 12px; }

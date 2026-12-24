@@ -131,9 +131,14 @@
       </div>
     </section>
 
-    <section id="mode-build" class="mode compare view" hidden>
-      <div class="compare-views"><div class="vp-wrap"><div id="vp-build" class="viewport"></div></div></div>
-      <div id="build-view" class="panel"></div>
+    <section id="mode-build" class="mode view" hidden>
+      <div class="page v-split" id="build-page">
+        <div class="v-split-main">
+          <header class="pagehead"><p class="crumb">The plan</p><h1 class="ds-display">Build guide</h1><p class="summary" id="build-summary-line"></p></header>
+          <div id="build-view" class="panel"></div>
+        </div>
+        <aside class="v-split-view ds-panel" aria-label="Parts built at the chosen stage"><div class="vp-wrap"><div id="vp-build" class="viewport"></div></div></aside>
+      </div>
     </section>
 
     <section id="mode-stress" class="mode view" hidden><div class="panel"></div></section>
