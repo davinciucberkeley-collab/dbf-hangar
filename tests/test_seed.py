@@ -32,7 +32,7 @@ def test_provenance_lists_every_imported_top_level_path():
         assert p in prov
     assert "f462468" in prov
     assert "viewer/shell.css" in prov and "redesign/site/app.html" in prov
-    assert "viewer/ui/statusbar.js" in prov and "viewer/ui/tree.js" in prov
+    assert "viewer/ui/statusbar.js" in prov and "viewer/ui/tree.js" in prov and "viewer/ui/sidetabs.js" in prov
     for p in ["viewer/xp/", "viewer/xp/proofs/vendor/", "viewer/reel/", "viewer/film/concept-a.json", "viewer/pictures/concept-a.json", "9157cb07"]:
         assert p in prov, p
     assert (REPO / "viewer" / "reel" / "img" / "opencae-bracket-von-mises.webp").exists()
