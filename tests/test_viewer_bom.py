@@ -85,12 +85,14 @@ def test_bom_page_is_his_structure(browser, pages_base):
     assert metrics.locator(".ds-metric").count() >= 5
     expect = {"bom-total": _usd(d["total_usd"]), "bom-cap": _usd(2000), "bom-mvp": _usd(d["mvp_usd"]),
               "bom-remaining": _usd(d["remaining_usd"]), "bom-attempts": "2",
-              "bom-verified-count": f"{d['verified_count']} of 40 lines verified"}
+              "bom-verified-count": f"{d['verified_count']} of 40"}
     for tid, text in expect.items():
         assert page.locator(f'[data-testid="{tid}"]').inner_text().strip() == text, tid
         assert page.locator(f'[data-testid="{tid}"]').evaluate("e => e.classList.contains('v')"), tid
     lim = page.evaluate("() => document.querySelector('[data-testid=\"bom-mvp\"]').closest('.ds-metric').querySelector('.lim').textContent")
     assert _usd(d["reusable_usd"]) in lim and _usd(d["consumable_usd"]) in lim
+    vlim = page.evaluate("() => document.querySelector('[data-testid=\"bom-verified-count\"]').closest('.ds-metric').querySelector('.lim').textContent")
+    assert vlim == f"lines verified, {d['unverified_count']} unverified", vlim
     assert page.locator('.bom-bars [data-testid="bom-subsystem"][data-key]').count() == len(d["subsystems"])
     for s in d["subsystems"]:
         row = page.locator(f'.bom-bars [data-testid="bom-subsystem"][data-key="{s["key"]}"]')
@@ -244,6 +246,56 @@ def test_bom_geometry(browser, pages_base, w, h):
     if w >= 1280:
         assert max(g["rows"]) <= 60, max(g["rows"])
     assert g["h1"]["h"] > 0
+    cards = page.evaluate("() => [...document.querySelectorAll('#bom-page .ds-metric')].map(c => { const v = c.querySelector('.v'); return [c.getBoundingClientRect().top, v.getBoundingClientRect().height, parseFloat(getComputedStyle(v).fontSize)]; })")
+    for _top, vh, fs in cards:
+        assert vh <= 1.6 * fs, ("metric value wraps", vh, fs)  # one line
+    if w >= 1280:
+        tops = [round(c[0]) for c in cards]
+        assert tops[:3] == [tops[0]] * 3 and tops[3:] == [tops[3]] * 3 and tops[3] > tops[0], tops  # 3 + 3, rows share a top edge
+    if w >= 1100:
+        head = page.evaluate("() => [document.querySelector('#bom-page .pagehead').getBoundingClientRect().left, document.querySelector('#bom-view').getBoundingClientRect().left]")
+        assert abs(head[0] - head[1]) <= 1, ("page head is not on the panel's left edge", head)
+        row = page.evaluate("() => [...document.querySelectorAll('#bom-page .bom-filters > .ds-search, #bom-page .bom-filters > select')].map(e => e.getBoundingClientRect().top)")
+        assert max(row) - min(row) <= 2, ("filters are not on one row", row)
+    gap = page.evaluate("() => document.querySelector('#bom-page h2.ds-h1').getBoundingClientRect().top - document.querySelector('#bom-page .ds-metrics').getBoundingClientRect().bottom")
+    assert gap >= 12, ("no space above the heading", gap)
+    item = page.evaluate("() => { const s = document.querySelector('#bom-table tr[data-id=\"p03\"] td:nth-child(2) .bom-item'); return s ? [s.getBoundingClientRect().width, getComputedStyle(s).textOverflow, s.parentElement.title.length] : null; }")
+    assert item is not None and item[0] <= 240 and item[1] == "ellipsis" and item[2] == 500, item
+    if w >= 1280:
+        vis = page.evaluate("""() => { const s = document.querySelector('#bom-page .v-scroll'); const sb = s.getBoundingClientRect();
+            const heads = Object.fromEntries([...document.querySelectorAll('#bom-table thead th')].map(t => [t.textContent.trim(), [t.getBoundingClientRect().left, t.getBoundingClientRect().right]]));
+            return { scroller: [sb.left, sb.right], scrollW: s.scrollWidth, clientW: s.clientWidth, heads }; }""")
+        for name in ("Cost", "Verified"):
+            left, right = vis["heads"][name]
+            assert left >= vis["scroller"][0] - 1 and right <= vis["scroller"][1] + 1, (name, vis)
+        if w == 1440:
+            assert vis["scrollW"] <= vis["clientW"] + 1, ("table is wider than its scroller", vis)
+    assert errors == []
+    page.close()
+
+
+def test_bom_sort_headers_by_keyboard(browser, pages_base):
+    d = _bom()
+    page, errors = _open(browser, pages_base, d)
+    _ready(page)
+    assert page.locator("#bom-table thead th button").count() == 9
+    page.locator("#bom-table thead th button").nth(6).focus()
+    page.keyboard.press("Enter")
+    aria = "() => [...document.querySelectorAll('#bom-table thead th')].map(t => t.getAttribute('aria-sort'))"
+    assert page.evaluate(aria)[6] == "ascending" and page.evaluate(aria).count(None) == 8, page.evaluate(aria)
+    page.keyboard.press("Space")
+    assert page.evaluate(aria)[6] == "descending", page.evaluate(aria)
+    costs = page.evaluate("() => [...document.querySelectorAll('#bom-table tbody tr')].map(r => parseFloat(r.children[6].textContent.replace(/[$,]/g, '')))")
+    assert costs == sorted(costs, reverse=True)
+    assert errors == []
+    page.close()
+
+
+def test_nav_extra_tags_are_set_off_from_their_labels(browser, pages_base):
+    page, errors = _open(browser, pages_base)
+    _ready(page)
+    margin = page.evaluate("() => { const a = document.createElement('a'); a.innerHTML = 'Simulations<small class=\"xtag\">Concept A</small>'; document.getElementById('nav-extras').append(a); return parseFloat(getComputedStyle(a.querySelector('.xtag')).marginLeft); }")
+    assert margin >= 4, margin
     assert errors == []
     page.close()
 
