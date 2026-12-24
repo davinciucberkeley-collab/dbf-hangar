@@ -3,6 +3,16 @@ import { h } from '../lib.js';
 
 const cur = { ctx: null, vp: null, root: null };
 
+// His search icon (redesign/site/app.html line 157): a lens and a handle.
+const searchIcon = () => {
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
+  const c = document.createElementNS(ns, 'circle'), l = document.createElementNS(ns, 'path');
+  c.setAttribute('cx', '11'); c.setAttribute('cy', '11'); c.setAttribute('r', '6'); l.setAttribute('d', 'm20 20-4-4');
+  svg.append(c, l);
+  return svg;
+};
+
 export function renderTree(ctx, d, parts) {
   const box = ctx.el.querySelector('#parts-tree'); box.replaceChildren();
   cur.ctx = ctx; cur.vp = null; cur.root = box;
@@ -19,10 +29,10 @@ export function renderTree(ctx, d, parts) {
   const row = (p) => {
     placed.add(p.id);
     const kids = (byParent.get(p.id) || []).filter((k) => !placed.has(k.id));
-    const li = h('li', { class: 'part-row' + (mesh.has(p.id) ? '' : ' no-mesh'), 'data-id': p.id, 'data-type': p.type ?? '', 'aria-selected': 'false', 'data-hidden': '0', 'data-ghost': '0', 'data-moved': '0', 'data-status': '' });
-    const ul = h('ul', {});
+    const li = h('li', { class: 'part-row' + (mesh.has(p.id) ? '' : ' no-mesh'), 'data-id': p.id, 'data-type': p.type ?? '', role: 'treeitem', 'aria-selected': 'false', 'data-hidden': '0', 'data-ghost': '0', 'data-moved': '0', 'data-status': '' });
+    const ul = h('ul', { role: 'group' });
     const caret = kids.length
-      ? h('button', { class: 'caret', type: 'button', 'aria-label': 'Expand or collapse', 'aria-expanded': 'true', onclick: (e) => { e.stopPropagation(); ul.hidden = !ul.hidden; caret.textContent = ul.hidden ? '▸' : '▾'; caret.setAttribute('aria-expanded', String(!ul.hidden)); } })
+      ? h('button', { class: 'caret', type: 'button', 'aria-label': 'Expand or collapse', 'aria-expanded': 'true', onclick: (e) => { e.stopPropagation(); ul.hidden = !ul.hidden; caret.textContent = ul.hidden ? '▸' : '▾'; caret.setAttribute('aria-expanded', String(!ul.hidden)); li.setAttribute('aria-expanded', String(!ul.hidden)); } })
       : h('span', { class: 'caret-gap' });
     const eye = h('button', { class: 'eye', type: 'button', 'data-testid': 'eye-' + p.id, title: 'Hide or show', 'aria-label': 'Hide or show', disabled: mesh.has(p.id) ? null : true,
       onclick: (e) => { e.stopPropagation(); vp.setHidden([p.id], !vp.hidden.has(p.id)); } }, h('span', { 'aria-hidden': 'true' }, '◉'));
@@ -33,25 +43,25 @@ export function renderTree(ctx, d, parts) {
         if (e.ctrlKey || e.metaKey) ctx.setHighlight(sel.includes(p.id) ? sel.filter((i) => i !== p.id) : [...sel, p.id]);
         else ctx.setHighlight([p.id]);
     };
-    const main = h('div', { class: 'row-main', tabindex: 0,
+    const main = h('div', { class: 'row-main v-row', tabindex: 0,
       onclick: pick,
       onkeydown: (e) => { if (e.target === main && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(e); } },
       ondblclick: () => { ctx.setHighlight([p.id]); vp.fitTo([p.id]); } },
-    caret, eye, ghost, h('span', { class: 'status-dot', 'data-status': '' }), h('span', { class: 'pid', title: p.id }, p.id), h('span', { class: 'ptype muted small' }, p.type ?? ''), h('span', { class: 'tag moved-tag' }, 'moved'));
+    caret, eye, ghost, h('span', { class: 'status-dot', 'data-status': '' }), h('span', { class: 'pid id', title: p.id }, p.id), h('span', { class: 'ptype muted small' }, p.type ?? ''), h('span', { class: 'tag moved-tag' }, 'moved'));
     li.append(main);
     if (kids.length) {
       ul.append(...kids.map(row));
       const open = p.depth < 2;
-      ul.hidden = !open; caret.textContent = open ? '▾' : '▸'; caret.setAttribute('aria-expanded', String(open));
+      ul.hidden = !open; caret.textContent = open ? '▾' : '▸'; caret.setAttribute('aria-expanded', String(open)); li.setAttribute('aria-expanded', String(open));
       li.append(ul);
     }
     return li;
   };
-  const top = h('ul', { class: 'tree-top' });
+  const top = h('ul', { class: 'tree-top', role: 'tree', 'aria-label': 'Parts' });
   const rootPart = parts.parts.find((p) => p.id === parts.root);
   if (rootPart) top.append(row(rootPart));
-  const group = (name, items) => h('li', { class: 'part-group', 'data-group': name },
-    h('div', { class: 'group-head' }, name, h('span', { class: 'muted small' }, ` ${items.length}`)), h('ul', {}, items));
+  const group = (name, items) => h('li', { class: 'part-group', role: 'presentation', 'data-group': name },
+    h('div', { class: 'group-head' }, name, h('span', { class: 'muted small' }, ` ${items.length}`)), h('ul', { role: 'group' }, items));
   const unattached = parts.parts.filter((p) => !p.visual_only && !placed.has(p.id) && p.parent == null).map(row);
   const orphans = parts.parts.filter((p) => !p.visual_only && !placed.has(p.id)).map(row); // children of a skipped parent
   if (unattached.length || orphans.length) top.append(group('Unattached', [...unattached, ...orphans]));
@@ -62,8 +72,9 @@ export function renderTree(ctx, d, parts) {
     if (items.length) top.append(group(name, items));
   }
   const filter = h('input', { type: 'search', placeholder: 'Filter parts', 'aria-label': 'Filter parts', 'data-testid': 'tree-filter', oninput: (e) => applyFilter(box, e.target.value.trim().toLowerCase()) });
-  const showAll = h('button', { class: 'btn', type: 'button', 'data-testid': 'tree-show-all', onclick: () => vp.showAll() }, 'Show all');
-  box.append(h('div', { class: 'tree-head' }, filter, showAll), top);
+  const search = h('label', { class: 'ds-search v-search' }, searchIcon(), filter);
+  const showAll = h('button', { class: 'ds-btn v-small', type: 'button', 'data-testid': 'tree-show-all', onclick: () => vp.showAll() }, 'Show all');
+  box.append(h('div', { class: 'tree-head' }, search, showAll), h('div', { class: 'v-tree' }, top), h('div', { class: 'v-foot ds-meta', 'data-testid': 'tree-counts' }));
   syncTree();
 }
 
@@ -74,6 +85,13 @@ function applyFilter(box, q) {
     li.hidden = !(self || li.querySelector('li.part-row:not([hidden])'));
   }
   for (const g of box.querySelectorAll('li.part-group')) g.hidden = !g.querySelector('li.part-row:not([hidden])');
+  updateCounts(box);
+}
+
+function updateCounts(root) {
+  const foot = root.querySelector('.v-foot'); if (!foot) return;
+  const all = root.querySelectorAll('li.part-row').length, shown = root.querySelectorAll('li.part-row:not([hidden])').length, hid = cur.vp?.hidden?.size ?? 0;
+  foot.textContent = `${shown} of ${all} parts shown` + (hid ? `, ${hid} hidden` : '');
 }
 
 export function syncTree() {
@@ -84,6 +102,7 @@ export function syncTree() {
   for (const li of root.querySelectorAll('li.part-row')) {
     const on = sel.has(li.dataset.id);
     li.setAttribute('aria-selected', on ? 'true' : 'false');
+    const rm = li.querySelector(':scope > .row-main'); if (on) rm.setAttribute('aria-current', 'true'); else rm.removeAttribute('aria-current');
     li.dataset.hidden = hid.has(li.dataset.id) ? '1' : '0';
     li.dataset.ghost = gh.has(li.dataset.id) ? '1' : '0';
     li.dataset.moved = mv.has(li.dataset.id) ? '1' : '0';
@@ -92,6 +111,7 @@ export function syncTree() {
     const dot = li.querySelector(':scope > .row-main > .status-dot'); if (dot) dot.dataset.status = ps;
     if (on && !first) first = li;
   }
+  updateCounts(root);
   if (first) {
     for (let u = first.parentElement; u && u !== root; u = u.parentElement) if (u.tagName === 'UL' && u.hidden) u.hidden = false;
     first.querySelector(':scope > .row-main')?.scrollIntoView({ block: 'nearest' });

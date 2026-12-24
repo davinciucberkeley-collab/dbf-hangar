@@ -162,7 +162,7 @@ function renderNav() {
 }
 const setThemeIcon = () => $('theme-toggle').querySelector('use').setAttribute('href', document.documentElement.dataset.theme === 'light' ? '#i-sun' : '#i-moon');
 function openNav() { setNav(true); $('nav-close').focus(); }
-function closeNav() { setNav(false); }
+function closeNav() { setNav(false); if (matchMedia('(max-width: 768px)').matches) $('menu').focus(); } // the drawer hands focus back to the button that opened it
 function setNav(open) {
   document.body.classList.toggle('nav-open', open); $('menu').setAttribute('aria-expanded', String(open)); $('scrim').hidden = !open;
 }
@@ -241,8 +241,9 @@ async function init() {
     h('button', { type: 'button', 'data-testid': 'view-fit', onclick: () => vps.main?.fitTo(highlightIds.size ? [...highlightIds] : [...(vps.main.ids || [])]) }, 'Fit'));
   const si = $('see-inside'), q = (t) => si.querySelector(`[data-testid="${t}"]`);
   const sec = () => { const ax = q('section-axis').value; q('section-slider').disabled = ax === 'off'; vps.main?.section(ax === 'off' ? null : ax, q('section-slider').value / 1000, q('section-flip').checked); };
-  const xb = h('button', { type: 'button', class: 'ds-btn v-small', 'data-testid': 'btn-xray', 'aria-pressed': 'false', onclick: () => { const on = xb.getAttribute('aria-pressed') !== 'true'; xb.setAttribute('aria-pressed', String(on)); vps.main?.xray(on); } }, 'X-ray');
-  si.append(xb,
+  const xb = h('button', { type: 'button', 'data-testid': 'btn-xray', 'aria-pressed': 'false', onclick: () => { const on = xb.getAttribute('aria-pressed') !== 'true'; xb.setAttribute('aria-pressed', String(on)); vps.main?.xray(on); } }, 'X-ray');
+  $('xray-bar').append(xb);
+  si.append(h('span', { class: 'ds-label' }, 'Section'),
     h('select', { 'data-testid': 'section-axis', 'aria-label': 'Section axis', onchange: sec }, ['off', 'x', 'y', 'z'].map((a) => h('option', { value: a }, a))),
     h('input', { type: 'range', min: '0', max: '1000', value: '500', disabled: true, 'data-testid': 'section-slider', 'aria-label': 'Section position', oninput: sec }),
     h('label', {}, h('input', { type: 'checkbox', 'data-testid': 'section-flip', onchange: sec }), ' flip'));
@@ -253,7 +254,7 @@ async function init() {
   const tMeasure = h('button', { type: 'button', 'data-testid': 'tool-measure', 'aria-pressed': 'false', title: 'Measure between two points (d)', onclick: () => pick('measure') }, 'Measure');
   const att = h('input', { type: 'checkbox', checked: true, 'data-testid': 'move-with-attached', onchange: () => vps.main?.setAttached(att.checked) });
   attachedOn = () => att.checked;
-  tb.append(tSel, tMove, tMeasure, h('label', { class: 'ds-label', title: 'Parts attached below the moved part move with it' }, att, 'with attached parts'));
+  tb.append(tSel, tMove, tMeasure, h('label', { class: 'ds-label', title: 'Parts attached below the moved part move with it (with attached parts)' }, att, 'Attached'));
   const colourSel = h('select', { 'data-testid': 'colour-by', 'aria-label': 'Colour by', onchange: () => vps.main?.colourBy(colourSel.value) }, ['type', 'status', 'mass'].map((m) => h('option', { value: m }, m)));
   $('colour-bar').append(h('label', { class: 'ds-label' }, 'Colour by ', colourSel));
   syncTool = () => {
@@ -278,7 +279,10 @@ async function init() {
     depth = Math.max(0, ...(vp.parts?.parts || []).map((x) => x.depth));
     lvl.replaceChildren(); fillLevels(); eb.hidden = !vp.parts;
   };
-  eb.append(h('label', {}, 'Explode ', slider), lvl, strat);
+  eb.append(h('label', {}, 'Explode ', slider), lvl);
+  $('see-inside').after(h('label', { class: 'v-grp' }, 'Explode strategy ', strat)); // the strategy lives in the More panel
+  document.addEventListener('keydown', (e) => { const m = document.querySelector('details.v-more[open]'); if (e.key === 'Escape' && m) { m.open = false; m.querySelector('summary').focus(); } });
+  document.addEventListener('click', (e) => { const m = document.querySelector('details.v-more[open]'); if (m && !m.contains(e.target)) m.open = false; });
   $('design-picker').onclick = () => setPicker($('sidebar').hidden);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sidebar').hidden) { setPicker(false); $('design-picker').focus(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener('click', (e) => { if (!$('sidebar').hidden && !e.composedPath().some((n) => n.classList?.contains('picker-wrap'))) setPicker(false); });

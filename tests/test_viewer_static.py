@@ -207,7 +207,7 @@ def test_shell_is_his_top_bar_and_side_nav_and_old_hashes_still_resolve(browser,
         assert vp["y"] < 450 and vp["y"] + vp["height"] <= 900, vp  # the viewport sits on the first screen, not pushed below the page head
         assert all(h <= 32 for h in page.locator("#parts-tree .row-main").evaluate_all("els => els.map(e => e.getBoundingClientRect().height)")), "a parts-tree row wraps"
         # the floating toolbar takes at most two rows and leaves the view cube clickable (U20.16-1 fixes)
-        assert page.locator("#vp-toolbar").bounding_box()["height"] <= 140, page.locator("#vp-toolbar").bounding_box()  # two rows
+        assert page.locator("#vp-toolbar").bounding_box()["height"] <= 90, page.locator("#vp-toolbar").bounding_box()  # two rows
         cube = page.locator("#view-cube").bounding_box()
         assert page.evaluate("([x, y]) => !!document.elementFromPoint(x, y).closest('#view-cube')", [cube["x"] + cube["width"] / 2, cube["y"] + cube["height"] / 2])
         assert cube["y"] >= page.locator("#vp-main").bounding_box()["y"] and cube["y"] + cube["height"] <= 900

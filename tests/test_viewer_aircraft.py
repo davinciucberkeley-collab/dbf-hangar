@@ -58,14 +58,14 @@ def test_aircraft_page_is_his_structure(browser, pages_base):
     txt = lambda t: page.inner_text(f'[data-testid="{t}"]')
     assert str(round(d["mass_g"])) in txt("sb-mass")
     assert str(round(d["cg_mm"][0])) in txt("sb-cg")
-    assert re.search(r"\d+ of \d+", txt("sb-claims")) or txt("sb-claims") == "no claims"
+    assert re.search(r"\d+ of \d+", txt("sb-claims")) or txt("sb-claims") == "no claims file"
     assert txt("sb-parts") == str(len(parts["parts"]))
     assert txt("sb-checks") == ("accepted" if d["accepted"] else "rejected")
     assert errors == []
     page.close()
 
 
-@pytest.mark.parametrize("w,h,cw,ch", [(1440, 900, 520, 420), (1280, 720, 360, 300)])
+@pytest.mark.parametrize("w,h,cw,ch", [(1440, 900, 520, 480), (1280, 720, 440, 360)])
 def test_aircraft_geometry_has_no_overlap_or_clipping(browser, pages_base, w, h, cw, ch):
     page, errors = _open(browser, pages_base, w, h)
     main = box(page, "main#stage")
@@ -129,6 +129,7 @@ def test_aircraft_controls_still_work_in_the_new_frame(browser, pages_base):
     assert page.evaluate(f"{VPJ}.state().explode.t") > 0
     assert page.is_disabled('[data-testid="tool-move"]')
     page.fill('[data-testid="explode-slider"]', "0")
+    page.click("#vp-toolbar details.v-more > summary")
     page.select_option('[data-testid="section-axis"]', "x")
     assert page.is_enabled('[data-testid="section-slider"]')
     page.select_option('[data-testid="colour-by"]', "status")
@@ -171,7 +172,7 @@ def test_aircraft_statusbar_follows_the_design(browser, pages_base):
     page.wait_for_function("(b) => document.querySelector('[data-testid=\"sb-mass\"]').textContent !== b", arg=before, timeout=60000)
     d = page.evaluate("fetch('data/index.json').then(r => r.json()).then(j => j.designs.find(x => x.id === 'four-bar'))")
     assert not d.get("claims")
-    assert page.inner_text('[data-testid="sb-claims"]') == "no claims"
+    assert page.inner_text('[data-testid="sb-claims"]') == "no claims file"
     assert errors == []
     page.close()
 
