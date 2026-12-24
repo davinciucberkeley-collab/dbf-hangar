@@ -19,6 +19,7 @@ const LEDE = { 'concept-a-reborn': A_LEDE, 'concept-a': A_LEDE };
 const COUNT = { 2: 'twin', 3: 'tri', 4: 'quad', 6: 'hex', 8: 'octo' };
 // The line under the name: what kind of aircraft it is, from the design's own morphology; else the rest of its name.
 const kind = (d) => { const m = d.morphology || {}; if (m.vtol_method && m.vtol_method !== 'none') return [COUNT[m.propulsion_count], m.vtol_method].filter(Boolean).join(' '); return (d.name || '').split(',').slice(1).join(',').split(' (')[0].trim(); };
+const MODEL_MSG = 'The 3-D model could not be loaded. The tools below still work.';   // the same words as in home.html, put back if a note replaced them
 const IDLE_MS = 5000;   // how long the model is left alone before it goes back to its starting view
 const SQUIG = '<svg class="squig" viewBox="0 0 440 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C70 4 120 20 190 11 S320 5 436 12"/></svg>';
 
@@ -86,7 +87,7 @@ function stage(host, file) {
       camera.position.sub(mid).setLength(d0 * (1 + 0.12 * x)).add(mid);
     };
     homeDir = camera.position.clone().sub(mid).normalize(); explode(pending); host.dataset.ready = '1';
-  }, undefined, () => { host.dataset.ready = 'error'; $('stage-msg').hidden = false; });
+  }, undefined, () => { host.dataset.ready = 'error'; const m = $('stage-msg'); if (m.getAttribute('role') !== 'alert') m.textContent = MODEL_MSG; m.hidden = false; });   // a load-failure alert already up says more, so it stays
   renderer.setAnimationLoop(() => { goHome(); controls.update(); renderer.render(scene, camera); host.dataset.view = goingHome ? 'returning' : controls.autoRotate ? 'turning' : 'held'; });
   return { theme, explode: (x) => { pending = x; explode(x); } };
 }
@@ -98,11 +99,11 @@ async function init() {
   try { index = await json('index.json'); } catch (e) { $('stage-msg').textContent = `Could not load data/index.json (${e.message}). Run: plane build-index --out viewer/data`; $('stage-msg').hidden = false; return; }
   const designs = index.designs || [], want = new URLSearchParams(location.hash.slice(1)).get('d');
   const d = designs.find((x) => x.id === want && !x.error) || designs.find((x) => x.id === defaultDesign(designs));
-  if (want && d && d.id !== want) { $('stage-msg').textContent = `No design "${want}" here. Showing ${d.id}.`; $('stage-msg').hidden = false; setTimeout(() => { $('stage-msg').hidden = true; }, 6000); }
+  if (want && d && d.id !== want) { const note = `No design "${want}" here. Showing ${d.id}.`; $('stage-msg').textContent = note; $('stage-msg').hidden = false; setTimeout(() => { if ($('stage-msg').textContent === note) $('stage-msg').hidden = true; }, 6000); }   // only this note times out, not a failure message that replaced it
   if (!d) { $('stage-msg').textContent = 'No design in data/index.json.'; $('stage-msg').hidden = false; return; }
   const name = (d.name || d.id).split(',')[0];
   document.title = `${name} · Hangar`; const k = kind(d), em = k ? el('em', {}, k) : null; if (em) em.insertAdjacentHTML('beforeend', SQUIG);
-  $('name').replaceChildren(name, em || ''); $('name').classList.toggle('long', name.length > 14); $('pick-name').textContent = name;
+  $('name').replaceChildren(name, em || ''); $('name').classList.toggle('long', name.length > 14); $('pick-name').textContent = name; document.body.dataset.drawn = '1';   // home-first.js reads this to word a later failure
   $('lede').textContent = LEDE[d.id] || ''; $('lede').hidden = !LEDE[d.id];
   const s3d = stage($('stage'), HERO[d.id] || 'data/' + d.glb);
   $('theme-toggle').onclick = () => { const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), next = cur === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; try { localStorage.setItem('plane-theme', next); } catch { /* ignore */ } s3d.theme(); };
@@ -144,4 +145,4 @@ async function init() {
   } catch { /* storage full or blocked: the page still works, it just fills from the files each time */ }
 }
 // The page ships with placeholder words ("Hangar", "Design"); home.css keeps them unseen until `filled` is set, so nobody sees them flash by.
-if (typeof document !== 'undefined') await init().finally(() => document.body.classList.add('filled'));
+if (typeof document !== 'undefined') await init().finally(() => document.body.classList.add('filled')).catch((e) => { if (globalThis.homeLoadFailed) globalThis.homeLoadFailed(); throw e; });   // an error while filling the page: show the load message (home-first.js), keep the error in the console
