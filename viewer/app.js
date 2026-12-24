@@ -4,7 +4,7 @@ import { h, $, fmt, getJSON, cache, TIERS } from './lib.js';
 import { Viewport } from './vp/scene.js';
 import { syncTree } from './ui/tree.js';
 import { refreshInspector } from './ui/inspector.js';
-import { initSideTabs, syncSideTab } from './ui/sidetabs.js';
+import { initSideTabs, syncSideTab, showSideTab } from './ui/sidetabs.js';
 import { initApplyBar, bindApplyBar } from './ui/applybar.js';
 import { toolsFor, defaultDesign } from './tools.js';
 
@@ -71,8 +71,9 @@ function onViewportChange(selection) {
 function onPick(id, vp, e) {
   const multi = !!(e && (e.ctrlKey || e.metaKey));
   if (!id) { if (!multi) { if (vps.main?.focusKey) vps.main.clearFocus(); else setHighlight([]); } return; }
-  if (multi) { const s = new Set(highlightIds); if (s.has(id)) s.delete(id); else s.add(id); return setHighlight([...s]); }
-  setHighlight(highlightIds.size === 1 && highlightIds.has(id) ? [] : [id]);
+  const part = () => { if (highlightIds.size) showSideTab('part'); }; // D177: a hand pick always shows Part
+  if (multi) { const s = new Set(highlightIds); if (s.has(id)) s.delete(id); else s.add(id); setHighlight([...s]); return part(); }
+  setHighlight(highlightIds.size === 1 && highlightIds.has(id) ? [] : [id]); part();
 }
 document.addEventListener('keydown', (e) => {
   if (e.target.closest?.('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -200,7 +201,8 @@ function setMode(id) {
   state.mode = id; document.body.dataset.mode = id;
   for (const m of MODES) $('mode-' + m).hidden = m !== id;
   document.querySelectorAll('#nav a[data-mode]').forEach((a) => { const on = a.dataset.mode === (id === 'compare' ? 'designs' : id); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  $('compare-toggle').setAttribute('aria-pressed', String(id === 'compare'));
+  for (const [t, on] of [['single-tab', id !== 'compare'], ['compare-toggle', id === 'compare']]) { $(t).setAttribute('aria-selected', String(on)); $(t).tabIndex = on ? 0 : -1; }
+  $('page-actions').hidden = id === 'compare';
   $('pagehead').hidden = id !== 'designs' && id !== 'compare';
   $('mode-hint').textContent = HINTS[id] || ''; $('design-summary').textContent = id === 'compare' ? HINTS.compare : ''; $('statusbar').hidden = id !== 'designs';
   if (id === 'compare') {
@@ -237,7 +239,9 @@ async function init() {
   $('scrim').onclick = closeNav;
   $('nav-close').onclick = closeNav;
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) closeNav(); });
-  $('compare-toggle').onclick = () => setMode(state.mode === 'compare' ? 'designs' : 'compare');
+  $('single-tab').onclick = () => state.mode === 'compare' && setMode('designs');
+  $('compare-toggle').onclick = () => state.mode !== 'compare' && setMode('compare');
+  $('aircraft-views').addEventListener('keydown', (e) => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); const t = $(e.key === 'ArrowRight' ? 'compare-toggle' : 'single-tab'); t.focus(); t.click(); });
   $('view-bar').append(...[['iso', 'Iso'], ['front', 'Front'], ['top', 'Top'], ['side', 'Side']].map(([n, t]) => h('button', { type: 'button', 'data-testid': 'view-' + n, onclick: () => vps.main?.view(n) }, t)),
     h('button', { type: 'button', 'data-testid': 'view-fit', onclick: () => vps.main?.fitTo(highlightIds.size ? [...highlightIds] : [...(vps.main.ids || [])]) }, 'Fit'));
   const si = $('see-inside'), q = (t) => si.querySelector(`[data-testid="${t}"]`);

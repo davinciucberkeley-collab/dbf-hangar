@@ -67,7 +67,7 @@ def test_studio_actions_are_in_the_page_head(browser, studio_base, w, h):
     head = box(page, "#pagehead")
     assert head["x"] + head["w"] <= w + 1 and head["h"] <= (190 if w == 390 else 60), head
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-    parts = {s: box(page, s) for s in ("#page-actions", "#design-summary", "#compare-toggle", "#pagehead h1", "#pagehead .crumb")}
+    parts = {s: box(page, s) for s in ("#page-actions", "#design-summary", "#aircraft-views", "#pagehead h1", "#pagehead .crumb")}
     names = list(parts)
     for i, a in enumerate(names):
         assert parts[a]["x"] >= head["x"] - 1 and parts[a]["x"] + parts[a]["w"] <= head["x"] + head["w"] + 1, (a, parts[a], head)
@@ -141,8 +141,9 @@ def test_part_and_checks_tabs(browser, pages_base, w, h):
     nfail = page.evaluate("document.querySelectorAll('#scorecard .result.FAIL').length")
     txt = page.inner_text('[data-testid="tab-checks"]')
     if nfail:
-        m = re.fullmatch(r"Checks\s*(\d+)", txt.strip())
+        m = re.fullmatch(r"Checks\s*(\d+) failing", txt.strip())
         assert m and int(m.group(1)) == nfail, (txt, nfail)
+        assert page.get_attribute("[data-testid=\"tab-checks\"]", "aria-label") == f"Checks, {nfail} failing"
     else:
         assert txt.strip() == "Checks"
     # a row click selects, shows Part

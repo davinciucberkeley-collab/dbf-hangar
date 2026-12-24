@@ -40,5 +40,7 @@ export function holdTab(name, fn) {
 
 export function setChecksCount(n) {
   const t = $('tab-checks'); if (!t) return;
-  t.replaceChildren('Checks', ...(n ? [Object.assign(document.createElement('span'), { className: 'ds-meta', textContent: String(n) })] : []));
+  t.replaceChildren('Checks', ...(n ? [Object.assign(document.createElement('span'), { className: 'ds-meta', textContent: `${n} failing` })] : []));
+  t.setAttribute('aria-label', n ? `Checks, ${n} failing` : 'Checks, none failing');
+  if (n) t.title = `${n} failing checks`; else t.removeAttribute('title');
 }

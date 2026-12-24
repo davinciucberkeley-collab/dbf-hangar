@@ -27,8 +27,8 @@ function checksList(ctx, sc, parts, id) {
       for (let det = sel.closest('details'); det; det = det.parentElement?.closest('details')) det.open = true;
       sel.classList.add('active'); sel.scrollIntoView({ block: 'nearest' });
     }; return h('li', { class: 'pc v-claim', tabindex: 0, role: 'button', 'data-for': r.check_id, title: r.check_id, onclick: jump,
-      onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); } } }, h('div', { class: 'pc-top' }, h('span', { class: 'badge ' + r.status }, r.status), ' ', h('span', { class: 'cid' }, r.check_id)),
-    text && !text.fallback ? [h('div', { class: 'title small' }, text.title), h('div', { class: 'msg small' }, text.sentence)] : h('div', { class: 'msg small' }, r.message)); })));
+      onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); } } }, h('div', { class: 'pc-top' }, h('span', { class: 'ds-badge', 'data-check': r.status }, r.status), ' ', h('span', { class: 'ds-source cid' }, r.check_id)),
+    text && !text.fallback ? [h('div', { class: 'title val' }, text.title), h('div', { class: 'msg how' }, text.sentence)] : h('div', { class: 'msg val' }, r.message)); })));
 }
 
 export function refreshInspector() {
