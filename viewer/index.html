@@ -121,9 +121,14 @@
       <div id="compare-table" class="panel"></div>
     </section>
 
-    <section id="mode-bom" class="mode compare view" hidden>
-      <div class="compare-views"><div class="vp-wrap"><div id="vp-bom" class="viewport"></div></div></div>
-      <div id="bom-view" class="panel"></div>
+    <section id="mode-bom" class="mode view" hidden>
+      <div class="page v-split" id="bom-page">
+        <div class="v-split-main">
+          <header class="pagehead"><p class="crumb">The plan</p><h1 class="ds-display">BOM</h1><p class="summary" id="bom-summary-line"></p></header>
+          <div id="bom-view" class="panel"></div>
+        </div>
+        <aside class="v-split-view ds-panel" aria-label="Parts for the selected BOM line"><div class="vp-wrap"><div id="vp-bom" class="viewport"></div></div></aside>
+      </div>
     </section>
 
     <section id="mode-build" class="mode compare view" hidden>
