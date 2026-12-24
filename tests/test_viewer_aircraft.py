@@ -134,6 +134,7 @@ def test_aircraft_controls_still_work_in_the_new_frame(browser, pages_base):
     assert page.is_enabled('[data-testid="section-slider"]')
     page.select_option('[data-testid="colour-by"]', "status")
     assert page.evaluate(f"{VPJ}.state().colourBy") == "status"
+    page.check('[data-testid="tl-loop"]')  # a looping sweep never ends by itself, so the second click always pauses (a slow runner finished the one-shot sweep between the clicks)
     assert page.inner_text('[data-testid="tl-play"]') == "Play"
     page.click('[data-testid="tl-play"]')
     assert page.inner_text('[data-testid="tl-play"]') == "Pause"
