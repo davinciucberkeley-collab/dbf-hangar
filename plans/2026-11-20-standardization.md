@@ -1529,7 +1529,7 @@ Finished units (every box ticked) live in `plans/2026-11-20-standardization/arch
 
 - [x] **Step 1: Shell** [hard] (tactician, builder-plus): his top bar, side-nav and CSS stack in `index.html`; nav maps to the existing hashes; design picker in the top bar; PROVENANCE rows *(W36-T4 1e427bd; W36-B5 22d3220, 226345b, b7b7bd8 (W36-R2 5 REJECT fixed in place); W36-R2 6 ACCEPT; merged 515be4a)*
 - [ ] **Step 2: Aircraft** [hard]: his viewer fed by the adapter (parts, mass, claims, BOM, scorecard, GLB); tree, inspector, scorecard in his rail; view cube, mechanism timeline, move and apply kept; Compare as a sub-tab *(2a and 2b done: W36-B5 cca6ddb; W37-B2 84f3782 flake fix, a7c58e8 2b; W36-R2 7, 8 ACCEPT; integration W36-3 af1b292 full-run green; merged 515be4a. 2c-1: W37-B2 a567788..bbb93e0, W36-R2 9 ACCEPT, integration W36-4 ee29479 full-run green, merged 18f5c20; 2c-2 next)*
-- [ ] **Step 3: BOM and Budget** (builder): `ds-table` from `<id>.bom.json`
+- [x] **Step 3: BOM and Budget** (builder): `ds-table` from `<id>.bom.json` *(W36-T4 b2bb757; W37-B4 fce3340, 188d055, 535f2d8 (W36-R2 10 REJECT fixed in place); W36-R2 11 ACCEPT; integration W36-5 d8751ec full-run green; merged 312ec45)*
 - [ ] **Step 4: Build guide** (builder): from `<id>.build.json`
 - [ ] **Step 5: Structures** [hard]: his FEA view over `<id>.fea.json` and the stress op
 - [ ] **Step 6: Status** (builder): the ledger mode in his Status page; limits in Proofs

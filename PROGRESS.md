@@ -255,7 +255,7 @@ DBF Hangar keeps the team's aircraft designs in one format (PDL), one tool (`pla
 | U20.13 | Merge Dillon's PR #16 (concept-a-reborn re-import D-280/D-283) with nothing lost [hard] | 2/2 | done | - |
 | U20.14 | main red: pin manifold3d below 4 (D168) | 1/1 | done | - |
 | U20.15 | Merge Dillon's PR #23 (viewer front end, plus his PRs 17 to 22) [hard] | 4/4 | done | - |
-| U20.16 | Studio becomes Dillon's interface (R57; D175, D176) [hard] | 1/9 | in progress | - |
+| U20.16 | Studio becomes Dillon's interface (R57; D175, D176) [hard] | 2/9 | in progress | - |
 
 ## Ledger
 
