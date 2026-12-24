@@ -37,7 +37,7 @@ export class Viewport {
     this.root = new THREE.Group(); this.scene.add(this.root);
     this.mover = new Mover(this); this.measure = new Measure(this);
     this.ray = new THREE.Raycaster();
-    this.overlay = h('div', { class: 'vp-overlay', hidden: true });
+    this.overlay = h('div', { class: 'vp-overlay v-legend', hidden: true });
     this.msg = h('div', { class: 'vp-msg' });
     this.legend = h('div', { class: 'vp-legend', hidden: true }, h('span', { class: 'dot' }), 'CG');
     this.legend2 = h('div', { class: 'vp-legend2', 'data-testid': 'legend', hidden: true });

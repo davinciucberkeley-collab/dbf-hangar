@@ -47,7 +47,7 @@ input:focus, select:focus, button:focus-visible,
 .design-item { border-radius: 10px; }
 .design-item.selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .design-item.selected .id, .design-item.selected .muted { color: inherit; opacity: .75; }
-input, select { border-radius: 10px; background: var(--panel-2); border-color: transparent; }
+input { border-radius: 10px; background: var(--panel-2); border-color: transparent; }
 .filters, #sidebar footer { border-color: var(--border); }
 
 /* the three panes become cards on the wall */
@@ -73,7 +73,7 @@ input, select { border-radius: 10px; background: var(--panel-2); border-color: t
 .vp-toolbar { border-radius: 8px; box-shadow: var(--shadow); padding: 5px 8px; }
 .view-bar button { border-radius: 9px; border-color: transparent; background: var(--panel-2); font-weight: 600; }
 .see-inside button[aria-pressed="true"], #tool-bar button[aria-pressed="true"], .ab button.on { background: var(--accent); color: var(--on-accent); }
-.vp-legend, .vp-legend2, .vp-overlay, #apply-bar { border: 0; border-radius: 12px; box-shadow: var(--shadow); }
+.vp-legend, .vp-legend2, #apply-bar { border: 0; border-radius: 12px; box-shadow: var(--shadow); }
 .cube-face { border-radius: 4px; }
 .part-group > .group-head, table.cmp tr.sect td { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 700; }
 .badge, .pill { border-radius: 9px; }
