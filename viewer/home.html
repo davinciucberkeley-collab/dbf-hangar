@@ -18,6 +18,8 @@
 } }
 </script>
 <!-- in the head and render-blocking: the browser keeps the page you came from on screen until this page is filled in, so no empty page shows in between -->
+<!-- if home.js or a file it imports cannot be fetched, the page would stay an empty shell: note it here, home-first.js shows the message -->
+<script>addEventListener('error', function (e) { var s = e.target && e.target.src; if (s && /\/home\.js(\?|$)/.test(s)) { window.homeFailed = true; if (window.homeLoadFailed) homeLoadFailed(); } }, true);</script>
 <script type="module" blocking="render" src="home.js"></script>
 </head>
 <body class="home-page">

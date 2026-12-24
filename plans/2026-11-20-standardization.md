@@ -1010,6 +1010,10 @@ W4 wave rules (W3 lessons T41–T43):
 | W36-B5 | `builder-plus` | Sonnet | U20.16 hard steps (1, 2, 5, 7), one at a time | branches `std/u20-16-*` | brief pass checks; CI green |
 | W36-B6 | `builder` | Haiku | U20.16 easy steps (3, 4, 6, 8), one at a time | branches `std/u20-16-*` | brief pass checks; CI green |
 | W36-R2 | `reviewer` | Opus | U20.16 wave review, with rendered screenshots compared with Dillon's pages | `reviews/2026-12-18-w36.md` | verdict per step; look checked on screenshots |
+| W37-B1 | `builder` | Haiku | T218: baseline the BOM `verified` records that expired 12-20 to 12-23 (D172, P386), designs-only via `plane baseline update` | branch `std/w37-bom-baseline` | only `T8.bom.verified.*` keys added; `plane baseline check --all` passes |
+| W37-R | `reviewer` | Opus | W37 review: T218 baseline, Dillon's PR #24 (dark sims plots, reel figures) and PR #25 (home load message) | `reviews/2026-12-23-w37.md` | verdict per item; licence, provenance, public-repo safety; look checked |
+| W37-B2 | `builder-plus` | Sonnet | U20.16: fix the Windows flake in `test_aircraft_controls_still_work_in_the_new_frame` on 2a, then finish brief 2b (resumes W36-B5's uncommitted 2b work) | branches `std/u20-16-2a-aircraft`, `std/u20-16-2b-rail` | brief pass checks on the final commit; CI green |
+| W37-B3 | `builder` | Haiku | PR #24 fix on `std/integration-w37-1`: PROVENANCE rows for the re-rendered reel pictures and the D-287/D-288 figures; plot count (W37-R 1) | one commit on the integration branch | `tests/test_seed.py` green |
 | W35-T10 | `tactician` | Sonnet | U20.12 Step 1: profile design set on active designs; brief or drop (T182) | `u20.12/profile.md`, `briefs/U20.12-*.md` if worth it | numbers with commands; builder-ready bar if a brief |
 
 **Permissions for W35:** read `C:/Users/trist/dbf-hangar`, `C:/Users/trist/DBF-Combined`, `C:/Users/trist/OpenCAEModel-main`; `git log|show|diff|ls-tree` there (fetch already done); `gh run list|view` on dbf-hangar; read-only `plane` commands; `pytest --collect-only` and single test files only (no full suite, Tristan's machine is busy). No writes, no commits.
