@@ -35,6 +35,8 @@ def test_provenance_lists_every_imported_top_level_path():
         assert p in prov, p
     assert (REPO / "viewer" / "reel" / "img" / "opencae-bracket-von-mises.webp").exists()
     assert "opencae-bracket-von-mises.webp" in prov and "permission" in prov
+    assert "a80570e3" in prov
+    assert "D-287" in prov and "D-288" in prov
 
 def test_meshes_are_lfs_tracked():
     attrs = (REPO / ".gitattributes").read_text(encoding="utf-8")
