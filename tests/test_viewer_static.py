@@ -197,7 +197,7 @@ def test_shell_is_his_top_bar_and_side_nav_and_old_hashes_still_resolve(browser,
                 assert page.is_visible(f"#mode-{m}") == (m == mode), (mode, m)
             assert page.locator('#nav [aria-current="page"]').count() == 1
             assert page.locator(f'[data-testid="nav-{mode}"]').get_attribute("aria-current") == "page"
-            assert page.is_visible("#compare-toggle") == (mode == "designs"), mode
+            assert page.is_visible("#aircraft-views") == (mode == "designs"), mode
         page.click('[data-testid="nav-designs"]')
         page.wait_for_selector('#mode-designs[data-ready="1"]', timeout=60000)
         vp = page.locator("#vp-main").bounding_box()
@@ -384,7 +384,7 @@ def test_studio_edit_save_validate_propose(browser, studio_base, monkeypatch):
     expected = {(r["check_id"], r["status"]) for t in card["tiers"] for r in t["results"]}
     actual = page.eval_on_selector_all(
         '[data-testid="validate-result"] .result',
-        "els => els.map(e => [e.querySelector('.cid').textContent, e.querySelector('.badge').textContent, e.className.split(' ')[1]])")
+        "els => els.map(e => [e.querySelector('.cid').textContent, e.querySelector('.ds-badge').textContent, e.className.split(' ')[1]])")
     assert {(c, s) for c, s, _ in actual} == expected
     assert all(s == cls for _, s, cls in actual), "each row must show its own status"
     assert page.inner_text('[data-testid="validate-result"] h3').startswith("Validation:")
