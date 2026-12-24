@@ -1,5 +1,6 @@
 // Part tree (left column of Designs mode): built from parts.json, kept in step with the viewport selection.
 import { h } from '../lib.js';
+import { showSideTab } from './sidetabs.js';
 
 const cur = { ctx: null, vp: null, root: null };
 
@@ -42,6 +43,7 @@ export function renderTree(ctx, d, parts) {
         const sel = vp.state().selection;
         if (e.ctrlKey || e.metaKey) ctx.setHighlight(sel.includes(p.id) ? sel.filter((i) => i !== p.id) : [...sel, p.id]);
         else ctx.setHighlight([p.id]);
+        if (vp.state().selection.length) showSideTab('part'); // D177: a hand pick always shows Part
     };
     const main = h('div', { class: 'row-main v-row', tabindex: 0,
       onclick: pick,

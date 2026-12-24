@@ -262,7 +262,7 @@ function validatePanel(data) {
   const nFail = rows.filter((r) => r.status === 'FAIL').length;
   return [h('h3', {}, `Validation: ${data.accepted ? 'accepted' : 'rejected'} (${nFail} FAIL)`),
     ...rows.map((r) => h('div', { class: 'result ' + r.status },
-      h('div', { class: 'top' }, h('span', { class: 'badge ' + r.status }, r.status), h('span', { class: 'cid' }, r.check_id)),
+      h('div', { class: 'top' }, h('span', { class: 'ds-badge', 'data-check': r.status }, r.status), h('span', { class: 'ds-source cid' }, r.check_id)),
       h('div', { class: 'msg' }, r.message)))];
 }
 function prPanel(pr) {
@@ -271,12 +271,13 @@ function prPanel(pr) {
     /^https?:\/\//.test(url) ? h('a', { 'data-testid': 'pr-link', href: url, target: '_blank', rel: 'noopener' }, url) : url,
     h('div', { class: 'muted' }, `branch ${pr.branch}`)];
 }
+const icon = (n) => { const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use'); u.setAttribute('href', '#' + n); svg.append(u); return svg; };
 function renderResults(box, d) {
   const r = results[d.id] || {};
   const panels = [];
-  const pr = r.pr ? h('div', { class: 'studio-result', tabindex: -1, 'data-edit': true, 'data-testid': 'pr-result' }, prPanel(r.pr)) : null;
+  const pr = r.pr ? h('div', { class: 'studio-result ds-callout check', tabindex: -1, 'data-edit': true, 'data-testid': 'pr-result' }, icon('i-check'), h('div', { class: 'v-callout-body' }, prPanel(r.pr))) : null;
   if (pr) panels.push(pr);
-  if (r.validate) panels.push(h('div', { class: 'studio-result', 'data-edit': true, 'data-testid': 'validate-result' }, validatePanel(r.validate)));
+  if (r.validate) panels.push(h('div', { class: 'studio-result ds-callout ' + (r.validate.accepted ? 'check' : 'stop'), 'data-edit': true, 'data-testid': 'validate-result' }, icon(r.validate.accepted ? 'i-check' : 'i-stop'), h('div', { class: 'v-callout-body' }, validatePanel(r.validate))));
   box.querySelector('.sub')?.after(...panels);
   if (r.focus) { delete r.focus; pr?.scrollIntoView({ block: 'center' }); pr?.focus(); }
 }
@@ -311,10 +312,10 @@ function actionBar(box, d) {
       h('a', { href: `api/export?id=${encodeURIComponent(d.id)}&format=${f}`, download: '', onclick: () => toast('Preparing the download…') },
         h('b', {}, label), hint ? h('span', {}, hint) : null))));
   const more = h('details', { class: 'ds-menu', 'data-edit': true }, h('summary', {}, h('span', { class: 'ds-btn' }, 'More actions')),
-    h('div', { class: 'ds-panel v-menu-panel' },
-      h('button', { class: 'ds-btn', type: 'button', disabled: d.pending, onclick: async () => { await api('check', { id: d.id }); toast(`Checking ${d.id}…`); } }, d.pending ? 'Checking…' : 'Check again'),
-      h('button', { class: 'ds-btn', type: 'button', onclick: () => newDesignDialog(d.id) }, 'Make a copy'),
-      h('button', { class: 'ds-btn', type: 'button', onclick: () => feaDialog(d.id).catch((e) => toast(e.message, 'err')) }, 'Stress check')));
+    h('div', { class: 'ds-panel v-menu-panel', role: 'menu' },
+      h('button', { class: 'v-menu-row', type: 'button', role: 'menuitem', disabled: d.pending, onclick: async () => { await api('check', { id: d.id }); toast(`Checking ${d.id}…`); } }, d.pending ? 'Checking…' : 'Check again'),
+      h('button', { class: 'v-menu-row', type: 'button', role: 'menuitem', onclick: () => newDesignDialog(d.id) }, 'Make a copy'),
+      h('button', { class: 'v-menu-row', type: 'button', role: 'menuitem', onclick: () => feaDialog(d.id).catch((e) => toast(e.message, 'err')) }, 'Stress check')));
   document.getElementById('page-actions')?.replaceChildren(
     h('button', { class: 'ds-btn', type: 'button', 'data-edit': true, 'data-testid': 'btn-edit', onclick: () => editDialog(d.id).catch((e) => toast(e.message, 'err')) }, 'Edit design'),
     h('button', { class: 'ds-btn primary', type: 'button', 'data-testid': 'btn-validate', 'data-edit': true, disabled: d.pending || d.error, title: 'Run all checks on the saved file and show the scorecard', onclick: (e) => validate(d.id, e.currentTarget) }, 'Validate'),

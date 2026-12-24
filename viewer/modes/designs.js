@@ -31,18 +31,18 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
   const box = el.querySelector('#scorecard'); box.replaceChildren();
   vp.main.setStatus(new Map());
   if (!d) { box.append(h('p', { class: 'muted' }, 'Select a design from the list.')); return; }
-  box.append(h('h2', {}, d.name || d.id), h('div', { class: 'sub id' }, `${d.id} · ${d.status}`));
+  box.append(h('header', { class: 'v-checks-head' }, h('h2', { class: 'v-checks-title' }, 'Design checks'), h('div', { class: 'sub ds-meta id' }, `${d.id} · ${d.status}`)));
   const links = designLinks(d.links);
   if (links.length) box.append(h('div', { class: 'small', 'data-testid': 'design-links' }, links.flatMap((l, i) => [i ? ' · ' : null,
     l.href ? h('a', { href: l.href, target: '_blank', rel: 'noopener', 'data-testid': 'design-link' }, l.label) : h('span', { 'data-testid': 'design-link-text', title: l.text }, `${l.label}: ${l.text}`)])));
   window.planeViewer?.onScorecard?.(box, d);
   if (d.pending) { box.append(h('p', { class: 'muted' }, 'Running the checks on this design. This can take up to a minute for a detailed model.')); return; }
   if (d.error) { box.append(h('div', { class: 'errbox' }, d.error)); return; }
-  box.append(h('div', { class: 'summary' },
-    h('span', { class: 'badge ' + (d.accepted ? 'accepted' : 'rejected') }, d.accepted ? 'accepted' : 'rejected'),
-    h('span', { class: 'pills' }, TIERS.map((t) => h('span', { class: 'pill ' + (d.tiers?.[t] ?? 'NONE') }, 'T' + t)))),
-    h('div', { class: 'kv' }, h('span', {}, h('b', { title: 'Sum of the drawn parts, with no allowance for glue, paint or build overrun' }, 'parts mass '), `${fmt(d.mass_g, 0)} g`),
-      h('span', {}, h('b', {}, 'cg '), (d.cg_mm || []).map((v) => fmt(v, 0)).join(', ') + ' mm')));
+  box.append(h('div', { class: 'v-checks-summary' },
+    h('span', { class: 'ds-badge', 'data-status': d.accepted ? 'VERIFIED' : 'FAIL' }, d.accepted ? 'accepted' : 'rejected'),
+    TIERS.map((t) => h('span', { class: 'ds-badge outline', 'data-check': d.tiers?.[t] ?? 'NONE' }, 'T' + t))),
+    h('dl', { class: 'ds-kv v-checks-kv' }, h('dt', { title: 'Sum of the drawn parts, with no allowance for glue, paint or build overrun' }, 'parts mass'), h('dd', {}, `${fmt(d.mass_g, 0)} g`),
+      h('dt', {}, 'cg'), h('dd', {}, (d.cg_mm || []).map((v) => fmt(v, 0)).join(', ') + ' mm')));
   let sc;
   try { sc = await getJSON(d.scorecard); } catch (e) { box.append(h('div', { class: 'errbox' }, 'Scorecard unavailable: ' + e.message)); return; }
   if (state.selected !== d.id) return; // user moved on
@@ -55,7 +55,12 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
   vp.main.setStatus(partStatus(sc, parts)); setInspectorScorecard(sc);
   const hasRows = !!rowsJson;
   const area = h('div', { class: 'rows-area' });
-  const badge = (s) => h('span', { class: 'badge ' + s }, s);
+  const badge = (s) => h('span', { class: 'ds-badge', 'data-check': s }, s);
+  const icon = (n) => { const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use'); u.setAttribute('href', '#' + n); svg.append(u); return svg; };
+  // FAIL and WARN rows are his callouts (icon, body); every other status is a compact claim row
+  const shell = (r, attrs, ...body) => (r.status === 'FAIL' || r.status === 'WARN'
+    ? h('div', { ...attrs, class: attrs.class + (r.status === 'FAIL' ? ' ds-callout stop' : ' ds-callout caution') }, icon(r.status === 'FAIL' ? 'i-stop' : 'i-warn'), h('div', { class: 'v-callout-body' }, body))
+    : h('div', { ...attrs, class: attrs.class + ' v-claim' }, body));
   const row = (e) => {
     const r = e.row, text = e.text;
     const ids = rowParts(r, parts), has = ids.length > 0;
@@ -64,13 +69,13 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
       tabindex: has ? 0 : null, role: has ? 'button' : null, title: r.check_id,
       onclick: has ? go : null, onkeydown: has ? (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { if (ev.target !== ev.currentTarget) return; ev.preventDefault(); go(); } } : null };
     if (text.fallback) {
-      return h('div', attrs,
+      return shell(r, attrs,
         h('div', { class: 'top' }, badge(r.status), h('span', { class: 'cid' }, r.check_id),
           has ? h('span', { class: 'partshint' }, 'show ' + ids.slice(0, 3).join(' + ') + (ids.length > 3 ? ` + ${ids.length - 3} more` : '')) : null),
         h('div', { class: 'msg' }, r.message), r.criterion ? h('div', { class: 'crit' }, r.criterion) : null);
     }
     const chips = text.parts.map((p) => h('span', Object.assign({ class: 'chip', onclick: has ? (ev) => { ev.stopPropagation(); go(); } : null }, has ? { tabindex: 0, role: 'button', onkeydown: (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); go(); } } } : {}), p.label));
-    return h('div', attrs,
+    return shell(r, attrs,
       h('div', { class: 'top' }, badge(r.status), h('span', { class: 'title' }, text.title), chips,
         text.report_only ? h('span', { class: 'rtag' }, 'report-only' + (text.would_be ? ` (would be ${text.would_be})` : '')) : null),
       h('div', { class: 'sentence' }, text.sentence), text.hint ? h('div', { class: 'hint' }, 'Fix: ' + text.hint) : null,
@@ -81,7 +86,7 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
   const entry = (e) => {
     if (!e.fold) return row(e);
     const first = e.rows[0];
-    return h('details', { class: 'fold', 'data-testid': 'check-fold' },
+    return h('details', { class: 'fold v-group', 'data-testid': 'check-fold' },
       h('summary', {}, badge(e.status), ' ', h('span', { class: 'title' }, e.title)),
       h('div', { class: 'sentence' }, first.text.sentence), first.text.hint ? h('div', { class: 'hint' }, 'Fix: ' + first.text.hint) : null,
       h('div', { class: 'results' }, e.rows.map(row)));
@@ -92,7 +97,7 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
     for (const g of groupRows(sc, texts, mode, parts)) {
       if (mode === 'tier') {
         const nfail = g.entries.filter((e) => e.row.status === 'FAIL').length;
-        const det = h('details', { class: 'tier' },
+        const det = h('details', { class: 'tier v-group' },
           h('summary', {}, h('span', { class: 'pill ' + g.status }, g.key), h('span', { class: 'tname', 'data-testid': 'group-title' }, g.title.replace(/^T\d+ /, '')),
             nfail ? h('span', { class: 'muted small' }, `${nfail} failing`) : h('span', { class: 'muted small' }, `${g.entries.length} checks`),
             badge(g.status)),
@@ -102,7 +107,7 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
         continue;
       }
       const open = mode === 'part' || g.key === 'fail' || g.key === 'warn' || (g.key === 'skip' && g.entries.length <= 20);
-      const det = h('details', { class: 'tier group', 'data-key': g.key },
+      const det = h('details', { class: 'tier group v-group', 'data-key': g.key },
         h('summary', {}, badge(g.status), h('span', { class: 'tname', 'data-testid': 'group-title' }, g.title), h('span', { class: 'muted small' }, String(g.entries.length))),
         h('div', { class: 'results' }, g.entries.map(entry)));
       det.open = open;
@@ -110,9 +115,9 @@ async function renderScorecard({ state, el, h, fmt, getJSON, vp }, d, parts) {
     }
   };
   if (hasRows) {
-    box.append(h('div', { class: 'group-by', 'data-testid': 'group-by' }, h('span', { class: 'muted small' }, 'Group by'),
-      [['problem', 'Problem'], ['part', 'Part'], ['tier', 'Tier']].map(([m, label]) => h('button', { type: 'button', class: view.mode === m ? 'active' : '', 'data-testid': 'group-' + m,
-        onclick: (ev) => { view.mode = m; ev.currentTarget.parentElement.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === ev.currentTarget)); renderRows(); } }, label))));
+    box.append(h('div', { class: 'ds-seg group-by', 'data-testid': 'group-by', role: 'group', 'aria-label': 'Group checks by' },
+      [['problem', 'Problem'], ['part', 'Part'], ['tier', 'Tier']].map(([m, label]) => h('button', { type: 'button', class: view.mode === m ? 'active' : '', 'aria-pressed': String(view.mode === m), 'data-testid': 'group-' + m,
+        onclick: (ev) => { view.mode = m; ev.currentTarget.parentElement.querySelectorAll('button').forEach((b) => { b.classList.toggle('active', b === ev.currentTarget); b.setAttribute('aria-pressed', String(b === ev.currentTarget)); }); renderRows(); } }, label))));
   }
   renderRows();
   box.append(area);

@@ -41,7 +41,7 @@ def test_model_mode_has_one_canvas(browser, pages_base):
     page.click('[data-testid="compare-toggle"]')
     _ready(page, "compare")
     assert page.locator("canvas").count() == 2
-    page.click('[data-testid="compare-toggle"]')
+    page.click('[data-testid="single-tab"]')
     _ready(page, "designs")
     assert page.locator("canvas").count() == 1
     page.click('#nav a[data-mode="stress"]')

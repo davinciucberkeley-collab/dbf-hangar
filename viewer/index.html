@@ -32,6 +32,10 @@
   <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5M12 16v.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></symbol>
 </defs></svg>
 <a class="skip" href="#stage">Skip to content</a>
 <header class="ds-topbar app-bar">
@@ -73,7 +77,7 @@
     <div class="navfoot"><a href="home.html" data-testid="nav-home">Hangar home</a></div>
   </nav>
   <main id="stage">
-    <header class="pagehead" id="pagehead"><p class="crumb">Overview</p><h1 class="ds-display">Aircraft</h1><p class="summary" id="design-summary"></p><div class="v-actions" id="page-actions" role="toolbar" aria-label="Design actions"></div><button id="compare-toggle" class="ds-btn" data-testid="compare-toggle" type="button" aria-pressed="false" title="Compare two designs side by side">Compare</button></header>
+    <header class="pagehead" id="pagehead"><p class="crumb">Overview</p><h1 class="ds-display">Aircraft</h1><p class="summary" id="design-summary"></p><div class="v-actions" id="page-actions" role="toolbar" aria-label="Design actions"></div><div class="ds-seg" id="aircraft-views" role="tablist" aria-label="Aircraft view"><button type="button" role="tab" id="single-tab" data-testid="single-tab" aria-selected="true">Single</button><button type="button" role="tab" id="compare-toggle" data-testid="compare-toggle" aria-selected="false" tabindex="-1" title="Compare two designs side by side">Compare</button></div></header>
 
     <div class="statusbar" id="statusbar" role="group" aria-label="Model status" hidden>
       <span class="sb"><span class="sbk">Parts mass</span><span class="sbv" data-testid="sb-mass">-</span></span>
